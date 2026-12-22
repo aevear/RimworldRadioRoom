@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- workSkillLearnFactor: a pawn learns 0.1 XP per work tick, so 2500 ticks * 0.1 * 0.2 = 50 XP per show. -->
+  <RecipeDef Name="RR_RecordShowBase" Abstract="True">
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Social</workSkill>
+    <workSkillLearnFactor>0.2</workSkillLearnFactor>
+    <workAmount>2500</workAmount>
+    <effectWorking>Research</effectWorking>
+    <unfinishedThingDef>RR_UnfinishedShow</unfinishedThingDef>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Steel</li>
+          </thingDefs>
+        </filter>
+        <count>20</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>ComponentIndustrial</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Steel</li>
+        <li>ComponentIndustrial</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <recipeUsers>
+      <li>RR_RecordingBooth</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <RecipeDef ParentName="RR_RecordShowBase">
+    <defName>RR_Record_Goodwill</defName>
+    <label>record call of goodwill</label>
+    <description>Record a radio show: call of goodwill.</description>
+    <jobString>Recording call of goodwill.</jobString>
+    <products>
+      <RR_Show_Goodwill>1</RR_Show_Goodwill>
+    </products>
+  </RecipeDef>
+
+  <RecipeDef ParentName="RR_RecordShowBase">
+    <defName>RR_Record_Animosity</defName>
+    <label>record call of hate</label>
+    <description>Record a radio show: call of hate.</description>
+    <jobString>Recording call of hate.</jobString>
+    <products>
+      <RR_Show_Animosity>1</RR_Show_Animosity>
+    </products>
+  </RecipeDef>
+
+  <RecipeDef ParentName="RR_RecordShowBase">
+    <defName>RR_Record_Charity</defName>
+    <label>record call for aid</label>
+    <description>Record a radio show: call for aid.</description>
+    <jobString>Recording call for aid.</jobString>
+    <products>
+      <RR_Show_Charity>1</RR_Show_Charity>
+    </products>
+  </RecipeDef>
+
+  <RecipeDef ParentName="RR_RecordShowBase">
+    <defName>RR_Record_Recruitment</defName>
+    <label>record call to the lost</label>
+    <description>Record a radio show: call to the lost.</description>
+    <jobString>Recording call to the lost.</jobString>
+    <products>
+      <RR_Show_Recruitment>1</RR_Show_Recruitment>
+    </products>
+  </RecipeDef>
+
+  <RecipeDef ParentName="RR_RecordShowBase">
+    <defName>RR_Record_Distress</defName>
+    <label>record call to arms</label>
+    <description>Record a radio show: call to arms.</description>
+    <jobString>Recording call to arms.</jobString>
+    <products>
+      <RR_Show_Distress>1</RR_Show_Distress>
+    </products>
+  </RecipeDef>
+
+</Defs>

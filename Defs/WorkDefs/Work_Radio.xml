@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <WorkTypeDef>
+    <defName>RR_Broadcasting</defName>
+    <labelShort>broadcast</labelShort>
+    <pawnLabel>Broadcaster</pawnLabel>
+    <gerundLabel>broadcasting</gerundLabel>
+    <description>Record radio shows at a recording booth and host at a radio station.</description>
+    <verb>Broadcast at</verb>
+    <naturalPriority>350</naturalPriority>
+    <relevantSkills>
+      <li>Social</li>
+    </relevantSkills>
+    <workTags>
+      <li>Social</li>
+      <li>AllWork</li>
+    </workTags>
+  </WorkTypeDef>
+
+  <WorkGiverDef>
+    <defName>RR_DoBillsRecordingBooth</defName>
+    <label>record shows at recording booth</label>
+    <giverClass>WorkGiver_DoBill</giverClass>
+    <workType>RR_Broadcasting</workType>
+    <priorityInType>50</priorityInType>
+    <fixedBillGiverDefs>
+      <li>RR_RecordingBooth</li>
+    </fixedBillGiverDefs>
+    <verb>record at</verb>
+    <gerund>recording at</gerund>
+    <requiredCapacities>
+      <li>Manipulation</li>
+      <li>Talking</li>
+    </requiredCapacities>
+    <prioritizeSustains>true</prioritizeSustains>
+    <canBeDoneByMechs>false</canBeDoneByMechs>
+  </WorkGiverDef>
+
+  <WorkGiverDef>
+    <defName>RR_HostRadioStation</defName>
+    <label>host at radio station</label>
+    <giverClass>RadioRoom.WorkGiver_HostRadioStation</giverClass>
+    <workType>RR_Broadcasting</workType>
+    <priorityInType>100</priorityInType>
+    <verb>host at</verb>
+    <gerund>hosting at</gerund>
+    <requiredCapacities>
+      <li>Manipulation</li>
+      <li>Talking</li>
+    </requiredCapacities>
+    <canBeDoneByMechs>false</canBeDoneByMechs>
+  </WorkGiverDef>
+
+</Defs>

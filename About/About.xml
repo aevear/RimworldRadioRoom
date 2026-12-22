@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <packageId>Aevear.RadioRoom</packageId>
+  <name>Radio Room</name>
+  <author>Aevear</author>
+  <modVersion>0.1.0</modVersion>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+  <description>Record radio shows, archive them, and broadcast them across the rim.
+
+Pawns record shows at a recording booth, with quality driven by their Social skill. Play a show once at the comms console for an immediate effect, or store it in a radio show database so a radio tower can broadcast it day after day.
+
+Show types:
+- Call of Goodwill: improves relations with a faction.
+- Call of Hate: insults a faction, and may provoke a raid.
+- Call for Aid: asks friendly factions for silver, components, medicine or food.
+- Call to the Lost: invites wanderers to join the colony.
+- Call to Arms: asks friendly factions for fighters while hostiles are on the map.
+
+The radio tower also picks up extra quest offers. Transmitting brings in more of them, but mechanoids listen too.
+
+No DLC required. Recruitment broadcasts take ideoligion into account if Ideology is active.</description>
+</ModMetaData>

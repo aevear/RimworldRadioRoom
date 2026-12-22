@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+  <!-- Lets pawns play a recorded radio show at the comms console. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="CommsConsole"]/comps</xpath>
+    <value>
+      <li Class="RadioRoom.CompProperties_ShowPlayer" />
+    </value>
+  </Operation>
+
+</Patch>

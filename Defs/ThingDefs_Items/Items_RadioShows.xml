@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <ThingCategoryDef>
+    <defName>RR_RadioShows</defName>
+    <label>radio shows</label>
+    <parent>Items</parent>
+  </ThingCategoryDef>
+
+  <ThingDef Name="RR_ShowBase" ParentName="ResourceBase" Abstract="True">
+    <soundInteract>Metal_Drop</soundInteract>
+    <soundDrop>Standard_Drop</soundDrop>
+    <stackLimit>25</stackLimit>
+    <tradeability>None</tradeability>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <resourceReadoutPriority>Uncounted</resourceReadoutPriority>
+    <statBases>
+      <MaxHitPoints>50</MaxHitPoints>
+      <MarketValue>80</MarketValue>
+      <Mass>0.1</Mass>
+      <Flammability>0.8</Flammability>
+      <DeteriorationRate>2.0</DeteriorationRate>
+      <Beauty>-2</Beauty>
+    </statBases>
+    <thingCategories>
+      <li>RR_RadioShows</li>
+    </thingCategories>
+  </ThingDef>
+
+  <ThingDef ParentName="RR_ShowBase">
+    <defName>RR_Show_Goodwill</defName>
+    <label>call of goodwill</label>
+    <description>A recorded show praising another faction. Play it at a comms console to improve relations with a faction you choose, or store it in a radio show database for a radio tower to broadcast.</description>
+    <graphicData>
+      <texPath>Things/Item/RR_Show_Goodwill</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.75,0.75)</drawSize>
+    </graphicData>
+    <comps>
+      <li>
+        <compClass>CompQuality</compClass>
+      </li>
+      <li Class="RadioRoom.CompProperties_RadioShow">
+        <broadcast>RR_Goodwill</broadcast>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="RR_ShowBase">
+    <defName>RR_Show_Animosity</defName>
+    <label>call of hate</label>
+    <description>A recorded show insulting another faction. Play it at a comms console to damage relations with a faction you choose, or store it in a radio show database for a radio tower to broadcast. Provoked listeners may launch a raid, and the best shows can attract mechanoids.</description>
+    <graphicData>
+      <texPath>Things/Item/RR_Show_Animosity</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.75,0.75)</drawSize>
+    </graphicData>
+    <comps>
+      <li>
+        <compClass>CompQuality</compClass>
+      </li>
+      <li Class="RadioRoom.CompProperties_RadioShow">
+        <broadcast>RR_Animosity</broadcast>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="RR_ShowBase">
+    <defName>RR_Show_Charity</defName>
+    <label>call for aid</label>
+    <description>A recorded plea for supplies. Play it at a comms console to ask friendly factions for gifts, or store it in a radio show database for a radio tower to broadcast.</description>
+    <graphicData>
+      <texPath>Things/Item/RR_Show_Charity</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.75,0.75)</drawSize>
+    </graphicData>
+    <comps>
+      <li>
+        <compClass>CompQuality</compClass>
+      </li>
+      <li Class="RadioRoom.CompProperties_RadioShow">
+        <broadcast>RR_Charity</broadcast>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="RR_ShowBase">
+    <defName>RR_Show_Recruitment</defName>
+    <label>call to the lost</label>
+    <description>A recorded invitation to join the colony. Play it at a comms console for a chance that someone asks to join, or store it in a radio show database for a radio tower to broadcast. Better shows attract more skilled people.</description>
+    <graphicData>
+      <texPath>Things/Item/RR_Show_Recruitment</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.75,0.75)</drawSize>
+    </graphicData>
+    <comps>
+      <li>
+        <compClass>CompQuality</compClass>
+      </li>
+      <li Class="RadioRoom.CompProperties_RadioShow">
+        <broadcast>RR_Recruitment</broadcast>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="RR_ShowBase">
+    <defName>RR_Show_Distress</defName>
+    <label>call to arms</label>
+    <description>A recorded request for military help. Play it at a comms console while hostiles are on the map for a chance that a friendly faction sends fighters, or store it in a radio show database for a radio tower to broadcast.</description>
+    <graphicData>
+      <texPath>Things/Item/RR_Show_Distress</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.75,0.75)</drawSize>
+    </graphicData>
+    <comps>
+      <li>
+        <compClass>CompQuality</compClass>
+      </li>
+      <li Class="RadioRoom.CompProperties_RadioShow">
+        <broadcast>RR_Distress</broadcast>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="UnfinishedBase">
+    <defName>RR_UnfinishedShow</defName>
+    <label>unfinished radio show</label>
+    <description>A partly recorded radio show.</description>
+    <statBases>
+      <Flammability>0.5</Flammability>
+    </statBases>
+    <graphicData>
+      <texPath>Things/Item/RR_UnfinishedShow</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.75,0.75)</drawSize>
+    </graphicData>
+    <stuffCategories Inherit="false" />
+  </ThingDef>
+
+</Defs>

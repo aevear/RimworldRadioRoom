@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Same flow as the vanilla WandererJoins quest, but the pawn's skills depend on the show's quality. -->
+  <QuestScriptDef>
+    <defName>RR_RadioRecruit</defName>
+    <autoAccept>true</autoAccept>
+    <defaultHidden>true</defaultHidden>
+    <isRootSpecial>true</isRootSpecial>
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->Radio listener joins</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription-></li>
+      </rulesStrings>
+    </questDescriptionRules>
+    <root Class="RadioRoom.QuestNode_Root_RadioRecruit" />
+  </QuestScriptDef>
+
+</Defs>

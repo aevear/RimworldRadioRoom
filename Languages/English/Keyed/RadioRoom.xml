@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Shows -->
+  <RR_PlayedShowLabel>{0} (played)</RR_PlayedShowLabel>
+
+  <!-- Comms console -->
+  <RR_PlayShow>Play radio show...</RR_PlayShow>
+  <RR_CannotPlayShow>Cannot play radio show: {0}</RR_CannotPlayShow>
+  <RR_ShowOption>{0} ({1}) x{2}</RR_ShowOption>
+  <RR_FactionOption>{0} ({1}, {2})</RR_FactionOption>
+
+  <!-- Reasons a show can't be used -->
+  <RR_NoFactionInReach>no faction would listen</RR_NoFactionInReach>
+  <RR_NoFriendlyFaction>no friendly faction</RR_NoFriendlyFaction>
+  <RR_NoHostiles>no hostiles on the map</RR_NoHostiles>
+  <RR_NoHelpers>no faction with at least {0} goodwill</RR_NoHelpers>
+  <RR_OnlyOnePerMap>Only one {0} can be built per map.</RR_OnlyOnePerMap>
+
+  <!-- Radio tower -->
+  <RR_ModeReceive>Mode: receive</RR_ModeReceive>
+  <RR_ModeTransmit>Mode: transmit</RR_ModeTransmit>
+  <RR_ModeDesc>Switch the radio tower between receiving and transmitting.\n\nReceive ({0}W): {2} more quest offers.\n\nTransmit ({1}W): {3} more quest offers, and broadcasts shows from linked radio show databases. Mechanoids may trace the signal and raid the colony.\n\nSwitching restarts the wait for the next broadcast.</RR_ModeDesc>
+  <RR_ChooseBroadcast>Show: {0}</RR_ChooseBroadcast>
+  <RR_ChooseBroadcastDesc>Choose what the radio tower transmits. Changing it restarts the wait for the next broadcast. Broadcasting does not use up shows.</RR_ChooseBroadcastDesc>
+  <RR_TowerNotPrimary>Inactive: another radio tower is already working on this map.</RR_TowerNotPrimary>
+  <RR_TowerRoofed>Inactive: blocked by a roof.</RR_TowerRoofed>
+  <RR_TowerReceiving>Receiving: {0} more quest offers</RR_TowerReceiving>
+  <RR_TowerNoDatabase>Nothing to transmit: no radio show database within {0} cells</RR_TowerNoDatabase>
+  <RR_TowerTransmitting>Transmitting: {0} ({1} more quest offers)</RR_TowerTransmitting>
+  <RR_TowerNoShows>No stored shows of this type: {0}</RR_TowerNoShows>
+  <RR_TowerChance>Daily chance: {0} (base {1}, databases {2}, shows {3}, station {4})</RR_TowerChance>
+  <RR_TowerNextCheck>Next chance in: {0}</RR_TowerNextCheck>
+  <RR_TowerWaiting>Waiting: {0}</RR_TowerWaiting>
+  <RR_MechsTracedSignal>Mechanoids have traced the radio tower's signal. Expect a raid within hours.</RR_MechsTracedSignal>
+
+  <!-- Radio show database -->
+  <RR_DatabaseStored>Shows stored: {0} / {1}</RR_DatabaseStored>
+  <RR_DatabaseShows>{0}: {1} (+{2} daily chance)</RR_DatabaseShows>
+  <RR_LinkedToTower>Linked to radio tower</RR_LinkedToTower>
+  <RR_NotLinkedToTower>No radio tower in range</RR_NotLinkedToTower>
+
+  <!-- Radio station -->
+  <RR_StationBonus>Broadcast bonus: +{0} ({1} left)</RR_StationBonus>
+  <RR_StationNoBonus>Broadcast bonus: none, needs a host</RR_StationNoBonus>
+  <RR_StationProgress>Session progress: {0}</RR_StationProgress>
+  <RR_StationNoisy>Outdoors or shared room: bonus x{0}</RR_StationNoisy>
+  <RR_StationNoTower>No working radio tower transmitting in range</RR_StationNoTower>
+
+  <!-- Results -->
+  <RR_NobodyAnswered>{0}: nobody answered.</RR_NobodyAnswered>
+  <RR_LetterGoodwill>Goodwill show: {0}</RR_LetterGoodwill>
+  <RR_LetterGoodwillText>{0} heard a radio show praising them (quality: {1}).\n\nGoodwill: {2}</RR_LetterGoodwillText>
+  <RR_LetterAnimosity>Hate show: {0}</RR_LetterAnimosity>
+  <RR_LetterAnimosityText>{0} heard a radio show insulting them (quality: {1}).\n\nGoodwill: {2}</RR_LetterAnimosityText>
+  <RR_RaidProvoked>The show angered someone enough to plan an attack. Expect a raid within hours.</RR_RaidProvoked>
+  <RR_MechsProvoked>The signal also drew the attention of mechanoids. Expect them within hours.</RR_MechsProvoked>
+  <RR_LetterCharity>Gift: {0}</RR_LetterCharity>
+  <RR_LetterCharityText>{0} heard the call for aid (quality: {1}) and sent a gift by drop pod: {2}.</RR_LetterCharityText>
+  <RR_ListenerArrived>Someone heard {0} and has come to the colony.</RR_ListenerArrived>
+  <RR_LetterDistress>Reinforcements: {0}</RR_LetterDistress>
+  <RR_LetterDistressText>{0} heard the call to arms (quality: {1}) and sent {2} fighters to help.</RR_LetterDistressText>
+  <RR_LegendaryGoodwill>The show was so stirring that {0} now thinks better of the colony.\n\nGoodwill: {1}</RR_LegendaryGoodwill>
+
+  <!-- Backfires -->
+  <RR_LetterBackfire>Backfired: {0}</RR_LetterBackfire>
+  <RR_BackfireGoodwillText>The show meant to praise {0} came across as mockery.\n\nGoodwill: {1}</RR_BackfireGoodwillText>
+  <RR_BackfireAnimosityText>{0} thought the insults were aimed at them.\n\nGoodwill: {1}</RR_BackfireAnimosityText>
+  <RR_BackfireOffended>The show "{0}" went badly wrong, and {1} took offense.\n\nGoodwill: {2}</RR_BackfireOffended>
+  <RR_BackfireNothing>The show "{0}" went badly wrong. Luckily, nobody important was listening.</RR_BackfireNothing>
+  <RR_BackfireDistressText>The show "{0}" told the colony's enemies that it is vulnerable. Expect a small raid within hours.</RR_BackfireDistressText>
+
+</LanguageData>
