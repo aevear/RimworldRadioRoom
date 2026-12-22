@@ -6,7 +6,7 @@
     <labelShort>broadcast</labelShort>
     <pawnLabel>Broadcaster</pawnLabel>
     <gerundLabel>broadcasting</gerundLabel>
-    <description>Record radio shows at a recording booth and host at a radio station.</description>
+    <description>Record radio broadcasts at a recording booth and host at a radio station.</description>
     <verb>Broadcast at</verb>
     <naturalPriority>350</naturalPriority>
     <relevantSkills>
@@ -20,7 +20,7 @@
 
   <WorkGiverDef>
     <defName>RR_DoBillsRecordingBooth</defName>
-    <label>record shows at recording booth</label>
+    <label>record broadcasts at recording booth</label>
     <giverClass>WorkGiver_DoBill</giverClass>
     <workType>RR_Broadcasting</workType>
     <priorityInType>50</priorityInType>

@@ -1,138 +1,45 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 
-  <!--
-    play* values apply when a show is played once at the comms console.
-    broadcast* values apply when the radio tower transmits it.
-    Curves use quality as x: 0 awful, 1 poor, 2 normal, 3 good, 4 excellent, 5 masterwork, 6 legendary.
-  -->
+  <!-- Odds and effects are set in Source/RadioRoom/RadioConstants.cs. -->
 
   <RadioRoom.BroadcastDef>
     <defName>RR_Goodwill</defName>
-    <label>goodwill broadcast</label>
+    <label>Goodwill Broadcast</label>
     <description>Praise a random faction. Raises goodwill.</description>
     <workerClass>RadioRoom.BroadcastWorker_Goodwill</workerClass>
     <showDef>RR_Show_Goodwill</showDef>
-    <baseDailyChance>0.02</baseDailyChance>
+    <recipeDef>RR_Record_Goodwill</recipeDef>
     <playerPicksFaction>true</playerPicksFaction>
-    <playGoodwill>
-      <points>
-        <li>(1, 15)</li>
-        <li>(6, 50)</li>
-      </points>
-    </playGoodwill>
-    <broadcastGoodwill>
-      <points>
-        <li>(1, 10)</li>
-        <li>(6, 50)</li>
-      </points>
-    </broadcastGoodwill>
   </RadioRoom.BroadcastDef>
 
   <RadioRoom.BroadcastDef>
     <defName>RR_Animosity</defName>
-    <label>animosity broadcast</label>
+    <label>Animosity Broadcast</label>
     <description>Insult a random faction. Lowers goodwill and may provoke a raid.</description>
     <workerClass>RadioRoom.BroadcastWorker_Animosity</workerClass>
     <showDef>RR_Show_Animosity</showDef>
-    <baseDailyChance>0.02</baseDailyChance>
+    <recipeDef>RR_Record_Animosity</recipeDef>
     <playerPicksFaction>true</playerPicksFaction>
-    <playGoodwill>
-      <points>
-        <li>(1, -25)</li>
-        <li>(6, -60)</li>
-      </points>
-    </playGoodwill>
-    <broadcastGoodwill>
-      <points>
-        <li>(1, -25)</li>
-        <li>(6, -60)</li>
-      </points>
-    </broadcastGoodwill>
-    <raidChance>
-      <points>
-        <li>(1, 0.05)</li>
-        <li>(6, 0.40)</li>
-      </points>
-    </raidChance>
-    <mechRaidChance>
-      <points>
-        <li>(3, 0)</li>
-        <li>(6, 0.15)</li>
-      </points>
-    </mechRaidChance>
   </RadioRoom.BroadcastDef>
 
   <RadioRoom.BroadcastDef>
     <defName>RR_Charity</defName>
-    <label>charity broadcast</label>
+    <label>Charity Broadcast</label>
     <description>Ask friendly factions for supplies.</description>
     <workerClass>RadioRoom.BroadcastWorker_Charity</workerClass>
     <showDef>RR_Show_Charity</showDef>
-    <baseDailyChance>0.02</baseDailyChance>
-    <giftValueMin>
-      <points>
-        <li>(1, 100)</li>
-        <li>(2, 300)</li>
-        <li>(4, 500)</li>
-        <li>(6, 800)</li>
-      </points>
-    </giftValueMin>
-    <giftValueMax>
-      <points>
-        <li>(1, 300)</li>
-        <li>(2, 600)</li>
-        <li>(4, 900)</li>
-        <li>(6, 1500)</li>
-      </points>
-    </giftValueMax>
-    <gifts>
-      <li>
-        <thingDef>Silver</thingDef>
-        <weight>60</weight>
-      </li>
-      <li>
-        <thingDef>ComponentIndustrial</thingDef>
-        <weight>20</weight>
-      </li>
-      <li>
-        <thingDef>MedicineIndustrial</thingDef>
-        <weight>10</weight>
-      </li>
-      <li>
-        <thingDef>MealSurvivalPack</thingDef>
-        <weight>10</weight>
-      </li>
-    </gifts>
+    <recipeDef>RR_Record_Charity</recipeDef>
   </RadioRoom.BroadcastDef>
 
   <RadioRoom.BroadcastDef>
     <defName>RR_Recruitment</defName>
-    <label>recruitment broadcast</label>
+    <label>Recruitment Broadcast</label>
     <description>Invite wanderers to join the colony.</description>
     <workerClass>RadioRoom.BroadcastWorker_Recruitment</workerClass>
     <showDef>RR_Show_Recruitment</showDef>
-    <baseDailyChance>0.01</baseDailyChance>
-    <playChance>
-      <points>
-        <li>(1, 0.05)</li>
-        <li>(6, 0.50)</li>
-      </points>
-    </playChance>
-    <!-- With Ideology: added to the play chance, and again if the listener shares the colony's ideoligion.
-         The tower's daily chance is multiplied by 1 + this value. -->
-    <ideologyBonus>0.10</ideologyBonus>
-    <ideologyMatchChance>0.5</ideologyMatchChance>
-    <!-- Levels added to the recruit's skills. -->
-    <recruitSkillOffset>
-      <points>
-        <li>(1, -3)</li>
-        <li>(2, 0)</li>
-        <li>(4, 2)</li>
-        <li>(6, 5)</li>
-      </points>
-    </recruitSkillOffset>
-    <!-- Recruits drawn by shows of at least this quality never have the traits below. -->
+    <recipeDef>RR_Record_Recruitment</recipeDef>
+    <!-- Recruits drawn by broadcasts of at least this quality never have the traits below. -->
     <goodTraitsMinQuality>Excellent</goodTraitsMinQuality>
     <badTraits>
       <li>Pyromaniac</li>
@@ -145,33 +52,15 @@
       <li>Jealous</li>
       <li>Greedy</li>
     </badTraits>
-    <backfireGoodwill>-15</backfireGoodwill>
   </RadioRoom.BroadcastDef>
 
   <RadioRoom.BroadcastDef>
     <defName>RR_Distress</defName>
-    <label>call to arms broadcast</label>
+    <label>Distress Broadcast</label>
     <description>Ask an allied faction for fighters. Waits until hostiles are on the map.</description>
     <workerClass>RadioRoom.BroadcastWorker_Distress</workerClass>
     <showDef>RR_Show_Distress</showDef>
-    <baseDailyChance>0.01</baseDailyChance>
-    <playChance>
-      <points>
-        <li>(1, 0.15)</li>
-        <li>(6, 0.40)</li>
-      </points>
-    </playChance>
-    <!-- Goodwill a faction needs before it will answer. 75 is allied. -->
-    <playMinGoodwill>0</playMinGoodwill>
-    <broadcastMinGoodwill>75</broadcastMinGoodwill>
-    <fighterCount>
-      <points>
-        <li>(1, 3)</li>
-        <li>(6, 8)</li>
-      </points>
-    </fighterCount>
-    <!-- Extra goodwill with the helpers when a legendary show brings them in. -->
-    <legendaryGoodwill>10</legendaryGoodwill>
+    <recipeDef>RR_Record_Distress</recipeDef>
   </RadioRoom.BroadcastDef>
 
 </Defs>

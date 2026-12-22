@@ -13,6 +13,8 @@
     <OutputPath>../../Assemblies/</OutputPath>
     <!-- The mod is expected to sit in RimWorld/Mods. Otherwise build with -p:RimWorldDir=/path/to/RimWorld -->
     <RimWorldDir Condition="'$(RimWorldDir)' == ''">$(MSBuildThisFileDirectory)../../../..</RimWorldDir>
+    <!-- The Harmony mod's folder. Defaults to the Steam Workshop copy. Otherwise build with -p:HarmonyDir=/path/to/HarmonyMod -->
+    <HarmonyDir Condition="'$(HarmonyDir)' == ''">$(RimWorldDir)/../../workshop/content/294100/2009463077</HarmonyDir>
   </PropertyGroup>
 
   <ItemGroup>
@@ -22,6 +24,11 @@
     </Reference>
     <Reference Include="UnityStubs">
       <HintPath>$(RimWorldDir)/UnityStubs.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <!-- Not shipped: the Harmony mod provides it. -->
+    <Reference Include="0Harmony">
+      <HintPath>$(HarmonyDir)/1.7/Assemblies/0Harmony.dll</HintPath>
       <Private>False</Private>
     </Reference>
   </ItemGroup>

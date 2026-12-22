@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 
+  <!-- Cost, work, construction skill, hit points and power are set in Source/RadioRoom/RadioConstants.cs. -->
+
   <ThingDef ParentName="BenchBase">
     <defName>RR_RecordingBooth</defName>
     <label>recording booth</label>
-    <description>A soundproofed desk for recording radio shows. The quality of a show depends on the Social skill of the pawn recording it.</description>
+    <description>A soundproofed desk for recording radio broadcasts. The quality of a broadcast depends on the Social skill of the pawn recording it.</description>
     <thingClass>RadioRoom.Building_RecordingBooth</thingClass>
     <graphicData>
       <texPath>Things/Building/RR_RecordingBooth/RR_RecordingBooth</texPath>
@@ -19,16 +21,10 @@
     </graphicData>
     <castEdgeShadows>true</castEdgeShadows>
     <staticSunShadowHeight>0.20</staticSunShadowHeight>
-    <costList>
-      <Steel>85</Steel>
-      <ComponentIndustrial>4</ComponentIndustrial>
-    </costList>
     <altitudeLayer>Building</altitudeLayer>
     <fillPercent>0.5</fillPercent>
     <useHitPoints>true</useHitPoints>
     <statBases>
-      <WorkToBuild>3000</WorkToBuild>
-      <MaxHitPoints>180</MaxHitPoints>
       <Flammability>1.0</Flammability>
     </statBases>
     <size>(3,1)</size>
@@ -40,7 +36,6 @@
     <hasInteractionCell>true</hasInteractionCell>
     <interactionCellOffset>(0,0,-1)</interactionCellOffset>
     <surfaceType>Item</surfaceType>
-    <constructionSkillPrerequisite>4</constructionSkillPrerequisite>
     <inspectorTabs>
       <li>ITab_Bills</li>
     </inspectorTabs>
@@ -48,8 +43,6 @@
       <li Class="CompProperties_Power">
         <compClass>CompPowerTrader</compClass>
         <shortCircuitInRain>true</shortCircuitInRain>
-        <basePowerConsumption>150</basePowerConsumption>
-        <idlePowerDraw>10</idlePowerDraw>
       </li>
       <li Class="RadioRoom.CompProperties_PowerWhenUsed" />
       <li Class="CompProperties_Flickable" />
@@ -76,7 +69,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>RR_SoundMixer</defName>
     <label>sound mixer</label>
-    <description>A mixing desk salvaged from old rim communications hardware. Increases work speed when placed near a recording booth. One booth can use up to two sound mixers.</description>
+    <description>A mixing desk salvaged from old rim communications hardware. Increases work speed when placed near a recording booth. Each booth can only use a limited number of sound mixers.</description>
     <graphicData>
       <texPath>Things/Building/RR_SoundMixer/RR_SoundMixer</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
@@ -96,16 +89,10 @@
     <canOverlapZones>false</canOverlapZones>
     <pathCost>42</pathCost>
     <statBases>
-      <MaxHitPoints>100</MaxHitPoints>
-      <WorkToBuild>1500</WorkToBuild>
       <Mass>15</Mass>
       <Flammability>0.5</Flammability>
     </statBases>
     <size>(2,1)</size>
-    <costList>
-      <Steel>25</Steel>
-      <ComponentIndustrial>1</ComponentIndustrial>
-    </costList>
     <building>
       <destroySound>BuildingDestroyed_Metal_Small</destroySound>
     </building>
@@ -115,17 +102,11 @@
     <designationCategory>Production</designationCategory>
     <uiOrder>2601</uiOrder>
     <minifiedDef>MinifiedThing</minifiedDef>
-    <constructionSkillPrerequisite>4</constructionSkillPrerequisite>
     <thingCategories>
       <li>BuildingsMisc</li>
     </thingCategories>
     <comps>
-      <li Class="CompProperties_Facility">
-        <statOffsets>
-          <WorkTableWorkSpeedFactor>0.10</WorkTableWorkSpeedFactor>
-        </statOffsets>
-        <maxSimultaneous>2</maxSimultaneous>
-      </li>
+      <li Class="CompProperties_Facility" />
     </comps>
     <placeWorkers>
       <li>PlaceWorker_ShowFacilitiesConnections</li>
@@ -135,7 +116,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>RR_RadioTower</defName>
     <label>radio tower</label>
-    <description>A tall transmitter mast. In receive mode it picks up extra quest offers. In transmit mode it broadcasts shows stored in nearby radio show databases, and picks up even more offers, but mechanoids may trace the signal.\n\nMust stand under open sky. Only one can be built per map, and it can only transmit one kind of show at a time.</description>
+    <description>A tall transmitter mast. In receive mode it picks up extra quest offers. In transmit mode it sends out the broadcasts stored in nearby radio show databases, and picks up even more offers, but mechanoids may trace the signal.\n\nMust stand under open sky. Only one can be built per map, and it can only transmit one kind of broadcast at a time.</description>
     <graphicData>
       <texPath>Things/Building/RR_RadioTower</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -154,23 +135,16 @@
     <rotatable>false</rotatable>
     <tickerType>Rare</tickerType>
     <statBases>
-      <MaxHitPoints>400</MaxHitPoints>
-      <WorkToBuild>6000</WorkToBuild>
       <Flammability>0.4</Flammability>
     </statBases>
     <drawPlaceWorkersWhileSelected>true</drawPlaceWorkersWhileSelected>
     <size>(3,3)</size>
-    <costList>
-      <Steel>150</Steel>
-      <ComponentIndustrial>8</ComponentIndustrial>
-    </costList>
     <building>
       <destroySound>BuildingDestroyed_Metal_Big</destroySound>
     </building>
     <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
     <designationCategory>Misc</designationCategory>
     <uiOrder>2101</uiOrder>
-    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
     <constructEffect>ConstructMetal</constructEffect>
     <researchPrerequisites>
       <li>RR_RadioCommunications</li>
@@ -178,14 +152,10 @@
     <comps>
       <li Class="CompProperties_Power">
         <compClass>CompPowerTrader</compClass>
-        <basePowerConsumption>50</basePowerConsumption>
       </li>
       <li Class="CompProperties_Flickable" />
       <li Class="CompProperties_Breakdownable" />
-      <li Class="RadioRoom.CompProperties_RadioTower">
-        <receivePower>50</receivePower>
-        <transmitPower>200</transmitPower>
-      </li>
+      <li Class="RadioRoom.CompProperties_RadioTower" />
     </comps>
     <placeWorkers>
       <li>PlaceWorker_NotUnderRoof</li>
@@ -197,12 +167,12 @@
   <ThingDef ParentName="BuildingBase">
     <defName>RR_RadioShowDatabase</defName>
     <label>radio show database</label>
-    <description>A climate-sealed archive for recorded radio shows. A radio tower within range can broadcast the shows stored here, and better shows make each broadcast more likely to reach someone.\n\nEach of its four cells holds two stacks of shows.</description>
+    <description>A server rack for archiving recorded radio broadcasts. Each recording takes a moment to load. A radio tower within range can transmit any broadcast stored here, and a larger, better archive makes it slightly more likely to reach someone. Broadcasts that have already been played still count.</description>
     <thingClass>RadioRoom.Building_ShowDatabase</thingClass>
     <graphicData>
       <texPath>Things/Building/RR_RadioShowDatabase</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>(2,2)</drawSize>
+      <drawSize>(1,1)</drawSize>
       <damageData>
         <cornerTL>Damage/Corner</cornerTL>
         <cornerTR>Damage/Corner</cornerTR>
@@ -217,26 +187,15 @@
     <staticSunShadowHeight>0.5</staticSunShadowHeight>
     <fillPercent>0.4</fillPercent>
     <canOverlapZones>false</canOverlapZones>
-    <surfaceType>Item</surfaceType>
+    <preventDroppingThingsOn>true</preventDroppingThingsOn>
     <rotatable>false</rotatable>
     <statBases>
-      <MaxHitPoints>150</MaxHitPoints>
-      <WorkToBuild>3000</WorkToBuild>
       <Mass>30</Mass>
       <Flammability>0.5</Flammability>
     </statBases>
     <drawPlaceWorkersWhileSelected>true</drawPlaceWorkersWhileSelected>
-    <size>(2,2)</size>
-    <costList>
-      <Steel>60</Steel>
-      <ComponentIndustrial>3</ComponentIndustrial>
-    </costList>
+    <size>(1,1)</size>
     <building>
-      <preventDeteriorationOnTop>true</preventDeteriorationOnTop>
-      <ignoreStoredThingsBeauty>true</ignoreStoredThingsBeauty>
-      <maxItemsInCell>2</maxItemsInCell>
-      <blueprintClass>Blueprint_Storage</blueprintClass>
-      <storageGroupTag>RR_RadioShowDatabase</storageGroupTag>
       <destroySound>BuildingDestroyed_Metal_Small</destroySound>
       <fixedStorageSettings>
         <filter>
@@ -255,6 +214,7 @@
       </defaultStorageSettings>
     </building>
     <inspectorTabs>
+      <li>RadioRoom.ITab_ShowDatabaseContents</li>
       <li>ITab_Storage</li>
     </inspectorTabs>
     <minifiedDef>MinifiedThing</minifiedDef>
@@ -263,7 +223,6 @@
     </thingCategories>
     <designationCategory>Misc</designationCategory>
     <uiOrder>2102</uiOrder>
-    <constructionSkillPrerequisite>4</constructionSkillPrerequisite>
     <constructEffect>ConstructMetal</constructEffect>
     <researchPrerequisites>
       <li>RR_RadioCommunications</li>
@@ -276,7 +235,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>RR_RadioStation</defName>
     <label>radio station</label>
-    <description>A live studio desk. When a pawn hosts here, the radio tower's current broadcast is more likely to succeed for the next two days. Only one station can boost the tower at a time.\n\nHosts need quiet: the bonus is halved if the room is outdoors or shared with beds, workbenches or research benches.</description>
+    <description>A live studio desk. When a pawn hosts here, the radio tower's current broadcast is more likely to reach someone for the next few days. Only one station can boost the tower at a time.\n\nHosts need quiet: the bonus is smaller if the room is outdoors or shared with beds, workbenches or research benches.</description>
     <graphicData>
       <texPath>Things/Building/RR_RadioStation/RR_RadioStation</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
@@ -298,17 +257,11 @@
     <defaultPlacingRot>North</defaultPlacingRot>
     <tickerType>Rare</tickerType>
     <statBases>
-      <MaxHitPoints>200</MaxHitPoints>
-      <WorkToBuild>4000</WorkToBuild>
       <Mass>40</Mass>
       <Flammability>0.6</Flammability>
     </statBases>
     <drawPlaceWorkersWhileSelected>true</drawPlaceWorkersWhileSelected>
     <size>(3,2)</size>
-    <costList>
-      <Steel>95</Steel>
-      <ComponentIndustrial>5</ComponentIndustrial>
-    </costList>
     <building>
       <destroySound>BuildingDestroyed_Metal_Big</destroySound>
     </building>
@@ -322,7 +275,6 @@
     </thingCategories>
     <designationCategory>Misc</designationCategory>
     <uiOrder>2103</uiOrder>
-    <constructionSkillPrerequisite>4</constructionSkillPrerequisite>
     <constructEffect>ConstructMetal</constructEffect>
     <researchPrerequisites>
       <li>RR_RadioCommunications</li>
@@ -331,8 +283,6 @@
       <li Class="CompProperties_Power">
         <compClass>CompPowerTrader</compClass>
         <shortCircuitInRain>true</shortCircuitInRain>
-        <basePowerConsumption>75</basePowerConsumption>
-        <idlePowerDraw>10</idlePowerDraw>
       </li>
       <li Class="RadioRoom.CompProperties_PowerWhenUsed" />
       <li Class="CompProperties_Flickable" />

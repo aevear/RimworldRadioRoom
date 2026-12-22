@@ -1,32 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 
-  <!-- workSkillLearnFactor: a pawn learns 0.1 XP per work tick, so 2500 ticks * 0.1 * 0.2 = 50 XP per show. -->
+  <!-- Work, XP and ingredient amounts are set in Source/RadioRoom/RadioConstants.cs. -->
   <RecipeDef Name="RR_RecordShowBase" Abstract="True">
     <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
     <workSkill>Social</workSkill>
-    <workSkillLearnFactor>0.2</workSkillLearnFactor>
-    <workAmount>2500</workAmount>
     <effectWorking>Research</effectWorking>
     <unfinishedThingDef>RR_UnfinishedShow</unfinishedThingDef>
-    <ingredients>
-      <li>
-        <filter>
-          <thingDefs>
-            <li>Steel</li>
-          </thingDefs>
-        </filter>
-        <count>20</count>
-      </li>
-      <li>
-        <filter>
-          <thingDefs>
-            <li>ComponentIndustrial</li>
-          </thingDefs>
-        </filter>
-        <count>1</count>
-      </li>
-    </ingredients>
     <fixedIngredientFilter>
       <thingDefs>
         <li>Steel</li>
@@ -40,9 +20,9 @@
 
   <RecipeDef ParentName="RR_RecordShowBase">
     <defName>RR_Record_Goodwill</defName>
-    <label>record call of goodwill</label>
-    <description>Record a radio show: call of goodwill.</description>
-    <jobString>Recording call of goodwill.</jobString>
+    <label>record Goodwill Broadcast</label>
+    <description>Record a Goodwill Broadcast.</description>
+    <jobString>Recording Goodwill Broadcast.</jobString>
     <products>
       <RR_Show_Goodwill>1</RR_Show_Goodwill>
     </products>
@@ -50,9 +30,9 @@
 
   <RecipeDef ParentName="RR_RecordShowBase">
     <defName>RR_Record_Animosity</defName>
-    <label>record call of hate</label>
-    <description>Record a radio show: call of hate.</description>
-    <jobString>Recording call of hate.</jobString>
+    <label>record Animosity Broadcast</label>
+    <description>Record an Animosity Broadcast.</description>
+    <jobString>Recording Animosity Broadcast.</jobString>
     <products>
       <RR_Show_Animosity>1</RR_Show_Animosity>
     </products>
@@ -60,9 +40,9 @@
 
   <RecipeDef ParentName="RR_RecordShowBase">
     <defName>RR_Record_Charity</defName>
-    <label>record call for aid</label>
-    <description>Record a radio show: call for aid.</description>
-    <jobString>Recording call for aid.</jobString>
+    <label>record Charity Broadcast</label>
+    <description>Record a Charity Broadcast.</description>
+    <jobString>Recording Charity Broadcast.</jobString>
     <products>
       <RR_Show_Charity>1</RR_Show_Charity>
     </products>
@@ -70,9 +50,9 @@
 
   <RecipeDef ParentName="RR_RecordShowBase">
     <defName>RR_Record_Recruitment</defName>
-    <label>record call to the lost</label>
-    <description>Record a radio show: call to the lost.</description>
-    <jobString>Recording call to the lost.</jobString>
+    <label>record Recruitment Broadcast</label>
+    <description>Record a Recruitment Broadcast.</description>
+    <jobString>Recording Recruitment Broadcast.</jobString>
     <products>
       <RR_Show_Recruitment>1</RR_Show_Recruitment>
     </products>
@@ -80,9 +60,9 @@
 
   <RecipeDef ParentName="RR_RecordShowBase">
     <defName>RR_Record_Distress</defName>
-    <label>record call to arms</label>
-    <description>Record a radio show: call to arms.</description>
-    <jobString>Recording call to arms.</jobString>
+    <label>record Distress Broadcast</label>
+    <description>Record a Distress Broadcast.</description>
+    <jobString>Recording Distress Broadcast.</jobString>
     <products>
       <RR_Show_Distress>1</RR_Show_Distress>
     </products>

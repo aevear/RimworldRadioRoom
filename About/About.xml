@@ -3,22 +3,33 @@
   <packageId>Aevear.RadioRoom</packageId>
   <name>Radio Room</name>
   <author>Aevear</author>
-  <modVersion>0.1.0</modVersion>
+  <modVersion>0.2.0</modVersion>
   <supportedVersions>
     <li>1.7</li>
   </supportedVersions>
-  <description>Record radio shows, archive them, and broadcast them across the rim.
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+      <downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>brrainz.harmony</li>
+  </loadAfter>
+  <description>Record radio broadcasts, archive them, and send them out across the rim.
 
-Pawns record shows at a recording booth, with quality driven by their Social skill. Play a show once at the comms console for an immediate effect, or store it in a radio show database so a radio tower can broadcast it day after day.
+Pawns record broadcasts at a recording booth, with quality driven by their Social skill. Play one at the comms console for an immediate effect, or load it into a radio show database so a radio tower can keep transmitting it.
 
-Show types:
-- Call of Goodwill: improves relations with a faction.
-- Call of Hate: insults a faction, and may provoke a raid.
-- Call for Aid: asks friendly factions for silver, components, medicine or food.
-- Call to the Lost: invites wanderers to join the colony.
-- Call to Arms: asks friendly factions for fighters while hostiles are on the map.
+Broadcasts:
+- Goodwill Broadcast: improves relations with a faction.
+- Animosity Broadcast: insults a faction, and may provoke a raid.
+- Charity Broadcast: asks friendly factions for silver, components, medicine or food.
+- Recruitment Broadcast: invites wanderers to join the colony.
+- Distress Broadcast: asks friendly factions for fighters while hostiles are on the map.
 
 The radio tower also picks up extra quest offers. Transmitting brings in more of them, but mechanoids listen too.
 
-No DLC required. Recruitment broadcasts take ideoligion into account if Ideology is active.</description>
+Requires Harmony. No DLC required. Recruitment broadcasts take ideoligion into account if Ideology is active.</description>
 </ModMetaData>

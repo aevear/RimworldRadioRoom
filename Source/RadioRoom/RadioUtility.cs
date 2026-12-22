@@ -9,18 +9,11 @@ namespace RadioRoom
 {
     public static class RadioUtility
     {
-        public static RadioTuningDef Tuning => RadioDefOf.RR_Tuning;
-
         public static bool IdeologyMatters => ModsConfig.IdeologyActive && !Find.IdeoManager.classicMode;
-
-        public static float ForQuality(this SimpleCurve curve, QualityCategory quality)
-        {
-            return curve?.Evaluate((int)quality) ?? 0f;
-        }
 
         public static bool InRadioRange(Vector3 a, Vector3 b)
         {
-            return (a - b).MagnitudeHorizontalSquared() <= Tuning.linkRadius * Tuning.linkRadius;
+            return (a - b).MagnitudeHorizontalSquared() <= RadioConstants.LinkRadius * RadioConstants.LinkRadius;
         }
 
         /// <summary>The map's working radio tower. If there are somehow several, only the first counts.</summary>
@@ -62,7 +55,7 @@ namespace RadioRoom
                 parms.points = Mathf.Max(parms.points, faction.def.MinPointsToGeneratePawnGroup(PawnGroupKindDefOf.Combat));
             }
             parms.forced = true;
-            int delay = Mathf.RoundToInt(Tuning.raidDelayHours.RandomInRange * GenDate.TicksPerHour);
+            int delay = Mathf.RoundToInt(Rand.Range(RadioConstants.RaidDelayHoursMin, RadioConstants.RaidDelayHoursMax) * GenDate.TicksPerHour);
             return Find.Storyteller.incidentQueue.Add(IncidentDefOf.RaidEnemy, Find.TickManager.TicksGame + delay, parms, GenDate.TicksPerDay);
         }
 

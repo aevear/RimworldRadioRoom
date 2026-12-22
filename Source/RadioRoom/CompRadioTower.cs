@@ -9,9 +9,6 @@ namespace RadioRoom
 {
     public class CompProperties_RadioTower : CompProperties
     {
-        public float receivePower = 50f;
-        public float transmitPower = 200f;
-
         public CompProperties_RadioTower()
         {
             compClass = typeof(CompRadioTower);
@@ -32,8 +29,6 @@ namespace RadioRoom
         private int broadcastTicks;
 
         private CompPowerTrader power;
-
-        private CompProperties_RadioTower Props => (CompProperties_RadioTower)props;
 
         public bool Transmitting => transmitting;
 
@@ -75,7 +70,7 @@ namespace RadioRoom
 
         private void UpdatePower()
         {
-            power.PowerOutput = 0f - (transmitting ? Props.transmitPower : Props.receivePower);
+            power.PowerOutput = 0f - (transmitting ? RadioConstants.TowerPowerTransmitting : RadioConstants.TowerPowerReceiving);
         }
 
         public override void CompTickRare()
@@ -109,13 +104,12 @@ namespace RadioRoom
 
         private void DailyQuestAndRaidCheck()
         {
-            RadioTuningDef tuning = RadioUtility.Tuning;
             bool onAir = OnAir;
-            if (Rand.Chance(tuning.baselineQuestsPerDay * (onAir ? tuning.transmitQuestBonus : tuning.receiveQuestBonus)))
+            if (Rand.Chance(RadioConstants.BaselineQuestsPerDay * (onAir ? RadioConstants.TransmitQuestBonus : RadioConstants.ReceiveQuestBonus)))
             {
                 RadioUtility.TryGiveExtraQuest();
             }
-            if (onAir && Rand.Chance(tuning.mechRaidChancePerQuadrum / GenDate.DaysPerQuadrum) && RadioUtility.QueueMechRaid(parent.Map))
+            if (onAir && Rand.Chance(RadioConstants.MechRaidChancePerQuadrum / GenDate.DaysPerQuadrum) && RadioUtility.QueueMechRaid(parent.Map))
             {
                 Messages.Message("RR_MechsTracedSignal".Translate(), parent, MessageTypeDefOf.NegativeEvent);
             }
@@ -131,12 +125,12 @@ namespace RadioRoom
 
         private IEnumerable<CompRadioShow> MatchingShows()
         {
-            return LinkedDatabases.SelectMany(d => d.CountedShows(broadcast));
+            return LinkedDatabases.SelectMany(d => d.StoredShows(broadcast));
         }
 
         private float DatabaseChance()
         {
-            return RadioUtility.Tuning.chancePerDatabase * LinkedDatabases.Count(d => d.CountedShows(broadcast).Any());
+            return RadioConstants.DatabaseDailyChance * Mathf.Min(RadioConstants.MaxDatabasesCounted, LinkedDatabases.Count(d => d.StoredShows(broadcast).Any()));
         }
 
         private float StationChance()
@@ -146,8 +140,8 @@ namespace RadioRoom
 
         private float DailyChance()
         {
-            float chance = broadcast.baseDailyChance + DatabaseChance() + Building_ShowDatabase.ShowChance(MatchingShows()) + StationChance();
-            return Mathf.Clamp01(chance * broadcast.Worker.DailyChanceFactor);
+            float chance = broadcast.Worker.BaseDailyChance + DatabaseChance() + StationChance();
+            return Mathf.Clamp01(chance * (1f + Building_ShowDatabase.StoredBonus(MatchingShows())) * broadcast.Worker.DailyChanceFactor);
         }
 
         private void SetMode(bool transmit)
@@ -178,7 +172,7 @@ namespace RadioRoom
             yield return new Command_Action
             {
                 defaultLabel = (transmitting ? "RR_ModeTransmit" : "RR_ModeReceive").Translate(),
-                defaultDesc = "RR_ModeDesc".Translate(Props.receivePower, Props.transmitPower, RadioUtility.Tuning.receiveQuestBonus.ToStringPercent(), RadioUtility.Tuning.transmitQuestBonus.ToStringPercent()),
+                defaultDesc = "RR_ModeDesc".Translate(RadioConstants.TowerPowerReceiving, RadioConstants.TowerPowerTransmitting, RadioConstants.ReceiveQuestBonus.ToStringPercent(), RadioConstants.TransmitQuestBonus.ToStringPercent()),
                 icon = transmitting ? TransmitIcon : ReceiveIcon,
                 action = () => SetMode(!transmitting)
             };
@@ -186,7 +180,7 @@ namespace RadioRoom
             {
                 yield return new Command_Action
                 {
-                    defaultLabel = "RR_ChooseBroadcast".Translate(broadcast.label),
+                    defaultLabel = broadcast.LabelCap,
                     defaultDesc = "RR_ChooseBroadcastDesc".Translate() + "\n\n" + broadcast.LabelCap + ": " + broadcast.description,
                     icon = broadcast.showDef.uiIcon,
                     action = () => Find.WindowStack.Add(new FloatMenu(DefDatabase<BroadcastDef>.AllDefs
@@ -227,25 +221,28 @@ namespace RadioRoom
             {
                 return "RR_TowerRoofed".Translate();
             }
-            RadioTuningDef tuning = RadioUtility.Tuning;
             if (!transmitting)
             {
-                return "RR_TowerReceiving".Translate(tuning.receiveQuestBonus.ToStringPercent());
+                return "RR_TowerReceiving".Translate(RadioConstants.ReceiveQuestBonus.ToStringPercent());
             }
             int databases = LinkedDatabases.Count();
             if (databases == 0)
             {
-                return "RR_TowerNoDatabase".Translate(tuning.linkRadius);
+                return "RR_TowerNoDatabase".Translate(RadioConstants.LinkRadius);
             }
             StringBuilder sb = new StringBuilder();
-            sb.Append("RR_TowerTransmitting".Translate(broadcast.label, tuning.transmitQuestBonus.ToStringPercent()));
+            sb.Append("RR_TowerTransmitting".Translate(broadcast.label, RadioConstants.TransmitQuestBonus.ToStringPercent()));
             if (!MatchingShows().Any())
             {
-                sb.AppendInNewLine("RR_TowerNoShows".Translate(broadcast.showDef.label));
+                sb.AppendInNewLine("RR_TowerNoShows".Translate(broadcast.label));
                 return sb.ToString();
             }
-            sb.AppendInNewLine("RR_TowerChance".Translate(DailyChance().ToStringPercent("0.#"), broadcast.baseDailyChance.ToStringPercent(), DatabaseChance().ToStringPercent(),
-                Building_ShowDatabase.ShowChance(MatchingShows()).ToStringPercent("0.##"), StationChance().ToStringPercent("0.#")));
+            sb.AppendInNewLine("RR_TowerChance".Translate(DailyChance().ToStringPercent("0.##"), broadcast.Worker.BaseDailyChance.ToStringPercent("0.#"), DatabaseChance().ToStringPercent("0.#"),
+                StationChance().ToStringPercent("0.#"), Building_ShowDatabase.StoredBonus(MatchingShows()).ToStringPercent("0.##")));
+            if (broadcast.Worker.DailyChanceFactor != 1f)
+            {
+                sb.Append(" " + "RR_TowerChanceFactor".Translate(broadcast.Worker.DailyChanceFactor.ToString("0.##")));
+            }
             AcceptanceReport report = broadcast.Worker.CanHappenNow(parent.Map, fromTower: true);
             if (!report)
             {

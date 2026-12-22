@@ -2,9 +2,13 @@
 
 ## Overview
 
-A comprehensive broadcasting and faction communication system that extends RimWorld's base Comms Console mechanics. Players craft radio shows, build broadcasting infrastructure, and actively transmit to influence faction relations, attract resources, and recruit pawns.
+A comprehensive broadcasting and faction communication system that extends RimWorld's base Comms Console mechanics. Players record radio broadcasts, build broadcasting infrastructure, and actively transmit to influence faction relations, attract resources, and recruit pawns.
 
-**Core Appeal:** Transforms passive communication into an active, skill-based system where show quality directly determines broadcast effectiveness.
+**Core Appeal:** Transforms passive communication into an active, skill-based system where recording quality directly determines broadcast effectiveness.
+
+**Requires:** Harmony. No DLC.
+
+**Balance values:** every number in this plan is a named constant in `Source/RadioRoom/RadioConstants.cs`. Keep the two in step.
 
 ---
 
@@ -27,24 +31,24 @@ A comprehensive broadcasting and faction communication system that extends RimWo
 ## Buildings
 
 ### **Recording Booth**
-*Where radio shows are created*
+*Where broadcasts are recorded*
 
 | Property | Value |
 |----------|-------|
 | Size | 1×3 |
 | Power Requirement | 150W (when in use) |
 | Build Cost | 85 Steel + 4 Components |
-| Craft Time per Show | ~2,500 ticks (~42 seconds) |
+| Craft Time per Broadcast | ~2,500 ticks (~42 seconds) |
 | Build Time | ~3,000 ticks (~50 seconds) |
 | Indoor? | Yes |
 | Research Required | Broadcasting Basics |
-| Skill Used | Social (determines show quality) |
+| Skill Used | Social (determines quality) |
 
 **Features:**
 - Crafting station (similar to Machinist Bench)
-- Pawns create bill orders for specific show types
-- Show quality: Poor → Normal → High → Legendary (based on Social skill)
-- Pawns gain ~50 Social XP per completed show
+- Pawns create bill orders for specific broadcasts
+- Quality: Poor → Normal → Good → Excellent → Masterwork → Legendary (based on Social skill)
+- Pawns gain ~50 Social XP per completed recording
 - Supports bill queue system
 
 ---
@@ -94,39 +98,30 @@ A comprehensive broadcasting and faction communication system that extends RimWo
 
 2. **Transmit Mode** (200W)
    - Increases quest offers: +40%
-   - Increases mechanoid raid chance: +8% (cost of broadcasting)
+   - 8% chance of one extra mechanoid raid per 15 days of transmitting (cost of broadcasting)
    - Unlocks active transmission modes
    - Requires: ≥1 Radio Show Database within 20 tiles
-   - Requires: ≥1 Radio Station within 20 tiles (optional but recommended)
+   - Optional: a Radio Station within 20 tiles (recommended)
 
-**Active Transmission Modes** (Transmit only, check once per day):
+**Active Transmission Modes** (Transmit only, check once per day). The toggle uses the same names as the items.
 
-- **Goodwill Broadcast** (uses "Call of Goodwill" shows)
-  - Base chance: 2% per day
-  - Bonus: +5% per linked Database with Goodwill shows, +2% per active Radio Station
-  - Effect: +10–50 faction approval (scales with show quality)
+| Broadcast | Base chance per day | Effect |
+|---|---|---|
+| *Goodwill Broadcast* | 1% | +2 to +10 faction approval |
+| *Animosity Broadcast* | 1% | –5 to –12 faction approval; 1–8% chance of a raid; up to 3% chance of mechanoids |
+| *Charity Broadcast* | 1% | Random gift: silver 60%, components 20%, medicine 10%, food 10% |
+| *Recruitment Broadcast* | 0.5% | Random pawn asks to join; quality scales skills and traits. ×1.1 chance with Ideology |
+| *Distress Broadcast* | 0.5% | Allied faction sends 3–8 armed pawns. Waits until hostiles are on the map |
 
-- **Animosity Broadcast** (uses "Call of Hate" shows)
-  - Base chance: 2% per day
-  - Bonus: +5% per linked Database with Hate shows, +2% per active Radio Station
-  - Effect: –25–60 faction approval; 5–40% chance of raid (quality-dependent)
+**Daily chance** = (base + databases + station) × (1 + archive bonus)
 
-- **Charity Broadcast** (uses "Call for Aid" shows)
-  - Base chance: 2% per day
-  - Bonus: +5% per linked Database with Aid shows, +2% per active Radio Station
-  - Effect: Random gifts (silver 60%, components 20%, medicine 10%, food 10%)
-  - Value range: Poor (100–300) → Normal (300–600) → High (500–900) → Legendary (800–1,500)
+- Databases: +0.5% for each linked Database holding the chosen broadcast, up to 3 counted
+- Station: +1% while its bonus is active
+- Archive bonus: from stored broadcasts, capped at +30% (see Radio Show Database)
 
-- **Recruitment Broadcast** (uses "Call to the Lost" shows)
-  - Base chance: 1% per day (lower base rate; recruitment is valuable)
-  - Bonus: +5% per linked Database with Recruitment shows, +2% per active Radio Station
-  - Effect: Random pawn requests to join (quality scales pawn traits/skills)
-  - Ideology bonus: +10% if Ideology mod installed and pawn matches colony ideology
+**Target:** about 3–5% per day with three Databases, a hosted Station, a decent archive and a decent Social pawn. These events should be rare.
 
-- **Distress Broadcast** (uses "Call to Arms" shows) *[Optional Future]*
-  - Base chance: 1% per day
-  - Effect: Allied faction sends 3–8 armed pawns (20–60 min support)
-  - Only functions if hostiles are on the map
+**Goodwill and Animosity** have an 80% smaller effect than first planned, at the console and from the tower. Their chance is below 10% of the original rate through the overall cut, and each has its own extra multiplier for tuning.
 
 ---
 
@@ -135,7 +130,7 @@ A comprehensive broadcasting and faction communication system that extends RimWo
 
 | Property | Value |
 |----------|-------|
-| Size | 2×2 |
+| Size | 1×1 (server rack) |
 | Power Requirement | 0W (passive) |
 | Build Cost | 60 Steel + 3 Components |
 | Build Time | ~3,000 ticks (~50 seconds) |
@@ -144,16 +139,23 @@ A comprehensive broadcasting and faction communication system that extends RimWo
 | Max per Map | Unlimited (1–2 recommended per tower) |
 
 **Features:**
-- Specialized storage container (stack limit: 50 shows)
+- Works like a machine that tapes are loaded into, not a shelf
+- Holds 200 broadcasts in any mix of kinds and qualities
+- Each broadcast takes 1 second (60 ticks) to load
+- Buttons when selected:
+  - **Remove all**: drops everything and turns loading off, so it isn't hauled straight back
+  - **Allow loading**: turns loading on or off
+- Contents tab removes single entries; Storage tab sets which broadcasts are accepted
 - Auto-links to any Radio Tower within 20 tiles
-- **Passive bonus:** Each unplayed show = +1% to all tower transmissions (capped at +30%)
-  - Legandary shows: +3% each
-  - Masterwork shows: +2% each
-  - Excellent shows: +1% each
-  - Good shows: +0.5% each
-  - Normal shows: +0.25% each
-  - Poor shows: +0.1% each
-- Displays stored shows, quality breakdown, and current bonus in UI
+- **Archive bonus:** each stored copy of the chosen broadcast raises the daily chance by a share of itself (capped at +30%)
+  - Legendary: +0.3% each
+  - Masterwork: +0.2% each
+  - Excellent: +0.1% each
+  - Good: +0.05% each
+  - Normal: +0.025% each
+  - Poor: +0.01% each
+- Broadcasts already played at the console still count
+- Displays stored broadcasts, quality breakdown, and current bonus in UI
 
 ---
 
@@ -169,120 +171,113 @@ A comprehensive broadcasting and faction communication system that extends RimWo
 | Build Time | ~4,000 ticks (~67 seconds) |
 | Indoor? | Yes |
 | Research Required | Radio Communications |
-| Max per Map | 2–3 (1 per transmission mode recommended) |
+| Max per Map | Unlimited (only one bonus counts) |
 
 **Features:**
 - Interactive workstation for pawn amplification work
-- Pawn selects transmission mode to amplify (Goodwill, Animosity, Aid, Recruitment, etc.)
-- While pawn works: selected mode gets +5% daily activation chance boost
+- Amplifies whichever broadcast the tower is set to
+- After a session: +1% daily activation chance
 - Pawns gain ~40 Social XP per work cycle
-- Bonus resets if no work for 2+ in-game days
+- Bonus ends 2 in-game days after the last session
 - Power only consumed during active work
 - Max of one station bonus at a time
-- Penalty if in a room with other work stations or beds
+- Bonus halved if outdoors or in a room with other work stations or beds
 
 ---
 
-## Items (Radio Shows)
+## Items (Broadcasts)
 
-All radio shows are crafted at the **Recording Booth** and appear as CD-disk items.
+All broadcasts are recorded at the **Recording Booth** and appear as CD-disk items.
 
 **Base Properties:**
-- Stack size (shelf): 25
-- Stack size (Database): 50
-- Quality range: Poor → Normal → Good → Excellent -> Masterwork -> Legendary
+- Stack size: 25
+- Quality range: Poor → Normal → Good → Excellent → Masterwork → Legendary
 - Quality determined by: Crafter's Social skill + random roll
 - XP gain per craft: 50 Social XP
-- Craft time: 2,500 ticks (~10 minutes) each
+- Craft time: 2,500 ticks each
 - Materials: 20 Steel + 1 Component
+- Each copy can be played once at a Comms Console. It can still be stored and transmitted afterwards
+- Backfire chance: Poor 15% → Legendary 5%
 
 ---
 
-### **Goodwill Show**
+### **Goodwill Broadcast**
 Praises a faction to increase approval
 
 | Stat | Value |
 |------|-------|
-| One-Time Effect | +15 (Poor) to +50 (Legendary) faction approval |
-| Passive Bonus (Database) | +1% per show to Goodwill Broadcast transmission chance |
-| Linked Transmission | Goodwill Broadcast mode |
-| Daily Activation Rate | 2% base + modifiers |
+| One-Time Effect | +3 (Poor) to +10 (Legendary) faction approval |
+| Passive Bonus (Database) | Raises the Goodwill Broadcast chance (see archive bonus) |
+| Daily Activation Rate | 1% base + modifiers |
 
 ---
 
-### **Animosity Show**
+### **Animosity Broadcast**
 Disparages a faction to damage approval and trigger raids
 
 | Stat | Value |
 |------|-------|
-| One-Time Effect | –25 to –60 approval; 5–40% raid chance (quality-dependent) |
-| Passive Bonus (Database) | +1% per show to Animosity Broadcast transmission chance |
-| Linked Transmission | Animosity Broadcast mode |
-| Daily Activation Rate | 2% base + modifiers |
-| Warning | High-quality shows significantly increase mechanoid raids |
+| One-Time Effect | –5 to –12 approval; 1–8% raid chance (quality-dependent) |
+| Warning | Excellent or better can also draw mechanoids (1–3%) |
+| Passive Bonus (Database) | Raises the Animosity Broadcast chance (see archive bonus) |
+| Daily Activation Rate | 1% base + modifiers |
 
 ---
 
-### **Charity Show**
+### **Charity Broadcast**
 Pleads for material support from factions
 
 | Stat | Value |
 |------|-------|
-| One-Time Effect | Random gifts (60% silver, 20% components, 20% food/medicine) |
-| Gift Value Range | Poor: 100–300 → Normal: 300–600 → High: 500–900 → Legendary: 800–1,500 |
-| Passive Bonus (Database) | +1% per show to Distress Broadcast transmission chance |
-| Linked Transmission | Distress Broadcast mode |
-| Daily Activation Rate | 2% base + modifiers |
+| One-Time Effect | Random gifts (60% silver, 20% components, 10% medicine, 10% food) |
+| Gift Value Range | Poor: 100–300 → Normal: 300–600 → Good: 400–750 → Excellent: 500–900 → Masterwork: 650–1,200 → Legendary: 800–1,500 |
+| Passive Bonus (Database) | Raises the Charity Broadcast chance (see archive bonus) |
+| Daily Activation Rate | 1% base + modifiers |
 
 ---
 
-### **Recruitment Show**
+### **Recruitment Broadcast**
 Recruitment propaganda inviting pawns to join the colony
 
 | Stat | Value |
 |------|-------|
 | One-Time Effect | 5–50% chance random pawn joins (quality-dependent) |
 | Pawn Quality | Poor: wanderer, low skills → Legendary: skilled pawn, good traits |
-| Ideology Bonus | +10% if Ideology mod; +10% if pawn matches ideology |
-| Passive Bonus (Database) | +1% per show to Recruitment Broadcast transmission chance |
-| Linked Transmission | Recruitment Broadcast mode |
-| Daily Activation Rate | 1% base + modifiers |
+| Ideology Bonus | +10% with Ideology; +10% if the pawn shares the colony ideoligion |
+| Passive Bonus (Database) | Raises the Recruitment Broadcast chance (see archive bonus) |
+| Daily Activation Rate | 0.5% base + modifiers |
 
 ---
 
-### **Distress Show**
+### **Distress Broadcast**
+Calls friendly factions to help in a fight
 
 | Stat | Value |
-|----------|-------|
-| One-Time Effect | 15–40% chance allied faction sends 3–8 armed pawns (20–60 min support) |
-| Pawn Count | Poor: 3 pawns → Legendary: 8 pawns + temp relations boost |
-| Faction Limitation | Only works with factions at Acceptable+ relations |
-| Passive Bonus (Database) | +1% per show to Call to Arms transmission chance |
-| Linked Transmission | Call to Arms Broadcast mode (future) |
-| Daily Activation Rate | 1% base + modifiers |
+|------|-------|
+| One-Time Effect | 15–40% chance a friendly faction sends 3–8 armed pawns |
+| Pawn Count | Poor: 3 pawns → Legendary: 8 pawns + 10 goodwill |
+| Faction Limitation | Goodwill 0 or more at the console; allied (75+) from the tower |
+| Limitation | Only works while hostiles are on the map |
+| Passive Bonus (Database) | Raises the Distress Broadcast chance (see archive bonus) |
+| Daily Activation Rate | 0.5% base + modifiers |
 
 ---
 
 ## System Connections
 
-**Radio Tower ↔ All Shows Connection:**
-
 ```
-Recording Booth (creates shows)
+Recording Booth (records broadcasts) ──→ Comms Console (play once)
        ↓
-Radio Show Database (stores shows)
+Radio Show Database (stores broadcasts, played or not)
        ↓
-Radio Tower (Transmit mode)
-       ├→ Goodwill Broadcast ← Call of Goodwill shows
-       ├→ Animosity Broadcast ← Call of Hate shows
-       ├→ Distress Broadcast ← Call for Aid shows
-       ├→ Recruitment Broadcast ← Call to the Lost shows
-       └→ Call to Arms Broadcast ← Call to Arms shows
-
-Radio Station (optional amplifier)
-       ↓ (boosts chosen broadcast mode by +5%)
-       ↓
-Increased daily activation chance
+Radio Tower (Transmit mode, one broadcast at a time)
+       ├→ Goodwill Broadcast
+       ├→ Animosity Broadcast
+       ├→ Charity Broadcast
+       ├→ Recruitment Broadcast
+       └→ Distress Broadcast
+       ↑
+Radio Station (optional, +1% to the current broadcast)
 ```
 
 ---
@@ -302,11 +297,10 @@ Increased daily activation chance
 
 ## Suggested Future Expansions
 
-**Show Degradation:** Shows lose quality rank after repeated use; poor shows become unusable
-**Pawn Fame:** High-skill creators earn reputation; "Radio Personality" trait for 10+ legendary shows
-**Faction Preferences:** Factions respond differently to show types (pirates distrust "merit" arguments)
-**Failed Broadcasts:** 5–15% failure chance; failed shows have inverted effects
-**Advanced Shows:** Propaganda (targeting specific pawns), entertainment (mood bonuses), technical broadcasts
+**Degradation:** Broadcasts lose quality rank after repeated use; poor ones become unusable
+**Pawn Fame:** High-skill creators earn reputation; "Radio Personality" trait for 10+ legendary broadcasts
+**Faction Preferences:** Factions respond differently to broadcast types (pirates distrust "merit" arguments)
+**Advanced Broadcasts:** Propaganda (targeting specific pawns), entertainment (mood bonuses), technical broadcasts
 **Radio Station Variants:** Research amplification, medical station, morale station
 
 ---
@@ -315,16 +309,24 @@ Increased daily activation chance
 
 - **Recording Booth cost** (~Machinist Bench) reflects single-item crafting
 - **Radio Tower cost** (~2× Comms Console) reflects complexity and infrastructure role
-- **Low daily activation rates** (1–2% base) make transmissions bonuses, not guarantees
-- **Database cap at +30%** prevents infinite scaling; encourages 1–2 databases
+- **Low daily activation rates** (0.5–1% base, about 3–5% fully built) make transmissions bonuses, not guarantees
+- **Archive cap at +30%** and three counted databases prevent infinite scaling
 - **Mechanoid raid increase** on Transmit mode creates strategic tension (Receive vs. Transmit choice)
+
+---
+
+## Technical Notes
+
+- **Harmony** adds the *Play broadcast...* option to comms consoles and copies `RadioConstants.cs` onto the game's defs at startup. Everything else uses vanilla extension points.
+- The repository is private under Aevear, licensed MIT. All art is placeholder.
 
 ---
 
 ## Implementation Questions
 
-1. Should Radio Shows be tradeable/sellable to other factions? -> No
+1. Should broadcasts be tradeable/sellable to other factions? -> No
 2. Should failed broadcasts have penalties beyond "no effect"? -> Yes
 3. Should Radio Tower range be limited or support tower relay? -> No
 4. Should Radio Stations amplify multiple modes simultaneously (slower) or one at a time? -> Can only have one transmission being performed per base
-5. Should pawn "fame" from popular shows affect colony reputation? -> No, there is no fame system in rimworld
+5. Should pawn "fame" from popular broadcasts affect colony reputation? -> No, there is no fame system in rimworld
+6. Do broadcasts that were already played still count in the database? -> Yes, a small passive amount

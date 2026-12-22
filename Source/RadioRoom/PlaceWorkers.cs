@@ -28,7 +28,7 @@ namespace RadioRoom
         {
             Map map = Find.CurrentMap;
             Vector3 from = GenThing.TrueCenter(center, rot, def.size, AltitudeLayer.MetaOverlays.AltitudeFor());
-            GenDraw.DrawRadiusRing(center, RadioUtility.Tuning.linkRadius);
+            GenDraw.DrawRadiusRing(center, RadioConstants.LinkRadius);
             if (def == RadioDefOf.RR_RadioTower)
             {
                 DrawLinks(map, from, RadioDefOf.RR_RadioShowDatabase);

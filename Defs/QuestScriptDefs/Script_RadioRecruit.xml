@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 
-  <!-- Same flow as the vanilla WandererJoins quest, but the pawn's skills depend on the show's quality. -->
+  <!-- Same flow as the vanilla WandererJoins quest, but the pawn's skills depend on the broadcast's quality. -->
   <QuestScriptDef>
     <defName>RR_RadioRecruit</defName>
     <autoAccept>true</autoAccept>

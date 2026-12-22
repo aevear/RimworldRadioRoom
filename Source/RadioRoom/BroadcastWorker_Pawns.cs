@@ -14,15 +14,17 @@ namespace RadioRoom
         // Rolled before the play chance, because a matching listener is more likely to answer.
         private bool listenerSharesIdeo;
 
-        public override float DailyChanceFactor => RadioUtility.IdeologyMatters ? 1f + def.ideologyBonus : 1f;
+        public override float BaseDailyChance => RadioConstants.RecruitmentBaseDailyChance;
+
+        public override float DailyChanceFactor => RadioUtility.IdeologyMatters ? 1f + RadioConstants.RecruitmentIdeologyBonus : 1f;
 
         protected override float PlayChance(QualityCategory quality)
         {
-            float chance = base.PlayChance(quality);
+            float chance = RadioConstants.RecruitmentPlayedChance[quality];
             if (RadioUtility.IdeologyMatters)
             {
-                listenerSharesIdeo = Rand.Chance(def.ideologyMatchChance);
-                chance += def.ideologyBonus * (listenerSharesIdeo ? 2f : 1f);
+                listenerSharesIdeo = Rand.Chance(RadioConstants.RecruitmentIdeologyMatchChance);
+                chance += RadioConstants.RecruitmentIdeologyBonus * (listenerSharesIdeo ? 2f : 1f);
             }
             return chance;
         }
@@ -31,7 +33,7 @@ namespace RadioRoom
         {
             if (fromTower)
             {
-                listenerSharesIdeo = RadioUtility.IdeologyMatters && Rand.Chance(def.ideologyMatchChance);
+                listenerSharesIdeo = RadioUtility.IdeologyMatters && Rand.Chance(RadioConstants.RecruitmentIdeologyMatchChance);
             }
             Slate slate = new Slate();
             slate.Set("map", map);
@@ -42,7 +44,7 @@ namespace RadioRoom
             }
             QuestUtility.GenerateQuestAndMakeAvailable(RadioDefOf.RR_RadioRecruit, slate);
             // The joiner letter is the vanilla one, so say why this person turned up.
-            Messages.Message("RR_ListenerArrived".Translate(def.showDef.label), MessageTypeDefOf.PositiveEvent);
+            Messages.Message("RR_ListenerArrived".Translate(def.label), MessageTypeDefOf.PositiveEvent);
         }
 
         protected override void Backfire(Map map, QualityCategory quality, Faction faction, bool fromTower)
@@ -53,6 +55,13 @@ namespace RadioRoom
 
     public class BroadcastWorker_Distress : BroadcastWorker
     {
+        public override float BaseDailyChance => RadioConstants.DistressBaseDailyChance;
+
+        protected override float PlayChance(QualityCategory quality)
+        {
+            return RadioConstants.DistressPlayedChance[quality];
+        }
+
         public override AcceptanceReport CanHappenNow(Map map, bool fromTower)
         {
             if (!GenHostility.AnyHostileActiveThreatToPlayer(map))
@@ -68,7 +77,7 @@ namespace RadioRoom
 
         private int MinGoodwill(bool fromTower)
         {
-            return fromTower ? def.broadcastMinGoodwill : def.playMinGoodwill;
+            return fromTower ? RadioConstants.DistressTowerMinGoodwill : RadioConstants.DistressPlayedMinGoodwill;
         }
 
         private IEnumerable<Faction> Helpers(bool fromTower)
@@ -104,7 +113,7 @@ namespace RadioRoom
                 return;
             }
             List<Pawn> fighters = new List<Pawn>();
-            int count = Mathf.RoundToInt(def.fighterCount.ForQuality(quality));
+            int count = Mathf.RoundToInt(RadioConstants.DistressFighters[quality]);
             for (int i = 0; i < count; i++)
             {
                 PawnKindDef kind = FighterOptions(helper).RandomElementByWeight(o => o.selectionWeight).kind;
@@ -115,9 +124,9 @@ namespace RadioRoom
             LordMaker.MakeNewLord(helper, new LordJob_AssistColony(helper, fallback), map, fighters);
 
             string text = "RR_LetterDistressText".Translate(helper.NameColored, quality.GetLabel(), count);
-            if (quality == QualityCategory.Legendary && def.legendaryGoodwill > 0 && helper.CanChangeGoodwillFor(Faction.OfPlayer, def.legendaryGoodwill))
+            if (quality == QualityCategory.Legendary && RadioConstants.DistressLegendaryGoodwill > 0 && helper.CanChangeGoodwillFor(Faction.OfPlayer, RadioConstants.DistressLegendaryGoodwill))
             {
-                int change = RadioUtility.ChangeGoodwill(helper, def.legendaryGoodwill);
+                int change = RadioUtility.ChangeGoodwill(helper, RadioConstants.DistressLegendaryGoodwill);
                 if (change != 0)
                 {
                     text += "\n\n" + "RR_LegendaryGoodwill".Translate(helper.NameColored, change.ToStringWithSign());
@@ -128,8 +137,8 @@ namespace RadioRoom
 
         protected override void Backfire(Map map, QualityCategory quality, Faction faction, bool fromTower)
         {
-            bool raid = RadioUtility.QueueRaid(map, null, def.backfireRaidFactor);
-            SendLetter("RR_LetterBackfire".Translate(def.showDef.LabelCap), (raid ? "RR_BackfireDistressText" : "RR_BackfireNothing").Translate(def.showDef.label), LetterDefOf.NegativeEvent);
+            bool raid = RadioUtility.QueueRaid(map, null, RadioConstants.DistressBackfireRaidFactor);
+            SendLetter("RR_LetterBackfire".Translate(def.LabelCap), (raid ? "RR_BackfireDistressText" : "RR_BackfireNothing").Translate(def.label), LetterDefOf.NegativeEvent);
         }
     }
 
@@ -150,7 +159,7 @@ namespace RadioRoom
                 forceGenerateNewPawn: true, colonistRelationChanceFactor: RelationWithColonistWeight, allowPregnant: true,
                 prohibitedTraits: prohibited, fixedIdeo: ideo, forceRecruitable: true));
 
-            int offset = Mathf.RoundToInt(broadcast.recruitSkillOffset.ForQuality(quality));
+            int offset = Mathf.RoundToInt(RadioConstants.RecruitmentSkillOffset[quality]);
             foreach (SkillRecord skill in pawn.skills.skills)
             {
                 if (!skill.TotallyDisabled)

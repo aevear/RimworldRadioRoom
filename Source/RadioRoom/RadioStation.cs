@@ -24,14 +24,14 @@ namespace RadioRoom
 
         public bool PowerOn => power.PowerOn;
 
-        public float Progress => (float)workedTicks / RadioUtility.Tuning.stationCycleTicks;
+        public float Progress => (float)workedTicks / RadioConstants.StationSessionTicks;
 
         private int TicksSinceSession => lastSessionTick < 0 ? int.MaxValue : Find.TickManager.TicksGame - lastSessionTick;
 
-        public bool NeedsHost => TicksSinceSession >= RadioUtility.Tuning.stationRefreshTicks;
+        public bool NeedsHost => TicksSinceSession >= RadioConstants.StationRefreshTicks;
 
-        public float CurrentBonus => TicksSinceSession < RadioUtility.Tuning.stationBonusTicks
-            ? RadioUtility.Tuning.stationChance * (HasQuietRoom ? 1f : RadioUtility.Tuning.stationSharedRoomFactor)
+        public float CurrentBonus => TicksSinceSession < RadioConstants.StationBonusTicks
+            ? RadioConstants.StationDailyChance * (HasQuietRoom ? 1f : RadioConstants.StationSharedRoomFactor)
             : 0f;
 
         /// <summary>False outdoors, or if the room is shared with beds or other work stations.</summary>
@@ -67,7 +67,7 @@ namespace RadioRoom
         {
             powerWhenUsed.Notify_Used();
             workedTicks += delta;
-            if (workedTicks < RadioUtility.Tuning.stationCycleTicks)
+            if (workedTicks < RadioConstants.StationSessionTicks)
             {
                 return false;
             }
@@ -90,7 +90,7 @@ namespace RadioRoom
                 return null;
             }
             string text = CurrentBonus > 0f
-                ? "RR_StationBonus".Translate(CurrentBonus.ToStringPercent("0.#"), (RadioUtility.Tuning.stationBonusTicks - TicksSinceSession).ToStringTicksToPeriod())
+                ? "RR_StationBonus".Translate(CurrentBonus.ToStringPercent("0.#"), (RadioConstants.StationBonusTicks - TicksSinceSession).ToStringTicksToPeriod())
                 : "RR_StationNoBonus".Translate();
             if (workedTicks > 0)
             {
@@ -98,7 +98,7 @@ namespace RadioRoom
             }
             if (!HasQuietRoom)
             {
-                text += "\n" + "RR_StationNoisy".Translate(RadioUtility.Tuning.stationSharedRoomFactor.ToStringPercent());
+                text += "\n" + "RR_StationNoisy".Translate(RadioConstants.StationSharedRoomFactor.ToStringPercent());
             }
             if (!HasTransmittingTower())
             {
@@ -159,8 +159,7 @@ namespace RadioRoom
             Toil host = ToilMaker.MakeToil("HostRadioStation");
             host.tickIntervalAction = delta =>
             {
-                RadioTuningDef tuning = RadioUtility.Tuning;
-                pawn.skills?.Learn(SkillDefOf.Social, tuning.stationXpPerCycle / tuning.stationCycleTicks * delta);
+                pawn.skills?.Learn(SkillDefOf.Social, RadioConstants.StationSessionXp / RadioConstants.StationSessionTicks * delta);
                 pawn.GainComfortFromCellIfPossible(delta, chairsOnly: true);
                 if (Station.Host(delta))
                 {
