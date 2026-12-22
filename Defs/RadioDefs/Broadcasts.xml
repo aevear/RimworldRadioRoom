@@ -63,4 +63,13 @@
     <recipeDef>RR_Record_Distress</recipeDef>
   </RadioRoom.BroadcastDef>
 
+  <RadioRoom.BroadcastDef>
+    <defName>RR_Trade</defName>
+    <label>Trade Broadcast</label>
+    <description>Call a trader: a ship in orbit or a caravan.</description>
+    <workerClass>RadioRoom.BroadcastWorker_Trade</workerClass>
+    <showDef>RR_Show_Trade</showDef>
+    <recipeDef>RR_Record_Trade</recipeDef>
+  </RadioRoom.BroadcastDef>
+
 </Defs>

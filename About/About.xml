@@ -3,7 +3,7 @@
   <packageId>Aevear.RadioRoom</packageId>
   <name>Radio Room</name>
   <author>Aevear</author>
-  <modVersion>0.2.0</modVersion>
+  <modVersion>0.3.0</modVersion>
   <supportedVersions>
     <li>1.7</li>
   </supportedVersions>
@@ -28,6 +28,7 @@ Broadcasts:
 - Charity Broadcast: asks friendly factions for silver, components, medicine or food.
 - Recruitment Broadcast: invites wanderers to join the colony.
 - Distress Broadcast: asks friendly factions for fighters while hostiles are on the map.
+- Trade Broadcast: calls a trade ship or a caravan.
 
 The radio tower also picks up extra quest offers. Transmitting brings in more of them, but mechanoids listen too.
 

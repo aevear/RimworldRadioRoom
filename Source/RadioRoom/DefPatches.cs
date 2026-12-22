@@ -15,7 +15,6 @@ namespace RadioRoom
         public static void Prefix()
         {
             SetBuilding(RadioDefOf.RR_RecordingBooth, RadioConstants.RecordingBooth);
-            SetBuilding(RadioDefOf.RR_SoundMixer, RadioConstants.SoundMixer);
             SetBuilding(RadioDefOf.RR_RadioTower, RadioConstants.RadioTower);
             SetBuilding(RadioDefOf.RR_RadioShowDatabase, RadioConstants.ShowDatabase);
             SetBuilding(RadioDefOf.RR_RadioStation, RadioConstants.RadioStation);
@@ -23,13 +22,6 @@ namespace RadioRoom
             SetPower(RadioDefOf.RR_RecordingBooth, RadioConstants.BoothPowerInUse, RadioConstants.BoothPowerIdle);
             SetPower(RadioDefOf.RR_RadioStation, RadioConstants.StationPowerInUse, RadioConstants.StationPowerIdle);
             SetPower(RadioDefOf.RR_RadioTower, RadioConstants.TowerPowerReceiving);
-
-            CompProperties_Facility mixer = RadioDefOf.RR_SoundMixer.GetCompProperties<CompProperties_Facility>();
-            mixer.maxSimultaneous = RadioConstants.MaxMixersPerBooth;
-            mixer.statOffsets = new List<StatModifier>
-            {
-                new StatModifier { stat = StatDefOf.WorkTableWorkSpeedFactor, value = RadioConstants.MixerSpeedBonus }
-            };
 
             RadioDefOf.RR_BroadcastingBasics.baseCost = RadioConstants.BroadcastingBasicsResearchCost;
             RadioDefOf.RR_RadioCommunications.baseCost = RadioConstants.RadioCommunicationsResearchCost;

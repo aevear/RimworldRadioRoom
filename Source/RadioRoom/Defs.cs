@@ -9,7 +9,6 @@ namespace RadioRoom
     public static class RadioDefOf
     {
         public static ThingDef RR_RecordingBooth;
-        public static ThingDef RR_SoundMixer;
         public static ThingDef RR_RadioTower;
         public static ThingDef RR_RadioShowDatabase;
         public static ThingDef RR_RadioStation;

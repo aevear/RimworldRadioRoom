@@ -121,6 +121,25 @@
     </comps>
   </ThingDef>
 
+  <ThingDef ParentName="RR_ShowBase">
+    <defName>RR_Show_Trade</defName>
+    <label>Trade Broadcast</label>
+    <description>A recorded advertisement for the colony's trade. Play it at a comms console for a chance that a trade ship or caravan comes by, or store it in a radio show database for a radio tower to transmit. Better recordings are more likely to work and reach a wider range of traders.</description>
+    <graphicData>
+      <texPath>Things/Item/RR_Show_Trade</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.75,0.75)</drawSize>
+    </graphicData>
+    <comps>
+      <li>
+        <compClass>CompQuality</compClass>
+      </li>
+      <li Class="RadioRoom.CompProperties_RadioShow">
+        <broadcast>RR_Trade</broadcast>
+      </li>
+    </comps>
+  </ThingDef>
+
   <ThingDef ParentName="UnfinishedBase">
     <defName>RR_UnfinishedShow</defName>
     <label>unfinished broadcast</label>

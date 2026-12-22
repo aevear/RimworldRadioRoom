@@ -15,6 +15,7 @@
   <RR_NoFriendlyFaction>no friendly faction</RR_NoFriendlyFaction>
   <RR_NoHostiles>no hostiles on the map</RR_NoHostiles>
   <RR_NoHelpers>no faction with at least {0} goodwill</RR_NoHelpers>
+  <RR_NoTrader>no trader could come</RR_NoTrader>
   <RR_OnlyOnePerMap>Only one {0} can be built per map.</RR_OnlyOnePerMap>
 
   <!-- Radio tower -->
@@ -64,6 +65,7 @@
   <RR_LetterCharity>Gift: {0}</RR_LetterCharity>
   <RR_LetterCharityText>{0} heard the Charity Broadcast (quality: {1}) and sent a gift by drop pod: {2}.</RR_LetterCharityText>
   <RR_ListenerArrived>Someone heard the {0} and has come to the colony.</RR_ListenerArrived>
+  <RR_TraderAnswered>A trader heard the {0} and has come to trade: {1}.</RR_TraderAnswered>
   <RR_LetterDistress>Reinforcements: {0}</RR_LetterDistress>
   <RR_LetterDistressText>{0} heard the Distress Broadcast (quality: {1}) and sent {2} fighters to help.</RR_LetterDistressText>
   <RR_LegendaryGoodwill>The broadcast was so stirring that {0} now thinks better of the colony.\n\nGoodwill: {1}</RR_LegendaryGoodwill>

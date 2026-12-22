@@ -68,4 +68,14 @@
     </products>
   </RecipeDef>
 
+  <RecipeDef ParentName="RR_RecordShowBase">
+    <defName>RR_Record_Trade</defName>
+    <label>record Trade Broadcast</label>
+    <description>Record a Trade Broadcast.</description>
+    <jobString>Recording Trade Broadcast.</jobString>
+    <products>
+      <RR_Show_Trade>1</RR_Show_Trade>
+    </products>
+  </RecipeDef>
+
 </Defs>

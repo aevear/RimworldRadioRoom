@@ -46,11 +46,6 @@
       </li>
       <li Class="RadioRoom.CompProperties_PowerWhenUsed" />
       <li Class="CompProperties_Flickable" />
-      <li Class="CompProperties_AffectedByFacilities">
-        <linkableFacilities>
-          <li>RR_SoundMixer</li>
-        </linkableFacilities>
-      </li>
       <li Class="CompProperties_Breakdownable" />
     </comps>
     <building>
@@ -61,55 +56,7 @@
       <li>RR_BroadcastingBasics</li>
     </researchPrerequisites>
     <placeWorkers>
-      <li>PlaceWorker_ShowFacilitiesConnections</li>
       <li>PlaceWorker_PreventInteractionSpotOverlap</li>
-    </placeWorkers>
-  </ThingDef>
-
-  <ThingDef ParentName="BuildingBase">
-    <defName>RR_SoundMixer</defName>
-    <label>sound mixer</label>
-    <description>A mixing desk salvaged from old rim communications hardware. Increases work speed when placed near a recording booth. Each booth can only use a limited number of sound mixers.</description>
-    <graphicData>
-      <texPath>Things/Building/RR_SoundMixer/RR_SoundMixer</texPath>
-      <graphicClass>Graphic_Multi</graphicClass>
-      <drawSize>(2,1)</drawSize>
-      <damageData>
-        <cornerTL>Damage/Corner</cornerTL>
-        <cornerTR>Damage/Corner</cornerTR>
-        <cornerBL>Damage/Corner</cornerBL>
-        <cornerBR>Damage/Corner</cornerBR>
-      </damageData>
-    </graphicData>
-    <altitudeLayer>Building</altitudeLayer>
-    <passability>PassThroughOnly</passability>
-    <castEdgeShadows>true</castEdgeShadows>
-    <staticSunShadowHeight>0.35</staticSunShadowHeight>
-    <fillPercent>0.5</fillPercent>
-    <canOverlapZones>false</canOverlapZones>
-    <pathCost>42</pathCost>
-    <statBases>
-      <Mass>15</Mass>
-      <Flammability>0.5</Flammability>
-    </statBases>
-    <size>(2,1)</size>
-    <building>
-      <destroySound>BuildingDestroyed_Metal_Small</destroySound>
-    </building>
-    <researchPrerequisites>
-      <li>RR_BroadcastingBasics</li>
-    </researchPrerequisites>
-    <designationCategory>Production</designationCategory>
-    <uiOrder>2601</uiOrder>
-    <minifiedDef>MinifiedThing</minifiedDef>
-    <thingCategories>
-      <li>BuildingsMisc</li>
-    </thingCategories>
-    <comps>
-      <li Class="CompProperties_Facility" />
-    </comps>
-    <placeWorkers>
-      <li>PlaceWorker_ShowFacilitiesConnections</li>
     </placeWorkers>
   </ThingDef>
 

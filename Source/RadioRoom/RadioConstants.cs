@@ -1,3 +1,5 @@
+using RimWorld;
+
 namespace RadioRoom
 {
     /// <summary>
@@ -21,15 +23,6 @@ namespace RadioRoom
             WorkToBuild = 3000,
             ConstructionSkill = 4,
             HitPoints = 180
-        };
-
-        public static readonly BuildingValues SoundMixer = new BuildingValues
-        {
-            Steel = 25,
-            Components = 1,
-            WorkToBuild = 1500,
-            ConstructionSkill = 4,
-            HitPoints = 100
         };
 
         public static readonly BuildingValues RadioTower = new BuildingValues
@@ -87,10 +80,6 @@ namespace RadioRoom
         /// <summary>Social XP for one recording at normal work speed, before the pawn's own learning rate.</summary>
         public const float RecordingXp = 50f;
 
-        /// <summary>Added to the booth's work speed by each sound mixer.</summary>
-        public const float MixerSpeedBonus = 0.10f;
-        public const int MaxMixersPerBooth = 2;
-
         // =====================================================================
         //  BROADCAST ITEMS
         // =====================================================================
@@ -144,6 +133,7 @@ namespace RadioRoom
         public const float CharityBaseDailyChance = 0.01f;
         public const float RecruitmentBaseDailyChance = 0.005f;
         public const float DistressBaseDailyChance = 0.005f;
+        public const float TradeBaseDailyChance = 0.01f;
 
         /// <summary>Added for each linked database holding the chosen broadcast.</summary>
         public const float DatabaseDailyChance = 0.005f;
@@ -286,5 +276,33 @@ namespace RadioRoom
 
         /// <summary>Size of the raid a backfire draws, relative to a normal one.</summary>
         public const float DistressBackfireRaidFactor = 0.5f;
+
+        // =====================================================================
+        //  TRADE BROADCAST
+        // =====================================================================
+
+        /// <summary>Chance that a trader answers when it is played at a comms console.</summary>
+        public static readonly QualityTable TradePlayedChance = new QualityTable(
+            poor: 0.10f, normal: 0.18f, good: 0.26f, excellent: 0.34f, masterwork: 0.42f, legendary: 0.50f);
+
+        /// <summary>
+        /// The traders it can call, with their relative odds and the lowest quality that can reach them.
+        /// A caravan also needs a faction that sends that kind and isn't hostile. Traders from other mods can be added by def name.
+        /// </summary>
+        public static readonly TraderOption[] TradeTraders =
+        {
+            new TraderOption("Caravan_Neolithic_BulkGoods", 10f),
+            new TraderOption("Caravan_Neolithic_WarMerchant", 6f),
+            new TraderOption("Caravan_Neolithic_ShamanMerchant", 4f, QualityCategory.Good),
+            new TraderOption("Caravan_Neolithic_Slaver", 2f, QualityCategory.Good),
+            new TraderOption("Caravan_Outlander_BulkGoods", 10f),
+            new TraderOption("Caravan_Outlander_CombatSupplier", 6f, QualityCategory.Normal),
+            new TraderOption("Caravan_Outlander_Exotic", 4f, QualityCategory.Good),
+            new TraderOption("Caravan_Outlander_PirateMerchant", 2f, QualityCategory.Good),
+            new TraderOption("Orbital_BulkGoods", 10f),
+            new TraderOption("Orbital_CombatSupplier", 6f, QualityCategory.Normal),
+            new TraderOption("Orbital_Exotic", 4f, QualityCategory.Good),
+            new TraderOption("Orbital_PirateMerchant", 2f, QualityCategory.Good)
+        };
     }
 }

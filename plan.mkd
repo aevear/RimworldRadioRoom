@@ -16,7 +16,7 @@ A comprehensive broadcasting and faction communication system that extends RimWo
 
 ### 1. Broadcasting Basics
 *Tier 1 – Unlocks with Comms Console*
-- Unlocks: Recording Booth, Sound Mixer
+- Unlocks: Recording Booth
 - Prerequisite: Comms Console research (base game)
 - Description: Foundational knowledge for creating and processing audio broadcasts
 
@@ -50,28 +50,6 @@ A comprehensive broadcasting and faction communication system that extends RimWo
 - Quality: Poor → Normal → Good → Excellent → Masterwork → Legendary (based on Social skill)
 - Pawns gain ~50 Social XP per completed recording
 - Supports bill queue system
-
----
-
-### **Sound Mixer**
-*A databases that uses the crumbling communications infrastructure in the Rim to improve the Recording Booth efficiency*
-
-| Property | Value |
-|----------|-------|
-| Size | 1×2 |
-| Power Requirement | 0W (passive) |
-| Build Cost | 25 Steel + 1 Component |
-| Build Time | ~1,500 ticks (~25 seconds) |
-| Indoor? | Yes |
-| Research Required | Broadcasting Basics |
-| Max per Recording Booth | 2 |
-
-**Features:**
-- Functions like a Tool Chest for the Recording Booth
-- Must be placed near a Recording Booth
-- Each Mixer: +10% work speed (max 2 = +20% total)
-- No power consumption
-- Bonus removed if separated from booth
 
 ---
 
@@ -112,6 +90,7 @@ A comprehensive broadcasting and faction communication system that extends RimWo
 | *Charity Broadcast* | 1% | Random gift: silver 60%, components 20%, medicine 10%, food 10% |
 | *Recruitment Broadcast* | 0.5% | Random pawn asks to join; quality scales skills and traits. ×1.1 chance with Ideology |
 | *Distress Broadcast* | 0.5% | Allied faction sends 3–8 armed pawns. Waits until hostiles are on the map |
+| *Trade Broadcast* | 1% | A trade ship or caravan from the list of potential traders |
 
 **Daily chance** = (base + databases + station) × (1 + archive bonus)
 
@@ -196,7 +175,7 @@ All broadcasts are recorded at the **Recording Booth** and appear as CD-disk ite
 - XP gain per craft: 50 Social XP
 - Craft time: 2,500 ticks each
 - Materials: 20 Steel + 1 Component
-- Each copy can be played once at a Comms Console. It can still be stored and transmitted afterwards
+- Each copy can be played once at a Comms Console. It can still be stored and provide passive bonuses to active transmissions 
 - Backfire chance: Poor 15% → Legendary 5%
 
 ---
@@ -263,6 +242,21 @@ Calls friendly factions to help in a fight
 
 ---
 
+### **Trade Broadcast**
+Advertises the colony to traders
+
+| Stat | Value |
+|------|-------|
+| One-Time Effect | 10–50% chance that a trader comes (quality-dependent) |
+| Potential Traders | Orbital and caravan: bulk goods, combat supplier, exotic goods, pirate merchant/slaver; tribal caravans also war and shaman merchants |
+| Quality | Combat suppliers need Normal; exotic, shaman and slave traders need Good |
+| Faction Limitation | Caravans only from factions that aren't hostile. No Empire traders |
+| Backfire | Offends a friendly faction |
+| Passive Bonus (Database) | Raises the Trade Broadcast chance (see archive bonus) |
+| Daily Activation Rate | 1% base + modifiers |
+
+---
+
 ## System Connections
 
 ```
@@ -275,7 +269,8 @@ Radio Tower (Transmit mode, one broadcast at a time)
        ├→ Animosity Broadcast
        ├→ Charity Broadcast
        ├→ Recruitment Broadcast
-       └→ Distress Broadcast
+       ├→ Distress Broadcast
+       └→ Trade Broadcast
        ↑
 Radio Station (optional, +1% to the current broadcast)
 ```
@@ -300,7 +295,8 @@ Radio Station (optional, +1% to the current broadcast)
 **Degradation:** Broadcasts lose quality rank after repeated use; poor ones become unusable
 **Pawn Fame:** High-skill creators earn reputation; "Radio Personality" trait for 10+ legendary broadcasts
 **Faction Preferences:** Factions respond differently to broadcast types (pirates distrust "merit" arguments)
-**Advanced Broadcasts:** Propaganda (targeting specific pawns), entertainment (mood bonuses), technical broadcasts
+**Advanced Broadcasts:** Propaganda (targeting specific pawns), technical broadcasts
+**Hospitality Broadcast:** More visitor groups through the Hospitality mod. On hold until that mod supports RimWorld 1.7
 **Radio Station Variants:** Research amplification, medical station, morale station
 
 ---

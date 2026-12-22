@@ -6,7 +6,7 @@ The design is in [plan.mkd](plan.mkd). Requires [Harmony](https://steamcommunity
 
 ## How it works
 
-1. Research **broadcasting basics**, then build a **recording booth** (and up to two **sound mixers** near it). Add bills for the broadcasts you want. Quality comes from the Social skill.
+1. Research **broadcasting basics**, then build a **recording booth**. Add bills for the broadcasts you want. Quality comes from the Social skill.
 2. Play a broadcast once from a **comms console**: select a pawn, right-click the console, choose *Play broadcast...* This works for broadcasts on the floor, on a shelf or in a database.
 3. Research **radio communications**, then build a **radio show database** within 20 cells of a **radio tower**. Haulers load broadcasts into it. Set the tower to transmit and choose a broadcast. It rolls once a day, and transmitting never uses up recordings.
 4. Have someone host at a **radio station** for +1% daily chance. The bonus lasts two days and is halved if the room is outdoors or shared with beds or workbenches.
@@ -18,8 +18,13 @@ The design is in [plan.mkd](plan.mkd). Requires [Harmony](https://steamcommunity
 | Charity Broadcast | A friendly faction sends silver, components, medicine or meals |
 | Recruitment Broadcast | Someone asks to join |
 | Distress Broadcast | A friendly faction sends 3-8 fighters while hostiles are on the map |
+| Trade Broadcast | A trade ship or caravan comes by. Better recordings work more often (10-50%) and reach rarer traders |
 
 Any broadcast can backfire: 15% of the time at poor quality, down to 5% at legendary.
+
+### Traders
+
+The list of traders, their odds and the quality each one needs is `TradeTraders` in [RadioConstants.cs](Source/RadioRoom/RadioConstants.cs). Traders from other mods can be added by def name. Caravans only come from factions that aren't hostile. The Empire is left out, because trading with it needs a royal title.
 
 ### The database
 
@@ -43,6 +48,8 @@ A 1×1 server rack that holds 200 broadcasts in any mix. Each one takes a second
 Three databases, a host and a decent archive come to about 3-5% a day. The tower shows its current chance when selected.
 
 Adding the mod to an existing save works, but RimWorld starts every new work type switched off for colonists you already have. Turn on *Broadcast* for someone in the Work tab, or nobody will record or host.
+
+Databases that were built before an update keep their old storage settings, so new kinds of broadcast start switched off in them. Tick them in the *Storage* tab.
 
 ## Balance
 
