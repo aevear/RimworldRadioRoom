@@ -13,7 +13,7 @@ namespace RadioRoom
     public static class RadioConstants
     {
         // =====================================================================
-        //  BUILDINGS: cost and construction
+        //  BUILDINGS: cost and construction. The gravship variants use the same values.
         // =====================================================================
 
         public static readonly BuildingValues RecordingBooth = new BuildingValues
@@ -74,7 +74,7 @@ namespace RadioRoom
         //  RECORDING
         // =====================================================================
 
-        public const int RecordingWork = 2500;
+        public const int RecordingWork = 12500;
         public const int RecordingSteel = 20;
         public const int RecordingComponents = 1;
         /// <summary>Social XP for one recording at normal work speed, before the pawn's own learning rate.</summary>
@@ -110,19 +110,21 @@ namespace RadioRoom
 
         public const int StationSessionTicks = 4000;
         public const float StationSessionXp = 40f;
-        /// <summary>How long the bonus lasts after a session.</summary>
-        public const int StationBonusTicks = 120000;
-        /// <summary>Pawns host again once the last session is this old.</summary>
-        public const int StationRefreshTicks = 60000;
-        /// <summary>Multiplies the bonus outdoors, or in a room shared with beds or workbenches.</summary>
+        /// <summary>The boost right after a session. It is added to the tower's daily chance: 0.10 turns 3% a day into 13%.</summary>
+        public const float StationMaxBoost = 0.10f;
+        /// <summary>Boost lost per day since the last session.</summary>
+        public const float StationBoostDecayPerDay = 0.01f;
+        /// <summary>Pawns only host on their own once the boost is below this.</summary>
+        public const float StationHostBelow = 0.09f;
+        /// <summary>Multiplies the boost outdoors, or in a room shared with beds or workbenches.</summary>
         public const float StationSharedRoomFactor = 0.5f;
 
         // =====================================================================
         //  TOWER: chance per day that a broadcast triggers
         //
-        //  (base + databases + station) x (1 + stored bonus) x the broadcast's own factor
+        //  (base + databases) x (1 + stored bonus) x the broadcast's own factor + station boost
         //
-        //  Three databases, a hosted station and a decent archive give about 3-5% a day.
+        //  Three databases and a decent archive give about 3% a day. A hosted station adds up to 10% on top.
         // =====================================================================
 
         /// <summary>Databases and stations must be within this many cells of the tower.</summary>
@@ -140,9 +142,6 @@ namespace RadioRoom
         /// <summary>Further databases still add their contents to the stored bonus.</summary>
         public const int MaxDatabasesCounted = 3;
 
-        /// <summary>Added while a radio station's bonus is running.</summary>
-        public const float StationDailyChance = 0.01f;
-
         /// <summary>
         /// Stored bonus: each stored copy of the chosen broadcast raises the chance by this share of itself.
         /// Copies that have already been played count too.
@@ -152,8 +151,8 @@ namespace RadioRoom
         public const float MaxStoredBonus = 0.30f;
 
         /// <summary>
-        /// Extra multipliers for these two alone. At 1 they are already below 10% of their original rate
-        /// (about 52% a day with a full setup), because of the general cut above. Lower them to make both rarer still.
+        /// Extra multipliers for these two alone. At 1 they are below 10% of their original rate (about 52% a day
+        /// with a full setup) without a station. Lower them to make both rarer still. The station boost is added afterwards.
         /// </summary>
         public const float GoodwillDailyChanceFactor = 1f;
         public const float AnimosityDailyChanceFactor = 1f;

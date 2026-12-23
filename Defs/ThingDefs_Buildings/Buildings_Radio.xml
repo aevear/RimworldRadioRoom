@@ -3,10 +3,10 @@
 
   <!-- Cost, work, construction skill, hit points and power are set in Source/RadioRoom/RadioConstants.cs. -->
 
-  <ThingDef ParentName="BenchBase">
+  <ThingDef Name="RR_RecordingBooth" ParentName="BenchBase">
     <defName>RR_RecordingBooth</defName>
     <label>recording booth</label>
-    <description>A soundproofed desk for recording radio broadcasts. The quality of a broadcast depends on the Social skill of the pawn recording it.</description>
+    <description>A soundproofed desk with a microphone, a tape deck and a lamp that says "ON AIR" whether it is or not. Colonists record radio broadcasts here, to be played at a comms console or archived for a radio tower.\n\nA good speaking voice matters more than good equipment: the better the speaker's social skills, the better the recording.</description>
     <thingClass>RadioRoom.Building_RecordingBooth</thingClass>
     <graphicData>
       <texPath>Things/Building/RR_RecordingBooth/RR_RecordingBooth</texPath>
@@ -60,16 +60,16 @@
     </placeWorkers>
   </ThingDef>
 
-  <ThingDef ParentName="BuildingBase">
+  <ThingDef Name="RR_RadioTower" ParentName="BuildingBase">
     <defName>RR_RadioTower</defName>
     <label>radio tower</label>
-    <description>A tall transmitter mast. In receive mode it picks up extra quest offers. In transmit mode it sends out the broadcasts stored in nearby radio show databases, and picks up even more offers, but mechanoids may trace the signal.\n\nMust stand under open sky. Only one can be built per map, and it can only transmit one kind of broadcast at a time.</description>
+    <description>A tall steel mast that hums in the wind and can be seen, and heard, from a long way off. While receiving, it picks up offers of work from distant strangers. While transmitting, it picks up even more, and sends out the broadcasts archived in nearby radio show databases, over and over, until somebody out there answers.\n\nThe rim is full of listeners, and not all of them are human. Mechanoids may trace the signal back to the colony.\n\nMust stand under open sky. A map has no room on the airwaves for a second tower.</description>
     <graphicData>
       <texPath>Things/Building/RR_RadioTower</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(3,3)</drawSize>
       <shadowData>
-        <volume>(1.6,1.2,1.6)</volume>
+        <volume>(2.7,0.8,2.6)</volume>
       </shadowData>
     </graphicData>
     <altitudeLayer>Building</altitudeLayer>
@@ -106,7 +106,7 @@
     </comps>
     <placeWorkers>
       <li>PlaceWorker_NotUnderRoof</li>
-      <li>RadioRoom.PlaceWorker_OnePerMap</li>
+      <li>RadioRoom.PlaceWorker_OneTowerPerMap</li>
       <li>RadioRoom.PlaceWorker_RadioRange</li>
     </placeWorkers>
   </ThingDef>
@@ -114,7 +114,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>RR_RadioShowDatabase</defName>
     <label>radio show database</label>
-    <description>A server rack for archiving recorded radio broadcasts. Each recording takes a moment to load. A radio tower within range can transmit any broadcast stored here, and a larger, better archive makes it slightly more likely to reach someone. Broadcasts that have already been played still count.</description>
+    <description>A humming server rack that keeps every broadcast the colony has ever recorded, including the ones nobody wants to hear again. Haulers load recordings into it, and a nearby radio tower can transmit whatever is stored inside.\n\nA large archive of good recordings makes the tower more likely to reach someone. Broadcasts that have already been played still count.</description>
     <thingClass>RadioRoom.Building_ShowDatabase</thingClass>
     <graphicData>
       <texPath>Things/Building/RR_RadioShowDatabase</texPath>
@@ -179,10 +179,10 @@
     </placeWorkers>
   </ThingDef>
 
-  <ThingDef ParentName="BuildingBase">
+  <ThingDef Name="RR_RadioStation" ParentName="BuildingBase">
     <defName>RR_RadioStation</defName>
     <label>radio station</label>
-    <description>A live studio desk. When a pawn hosts here, the radio tower's current broadcast is more likely to reach someone for the next few days. Only one station can boost the tower at a time.\n\nHosts need quiet: the bonus is smaller if the room is outdoors or shared with beds, workbenches or research benches.</description>
+    <description>A live studio desk with a microphone, a mixing board and a chair worn smooth by long nights. A colonist hosting here fills the silence between recordings with news, gossip and terrible jokes, so listeners stay tuned and the nearby radio tower's broadcasts reach a few more ears.\n\nAudiences drift away when nobody is on the air, so a host has to come back now and then. Only the best station counts for a tower.\n\nHosts need quiet. The station does less good outdoors, or in a room shared with beds, workbenches or research benches.</description>
     <graphicData>
       <texPath>Things/Building/RR_RadioStation/RR_RadioStation</texPath>
       <graphicClass>Graphic_Multi</graphicClass>

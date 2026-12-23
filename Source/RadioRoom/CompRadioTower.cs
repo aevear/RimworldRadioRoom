@@ -43,7 +43,7 @@ namespace RadioRoom
         public IEnumerable<Building_ShowDatabase> LinkedDatabases => parent.Map.listerBuildings.AllBuildingsColonistOfClass<Building_ShowDatabase>()
             .Where(d => RadioUtility.InRadioRange(d.TrueCenter(), parent.TrueCenter()));
 
-        private IEnumerable<CompRadioStation> LinkedStations => parent.Map.listerBuildings.AllBuildingsColonistOfDef(RadioDefOf.RR_RadioStation)
+        private IEnumerable<CompRadioStation> LinkedStations => RadioUtility.ColonistBuildings(parent.Map, RadioUtility.StationDefs)
             .Where(s => RadioUtility.InRadioRange(s.TrueCenter(), parent.TrueCenter()))
             .Select(s => s.TryGetComp<CompRadioStation>());
 
@@ -133,15 +133,15 @@ namespace RadioRoom
             return RadioConstants.DatabaseDailyChance * Mathf.Min(RadioConstants.MaxDatabasesCounted, LinkedDatabases.Count(d => d.StoredShows(broadcast).Any()));
         }
 
-        private float StationChance()
+        private float StationBoost()
         {
-            return LinkedStations.Select(s => s.CurrentBonus).DefaultIfEmpty(0f).Max();
+            return LinkedStations.Select(s => s.CurrentBoost).DefaultIfEmpty(0f).Max();
         }
 
         private float DailyChance()
         {
-            float chance = broadcast.Worker.BaseDailyChance + DatabaseChance() + StationChance();
-            return Mathf.Clamp01(chance * (1f + Building_ShowDatabase.StoredBonus(MatchingShows())) * broadcast.Worker.DailyChanceFactor);
+            float chance = broadcast.Worker.BaseDailyChance + DatabaseChance();
+            return Mathf.Clamp01(chance * (1f + Building_ShowDatabase.StoredBonus(MatchingShows())) * broadcast.Worker.DailyChanceFactor + StationBoost());
         }
 
         private void SetMode(bool transmit)
@@ -238,11 +238,9 @@ namespace RadioRoom
                 return sb.ToString();
             }
             sb.AppendInNewLine("RR_TowerChance".Translate(DailyChance().ToStringPercent("0.##"), broadcast.Worker.BaseDailyChance.ToStringPercent("0.#"), DatabaseChance().ToStringPercent("0.#"),
-                StationChance().ToStringPercent("0.#"), Building_ShowDatabase.StoredBonus(MatchingShows()).ToStringPercent("0.##")));
-            if (broadcast.Worker.DailyChanceFactor != 1f)
-            {
-                sb.Append(" " + "RR_TowerChanceFactor".Translate(broadcast.Worker.DailyChanceFactor.ToString("0.##")));
-            }
+                (1f + Building_ShowDatabase.StoredBonus(MatchingShows())).ToStringPercent("0.##"),
+                broadcast.Worker.DailyChanceFactor != 1f ? " " + "RR_TowerChanceFactor".Translate(broadcast.Worker.DailyChanceFactor.ToString("0.##")) : "",
+                StationBoost().ToStringPercent("0.##")));
             AcceptanceReport report = broadcast.Worker.CanHappenNow(parent.Map, fromTower: true);
             if (!report)
             {

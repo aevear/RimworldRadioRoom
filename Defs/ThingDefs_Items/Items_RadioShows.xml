@@ -29,7 +29,7 @@
   <ThingDef ParentName="RR_ShowBase">
     <defName>RR_Show_Goodwill</defName>
     <label>Goodwill Broadcast</label>
-    <description>A recording praising another faction. Play it at a comms console to improve relations with a faction you choose, or store it in a radio show database for a radio tower to transmit.</description>
+    <description>A recording full of warm words about another faction: their courage, their cooking, their very sensible hats. Play it at a comms console to improve relations with a faction of your choice, or archive it in a radio show database for a radio tower to transmit.\n\nPraise that is badly delivered can sound a lot like mockery.</description>
     <graphicData>
       <texPath>Things/Item/RR_Show_Goodwill</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -48,7 +48,7 @@
   <ThingDef ParentName="RR_ShowBase">
     <defName>RR_Show_Animosity</defName>
     <label>Animosity Broadcast</label>
-    <description>A recording insulting another faction. Play it at a comms console to damage relations with a faction you choose, or store it in a radio show database for a radio tower to transmit. Provoked listeners may launch a raid, and the best recordings can attract mechanoids.</description>
+    <description>A recording of carefully researched insults about another faction, their leaders and their mothers. Play it at a comms console to sour relations with a faction of your choice, or archive it in a radio show database for a radio tower to transmit.\n\nAngry listeners may answer with a raid, and the most cutting recordings have been known to attract mechanoids.</description>
     <graphicData>
       <texPath>Things/Item/RR_Show_Animosity</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -67,7 +67,7 @@
   <ThingDef ParentName="RR_ShowBase">
     <defName>RR_Show_Charity</defName>
     <label>Charity Broadcast</label>
-    <description>A recorded plea for supplies. Play it at a comms console to ask friendly factions for gifts, or store it in a radio show database for a radio tower to transmit.</description>
+    <description>A recorded plea for help, with a trembling voice and a sad guitar in the background. Play it at a comms console to ask friendly factions for a gift, or archive it in a radio show database for a radio tower to transmit.\n\nThe more moving the performance, the more generous the listeners.</description>
     <graphicData>
       <texPath>Things/Item/RR_Show_Charity</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -86,7 +86,7 @@
   <ThingDef ParentName="RR_ShowBase">
     <defName>RR_Show_Recruitment</defName>
     <label>Recruitment Broadcast</label>
-    <description>A recorded invitation to join the colony. Play it at a comms console for a chance that someone asks to join, or store it in a radio show database for a radio tower to transmit. Better recordings attract more skilled people.</description>
+    <description>A cheerful invitation to a new life in the colony. It mentions the hot meals and leaves out the raids. Play it at a comms console and someone may ask to join, or archive it in a radio show database for a radio tower to transmit.\n\nBetter recordings are more convincing, and attract more capable people.</description>
     <graphicData>
       <texPath>Things/Item/RR_Show_Recruitment</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -105,7 +105,7 @@
   <ThingDef ParentName="RR_ShowBase">
     <defName>RR_Show_Distress</defName>
     <label>Distress Broadcast</label>
-    <description>A recorded request for military help. Play it at a comms console while hostiles are on the map for a chance that a friendly faction sends fighters, or store it in a radio show database for a radio tower to transmit.</description>
+    <description>A recorded call for help, with gunfire in the background for those who doubt it. Play it at a comms console while enemies are on the map and a friendly faction may send fighters, or archive it in a radio show database for a radio tower to transmit.\n\nBetter recordings bring more help. Bad ones tell the wrong people that the colony is weak.</description>
     <graphicData>
       <texPath>Things/Item/RR_Show_Distress</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -124,7 +124,7 @@
   <ThingDef ParentName="RR_ShowBase">
     <defName>RR_Show_Trade</defName>
     <label>Trade Broadcast</label>
-    <description>A recorded advertisement for the colony's trade. Play it at a comms console for a chance that a trade ship or caravan comes by, or store it in a radio show database for a radio tower to transmit. Better recordings are more likely to work and reach a wider range of traders.</description>
+    <description>A catchy advertisement for the colony's wares, with a jingle that is very hard to forget. Play it at a comms console and a trade ship or caravan may come by, or archive it in a radio show database for a radio tower to transmit.\n\nBetter recordings are more likely to be answered, and reach rarer kinds of trader.</description>
     <graphicData>
       <texPath>Things/Item/RR_Show_Trade</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -143,7 +143,7 @@
   <ThingDef ParentName="UnfinishedBase">
     <defName>RR_UnfinishedShow</defName>
     <label>unfinished broadcast</label>
-    <description>A partly recorded radio broadcast.</description>
+    <description>A half-recorded broadcast: a few good lines, a lot of coughing, and a long silence where the ending should be. Its speaker can pick up where they left off at a recording booth.</description>
     <statBases>
       <Flammability>0.5</Flammability>
     </statBases>

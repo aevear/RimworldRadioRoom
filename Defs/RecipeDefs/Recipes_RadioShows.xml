@@ -15,6 +15,7 @@
     </fixedIngredientFilter>
     <recipeUsers>
       <li>RR_RecordingBooth</li>
+      <li MayRequire="Ludeon.RimWorld.Odyssey">RR_GravRecordingBooth</li>
     </recipeUsers>
   </RecipeDef>
 

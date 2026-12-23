@@ -18,6 +18,12 @@ namespace RadioRoom
 
         public override float DailyChanceFactor => RadioUtility.IdeologyMatters ? 1f + RadioConstants.RecruitmentIdeologyBonus : 1f;
 
+        public override AcceptanceReport CanHappenNow(Map map, bool fromTower)
+        {
+            // Recruits arrive on foot.
+            return RadioUtility.InSpace(map) ? new AcceptanceReport("RR_NoRecruitsInSpace".Translate()) : AcceptanceReport.WasAccepted;
+        }
+
         protected override float PlayChance(QualityCategory quality)
         {
             float chance = RadioConstants.RecruitmentPlayedChance[quality];
@@ -68,7 +74,7 @@ namespace RadioRoom
             {
                 return new AcceptanceReport("RR_NoHostiles".Translate());
             }
-            if (!Helpers(fromTower).Any())
+            if (!Helpers(map, fromTower).Any())
             {
                 return new AcceptanceReport("RR_NoHelpers".Translate(MinGoodwill(fromTower)));
             }
@@ -80,9 +86,15 @@ namespace RadioRoom
             return fromTower ? RadioConstants.DistressTowerMinGoodwill : RadioConstants.DistressPlayedMinGoodwill;
         }
 
-        private IEnumerable<Faction> Helpers(bool fromTower)
+        private IEnumerable<Faction> Helpers(Map map, bool fromTower)
         {
-            return RadioUtility.FriendlyFactions(MinGoodwill(fromTower)).Where(f => f.def.humanlikeFaction && FighterOptions(f).Any());
+            return RadioUtility.FriendlyFactions(MinGoodwill(fromTower)).Where(f => f.def.humanlikeFaction && FighterOptions(f).Any() && CanReach(f, map));
+        }
+
+        /// <summary>Only some factions can send drop pods to orbit.</summary>
+        private static bool CanReach(Faction faction, Map map)
+        {
+            return !RadioUtility.InSpace(map) || (faction.def.techLevel >= TechLevel.Industrial && faction.def.arrivalLayerWhitelist.Contains(map.Tile.LayerDef));
         }
 
         private static IEnumerable<PawnGenOption> FighterOptions(Faction faction)
@@ -98,7 +110,7 @@ namespace RadioRoom
 
         protected override void Succeed(Map map, QualityCategory quality, Faction faction, bool fromTower)
         {
-            if (!Helpers(fromTower).TryRandomElement(out Faction helper))
+            if (!Helpers(map, fromTower).TryRandomElement(out Faction helper))
             {
                 return;
             }

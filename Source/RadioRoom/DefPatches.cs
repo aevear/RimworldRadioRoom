@@ -23,6 +23,17 @@ namespace RadioRoom
             SetPower(RadioDefOf.RR_RadioStation, RadioConstants.StationPowerInUse, RadioConstants.StationPowerIdle);
             SetPower(RadioDefOf.RR_RadioTower, RadioConstants.TowerPowerReceiving);
 
+            if (ModsConfig.OdysseyActive)
+            {
+                SetBuilding(RadioDefOf.RR_GravRecordingBooth, RadioConstants.RecordingBooth);
+                SetBuilding(RadioDefOf.RR_GravRadioTower, RadioConstants.RadioTower);
+                SetBuilding(RadioDefOf.RR_GravRadioStation, RadioConstants.RadioStation);
+
+                SetPower(RadioDefOf.RR_GravRecordingBooth, RadioConstants.BoothPowerInUse, RadioConstants.BoothPowerIdle);
+                SetPower(RadioDefOf.RR_GravRadioStation, RadioConstants.StationPowerInUse, RadioConstants.StationPowerIdle);
+                SetPower(RadioDefOf.RR_GravRadioTower, RadioConstants.TowerPowerReceiving);
+            }
+
             RadioDefOf.RR_BroadcastingBasics.baseCost = RadioConstants.BroadcastingBasicsResearchCost;
             RadioDefOf.RR_RadioCommunications.baseCost = RadioConstants.RadioCommunicationsResearchCost;
 
