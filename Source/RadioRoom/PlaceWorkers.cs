@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
 using UnityEngine;
@@ -5,16 +6,16 @@ using Verse;
 
 namespace RadioRoom
 {
-    public class PlaceWorker_OnePerMap : PlaceWorker
+    /// <summary>Allows one radio tower per map, whichever variant it is.</summary>
+    public class PlaceWorker_OneTowerPerMap : PlaceWorker
     {
         public override AcceptanceReport AllowsPlacing(BuildableDef checkingDef, IntVec3 loc, Rot4 rot, Map map, Thing thingToIgnore = null, Thing thing = null)
         {
-            ThingDef def = (ThingDef)checkingDef;
-            foreach (ThingDef existing in new[] { def, def.blueprintDef, def.frameDef })
+            foreach (ThingDef existing in RadioUtility.TowerDefs.SelectMany(d => new[] { d, d.blueprintDef, d.frameDef }))
             {
                 if (map.listerThings.ThingsOfDef(existing).Any(t => t != thingToIgnore && t != thing && t.Faction == Faction.OfPlayer))
                 {
-                    return new AcceptanceReport("RR_OnlyOnePerMap".Translate(def.label));
+                    return new AcceptanceReport("RR_OnlyOnePerMap".Translate(RadioDefOf.RR_RadioTower.label));
                 }
             }
             return true;
@@ -29,20 +30,19 @@ namespace RadioRoom
             Map map = Find.CurrentMap;
             Vector3 from = GenThing.TrueCenter(center, rot, def.size, AltitudeLayer.MetaOverlays.AltitudeFor());
             GenDraw.DrawRadiusRing(center, RadioConstants.LinkRadius);
-            if (def == RadioDefOf.RR_RadioTower)
+            if (RadioUtility.TowerDefs.Contains(def))
             {
-                DrawLinks(map, from, RadioDefOf.RR_RadioShowDatabase);
-                DrawLinks(map, from, RadioDefOf.RR_RadioStation);
+                DrawLinks(map, from, RadioUtility.StationDefs.Append(RadioDefOf.RR_RadioShowDatabase));
             }
             else
             {
-                DrawLinks(map, from, RadioDefOf.RR_RadioTower);
+                DrawLinks(map, from, RadioUtility.TowerDefs);
             }
         }
 
-        private static void DrawLinks(Map map, Vector3 from, ThingDef def)
+        private static void DrawLinks(Map map, Vector3 from, IEnumerable<ThingDef> defs)
         {
-            foreach (Building building in map.listerBuildings.AllBuildingsColonistOfDef(def))
+            foreach (Building building in RadioUtility.ColonistBuildings(map, defs))
             {
                 if (RadioUtility.InRadioRange(from, building.TrueCenter()))
                 {

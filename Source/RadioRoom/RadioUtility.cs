@@ -16,10 +16,27 @@ namespace RadioRoom
             return (a - b).MagnitudeHorizontalSquared() <= RadioConstants.LinkRadius * RadioConstants.LinkRadius;
         }
 
-        /// <summary>The map's working radio tower. If there are somehow several, only the first counts.</summary>
+        /// <summary>The radio tower and its gravship variant, if Odyssey is active.</summary>
+        public static IEnumerable<ThingDef> TowerDefs => new[] { RadioDefOf.RR_RadioTower, RadioDefOf.RR_GravRadioTower }.Where(d => d != null);
+
+        /// <summary>The radio station and its gravship variant, if Odyssey is active.</summary>
+        public static IEnumerable<ThingDef> StationDefs => new[] { RadioDefOf.RR_RadioStation, RadioDefOf.RR_GravRadioStation }.Where(d => d != null);
+
+        public static IEnumerable<Building> ColonistBuildings(Map map, IEnumerable<ThingDef> defs)
+        {
+            // The game reuses one list for every call, so copy it.
+            return defs.SelectMany(d => map.listerBuildings.AllBuildingsColonistOfDef(d).ToList());
+        }
+
+        /// <summary>The map's working radio tower. A gravship can land its own next to another, but only the first counts, and the base's comes first.</summary>
         public static CompRadioTower TowerOn(Map map)
         {
-            return map?.listerBuildings.AllBuildingsColonistOfDef(RadioDefOf.RR_RadioTower).FirstOrDefault()?.TryGetComp<CompRadioTower>();
+            return map == null ? null : ColonistBuildings(map, TowerDefs).FirstOrDefault()?.TryGetComp<CompRadioTower>();
+        }
+
+        public static bool InSpace(Map map)
+        {
+            return map.Tile.Valid && map.Tile.LayerDef.isSpace;
         }
 
         public static IEnumerable<Faction> VisibleFactions()
@@ -48,12 +65,19 @@ namespace RadioRoom
                 return false;
             }
             IncidentParms parms = StorytellerUtility.DefaultParmsNow(IncidentCategoryDefOf.ThreatBig, map);
-            parms.faction = faction;
             parms.points *= pointsFactor;
+            float points = parms.points;
             if (faction != null)
             {
-                parms.points = Mathf.Max(parms.points, faction.def.MinPointsToGeneratePawnGroup(PawnGroupKindDefOf.Combat));
+                parms.points = Mathf.Max(points, faction.def.MinPointsToGeneratePawnGroup(PawnGroupKindDefOf.Combat));
+                // Most factions can't reach orbit. Desperate skips the storyteller's own limits, such as the first day mechanoids may raid.
+                if (InSpace(map) && !((IncidentWorker_RaidEnemy)IncidentDefOf.RaidEnemy.Worker).FactionCanBeGroupSource(faction, parms, desperate: true))
+                {
+                    faction = null;
+                    parms.points = points;
+                }
             }
+            parms.faction = faction;
             parms.forced = true;
             int delay = Mathf.RoundToInt(Rand.Range(RadioConstants.RaidDelayHoursMin, RadioConstants.RaidDelayHoursMax) * GenDate.TicksPerHour);
             return Find.Storyteller.incidentQueue.Add(IncidentDefOf.RaidEnemy, Find.TickManager.TicksGame + delay, parms, GenDate.TicksPerDay);

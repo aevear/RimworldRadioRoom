@@ -3,7 +3,7 @@
   <packageId>Aevear.RadioRoom</packageId>
   <name>Radio Room</name>
   <author>Aevear</author>
-  <modVersion>0.3.0</modVersion>
+  <modVersion>0.5.0</modVersion>
   <supportedVersions>
     <li>1.7</li>
   </supportedVersions>
@@ -32,5 +32,5 @@ Broadcasts:
 
 The radio tower also picks up extra quest offers. Transmitting brings in more of them, but mechanoids listen too.
 
-Requires Harmony. No DLC required. Recruitment broadcasts take ideoligion into account if Ideology is active.</description>
+Requires Harmony. No DLC required. With Odyssey, smaller versions of the booth, tower and station can be built on gravships. Recruitment broadcasts take ideoligion into account if Ideology is active.</description>
 </ModMetaData>

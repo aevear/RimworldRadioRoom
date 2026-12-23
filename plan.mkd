@@ -6,7 +6,7 @@ A comprehensive broadcasting and faction communication system that extends RimWo
 
 **Core Appeal:** Transforms passive communication into an active, skill-based system where recording quality directly determines broadcast effectiveness.
 
-**Requires:** Harmony. No DLC.
+**Requires:** Harmony. No DLC. Odyssey adds gravship variants.
 
 **Balance values:** every number in this plan is a named constant in `Source/RadioRoom/RadioConstants.cs`. Keep the two in step.
 
@@ -38,7 +38,7 @@ A comprehensive broadcasting and faction communication system that extends RimWo
 | Size | 1×3 |
 | Power Requirement | 150W (when in use) |
 | Build Cost | 85 Steel + 4 Components |
-| Craft Time per Broadcast | ~2,500 ticks (~42 seconds) |
+| Craft Time per Broadcast | ~12,500 ticks (~3.5 minutes) |
 | Build Time | ~3,000 ticks (~50 seconds) |
 | Indoor? | Yes |
 | Research Required | Broadcasting Basics |
@@ -92,15 +92,15 @@ A comprehensive broadcasting and faction communication system that extends RimWo
 | *Distress Broadcast* | 0.5% | Allied faction sends 3–8 armed pawns. Waits until hostiles are on the map |
 | *Trade Broadcast* | 1% | A trade ship or caravan from the list of potential traders |
 
-**Daily chance** = (base + databases + station) × (1 + archive bonus)
+**Daily chance** = (base + databases) × (1 + archive bonus) + station boost
 
 - Databases: +0.5% for each linked Database holding the chosen broadcast, up to 3 counted
-- Station: +1% while its bonus is active
+- Station boost: up to +10 percentage points (see Radio Station)
 - Archive bonus: from stored broadcasts, capped at +30% (see Radio Show Database)
 
-**Target:** about 3–5% per day with three Databases, a hosted Station, a decent archive and a decent Social pawn. These events should be rare.
+**Target:** about 3% per day (2% for Recruitment and Distress) with three Databases, a decent archive and a decent Social pawn. A hosted Station raises this to about 12–13%.
 
-**Goodwill and Animosity** have an 80% smaller effect than first planned, at the console and from the tower. Their chance is below 10% of the original rate through the overall cut, and each has its own extra multiplier for tuning.
+**Goodwill and Animosity** have an 80% smaller effect than first planned, at the console and from the tower. Without a Station, their chance is below 10% of the original rate through the overall cut. Each has its own extra multiplier for tuning, which doesn't affect the station boost.
 
 ---
 
@@ -150,17 +150,36 @@ A comprehensive broadcasting and faction communication system that extends RimWo
 | Build Time | ~4,000 ticks (~67 seconds) |
 | Indoor? | Yes |
 | Research Required | Radio Communications |
-| Max per Map | Unlimited (only one bonus counts) |
+| Max per Map | Unlimited (only one boost counts) |
 
 **Features:**
 - Interactive workstation for pawn amplification work
 - Amplifies whichever broadcast the tower is set to
-- After a session: +1% daily activation chance
+- After a session: +10 percentage points to the tower's daily chance (3% becomes 13%). This is the maximum
+- The boost falls by 1 percentage point per day
+- Nobody hosts on their own until the boost is below 9%
 - Pawns gain ~40 Social XP per work cycle
-- Bonus ends 2 in-game days after the last session
 - Power only consumed during active work
-- Max of one station bonus at a time
-- Bonus halved if outdoors or in a room with other work stations or beds
+- Max of one station boost at a time
+- Boost halved if outdoors or in a room with other work stations or beds
+
+---
+
+### **Gravship Variants (Odyssey)**
+*The same buildings at about half the size, for gravships*
+
+| Building | Size | Normal size |
+|----------|------|-------------|
+| Gravship Recording Booth | 1×2 | 1×3 |
+| Gravship Radio Tower | 2×2 | 3×3 |
+| Gravship Radio Station | 1×3 | 3×2 |
+
+- Must be built on gravship substructure (grav panels)
+- Same cost, research, power, work and effects as the originals
+- The Database has no variant. It is already 1×1 and fits on a ship
+- State is kept through launch and landing
+- One working tower per map across both kinds. A ship's tower is silent beside a base tower
+- In orbit: Recruitment waits (nobody can walk there); helpers, traders and raids only come from factions that can reach orbit
 
 ---
 
@@ -173,7 +192,7 @@ All broadcasts are recorded at the **Recording Booth** and appear as CD-disk ite
 - Quality range: Poor → Normal → Good → Excellent → Masterwork → Legendary
 - Quality determined by: Crafter's Social skill + random roll
 - XP gain per craft: 50 Social XP
-- Craft time: 2,500 ticks each
+- Craft time: 12,500 ticks each
 - Materials: 20 Steel + 1 Component
 - Each copy can be played once at a Comms Console. It can still be stored and provide passive bonuses to active transmissions 
 - Backfire chance: Poor 15% → Legendary 5%
@@ -272,8 +291,14 @@ Radio Tower (Transmit mode, one broadcast at a time)
        ├→ Distress Broadcast
        └→ Trade Broadcast
        ↑
-Radio Station (optional, +1% to the current broadcast)
+Radio Station (optional, up to +10 points of daily chance for the current broadcast)
 ```
+
+---
+
+## Work Type
+
+*Radio* in the Work tab covers recording at the booth and hosting at the station. It ranks between hunting and construction, so pawns get to it without manual priorities. Playing a broadcast at the comms console is always a manual order.
 
 ---
 
@@ -305,7 +330,7 @@ Radio Station (optional, +1% to the current broadcast)
 
 - **Recording Booth cost** (~Machinist Bench) reflects single-item crafting
 - **Radio Tower cost** (~2× Comms Console) reflects complexity and infrastructure role
-- **Low daily activation rates** (0.5–1% base, about 3–5% fully built) make transmissions bonuses, not guarantees
+- **Low daily activation rates** (0.5–1% base, about 2–3% with a full archive, about 12–13% with a hosted station) make transmissions bonuses, not guarantees
 - **Archive cap at +30%** and three counted databases prevent infinite scaling
 - **Mechanoid raid increase** on Transmit mode creates strategic tension (Receive vs. Transmit choice)
 
@@ -314,7 +339,7 @@ Radio Station (optional, +1% to the current broadcast)
 ## Technical Notes
 
 - **Harmony** adds the *Play broadcast...* option to comms consoles and copies `RadioConstants.cs` onto the game's defs at startup. Everything else uses vanilla extension points.
-- The repository is private under Aevear, licensed MIT. All art is placeholder.
+- The repository is private under Aevear, licensed MIT. Building art is final; the options it was picked from are in `ArtOptions`.
 
 ---
 

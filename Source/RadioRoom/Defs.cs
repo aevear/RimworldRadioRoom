@@ -13,6 +13,11 @@ namespace RadioRoom
         public static ThingDef RR_RadioShowDatabase;
         public static ThingDef RR_RadioStation;
 
+        // The gravship variants are null without Odyssey.
+        [MayRequireOdyssey] public static ThingDef RR_GravRecordingBooth;
+        [MayRequireOdyssey] public static ThingDef RR_GravRadioTower;
+        [MayRequireOdyssey] public static ThingDef RR_GravRadioStation;
+
         public static ResearchProjectDef RR_BroadcastingBasics;
         public static ResearchProjectDef RR_RadioCommunications;
 

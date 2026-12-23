@@ -16,6 +16,7 @@
   <RR_NoHostiles>no hostiles on the map</RR_NoHostiles>
   <RR_NoHelpers>no faction with at least {0} goodwill</RR_NoHelpers>
   <RR_NoTrader>no trader could come</RR_NoTrader>
+  <RR_NoRecruitsInSpace>nobody can walk to orbit</RR_NoRecruitsInSpace>
   <RR_OnlyOnePerMap>Only one {0} can be built per map.</RR_OnlyOnePerMap>
 
   <!-- Radio tower -->
@@ -29,7 +30,7 @@
   <RR_TowerNoDatabase>Nothing to transmit: no radio show database within {0} cells</RR_TowerNoDatabase>
   <RR_TowerTransmitting>Transmitting: {0} ({1} more quest offers)</RR_TowerTransmitting>
   <RR_TowerNoShows>None stored: {0}</RR_TowerNoShows>
-  <RR_TowerChance>Daily chance: {0} (base {1}, databases {2}, station {3}; archive +{4} of that)</RR_TowerChance>
+  <RR_TowerChance>Daily chance: {0} = (base {1} + databases {2}) x archive {3}{4} + station {5}</RR_TowerChance>
   <RR_TowerChanceFactor>x{0}</RR_TowerChanceFactor>
   <RR_TowerNextCheck>Next chance in: {0}</RR_TowerNextCheck>
   <RR_TowerWaiting>Waiting: {0}</RR_TowerWaiting>
@@ -48,10 +49,11 @@
   <RR_NotLinkedToTower>No radio tower in range</RR_NotLinkedToTower>
 
   <!-- Radio station -->
-  <RR_StationBonus>Broadcast bonus: +{0} ({1} left)</RR_StationBonus>
-  <RR_StationNoBonus>Broadcast bonus: none, needs a host</RR_StationNoBonus>
+  <RR_StationBoost>Boost to radio tower: +{0} daily chance</RR_StationBoost>
+  <RR_StationNeedsHost>Needs a host</RR_StationNeedsHost>
+  <RR_StationNoHostNeeded>Needs a host again in: {0}</RR_StationNoHostNeeded>
   <RR_StationProgress>Session progress: {0}</RR_StationProgress>
-  <RR_StationNoisy>Outdoors or shared room: bonus x{0}</RR_StationNoisy>
+  <RR_StationNoisy>Outdoors or shared room: boost x{0}</RR_StationNoisy>
   <RR_StationNoTower>No working radio tower transmitting in range</RR_StationNoTower>
 
   <!-- Results -->

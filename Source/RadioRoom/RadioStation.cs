@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
+using UnityEngine;
 using Verse;
 using Verse.AI;
 
@@ -28,11 +29,14 @@ namespace RadioRoom
 
         private int TicksSinceSession => lastSessionTick < 0 ? int.MaxValue : Find.TickManager.TicksGame - lastSessionTick;
 
-        public bool NeedsHost => TicksSinceSession >= RadioConstants.StationRefreshTicks;
+        /// <summary>Full after a session, then decays. Hosting depends on this alone, not on the room.</summary>
+        private float Boost => Mathf.Max(0f, RadioConstants.StationMaxBoost - RadioConstants.StationBoostDecayPerDay * TicksSinceSession / GenDate.TicksPerDay);
 
-        public float CurrentBonus => TicksSinceSession < RadioConstants.StationBonusTicks
-            ? RadioConstants.StationDailyChance * (HasQuietRoom ? 1f : RadioConstants.StationSharedRoomFactor)
-            : 0f;
+        public bool NeedsHost => Boost < RadioConstants.StationHostBelow;
+
+        public float CurrentBoost => Boost * (HasQuietRoom ? 1f : RadioConstants.StationSharedRoomFactor);
+
+        private int TicksUntilNeedsHost => Mathf.CeilToInt((Boost - RadioConstants.StationHostBelow) / RadioConstants.StationBoostDecayPerDay * GenDate.TicksPerDay);
 
         /// <summary>False outdoors, or if the room is shared with beds or other work stations.</summary>
         private bool HasQuietRoom
@@ -47,7 +51,7 @@ namespace RadioRoom
 
         private bool IsNoisy(Thing thing)
         {
-            return thing is Building_Bed || thing is Building_WorkTable || thing is Building_ResearchBench || thing.def == parent.def;
+            return thing is Building_Bed || thing is Building_WorkTable || thing is Building_ResearchBench || thing.TryGetComp<CompRadioStation>() != null;
         }
 
         public override void PostSpawnSetup(bool respawningAfterLoad)
@@ -89,9 +93,8 @@ namespace RadioRoom
             {
                 return null;
             }
-            string text = CurrentBonus > 0f
-                ? "RR_StationBonus".Translate(CurrentBonus.ToStringPercent("0.#"), (RadioConstants.StationBonusTicks - TicksSinceSession).ToStringTicksToPeriod())
-                : "RR_StationNoBonus".Translate();
+            string text = "RR_StationBoost".Translate(CurrentBoost.ToStringPercent("0.##"));
+            text += "\n" + (NeedsHost ? "RR_StationNeedsHost".Translate() : "RR_StationNoHostNeeded".Translate(TicksUntilNeedsHost.ToStringTicksToPeriod()));
             if (workedTicks > 0)
             {
                 text += "\n" + "RR_StationProgress".Translate(Progress.ToStringPercent());
@@ -110,7 +113,10 @@ namespace RadioRoom
 
     public class WorkGiver_HostRadioStation : WorkGiver_Scanner
     {
-        public override ThingRequest PotentialWorkThingRequest => ThingRequest.ForDef(RadioDefOf.RR_RadioStation);
+        public override IEnumerable<Thing> PotentialWorkThingsGlobal(Pawn pawn)
+        {
+            return RadioUtility.ColonistBuildings(pawn.Map, RadioUtility.StationDefs);
+        }
 
         public override PathEndMode PathEndMode => PathEndMode.InteractionCell;
 
