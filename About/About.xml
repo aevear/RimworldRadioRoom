@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ModMetaData>
-  <packageId>Aevear.RadioRoom</packageId>
-  <name>Radio Room</name>
+  <packageId>Aevear.RimRadio</packageId>
+  <name>RimRadio</name>
   <author>Aevear</author>
   <modVersion>0.5.0</modVersion>
   <supportedVersions>

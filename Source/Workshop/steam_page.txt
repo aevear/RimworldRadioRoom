@@ -1,0 +1,74 @@
+[img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/01_how_it_works.gif[/img]
+
+[b]Give your colony a voice.[/b] Record radio broadcasts, archive them, and send them out to the rest of the rim. Ask for charity, call in traders, find recruits, make friends, or pick a fight. Just remember that anyone could be listening.
+
+[b]Requires[/b] [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077]Harmony[/url]. No DLC needed. Odyssey adds gravship versions of the buildings, and Ideology helps with recruiting.
+
+[b]Adding it to an existing save?[/b] Turn on [b]Radio[/b] for someone in the Work tab. RimWorld starts new work types switched off for colonists you already have.
+
+[img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/02_buildings.png[/img]
+
+[img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/03_recording_booth.png[/img]
+Where it all starts. Put your best talker behind the microphone.
+
+[img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/04_radio_tower.png[/img]
+Pick one broadcast and the tower keeps sending it, day and night. Each day there is a small chance that somebody answers.
+
+[img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/05_show_database.png[/img]
+A server rack for your recordings. Haulers load it for you, and recordings you have already played still count.
+
+[img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/06_radio_station.png[/img]
+Optional, but the best way to improve your odds. A colonist goes on air when the boost runs low.
+
+[img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/07_broadcasts.png[/img]
+
+Every recording can be used in two ways:
+[list]
+[*][b]Play it[/b] at a comms console for an answer right away. This works once per recording.
+[*][b]Archive it[/b] so the tower can transmit it. This never uses it up.
+[/list]
+Better recordings do more and backfire less, from 15% for a poor one down to 5% for a legendary one.
+
+[img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/08_goodwill.png[/img]
+[img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/09_animosity.png[/img]
+[img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/10_charity.png[/img]
+[img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/11_recruitment.png[/img]
+[img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/12_distress.png[/img]
+[img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/13_trade.png[/img]
+
+[img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/14_gravships.png[/img]
+
+With Odyssey, the whole studio can come along. The booth, tower and station each have a smaller gravship version with the same cost, power and effects. You'll find them in the Odyssey build menu. The database already fits on a ship as it is.
+
+[img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/15_gravship_booth.png[/img]
+[img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/16_gravship_tower.png[/img]
+[img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/17_gravship_station.png[/img]
+
+[img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/18_faq.png[/img]
+
+[b]Can I add it to an existing save?[/b]
+Yes. Remember to turn on [b]Radio[/b] in the Work tab.
+
+[b]Can I remove it from a save?[/b]
+I haven't tested that, so I don't recommend it. Keep a backup if you try.
+
+[b]Nobody is recording or hosting. Why?[/b]
+Check that Radio is on in the Work tab and that the colonist can do Social work. Recording also needs a bill at the booth. Hosting needs a working tower in range that is set to transmit.
+
+[b]My tower isn't doing anything.[/b]
+It needs power, open sky, and no other tower on the map. To transmit, it also needs a database within 20 cells that holds the broadcast you picked. Select the tower to see its current daily chance.
+
+[b]Why did nothing happen when I played my broadcast?[/b]
+Recruitment, Distress and Trade aren't guaranteed to get an answer. Better recordings have better odds.
+
+[b]Does transmitting attract raids?[/b]
+Sometimes. There is an 8% chance of one extra mechanoid raid for every 15 days of transmitting. Set the tower to receive if you'd rather keep quiet.
+
+[b]What happens in orbit?[/b]
+Everything keeps working, but Recruitment waits until you land, since nobody can walk up to your ship. Only factions that can reach orbit will come.
+
+[b]Which languages does it support?[/b]
+English, Chinese (Simplified), French, German, Japanese, Korean, Polish, Portuguese (Brazil), Russian, Spanish (Spain) and Spanish (Latin America). The translations haven't been checked by native speakers yet, so please leave a comment if something reads oddly.
+
+[b]Is it compatible with other mods?[/b]
+It adds one option to the comms console menu and leaves the rest of the game's behaviour alone, so conflicts are unlikely. If you find one, please leave a comment with your log.

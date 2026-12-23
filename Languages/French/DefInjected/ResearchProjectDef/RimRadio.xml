@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <RR_BroadcastingBasics.label>bases de la radiodiffusion</RR_BroadcastingBasics.label>
+  <RR_BroadcastingBasics.description>Enregistrer du son pour la radio. Débloque le poste d'enregistrement.</RR_BroadcastingBasics.description>
+
+  <RR_RadioCommunications.label>communications radio</RR_RadioCommunications.label>
+  <RR_RadioCommunications.description>Diffuser des émissions enregistrées sur de longues distances. Débloque la tour radio, la station de radio et les archives radio.</RR_RadioCommunications.description>
+
+</LanguageData>

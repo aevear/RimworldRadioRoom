@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Broadcast recordings -->
+  <RR_PlayedShowLabel>{0}（已播放）</RR_PlayedShowLabel>
+
+  <!-- Comms console -->
+  <RR_PlayShow>播放广播……</RR_PlayShow>
+  <RR_CannotPlayShow>无法播放广播：{0}</RR_CannotPlayShow>
+  <RR_ShowOption>{0} ({1}) x{2}</RR_ShowOption>
+  <RR_FactionOption>{0} ({1}, {2})</RR_FactionOption>
+
+  <!-- Reasons a broadcast can't be used -->
+  <RR_NoFactionInReach>没有派系会收听</RR_NoFactionInReach>
+  <RR_NoFriendlyFaction>没有友好派系</RR_NoFriendlyFaction>
+  <RR_NoHostiles>地图上没有敌人</RR_NoHostiles>
+  <RR_NoHelpers>没有好感度达到{0}的派系</RR_NoHelpers>
+  <RR_NoTrader>没有商人能够前来</RR_NoTrader>
+  <RR_NoRecruitsInSpace>没有人能步行进入轨道</RR_NoRecruitsInSpace>
+  <RR_OnlyOnePerMap>每张地图只能建造一座{0}。</RR_OnlyOnePerMap>
+
+  <!-- Radio tower -->
+  <RR_ModeReceive>模式：接收</RR_ModeReceive>
+  <RR_ModeTransmit>模式：发射</RR_ModeTransmit>
+  <RR_ModeDesc>在接收与发射之间切换无线电塔。\n\n接收（{0}W）：任务邀约增加{2}。\n\n发射（{1}W）：任务邀约增加{3}，并播出已连接的广播资料库中的广播。机械族可能会追踪信号并袭击殖民地。\n\n切换后，距下次广播的等待时间会重新计算。</RR_ModeDesc>
+  <RR_ChooseBroadcastDesc>选择无线电塔播出的内容。更改后，距下次广播的等待时间会重新计算。播出不会消耗录音。</RR_ChooseBroadcastDesc>
+  <RR_TowerNotPrimary>未运行：此地图上已有另一座无线电塔在工作。</RR_TowerNotPrimary>
+  <RR_TowerRoofed>未运行：被屋顶遮挡。</RR_TowerRoofed>
+  <RR_TowerReceiving>接收中：任务邀约增加{0}</RR_TowerReceiving>
+  <RR_TowerNoDatabase>没有可播出的内容：{0}格范围内没有广播资料库</RR_TowerNoDatabase>
+  <RR_TowerTransmitting>发射中：{0}（任务邀约增加{1}）</RR_TowerTransmitting>
+  <RR_TowerNoShows>没有存放：{0}</RR_TowerNoShows>
+  <RR_TowerChance>每日几率：{0} =（基础 {1} + 资料库 {2}）x 馆藏 {3}{4} + 直播台 {5}</RR_TowerChance>
+  <RR_TowerChanceFactor>x{0}</RR_TowerChanceFactor>
+  <RR_TowerNextCheck>距下次机会：{0}</RR_TowerNextCheck>
+  <RR_TowerWaiting>等待中：{0}</RR_TowerWaiting>
+  <RR_MechsTracedSignal>机械族追踪到了无线电塔的信号。预计数小时内会有袭击。</RR_MechsTracedSignal>
+
+  <!-- Radio show database -->
+  <RR_DatabaseStored>已存放广播：{0} / {1}</RR_DatabaseStored>
+  <RR_DatabaseEmpty>这里没有存放任何东西。</RR_DatabaseEmpty>
+  <RR_RemoveAll>全部取出</RR_RemoveAll>
+  <RR_RemoveAllDesc>取出所有广播并放在地上。同时会关闭存入，以免它们马上又被放回去。</RR_RemoveAllDesc>
+  <RR_AllowLoading>允许存入</RR_AllowLoading>
+  <RR_AllowLoadingDesc>搬运者是否将广播存入此资料库。已在其中的广播会留在里面，并且仍然有效。</RR_AllowLoadingDesc>
+  <RR_LoadingOff>已关闭存入</RR_LoadingOff>
+  <RR_DatabaseShows>{0}：{1}（馆藏加成 +{2}）</RR_DatabaseShows>
+  <RR_LinkedToTower>已连接无线电塔</RR_LinkedToTower>
+  <RR_NotLinkedToTower>范围内没有无线电塔</RR_NotLinkedToTower>
+
+  <!-- Radio station -->
+  <RR_StationBoost>对无线电塔的加成：每日几率 +{0}</RR_StationBoost>
+  <RR_StationNeedsHost>需要主持人</RR_StationNeedsHost>
+  <RR_StationNoHostNeeded>距再次需要主持人：{0}</RR_StationNoHostNeeded>
+  <RR_StationProgress>直播进度：{0}</RR_StationProgress>
+  <RR_StationNoisy>位于室外或共用房间：加成 x{0}</RR_StationNoisy>
+  <RR_StationNoTower>范围内没有正在发射的无线电塔</RR_StationNoTower>
+
+  <!-- Results -->
+  <RR_NobodyAnswered>{0}：无人回应。</RR_NobodyAnswered>
+  <RR_LetterGoodwill>友好广播：{0}</RR_LetterGoodwill>
+  <RR_LetterGoodwillText>{0}听到了一段称赞他们的广播（品质：{1}）。\n\n好感度：{2}</RR_LetterGoodwillText>
+  <RR_LetterAnimosity>敌意广播：{0}</RR_LetterAnimosity>
+  <RR_LetterAnimosityText>{0}听到了一段辱骂他们的广播（品质：{1}）。\n\n好感度：{2}</RR_LetterAnimosityText>
+  <RR_RaidProvoked>这段广播激怒了某些人，他们正在策划进攻。预计数小时内会有袭击。</RR_RaidProvoked>
+  <RR_MechsProvoked>信号还引起了机械族的注意。预计它们会在数小时内到达。</RR_MechsProvoked>
+  <RR_LetterCharity>礼物：{0}</RR_LetterCharity>
+  <RR_LetterCharityText>{0}听到了慈善广播（品质：{1}），并用运输舱送来了礼物：{2}。</RR_LetterCharityText>
+  <RR_ListenerArrived>有人听到了{0}，来到了殖民地。</RR_ListenerArrived>
+  <RR_TraderAnswered>一位商人听到了{0}，前来交易：{1}。</RR_TraderAnswered>
+  <RR_LetterDistress>援军：{0}</RR_LetterDistress>
+  <RR_LetterDistressText>{0}听到了求救广播（品质：{1}），派出了{2}名战士前来支援。</RR_LetterDistressText>
+  <RR_LegendaryGoodwill>这段广播如此动人，{0}对殖民地的看法有所改善。\n\n好感度：{1}</RR_LegendaryGoodwill>
+
+  <!-- Backfires -->
+  <RR_LetterBackfire>适得其反：{0}</RR_LetterBackfire>
+  <RR_BackfireGoodwillText>本想称赞{0}的广播听起来却像是嘲讽。\n\n好感度：{1}</RR_BackfireGoodwillText>
+  <RR_BackfireAnimosityText>{0}认为那些辱骂是针对他们的。\n\n好感度：{1}</RR_BackfireAnimosityText>
+  <RR_BackfireOffended>{0}彻底搞砸了，{1}感到被冒犯。\n\n好感度：{2}</RR_BackfireOffended>
+  <RR_BackfireNothing>{0}彻底搞砸了。幸好没有什么重要人物在听。</RR_BackfireNothing>
+  <RR_BackfireDistressText>{0}让殖民地的敌人知道了这里防守薄弱。预计数小时内会有小规模袭击。</RR_BackfireDistressText>
+
+</LanguageData>

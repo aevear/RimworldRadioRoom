@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <RR_Goodwill.label>우호 방송</RR_Goodwill.label>
+  <RR_Goodwill.description>무작위 세력을 칭찬합니다. 우호도가 오릅니다.</RR_Goodwill.description>
+
+  <RR_Animosity.label>적대 방송</RR_Animosity.label>
+  <RR_Animosity.description>무작위 세력을 모욕합니다. 우호도가 내려가고 습격을 부를 수 있습니다.</RR_Animosity.description>
+
+  <RR_Charity.label>자선 방송</RR_Charity.label>
+  <RR_Charity.description>우호적인 세력에게 물자를 부탁합니다.</RR_Charity.description>
+
+  <RR_Recruitment.label>모집 방송</RR_Recruitment.label>
+  <RR_Recruitment.description>방랑자를 정착지로 초대합니다.</RR_Recruitment.description>
+
+  <RR_Distress.label>조난 방송</RR_Distress.label>
+  <RR_Distress.description>동맹 세력에게 전투원을 요청합니다. 지도에 적이 나타날 때까지 기다립니다.</RR_Distress.description>
+
+  <RR_Trade.label>교역 방송</RR_Trade.label>
+  <RR_Trade.description>상인을 부릅니다. 궤도의 무역선이나 상단이 옵니다.</RR_Trade.description>
+
+</LanguageData>

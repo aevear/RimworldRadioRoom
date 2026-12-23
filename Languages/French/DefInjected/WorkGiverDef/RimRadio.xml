@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <RR_DoBillsRecordingBooth.label>enregistrer des émissions au poste d'enregistrement</RR_DoBillsRecordingBooth.label>
+  <RR_DoBillsRecordingBooth.gerund>l'enregistrement à</RR_DoBillsRecordingBooth.gerund>
+  <RR_DoBillsRecordingBooth.verb>enregistrer à</RR_DoBillsRecordingBooth.verb>
+
+  <RR_HostRadioStation.label>animer à la station de radio</RR_HostRadioStation.label>
+  <RR_HostRadioStation.gerund>l'animation à</RR_HostRadioStation.gerund>
+  <RR_HostRadioStation.verb>animer à</RR_HostRadioStation.verb>
+
+</LanguageData>

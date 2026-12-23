@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <RR_GravRecordingBooth.label>mesa de gravação de gravinave</RR_GravRecordingBooth.label>
+  <RR_GravRecordingBooth.description>Uma mesa de gravação encurtada para caber entre um beliche e uma antepara. Aqui os colonos gravam transmissões de rádio, para reproduzir em um console de comunicação ou arquivar para uma torre de rádio. O isolamento acústico barra a maior parte do barulho do motor.\n\nUma boa voz importa mais do que um bom equipamento: quanto melhor a habilidade social, melhor a gravação.\n\nSó pode ser construída sobre a subestrutura de uma gravinave.</RR_GravRecordingBooth.description>
+
+  <RR_GravRadioTower.label>torre de rádio de gravinave</RR_GravRadioTower.label>
+  <RR_GravRadioTower.description>Um mastro atarracado e bem reforçado que fica parado quando a nave não fica. Ao receber, capta ofertas de trabalho de estranhos distantes. Ao transmitir, capta ainda mais e envia as gravações dos arquivos de rádio próximos. Os mecanoides também escutam.\n\nPrecisa de céu aberto, e as ondas de um mapa só têm espaço para uma torre. Se a nave pousar ao lado de outra torre em funcionamento, esta fica em silêncio.\n\nSó pode ser construída sobre a subestrutura de uma gravinave.</RR_GravRadioTower.description>
+
+  <RR_GravRadioStation.label>estação de rádio de gravinave</RR_GravRadioStation.label>
+  <RR_GravRadioStation.description>Um console estreito de transmissão ao vivo, aparafusado ao convés para que ninguém saia deslizando no meio de uma frase. O colono que apresenta aqui preenche o silêncio entre as gravações com notícias, fofocas e a vista da janela, assim os ouvintes continuam sintonizados e as transmissões da torre de rádio próxima têm mais chance de serem ouvidas.\n\nO melhor é apresentar em uma sala silenciosa e exclusiva.\n\nSó pode ser construída sobre a subestrutura de uma gravinave.</RR_GravRadioStation.description>
+
+</LanguageData>

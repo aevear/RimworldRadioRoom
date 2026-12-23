@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <RR_Goodwill.label>Audycja życzliwości</RR_Goodwill.label>
+  <RR_Goodwill.description>Chwali losową frakcję. Zwiększa przychylność.</RR_Goodwill.description>
+
+  <RR_Animosity.label>Audycja wrogości</RR_Animosity.label>
+  <RR_Animosity.description>Obraża losową frakcję. Zmniejsza przychylność i może sprowokować najazd.</RR_Animosity.description>
+
+  <RR_Charity.label>Audycja charytatywna</RR_Charity.label>
+  <RR_Charity.description>Prosi przyjazne frakcje o zaopatrzenie.</RR_Charity.description>
+
+  <RR_Recruitment.label>Audycja rekrutacyjna</RR_Recruitment.label>
+  <RR_Recruitment.description>Zaprasza wędrowców do kolonii.</RR_Recruitment.description>
+
+  <RR_Distress.label>Audycja alarmowa</RR_Distress.label>
+  <RR_Distress.description>Prosi sojuszniczą frakcję o wojowników. Czeka, aż na mapie pojawią się wrogowie.</RR_Distress.description>
+
+  <RR_Trade.label>Audycja handlowa</RR_Trade.label>
+  <RR_Trade.description>Wzywa handlarza: statek na orbicie lub karawanę.</RR_Trade.description>
+
+</LanguageData>

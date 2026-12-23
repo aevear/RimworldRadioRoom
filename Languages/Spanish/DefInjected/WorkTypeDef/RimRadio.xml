@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <RR_Broadcasting.description>Graba emisiones en una mesa de grabación y locuta en una estación de radio.</RR_Broadcasting.description>
+  <RR_Broadcasting.gerundLabel>trabajar en la radio</RR_Broadcasting.gerundLabel>
+  <RR_Broadcasting.labelShort>radio</RR_Broadcasting.labelShort>
+  <RR_Broadcasting.pawnLabel>Operador de radio</RR_Broadcasting.pawnLabel>
+  <RR_Broadcasting.verb>Trabajar en la radio en</RR_Broadcasting.verb>
+
+</LanguageData>

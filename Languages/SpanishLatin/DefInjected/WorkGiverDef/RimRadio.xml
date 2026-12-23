@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <RR_DoBillsRecordingBooth.label>grabar emisiones en la mesa de grabación</RR_DoBillsRecordingBooth.label>
+  <RR_DoBillsRecordingBooth.gerund>grabando en</RR_DoBillsRecordingBooth.gerund>
+  <RR_DoBillsRecordingBooth.verb>grabar en</RR_DoBillsRecordingBooth.verb>
+
+  <RR_HostRadioStation.label>locutar en la estación de radio</RR_HostRadioStation.label>
+  <RR_HostRadioStation.gerund>locutando en</RR_HostRadioStation.gerund>
+  <RR_HostRadioStation.verb>locutar en</RR_HostRadioStation.verb>
+
+</LanguageData>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <RR_Goodwill.label>Émission de bonne entente</RR_Goodwill.label>
+  <RR_Goodwill.description>Faire l'éloge d'une faction au hasard. Augmente la bonne entente.</RR_Goodwill.description>
+
+  <RR_Animosity.label>Émission d'animosité</RR_Animosity.label>
+  <RR_Animosity.description>Insulter une faction au hasard. Réduit la bonne entente et peut provoquer un raid.</RR_Animosity.description>
+
+  <RR_Charity.label>Émission de charité</RR_Charity.label>
+  <RR_Charity.description>Demander des provisions aux factions amicales.</RR_Charity.description>
+
+  <RR_Recruitment.label>Émission de recrutement</RR_Recruitment.label>
+  <RR_Recruitment.description>Inviter des vagabonds à rejoindre la colonie.</RR_Recruitment.description>
+
+  <RR_Distress.label>Émission de détresse</RR_Distress.label>
+  <RR_Distress.description>Demander des combattants à une faction alliée. Attend que des ennemis soient sur la carte.</RR_Distress.description>
+
+  <RR_Trade.label>Émission commerciale</RR_Trade.label>
+  <RR_Trade.description>Appeler un marchand : un vaisseau en orbite ou une caravane.</RR_Trade.description>
+
+</LanguageData>

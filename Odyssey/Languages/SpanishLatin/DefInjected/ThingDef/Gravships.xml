@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <RR_GravRecordingBooth.label>mesa de grabación de gravinave</RR_GravRecordingBooth.label>
+  <RR_GravRecordingBooth.description>Una mesa de grabación recortada para caber entre una litera y un mamparo. Aquí los colonos graban emisiones de radio para reproducirlas en una consola de comunicaciones o archivarlas para una torre de radio. La insonorización frena casi todo el ruido del motor.\n\nUna buena voz importa más que un buen equipo: cuanto mejor sea la habilidad social, mejor será la grabación.\n\nSolo se puede construir sobre la subestructura de una gravinave.</RR_GravRecordingBooth.description>
+
+  <RR_GravRadioTower.label>torre de radio de gravinave</RR_GravRadioTower.label>
+  <RR_GravRadioTower.description>Un mástil achaparrado y bien reforzado que se queda quieto cuando la nave no lo hace. Al recibir, capta ofertas de trabajo de desconocidos lejanos. Al transmitir, capta todavía más y emite las grabaciones de los archivos de radio cercanos. Los mecanoides también escuchan.\n\nNecesita cielo abierto, y en las ondas de un mapa solo hay sitio para una torre. Si la nave aterriza junto a otra torre en marcha, esta permanece en silencio.\n\nSolo se puede construir sobre la subestructura de una gravinave.</RR_GravRadioTower.description>
+
+  <RR_GravRadioStation.label>estación de radio de gravinave</RR_GravRadioStation.label>
+  <RR_GravRadioStation.description>Una estrecha consola de directo, atornillada a la cubierta para que nadie salga resbalando a media frase. El colono que locuta aquí llena el silencio entre grabaciones con noticias, cotilleos y las vistas desde la ventana, así los oyentes no cambian de emisora y es más probable que se oigan las emisiones de la torre de radio cercana.\n\nSe locuta mejor en una sala tranquila y propia.\n\nSolo se puede construir sobre la subestructura de una gravinave.</RR_GravRadioStation.description>
+
+</LanguageData>

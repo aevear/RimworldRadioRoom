@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <RR_BroadcastingBasics.label>广播基础</RR_BroadcastingBasics.label>
+  <RR_BroadcastingBasics.description>录制用于广播的音频。解锁录音台。</RR_BroadcastingBasics.description>
+
+  <RR_RadioCommunications.label>无线电通信</RR_RadioCommunications.label>
+  <RR_RadioCommunications.description>将录制好的广播发送到远方。解锁无线电塔、直播台和广播资料库。</RR_RadioCommunications.description>
+
+</LanguageData>

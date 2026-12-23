@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <RR_Broadcasting.description>녹음 부스에서 라디오 방송을 녹음하고 라디오 진행석에서 방송을 진행합니다.</RR_Broadcasting.description>
+  <RR_Broadcasting.gerundLabel>라디오 작업</RR_Broadcasting.gerundLabel>
+  <RR_Broadcasting.labelShort>라디오</RR_Broadcasting.labelShort>
+  <RR_Broadcasting.pawnLabel>라디오 담당</RR_Broadcasting.pawnLabel>
+  <RR_Broadcasting.verb>라디오 작업</RR_Broadcasting.verb>
+
+</LanguageData>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <RR_DoBillsRecordingBooth.label>Sendungen am Aufnahmepult aufnehmen</RR_DoBillsRecordingBooth.label>
+  <RR_DoBillsRecordingBooth.gerund>Aufnahme an</RR_DoBillsRecordingBooth.gerund>
+  <RR_DoBillsRecordingBooth.verb>nutzen</RR_DoBillsRecordingBooth.verb>
+
+  <RR_HostRadioStation.label>im Radiostudio moderieren</RR_HostRadioStation.label>
+  <RR_HostRadioStation.gerund>Moderation an</RR_HostRadioStation.gerund>
+  <RR_HostRadioStation.verb>nutzen</RR_HostRadioStation.verb>
+
+</LanguageData>

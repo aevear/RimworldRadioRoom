@@ -17,7 +17,7 @@
         <li>questDescription-></li>
       </rulesStrings>
     </questDescriptionRules>
-    <root Class="RadioRoom.QuestNode_Root_RadioRecruit" />
+    <root Class="RimRadio.QuestNode_Root_RadioRecruit" />
   </QuestScriptDef>
 
 </Defs>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <RR_Goodwill.label>友好放送</RR_Goodwill.label>
+  <RR_Goodwill.description>ランダムな派閥を称賛します. 友好値が上がります.</RR_Goodwill.description>
+
+  <RR_Animosity.label>敵意放送</RR_Animosity.label>
+  <RR_Animosity.description>ランダムな派閥を侮辱します. 友好値が下がり, 襲撃を招くことがあります.</RR_Animosity.description>
+
+  <RR_Charity.label>慈善放送</RR_Charity.label>
+  <RR_Charity.description>友好的な派閥に物資を求めます.</RR_Charity.description>
+
+  <RR_Recruitment.label>勧誘放送</RR_Recruitment.label>
+  <RR_Recruitment.description>放浪者をコロニーに誘います.</RR_Recruitment.description>
+
+  <RR_Distress.label>救難放送</RR_Distress.label>
+  <RR_Distress.description>同盟派閥に戦闘員の派遣を求めます. マップに敵が現れるまで待機します.</RR_Distress.description>
+
+  <RR_Trade.label>交易放送</RR_Trade.label>
+  <RR_Trade.description>商人を呼びます. 軌道上の交易船か, キャラバンが来ます.</RR_Trade.description>
+
+</LanguageData>

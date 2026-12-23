@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <RR_Broadcasting.description>在录音台录制无线电广播，并在直播台主持节目。</RR_Broadcasting.description>
+  <RR_Broadcasting.gerundLabel>广播</RR_Broadcasting.gerundLabel>
+  <RR_Broadcasting.labelShort>广播</RR_Broadcasting.labelShort>
+  <RR_Broadcasting.pawnLabel>广播员</RR_Broadcasting.pawnLabel>
+  <RR_Broadcasting.verb>操作</RR_Broadcasting.verb>
+
+</LanguageData>

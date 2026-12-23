@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <RR_Record_Goodwill.label>录制友好广播</RR_Record_Goodwill.label>
+  <RR_Record_Goodwill.description>录制一段友好广播。</RR_Record_Goodwill.description>
+  <RR_Record_Goodwill.jobString>正在录制友好广播。</RR_Record_Goodwill.jobString>
+
+  <RR_Record_Animosity.label>录制敌意广播</RR_Record_Animosity.label>
+  <RR_Record_Animosity.description>录制一段敌意广播。</RR_Record_Animosity.description>
+  <RR_Record_Animosity.jobString>正在录制敌意广播。</RR_Record_Animosity.jobString>
+
+  <RR_Record_Charity.label>录制慈善广播</RR_Record_Charity.label>
+  <RR_Record_Charity.description>录制一段慈善广播。</RR_Record_Charity.description>
+  <RR_Record_Charity.jobString>正在录制慈善广播。</RR_Record_Charity.jobString>
+
+  <RR_Record_Recruitment.label>录制招募广播</RR_Record_Recruitment.label>
+  <RR_Record_Recruitment.description>录制一段招募广播。</RR_Record_Recruitment.description>
+  <RR_Record_Recruitment.jobString>正在录制招募广播。</RR_Record_Recruitment.jobString>
+
+  <RR_Record_Distress.label>录制求救广播</RR_Record_Distress.label>
+  <RR_Record_Distress.description>录制一段求救广播。</RR_Record_Distress.description>
+  <RR_Record_Distress.jobString>正在录制求救广播。</RR_Record_Distress.jobString>
+
+  <RR_Record_Trade.label>录制贸易广播</RR_Record_Trade.label>
+  <RR_Record_Trade.description>录制一段贸易广播。</RR_Record_Trade.description>
+  <RR_Record_Trade.jobString>正在录制贸易广播。</RR_Record_Trade.jobString>
+
+</LanguageData>

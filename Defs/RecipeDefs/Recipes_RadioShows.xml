@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 
-  <!-- Work, XP and ingredient amounts are set in Source/RadioRoom/RadioConstants.cs. -->
+  <!-- Work, XP and ingredient amounts are set in Source/RimRadio/RadioConstants.cs. -->
   <RecipeDef Name="RR_RecordShowBase" Abstract="True">
     <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
     <workSkill>Social</workSkill>

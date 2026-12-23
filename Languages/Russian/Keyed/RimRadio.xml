@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Broadcast recordings -->
+  <RR_PlayedShowLabel>{0} (проиграна)</RR_PlayedShowLabel>
+
+  <!-- Comms console -->
+  <RR_PlayShow>Проиграть передачу...</RR_PlayShow>
+  <RR_CannotPlayShow>Невозможно проиграть передачу: {0}</RR_CannotPlayShow>
+  <RR_ShowOption>{0} ({1}) x{2}</RR_ShowOption>
+  <RR_FactionOption>{0} ({1}, {2})</RR_FactionOption>
+
+  <!-- Reasons a broadcast can't be used -->
+  <RR_NoFactionInReach>ни одна фракция не станет слушать</RR_NoFactionInReach>
+  <RR_NoFriendlyFaction>нет дружественных фракций</RR_NoFriendlyFaction>
+  <RR_NoHostiles>на карте нет врагов</RR_NoHostiles>
+  <RR_NoHelpers>нет фракции с репутацией не ниже {0}</RR_NoHelpers>
+  <RR_NoTrader>ни один торговец не сможет прибыть</RR_NoTrader>
+  <RR_NoRecruitsInSpace>до орбиты пешком не дойти</RR_NoRecruitsInSpace>
+  <RR_OnlyOnePerMap>На карте можно построить только одно такое здание: {0}.</RR_OnlyOnePerMap>
+
+  <!-- Radio tower -->
+  <RR_ModeReceive>Режим: приём</RR_ModeReceive>
+  <RR_ModeTransmit>Режим: вещание</RR_ModeTransmit>
+  <RR_ModeDesc>Переключить радиобашню между приёмом и вещанием.\n\nПриём ({0} Вт): предложений заданий больше на {2}.\n\nВещание ({1} Вт): предложений заданий больше на {3}, а также в эфир выходят передачи из подключённых радиоархивов. Механоиды могут отследить сигнал и напасть на колонию.\n\nПосле переключения ожидание следующего эфира начинается заново.</RR_ModeDesc>
+  <RR_ChooseBroadcastDesc>Выбрать, что передаёт радиобашня. После смены ожидание следующего эфира начинается заново. Вещание не расходует записи.</RR_ChooseBroadcastDesc>
+  <RR_TowerNotPrimary>Не работает: на этой карте уже действует другая радиобашня.</RR_TowerNotPrimary>
+  <RR_TowerRoofed>Не работает: мешает крыша.</RR_TowerRoofed>
+  <RR_TowerReceiving>Приём: предложений заданий больше на {0}</RR_TowerReceiving>
+  <RR_TowerNoDatabase>Нечего передавать: нет радиоархива в радиусе {0} клеток</RR_TowerNoDatabase>
+  <RR_TowerTransmitting>В эфире: {0} (предложений заданий больше на {1})</RR_TowerTransmitting>
+  <RR_TowerNoShows>Нет в архиве: {0}</RR_TowerNoShows>
+  <RR_TowerChance>Шанс в день: {0} = (база {1} + архивы {2}) x коллекция {3}{4} + станция {5}</RR_TowerChance>
+  <RR_TowerChanceFactor>x{0}</RR_TowerChanceFactor>
+  <RR_TowerNextCheck>Следующая попытка через: {0}</RR_TowerNextCheck>
+  <RR_TowerWaiting>Ожидание: {0}</RR_TowerWaiting>
+  <RR_MechsTracedSignal>Механоиды отследили сигнал радиобашни. Ожидайте налёта в ближайшие часы.</RR_MechsTracedSignal>
+
+  <!-- Radio show database -->
+  <RR_DatabaseStored>Передач на хранении: {0} / {1}</RR_DatabaseStored>
+  <RR_DatabaseEmpty>Здесь ничего не хранится.</RR_DatabaseEmpty>
+  <RR_RemoveAll>Извлечь всё</RR_RemoveAll>
+  <RR_RemoveAllDesc>Вынуть все передачи и положить их на пол. Загрузка при этом отключается, чтобы их сразу не убрали обратно.</RR_RemoveAllDesc>
+  <RR_AllowLoading>Разрешить загрузку</RR_AllowLoading>
+  <RR_AllowLoadingDesc>Будут ли носильщики складывать передачи в этот архив. Уже загруженные передачи остаются внутри и продолжают учитываться.</RR_AllowLoadingDesc>
+  <RR_LoadingOff>загрузка отключена</RR_LoadingOff>
+  <RR_DatabaseShows>{0}: {1} (бонус коллекции +{2})</RR_DatabaseShows>
+  <RR_LinkedToTower>Подключено к радиобашне</RR_LinkedToTower>
+  <RR_NotLinkedToTower>Нет радиобашни в радиусе действия</RR_NotLinkedToTower>
+
+  <!-- Radio station -->
+  <RR_StationBoost>Бонус радиобашне: +{0} к шансу в день</RR_StationBoost>
+  <RR_StationNeedsHost>Нужен ведущий</RR_StationNeedsHost>
+  <RR_StationNoHostNeeded>Ведущий снова понадобится через: {0}</RR_StationNoHostNeeded>
+  <RR_StationProgress>Ход прямого эфира: {0}</RR_StationProgress>
+  <RR_StationNoisy>Под открытым небом или в общей комнате: бонус x{0}</RR_StationNoisy>
+  <RR_StationNoTower>Нет вещающей радиобашни в радиусе действия</RR_StationNoTower>
+
+  <!-- Results -->
+  <RR_NobodyAnswered>{0}: никто не ответил.</RR_NobodyAnswered>
+  <RR_LetterGoodwill>Передача доброй воли: {0}</RR_LetterGoodwill>
+  <RR_LetterGoodwillText>Хвалебную передачу о себе услышала фракция: {0} (качество: {1}).\n\nРепутация: {2}</RR_LetterGoodwillText>
+  <RR_LetterAnimosity>Передача вражды: {0}</RR_LetterAnimosity>
+  <RR_LetterAnimosityText>Оскорбительную передачу о себе услышала фракция: {0} (качество: {1}).\n\nРепутация: {2}</RR_LetterAnimosityText>
+  <RR_RaidProvoked>Передача разозлила кого-то настолько, что готовится нападение. Ожидайте налёта в ближайшие часы.</RR_RaidProvoked>
+  <RR_MechsProvoked>Сигнал привлёк и механоидов. Ожидайте их в ближайшие часы.</RR_MechsProvoked>
+  <RR_LetterCharity>Подарок: {0}</RR_LetterCharity>
+  <RR_LetterCharityText>Фракция {0} услышала благотворительную передачу (качество: {1}) и прислала подарок в транспортной капсуле: {2}.</RR_LetterCharityText>
+  <RR_ListenerArrived>В колонию пришёл новый человек, услышавший запись «{0}».</RR_ListenerArrived>
+  <RR_TraderAnswered>На запись «{0}» откликнулся торговец: {1}.</RR_TraderAnswered>
+  <RR_LetterDistress>Подкрепление: {0}</RR_LetterDistress>
+  <RR_LetterDistressText>Фракция {0} услышала передачу бедствия (качество: {1}) и прислала подмогу. Число бойцов: {2}.</RR_LetterDistressText>
+  <RR_LegendaryGoodwill>Передача так всех растрогала, что фракция {0} стала лучше относиться к колонии.\n\nРепутация: {1}</RR_LegendaryGoodwill>
+
+  <!-- Backfires -->
+  <RR_LetterBackfire>Обратный эффект: {0}</RR_LetterBackfire>
+  <RR_BackfireGoodwillText>Передача должна была похвалить фракцию {0}, но прозвучала как насмешка.\n\nРепутация: {1}</RR_BackfireGoodwillText>
+  <RR_BackfireAnimosityText>Фракция {0} приняла оскорбления на свой счёт.\n\nРепутация: {1}</RR_BackfireAnimosityText>
+  <RR_BackfireOffended>Запись «{0}» с треском провалилась, и фракция {1} обиделась.\n\nРепутация: {2}</RR_BackfireOffended>
+  <RR_BackfireNothing>Запись «{0}» с треском провалилась. К счастью, никто важный её не слушал.</RR_BackfireNothing>
+  <RR_BackfireDistressText>Запись «{0}» сообщила врагам колонии, что она уязвима. Ожидайте небольшого налёта в ближайшие часы.</RR_BackfireDistressText>
+
+</LanguageData>

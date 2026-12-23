@@ -3,14 +3,14 @@
 
   <JobDef>
     <defName>RR_HostRadioStation</defName>
-    <driverClass>RadioRoom.JobDriver_HostRadioStation</driverClass>
+    <driverClass>RimRadio.JobDriver_HostRadioStation</driverClass>
     <reportString>hosting at TargetA.</reportString>
     <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
   </JobDef>
 
   <JobDef>
     <defName>RR_PlayShow</defName>
-    <driverClass>RadioRoom.JobDriver_PlayShow</driverClass>
+    <driverClass>RimRadio.JobDriver_PlayShow</driverClass>
     <reportString>playing TargetB at TargetA.</reportString>
     <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
   </JobDef>

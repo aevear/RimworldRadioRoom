@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <RR_BroadcastingBasics.label>основы радиовещания</RR_BroadcastingBasics.label>
+  <RR_BroadcastingBasics.description>Запись звука для радио. Открывает стол звукозаписи.</RR_BroadcastingBasics.description>
+
+  <RR_RadioCommunications.label>радиосвязь</RR_RadioCommunications.label>
+  <RR_RadioCommunications.description>Передача записей на большие расстояния. Открывает радиобашню, радиостанцию и радиоархив.</RR_RadioCommunications.description>
+
+</LanguageData>

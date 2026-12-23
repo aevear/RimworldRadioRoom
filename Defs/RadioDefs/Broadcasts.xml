@@ -1,42 +1,42 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 
-  <!-- Odds and effects are set in Source/RadioRoom/RadioConstants.cs. -->
+  <!-- Odds and effects are set in Source/RimRadio/RadioConstants.cs. -->
 
-  <RadioRoom.BroadcastDef>
+  <RimRadio.BroadcastDef>
     <defName>RR_Goodwill</defName>
     <label>Goodwill Broadcast</label>
     <description>Praise a random faction. Raises goodwill.</description>
-    <workerClass>RadioRoom.BroadcastWorker_Goodwill</workerClass>
+    <workerClass>RimRadio.BroadcastWorker_Goodwill</workerClass>
     <showDef>RR_Show_Goodwill</showDef>
     <recipeDef>RR_Record_Goodwill</recipeDef>
     <playerPicksFaction>true</playerPicksFaction>
-  </RadioRoom.BroadcastDef>
+  </RimRadio.BroadcastDef>
 
-  <RadioRoom.BroadcastDef>
+  <RimRadio.BroadcastDef>
     <defName>RR_Animosity</defName>
     <label>Animosity Broadcast</label>
     <description>Insult a random faction. Lowers goodwill and may provoke a raid.</description>
-    <workerClass>RadioRoom.BroadcastWorker_Animosity</workerClass>
+    <workerClass>RimRadio.BroadcastWorker_Animosity</workerClass>
     <showDef>RR_Show_Animosity</showDef>
     <recipeDef>RR_Record_Animosity</recipeDef>
     <playerPicksFaction>true</playerPicksFaction>
-  </RadioRoom.BroadcastDef>
+  </RimRadio.BroadcastDef>
 
-  <RadioRoom.BroadcastDef>
+  <RimRadio.BroadcastDef>
     <defName>RR_Charity</defName>
     <label>Charity Broadcast</label>
     <description>Ask friendly factions for supplies.</description>
-    <workerClass>RadioRoom.BroadcastWorker_Charity</workerClass>
+    <workerClass>RimRadio.BroadcastWorker_Charity</workerClass>
     <showDef>RR_Show_Charity</showDef>
     <recipeDef>RR_Record_Charity</recipeDef>
-  </RadioRoom.BroadcastDef>
+  </RimRadio.BroadcastDef>
 
-  <RadioRoom.BroadcastDef>
+  <RimRadio.BroadcastDef>
     <defName>RR_Recruitment</defName>
     <label>Recruitment Broadcast</label>
     <description>Invite wanderers to join the colony.</description>
-    <workerClass>RadioRoom.BroadcastWorker_Recruitment</workerClass>
+    <workerClass>RimRadio.BroadcastWorker_Recruitment</workerClass>
     <showDef>RR_Show_Recruitment</showDef>
     <recipeDef>RR_Record_Recruitment</recipeDef>
     <!-- Recruits drawn by broadcasts of at least this quality never have the traits below. -->
@@ -52,24 +52,24 @@
       <li>Jealous</li>
       <li>Greedy</li>
     </badTraits>
-  </RadioRoom.BroadcastDef>
+  </RimRadio.BroadcastDef>
 
-  <RadioRoom.BroadcastDef>
+  <RimRadio.BroadcastDef>
     <defName>RR_Distress</defName>
     <label>Distress Broadcast</label>
     <description>Ask an allied faction for fighters. Waits until hostiles are on the map.</description>
-    <workerClass>RadioRoom.BroadcastWorker_Distress</workerClass>
+    <workerClass>RimRadio.BroadcastWorker_Distress</workerClass>
     <showDef>RR_Show_Distress</showDef>
     <recipeDef>RR_Record_Distress</recipeDef>
-  </RadioRoom.BroadcastDef>
+  </RimRadio.BroadcastDef>
 
-  <RadioRoom.BroadcastDef>
+  <RimRadio.BroadcastDef>
     <defName>RR_Trade</defName>
     <label>Trade Broadcast</label>
     <description>Call a trader: a ship in orbit or a caravan.</description>
-    <workerClass>RadioRoom.BroadcastWorker_Trade</workerClass>
+    <workerClass>RimRadio.BroadcastWorker_Trade</workerClass>
     <showDef>RR_Show_Trade</showDef>
     <recipeDef>RR_Record_Trade</recipeDef>
-  </RadioRoom.BroadcastDef>
+  </RimRadio.BroadcastDef>
 
 </Defs>

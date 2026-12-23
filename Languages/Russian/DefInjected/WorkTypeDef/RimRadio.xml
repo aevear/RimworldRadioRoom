@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <RR_Broadcasting.description>Записывать радиопередачи за столом звукозаписи и вести эфир на радиостанции.</RR_Broadcasting.description>
+  <RR_Broadcasting.gerundLabel>работать на радио</RR_Broadcasting.gerundLabel>
+  <RR_Broadcasting.labelShort>радист</RR_Broadcasting.labelShort>
+  <RR_Broadcasting.pawnLabel>Радист</RR_Broadcasting.pawnLabel>
+  <RR_Broadcasting.verb>работать на радио, используя</RR_Broadcasting.verb>
+
+</LanguageData>

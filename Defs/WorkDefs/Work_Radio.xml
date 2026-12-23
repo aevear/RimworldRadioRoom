@@ -42,7 +42,7 @@
   <WorkGiverDef>
     <defName>RR_HostRadioStation</defName>
     <label>host at radio station</label>
-    <giverClass>RadioRoom.WorkGiver_HostRadioStation</giverClass>
+    <giverClass>RimRadio.WorkGiver_HostRadioStation</giverClass>
     <workType>RR_Broadcasting</workType>
     <priorityInType>100</priorityInType>
     <verb>host at</verb>

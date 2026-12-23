@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <RR_Goodwill.label>Sympathie-Sendung</RR_Goodwill.label>
+  <RR_Goodwill.description>Lobt eine zufällige Fraktion. Verbessert den Ruf.</RR_Goodwill.description>
+
+  <RR_Animosity.label>Schmäh-Sendung</RR_Animosity.label>
+  <RR_Animosity.description>Beleidigt eine zufällige Fraktion. Verschlechtert den Ruf und kann einen Überfall provozieren.</RR_Animosity.description>
+
+  <RR_Charity.label>Spenden-Sendung</RR_Charity.label>
+  <RR_Charity.description>Bittet freundliche Fraktionen um Vorräte.</RR_Charity.description>
+
+  <RR_Recruitment.label>Rekrutierungs-Sendung</RR_Recruitment.label>
+  <RR_Recruitment.description>Lädt Wanderer ein, sich der Kolonie anzuschließen.</RR_Recruitment.description>
+
+  <RR_Distress.label>Notruf-Sendung</RR_Distress.label>
+  <RR_Distress.description>Bittet eine verbündete Fraktion um Kämpfer. Wartet, bis Feinde auf der Karte sind.</RR_Distress.description>
+
+  <RR_Trade.label>Handels-Sendung</RR_Trade.label>
+  <RR_Trade.description>Ruft einen Händler: ein Schiff im Orbit oder eine Karawane.</RR_Trade.description>
+
+</LanguageData>

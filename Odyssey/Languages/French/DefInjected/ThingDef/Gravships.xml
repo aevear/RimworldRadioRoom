@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <RR_GravRecordingBooth.label>poste d'enregistrement de vaisseau</RR_GravRecordingBooth.label>
+  <RR_GravRecordingBooth.description>Un poste d'enregistrement réduit pour tenir entre une couchette et une cloison. Les colons y enregistrent des émissions de radio, à diffuser depuis une console de communication ou à archiver pour une tour radio. L'insonorisation arrête presque tout le bruit du moteur.\n\nUne belle voix compte plus qu'un bon matériel : plus la personne est sociable, meilleur est l'enregistrement.\n\nNe peut être construit que sur la sous-structure d'un vaisseau gravitationnel.</RR_GravRecordingBooth.description>
+
+  <RR_GravRadioTower.label>tour radio de vaisseau</RR_GravRadioTower.label>
+  <RR_GravRadioTower.description>Un mât trapu et solidement haubané qui reste en place quand le vaisseau bouge. En réception, il capte des offres de travail d'inconnus lointains. En émission, il en capte encore plus et diffuse les émissions des archives radio voisines. Les mécanoïdes écoutent aussi.\n\nIl lui faut un ciel ouvert, et les ondes d'une carte n'ont de place que pour une tour. Si le vaisseau se pose près d'une autre tour en service, celle-ci reste muette.\n\nNe peut être construite que sur la sous-structure d'un vaisseau gravitationnel.</RR_GravRadioTower.description>
+
+  <RR_GravRadioStation.label>station de radio de vaisseau</RR_GravRadioStation.label>
+  <RR_GravRadioStation.description>Une étroite console de direct, boulonnée au pont pour que personne ne glisse au milieu d'une phrase. Le colon à l'antenne comble le silence entre les enregistrements avec des nouvelles, des ragots et la vue depuis le hublot : les auditeurs restent à l'écoute, et les émissions de la tour radio voisine ont plus de chances d'être entendues.\n\nL'idéal est une pièce calme, rien que pour la radio.\n\nNe peut être construite que sur la sous-structure d'un vaisseau gravitationnel.</RR_GravRadioStation.description>
+
+</LanguageData>

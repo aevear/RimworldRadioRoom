@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<loadFolders>
+  <v1.7>
+    <li>/</li>
+    <!-- Translations of the gravship buildings, which don't exist without Odyssey -->
+    <li IfModActive="Ludeon.RimWorld.Odyssey">Odyssey</li>
+  </v1.7>
+</loadFolders>

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Broadcast recordings -->
+  <RR_PlayedShowLabel>{0} (odtworzona)</RR_PlayedShowLabel>
+
+  <!-- Comms console -->
+  <RR_PlayShow>Odtwórz audycję...</RR_PlayShow>
+  <RR_CannotPlayShow>Nie można odtworzyć audycji: {0}</RR_CannotPlayShow>
+  <RR_ShowOption>{0} ({1}) x{2}</RR_ShowOption>
+  <RR_FactionOption>{0} ({1}, {2})</RR_FactionOption>
+
+  <!-- Reasons a broadcast can't be used -->
+  <RR_NoFactionInReach>żadna frakcja by nie słuchała</RR_NoFactionInReach>
+  <RR_NoFriendlyFaction>brak przyjaznej frakcji</RR_NoFriendlyFaction>
+  <RR_NoHostiles>brak wrogów na mapie</RR_NoHostiles>
+  <RR_NoHelpers>brak frakcji z przychylnością co najmniej {0}</RR_NoHelpers>
+  <RR_NoTrader>żaden handlarz nie mógłby przybyć</RR_NoTrader>
+  <RR_NoRecruitsInSpace>nikt nie dojdzie pieszo na orbitę</RR_NoRecruitsInSpace>
+  <RR_OnlyOnePerMap>Na mapie można zbudować tylko jeden taki budynek: {0}.</RR_OnlyOnePerMap>
+
+  <!-- Radio tower -->
+  <RR_ModeReceive>Tryb: odbiór</RR_ModeReceive>
+  <RR_ModeTransmit>Tryb: nadawanie</RR_ModeTransmit>
+  <RR_ModeDesc>Przełącza wieżę radiową między odbiorem a nadawaniem.\n\nOdbiór ({0}W): {2} więcej ofert zadań.\n\nNadawanie ({1}W): {3} więcej ofert zadań oraz emisja audycji z połączonych archiwów radiowych. Mechanoidy mogą namierzyć sygnał i napaść na kolonię.\n\nPrzełączenie zaczyna od nowa oczekiwanie na następną emisję.</RR_ModeDesc>
+  <RR_ChooseBroadcastDesc>Wybierz, co nadaje wieża radiowa. Zmiana zaczyna od nowa oczekiwanie na następną emisję. Nadawanie nie zużywa nagrań.</RR_ChooseBroadcastDesc>
+  <RR_TowerNotPrimary>Nieaktywna: na tej mapie działa już inna wieża radiowa.</RR_TowerNotPrimary>
+  <RR_TowerRoofed>Nieaktywna: zasłonięta dachem.</RR_TowerRoofed>
+  <RR_TowerReceiving>Odbiór: {0} więcej ofert zadań</RR_TowerReceiving>
+  <RR_TowerNoDatabase>Brak audycji do nadania: żadnego archiwum radiowego w promieniu {0} pól</RR_TowerNoDatabase>
+  <RR_TowerTransmitting>Nadaje: {0} ({1} więcej ofert zadań)</RR_TowerTransmitting>
+  <RR_TowerNoShows>Brak w archiwum: {0}</RR_TowerNoShows>
+  <RR_TowerChance>Dzienna szansa: {0} = (podstawa {1} + archiwa {2}) x kolekcja {3}{4} + stacja {5}</RR_TowerChance>
+  <RR_TowerChanceFactor>x{0}</RR_TowerChanceFactor>
+  <RR_TowerNextCheck>Następna szansa za: {0}</RR_TowerNextCheck>
+  <RR_TowerWaiting>Oczekiwanie: {0}</RR_TowerWaiting>
+  <RR_MechsTracedSignal>Mechanoidy namierzyły sygnał wieży radiowej. Spodziewaj się najazdu w ciągu kilku godzin.</RR_MechsTracedSignal>
+
+  <!-- Radio show database -->
+  <RR_DatabaseStored>Przechowywane audycje: {0} / {1}</RR_DatabaseStored>
+  <RR_DatabaseEmpty>Nic tu nie ma.</RR_DatabaseEmpty>
+  <RR_RemoveAll>Wyjmij wszystkie</RR_RemoveAll>
+  <RR_RemoveAllDesc>Wyjmuje wszystkie audycje i kładzie je na podłodze. Wyłącza też wkładanie, żeby od razu nie wróciły na miejsce.</RR_RemoveAllDesc>
+  <RR_AllowLoading>Zezwól na wkładanie</RR_AllowLoading>
+  <RR_AllowLoadingDesc>Określa, czy tragarze wkładają audycje do tego archiwum. Audycje, które już w nim są, zostają i nadal się liczą.</RR_AllowLoadingDesc>
+  <RR_LoadingOff>wkładanie wyłączone</RR_LoadingOff>
+  <RR_DatabaseShows>{0}: {1} (premia za kolekcję +{2})</RR_DatabaseShows>
+  <RR_LinkedToTower>Połączono z wieżą radiową</RR_LinkedToTower>
+  <RR_NotLinkedToTower>Brak wieży radiowej w zasięgu</RR_NotLinkedToTower>
+
+  <!-- Radio station -->
+  <RR_StationBoost>Premia dla wieży radiowej: +{0} dziennej szansy</RR_StationBoost>
+  <RR_StationNeedsHost>Potrzebuje prowadzącego</RR_StationNeedsHost>
+  <RR_StationNoHostNeeded>Znów będzie potrzebować prowadzącego za: {0}</RR_StationNoHostNeeded>
+  <RR_StationProgress>Postęp programu na żywo: {0}</RR_StationProgress>
+  <RR_StationNoisy>Na zewnątrz lub we wspólnym pokoju: premia x{0}</RR_StationNoisy>
+  <RR_StationNoTower>Brak nadającej wieży radiowej w zasięgu</RR_StationNoTower>
+
+  <!-- Results -->
+  <RR_NobodyAnswered>{0}: nikt nie odpowiedział.</RR_NobodyAnswered>
+  <RR_LetterGoodwill>Audycja życzliwości: {0}</RR_LetterGoodwill>
+  <RR_LetterGoodwillText>Pochwalną audycję o sobie usłyszała frakcja: {0} (jakość: {1}).\n\nPrzychylność: {2}</RR_LetterGoodwillText>
+  <RR_LetterAnimosity>Audycja wrogości: {0}</RR_LetterAnimosity>
+  <RR_LetterAnimosityText>Obraźliwą audycję o sobie usłyszała frakcja: {0} (jakość: {1}).\n\nPrzychylność: {2}</RR_LetterAnimosityText>
+  <RR_RaidProvoked>Audycja rozzłościła kogoś na tyle, że planuje atak. Spodziewaj się najazdu w ciągu kilku godzin.</RR_RaidProvoked>
+  <RR_MechsProvoked>Sygnał zwrócił też uwagę mechanoidów. Spodziewaj się ich w ciągu kilku godzin.</RR_MechsProvoked>
+  <RR_LetterCharity>Dar: {0}</RR_LetterCharity>
+  <RR_LetterCharityText>Frakcja {0} usłyszała audycję charytatywną (jakość: {1}) i przysłała dar w kapsule transportowej: {2}.</RR_LetterCharityText>
+  <RR_ListenerArrived>Do kolonii przybywa ktoś, kto usłyszał nagranie „{0}”.</RR_ListenerArrived>
+  <RR_TraderAnswered>Na nagranie „{0}” odpowiedział handlarz i chce pohandlować: {1}.</RR_TraderAnswered>
+  <RR_LetterDistress>Posiłki: {0}</RR_LetterDistress>
+  <RR_LetterDistressText>Frakcja {0} usłyszała audycję alarmową (jakość: {1}) i przysłała pomoc. Liczba wojowników: {2}.</RR_LetterDistressText>
+  <RR_LegendaryGoodwill>Audycja była tak poruszająca, że frakcja {0} ma teraz lepsze zdanie o kolonii.\n\nPrzychylność: {1}</RR_LegendaryGoodwill>
+
+  <!-- Backfires -->
+  <RR_LetterBackfire>Odwrotny skutek: {0}</RR_LetterBackfire>
+  <RR_BackfireGoodwillText>Audycja miała chwalić frakcję {0}, ale zabrzmiała jak kpina.\n\nPrzychylność: {1}</RR_BackfireGoodwillText>
+  <RR_BackfireAnimosityText>Frakcja {0} uznała, że to o niej mowa w tych obelgach.\n\nPrzychylność: {1}</RR_BackfireAnimosityText>
+  <RR_BackfireOffended>Nagranie „{0}” okazało się katastrofą, a frakcja {1} poczuła się urażona.\n\nPrzychylność: {2}</RR_BackfireOffended>
+  <RR_BackfireNothing>Nagranie „{0}” okazało się katastrofą. Na szczęście nie słuchał nikt ważny.</RR_BackfireNothing>
+  <RR_BackfireDistressText>Nagranie „{0}” zdradziło wrogom kolonii, że jest bezbronna. Spodziewaj się niewielkiego najazdu w ciągu kilku godzin.</RR_BackfireDistressText>
+
+</LanguageData>

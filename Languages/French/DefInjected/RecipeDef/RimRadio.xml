@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <RR_Record_Goodwill.label>enregistrer : Émission de bonne entente</RR_Record_Goodwill.label>
+  <RR_Record_Goodwill.description>Enregistrer une émission : Émission de bonne entente.</RR_Record_Goodwill.description>
+  <RR_Record_Goodwill.jobString>Enregistre : Émission de bonne entente.</RR_Record_Goodwill.jobString>
+
+  <RR_Record_Animosity.label>enregistrer : Émission d'animosité</RR_Record_Animosity.label>
+  <RR_Record_Animosity.description>Enregistrer une émission : Émission d'animosité.</RR_Record_Animosity.description>
+  <RR_Record_Animosity.jobString>Enregistre : Émission d'animosité.</RR_Record_Animosity.jobString>
+
+  <RR_Record_Charity.label>enregistrer : Émission de charité</RR_Record_Charity.label>
+  <RR_Record_Charity.description>Enregistrer une émission : Émission de charité.</RR_Record_Charity.description>
+  <RR_Record_Charity.jobString>Enregistre : Émission de charité.</RR_Record_Charity.jobString>
+
+  <RR_Record_Recruitment.label>enregistrer : Émission de recrutement</RR_Record_Recruitment.label>
+  <RR_Record_Recruitment.description>Enregistrer une émission : Émission de recrutement.</RR_Record_Recruitment.description>
+  <RR_Record_Recruitment.jobString>Enregistre : Émission de recrutement.</RR_Record_Recruitment.jobString>
+
+  <RR_Record_Distress.label>enregistrer : Émission de détresse</RR_Record_Distress.label>
+  <RR_Record_Distress.description>Enregistrer une émission : Émission de détresse.</RR_Record_Distress.description>
+  <RR_Record_Distress.jobString>Enregistre : Émission de détresse.</RR_Record_Distress.jobString>
+
+  <RR_Record_Trade.label>enregistrer : Émission commerciale</RR_Record_Trade.label>
+  <RR_Record_Trade.description>Enregistrer une émission : Émission commerciale.</RR_Record_Trade.description>
+  <RR_Record_Trade.jobString>Enregistre : Émission commerciale.</RR_Record_Trade.jobString>
+
+</LanguageData>

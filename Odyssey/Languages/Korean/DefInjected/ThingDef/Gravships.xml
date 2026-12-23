@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <RR_GravRecordingBooth.label>중력부양선 녹음 부스</RR_GravRecordingBooth.label>
+  <RR_GravRecordingBooth.description>침상과 격벽 사이에 들어가도록 줄인 녹음 책상입니다. 정착민이 이곳에서 라디오 방송을 녹음해 통신기로 재생하거나 라디오 송신탑을 위해 보관할 수 있습니다. 방음재가 엔진 소음을 대부분 막아 줍니다.\n\n좋은 장비보다 좋은 말솜씨가 중요합니다. 말하는 사람의 사교 기술이 높을수록 녹음도 좋아집니다.\n\n중력부양선 하부구조 위에만 지을 수 있습니다.</RR_GravRecordingBooth.description>
+
+  <RR_GravRadioTower.label>중력부양선 라디오 송신탑</RR_GravRadioTower.label>
+  <RR_GravRadioTower.description>배가 흔들려도 제자리를 지키는, 짤막하고 단단히 보강한 탑입니다. 수신 중에는 멀리 있는 낯선 이들의 일거리 제안을 잡아냅니다. 송신 중에는 더 많은 제안을 잡아내고, 근처 방송 보관소에 있는 방송을 내보냅니다. 메카노이드도 듣고 있습니다.\n\n지붕이 없어야 하며, 한 지도의 전파에는 탑 하나가 들어설 자리밖에 없습니다. 작동 중인 다른 송신탑 옆에 착륙하면 이 탑은 침묵합니다.\n\n중력부양선 하부구조 위에만 지을 수 있습니다.</RR_GravRadioTower.description>
+
+  <RR_GravRadioStation.label>중력부양선 라디오 진행석</RR_GravRadioStation.label>
+  <RR_GravRadioStation.description>말하는 도중에 진행자가 미끄러지지 않도록 갑판에 볼트로 고정한 좁다란 생방송용 콘솔입니다. 정착민이 이곳에서 방송을 진행하며 녹음 사이의 침묵을 소식과 소문, 창밖 풍경 이야기로 채웁니다. 덕분에 청취자가 떠나지 않고, 근처 라디오 송신탑의 방송이 더 잘 전해집니다.\n\n진행자는 조용한 전용 방에서 가장 잘합니다.\n\n중력부양선 하부구조 위에만 지을 수 있습니다.</RR_GravRadioStation.description>
+
+</LanguageData>

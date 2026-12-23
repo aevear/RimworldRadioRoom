@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <RR_DoBillsRecordingBooth.label>녹음 부스에서 방송 녹음</RR_DoBillsRecordingBooth.label>
+  <RR_DoBillsRecordingBooth.gerund>에서 녹음</RR_DoBillsRecordingBooth.gerund>
+  <RR_DoBillsRecordingBooth.verb>에서 녹음</RR_DoBillsRecordingBooth.verb>
+
+  <RR_HostRadioStation.label>라디오 진행석에서 방송 진행</RR_HostRadioStation.label>
+  <RR_HostRadioStation.gerund>에서 진행</RR_HostRadioStation.gerund>
+  <RR_HostRadioStation.verb>에서 진행</RR_HostRadioStation.verb>
+
+</LanguageData>

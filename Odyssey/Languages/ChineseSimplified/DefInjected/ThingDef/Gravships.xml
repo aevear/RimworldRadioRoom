@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <RR_GravRecordingBooth.label>逆重飞船录音台</RR_GravRecordingBooth.label>
+  <RR_GravRecordingBooth.description>一张缩小过的录音桌，刚好能塞进床铺与舱壁之间。殖民者在这里录制无线电广播，可在通讯台播放，或存档供无线电塔使用。隔音层挡住了大部分引擎噪音。\n\n好口才比好设备更重要：录制者的社交技能越高，录音就越好。\n\n只能建造在逆重飞船基架上。</RR_GravRecordingBooth.description>
+
+  <RR_GravRadioTower.label>逆重飞船无线电塔</RR_GravRadioTower.label>
+  <RR_GravRadioTower.description>一根粗短而加固牢靠的天线塔，即使飞船动了它也不会动。接收时，它会收到远方陌生人的工作邀约。发射时，它收到的更多，还会播出附近广播资料库中存放的广播。机械族也在听。\n\n它需要露天，而且一张地图的电波只容得下一座塔。如果飞船降落在另一座正在工作的塔旁边，这座塔会保持静默。\n\n只能建造在逆重飞船基架上。</RR_GravRadioTower.description>
+
+  <RR_GravRadioStation.label>逆重飞船直播台</RR_GravRadioStation.label>
+  <RR_GravRadioStation.description>一张窄小的直播控制台，用螺栓固定在甲板上，免得主持人话说到一半就滑走。殖民者在这里主持节目，用新闻、闲话和窗外的景色填补录音之间的空白，让听众不会走开，附近无线电塔的广播也更容易被人听到。\n\n主持人在安静的独立房间里表现最好。\n\n只能建造在逆重飞船基架上。</RR_GravRadioStation.description>
+
+</LanguageData>

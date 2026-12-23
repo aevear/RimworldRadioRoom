@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <RR_GravRecordingBooth.label>stanowisko nagraniowe grawstatku</RR_GravRecordingBooth.label>
+  <RR_GravRecordingBooth.description>Stanowisko nagraniowe przycięte tak, by zmieścić się między koją a grodzią. Koloniści nagrywają tu audycje radiowe, które można odtworzyć na konsoli łączności lub zarchiwizować dla wieży radiowej. Wyciszenie tłumi większość hałasu silnika.\n\nDobry głos znaczy więcej niż dobry sprzęt: im lepsze umiejętności społeczne, tym lepsze nagranie.\n\nMożna budować tylko na podkonstrukcji grawstatku.</RR_GravRecordingBooth.description>
+
+  <RR_GravRadioTower.label>wieża radiowa grawstatku</RR_GravRadioTower.label>
+  <RR_GravRadioTower.description>Krępy, solidnie wzmocniony maszt, który stoi w miejscu, gdy statek tego nie robi. Podczas odbioru wyłapuje oferty pracy od dalekich nieznajomych. Podczas nadawania wyłapuje ich jeszcze więcej i emituje audycje z pobliskich archiwów radiowych. Mechanoidy też słuchają.\n\nPotrzebuje otwartego nieba, a w eterze jednej mapy jest miejsce tylko na jedną wieżę. Jeśli statek wyląduje obok innej działającej wieży, ta będzie milczeć.\n\nMożna budować tylko na podkonstrukcji grawstatku.</RR_GravRadioTower.description>
+
+  <RR_GravRadioStation.label>stacja radiowa grawstatku</RR_GravRadioStation.label>
+  <RR_GravRadioStation.description>Wąska konsola do programów na żywo, przykręcona do pokładu, żeby nikt nie odjechał w pół zdania. Prowadzący program kolonista wypełnia ciszę między nagraniami wiadomościami, plotkami i opisami widoków z okna, więc słuchacze nie zmieniają stacji, a audycje z pobliskiej wieży radiowej mają większą szansę zostać usłyszane.\n\nNajlepiej sprawdza się cichy, osobny pokój.\n\nMożna budować tylko na podkonstrukcji grawstatku.</RR_GravRadioStation.description>
+
+</LanguageData>

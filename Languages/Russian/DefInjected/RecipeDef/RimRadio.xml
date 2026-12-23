@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <RR_Record_Goodwill.label>записать: Передача доброй воли</RR_Record_Goodwill.label>
+  <RR_Record_Goodwill.description>Записать передачу: Передача доброй воли.</RR_Record_Goodwill.description>
+  <RR_Record_Goodwill.jobString>Записывает: Передача доброй воли.</RR_Record_Goodwill.jobString>
+
+  <RR_Record_Animosity.label>записать: Передача вражды</RR_Record_Animosity.label>
+  <RR_Record_Animosity.description>Записать передачу: Передача вражды.</RR_Record_Animosity.description>
+  <RR_Record_Animosity.jobString>Записывает: Передача вражды.</RR_Record_Animosity.jobString>
+
+  <RR_Record_Charity.label>записать: Благотворительная передача</RR_Record_Charity.label>
+  <RR_Record_Charity.description>Записать передачу: Благотворительная передача.</RR_Record_Charity.description>
+  <RR_Record_Charity.jobString>Записывает: Благотворительная передача.</RR_Record_Charity.jobString>
+
+  <RR_Record_Recruitment.label>записать: Передача о наборе</RR_Record_Recruitment.label>
+  <RR_Record_Recruitment.description>Записать передачу: Передача о наборе.</RR_Record_Recruitment.description>
+  <RR_Record_Recruitment.jobString>Записывает: Передача о наборе.</RR_Record_Recruitment.jobString>
+
+  <RR_Record_Distress.label>записать: Передача бедствия</RR_Record_Distress.label>
+  <RR_Record_Distress.description>Записать передачу: Передача бедствия.</RR_Record_Distress.description>
+  <RR_Record_Distress.jobString>Записывает: Передача бедствия.</RR_Record_Distress.jobString>
+
+  <RR_Record_Trade.label>записать: Торговая передача</RR_Record_Trade.label>
+  <RR_Record_Trade.description>Записать передачу: Торговая передача.</RR_Record_Trade.description>
+  <RR_Record_Trade.jobString>Записывает: Торговая передача.</RR_Record_Trade.jobString>
+
+</LanguageData>

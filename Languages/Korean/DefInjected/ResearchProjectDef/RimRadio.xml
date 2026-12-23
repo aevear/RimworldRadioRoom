@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <RR_BroadcastingBasics.label>방송 기초</RR_BroadcastingBasics.label>
+  <RR_BroadcastingBasics.description>방송용 음성을 녹음합니다. 녹음 부스를 지을 수 있습니다.</RR_BroadcastingBasics.description>
+
+  <RR_RadioCommunications.label>무선 방송</RR_RadioCommunications.label>
+  <RR_RadioCommunications.description>녹음한 방송을 먼 곳까지 송신합니다. 라디오 송신탑, 라디오 진행석, 방송 보관소를 지을 수 있습니다.</RR_RadioCommunications.description>
+
+</LanguageData>

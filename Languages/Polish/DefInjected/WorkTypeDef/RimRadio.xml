@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <RR_Broadcasting.description>Nagrywanie audycji przy stanowisku nagraniowym i prowadzenie programów w stacji radiowej.</RR_Broadcasting.description>
+  <RR_Broadcasting.gerundLabel>Praca w radiu</RR_Broadcasting.gerundLabel>
+  <RR_Broadcasting.labelShort>Radio</RR_Broadcasting.labelShort>
+  <RR_Broadcasting.pawnLabel>Radiowiec</RR_Broadcasting.pawnLabel>
+  <RR_Broadcasting.verb>Pracuj w radiu przy</RR_Broadcasting.verb>
+
+</LanguageData>

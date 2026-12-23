@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <RR_DoBillsRecordingBooth.label>在录音台录制广播</RR_DoBillsRecordingBooth.label>
+  <RR_DoBillsRecordingBooth.gerund>录制于</RR_DoBillsRecordingBooth.gerund>
+  <RR_DoBillsRecordingBooth.verb>录制</RR_DoBillsRecordingBooth.verb>
+
+  <RR_HostRadioStation.label>在直播台主持</RR_HostRadioStation.label>
+  <RR_HostRadioStation.gerund>主持于</RR_HostRadioStation.gerund>
+  <RR_HostRadioStation.verb>主持</RR_HostRadioStation.verb>
+
+</LanguageData>

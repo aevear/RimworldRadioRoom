@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 
-  <!-- Stack limit, market value and hit points are set in Source/RadioRoom/RadioConstants.cs. -->
+  <!-- Stack limit, market value and hit points are set in Source/RimRadio/RadioConstants.cs. -->
 
   <ThingCategoryDef>
     <defName>RR_RadioShows</defName>
@@ -39,7 +39,7 @@
       <li>
         <compClass>CompQuality</compClass>
       </li>
-      <li Class="RadioRoom.CompProperties_RadioShow">
+      <li Class="RimRadio.CompProperties_RadioShow">
         <broadcast>RR_Goodwill</broadcast>
       </li>
     </comps>
@@ -58,7 +58,7 @@
       <li>
         <compClass>CompQuality</compClass>
       </li>
-      <li Class="RadioRoom.CompProperties_RadioShow">
+      <li Class="RimRadio.CompProperties_RadioShow">
         <broadcast>RR_Animosity</broadcast>
       </li>
     </comps>
@@ -77,7 +77,7 @@
       <li>
         <compClass>CompQuality</compClass>
       </li>
-      <li Class="RadioRoom.CompProperties_RadioShow">
+      <li Class="RimRadio.CompProperties_RadioShow">
         <broadcast>RR_Charity</broadcast>
       </li>
     </comps>
@@ -96,7 +96,7 @@
       <li>
         <compClass>CompQuality</compClass>
       </li>
-      <li Class="RadioRoom.CompProperties_RadioShow">
+      <li Class="RimRadio.CompProperties_RadioShow">
         <broadcast>RR_Recruitment</broadcast>
       </li>
     </comps>
@@ -115,7 +115,7 @@
       <li>
         <compClass>CompQuality</compClass>
       </li>
-      <li Class="RadioRoom.CompProperties_RadioShow">
+      <li Class="RimRadio.CompProperties_RadioShow">
         <broadcast>RR_Distress</broadcast>
       </li>
     </comps>
@@ -134,7 +134,7 @@
       <li>
         <compClass>CompQuality</compClass>
       </li>
-      <li Class="RadioRoom.CompProperties_RadioShow">
+      <li Class="RimRadio.CompProperties_RadioShow">
         <broadcast>RR_Trade</broadcast>
       </li>
     </comps>

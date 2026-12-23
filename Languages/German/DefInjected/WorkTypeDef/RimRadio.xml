@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <RR_Broadcasting.description>Radiosendungen am Aufnahmepult aufnehmen und im Radiostudio moderieren.</RR_Broadcasting.description>
+  <RR_Broadcasting.gerundLabel>Radioarbeit</RR_Broadcasting.gerundLabel>
+  <RR_Broadcasting.labelShort>Radio</RR_Broadcasting.labelShort>
+  <RR_Broadcasting.pawnLabel>Funker</RR_Broadcasting.pawnLabel>
+  <RR_Broadcasting.verb>Für Radioarbeit nutzen</RR_Broadcasting.verb>
+
+</LanguageData>

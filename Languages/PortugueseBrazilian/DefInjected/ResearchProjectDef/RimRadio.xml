@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <RR_BroadcastingBasics.label>fundamentos de radiodifusão</RR_BroadcastingBasics.label>
+  <RR_BroadcastingBasics.description>Grave áudio para o rádio. Desbloqueia a mesa de gravação.</RR_BroadcastingBasics.description>
+
+  <RR_RadioCommunications.label>comunicações por rádio</RR_RadioCommunications.label>
+  <RR_RadioCommunications.description>Envie transmissões gravadas a longas distâncias. Desbloqueia a torre de rádio, a estação de rádio e o arquivo de rádio.</RR_RadioCommunications.description>
+
+</LanguageData>

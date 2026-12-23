@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <RR_Goodwill.label>Transmissão de Boa Vontade</RR_Goodwill.label>
+  <RR_Goodwill.description>Elogia uma facção aleatória. Aumenta a boa vontade.</RR_Goodwill.description>
+
+  <RR_Animosity.label>Transmissão de Animosidade</RR_Animosity.label>
+  <RR_Animosity.description>Insulta uma facção aleatória. Diminui a boa vontade e pode provocar uma invasão.</RR_Animosity.description>
+
+  <RR_Charity.label>Transmissão de Caridade</RR_Charity.label>
+  <RR_Charity.description>Pede suprimentos às facções amigáveis.</RR_Charity.description>
+
+  <RR_Recruitment.label>Transmissão de Recrutamento</RR_Recruitment.label>
+  <RR_Recruitment.description>Convida viajantes a se juntarem à colônia.</RR_Recruitment.description>
+
+  <RR_Distress.label>Transmissão de Socorro</RR_Distress.label>
+  <RR_Distress.description>Pede combatentes a uma facção aliada. Espera até haver inimigos no mapa.</RR_Distress.description>
+
+  <RR_Trade.label>Transmissão de Comércio</RR_Trade.label>
+  <RR_Trade.description>Chama um comerciante: uma nave em órbita ou uma caravana.</RR_Trade.description>
+
+</LanguageData>

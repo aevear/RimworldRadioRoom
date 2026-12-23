@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <RR_RadioRecruit.questDescriptionRules.rulesStrings>
+    <li>questDescription-&gt;</li>
+  </RR_RadioRecruit.questDescriptionRules.rulesStrings>
+  <RR_RadioRecruit.questNameRules.rulesStrings>
+    <li>questName-&gt;Radiohörer schließt sich an</li>
+  </RR_RadioRecruit.questNameRules.rulesStrings>
+
+</LanguageData>

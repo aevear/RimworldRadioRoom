@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <RR_RecordingBooth.label>録音ブース</RR_RecordingBooth.label>
+  <RR_RecordingBooth.description>マイクとテープデッキ, そして放送中でもそうでなくても「放送中」と光るランプを備えた防音デスク. 入植者がここでラジオ放送を収録し, 通信機で流したり, 電波塔のために保管したりできる.\n\n良い機材よりも良い話し手が大切だ. 話し手の社交スキルが高いほど, 録音の出来も良くなる.</RR_RecordingBooth.description>
+
+  <RR_RadioTower.label>電波塔</RR_RadioTower.label>
+  <RR_RadioTower.description>風にうなる高い鉄塔. はるか遠くからでも見え, そして聞こえる. 受信中は, 遠くの見知らぬ人々からの仕事の依頼を拾う. 送信中はさらに多くの依頼を拾い, 近くの放送アーカイブに保管された放送を, 誰かが応えるまで何度でも流し続ける.\n\n辺境の星には聞き手があふれているが, そのすべてが人間とは限らない. メカノイドが信号をたどってコロニーまで来ることもある.\n\n屋根のない場所に建てる必要がある. 1つのマップの電波に, 2つ目の塔が入る余地はない.</RR_RadioTower.description>
+
+  <RR_RadioShowDatabase.label>放送アーカイブ</RR_RadioShowDatabase.label>
+  <RR_RadioShowDatabase.description>低くうなるサーバーラック. コロニーがこれまでに収録した放送を, 誰も二度と聞きたがらないものも含めてすべて保管する. 運搬担当が録音を搬入し, 近くの電波塔が中にある放送を送信できる.\n\n良い録音が数多くそろっているほど, 電波塔の放送は誰かに届きやすくなる. すでに再生した放送も引き続き有効.</RR_RadioShowDatabase.description>
+
+  <RR_RadioStation.label>ラジオ放送席</RR_RadioStation.label>
+  <RR_RadioStation.description>マイクとミキサー, そして長い夜の積み重ねですり減った椅子を備えた生放送用のデスク. 入植者がここで司会をし, 録音の合間をニュースや噂話, ひどい冗談で埋める. おかげで聞き手は離れず, 近くの電波塔の放送がもう少し多くの耳に届く.\n\n誰も話していないと聞き手は離れていくので, 司会者はときどき戻ってくる必要がある. 1つの電波塔に対しては, 最も良い放送席だけが有効になる.\n\n司会者には静けさが必要だ. 屋外や, ベッド, 作業台, 研究台と同じ部屋では効果が下がる.</RR_RadioStation.description>
+
+  <RR_Show_Goodwill.label>友好放送</RR_Show_Goodwill.label>
+  <RR_Show_Goodwill.description>他の派閥への温かい言葉が詰まった録音. 勇気, 料理, そしてとても実用的な帽子を褒めたたえている. 通信機で流せば選んだ派閥との関係が良くなり, 放送アーカイブに保管すれば電波塔から送信できる.\n\n下手な称賛は, 嘲笑にとてもよく似て聞こえる.</RR_Show_Goodwill.description>
+
+  <RR_Show_Animosity.label>敵意放送</RR_Show_Animosity.label>
+  <RR_Show_Animosity.description>他の派閥とその指導者, さらにその母親たちに対する, 入念に下調べされた侮辱の録音. 通信機で流せば選んだ派閥との関係が悪くなり, 放送アーカイブに保管すれば電波塔から送信できる.\n\n怒った聞き手は襲撃で応えることがある. 特に辛辣な録音は, メカノイドまで引き寄せたという.</RR_Show_Animosity.description>
+
+  <RR_Show_Charity.label>慈善放送</RR_Show_Charity.label>
+  <RR_Show_Charity.description>震える声と悲しげなギターの音色で助けを求める録音. 通信機で流せば友好的な派閥に贈り物を求めることができ, 放送アーカイブに保管すれば電波塔から送信できる.\n\n演技が感動的なほど, 聞き手は気前が良くなる.</RR_Show_Charity.description>
+
+  <RR_Show_Recruitment.label>勧誘放送</RR_Show_Recruitment.label>
+  <RR_Show_Recruitment.description>コロニーでの新生活への陽気な招待. 温かい食事には触れているが, 襲撃のことは伏せてある. 通信機で流せば誰かが仲間入りを願い出るかもしれない. 放送アーカイブに保管すれば電波塔から送信できる.\n\n良い録音ほど説得力があり, より有能な人を引きつける.</RR_Show_Recruitment.description>
+
+  <RR_Show_Distress.label>救難放送</RR_Show_Distress.label>
+  <RR_Show_Distress.description>助けを求める録音. 疑う者のために, 背景には銃声も入っている. マップに敵がいるときに通信機で流せば, 友好的な派閥が戦闘員を送ってくれるかもしれない. 放送アーカイブに保管すれば電波塔から送信できる.\n\n良い録音ほど多くの助けが来る. 出来の悪い録音は, コロニーが弱っていることを知られたくない相手に知らせてしまう.</RR_Show_Distress.description>
+
+  <RR_Show_Trade.label>交易放送</RR_Show_Trade.label>
+  <RR_Show_Trade.description>コロニーの商品を売り込む軽快な広告. 一度聞いたら忘れられない曲がついている. 通信機で流せば交易船やキャラバンが来るかもしれない. 放送アーカイブに保管すれば電波塔から送信できる.\n\n良い録音ほど応答が得やすく, 珍しい商人にも届く.</RR_Show_Trade.description>
+
+  <RR_UnfinishedShow.label>未完成の放送</RR_UnfinishedShow.label>
+  <RR_UnfinishedShow.description>途中まで収録された放送. いくつかの名台詞と, たくさんの咳, そして結末があるはずの場所には長い沈黙が入っている. 収録していた本人が, 録音ブースで続きから再開できる.</RR_UnfinishedShow.description>
+
+</LanguageData>

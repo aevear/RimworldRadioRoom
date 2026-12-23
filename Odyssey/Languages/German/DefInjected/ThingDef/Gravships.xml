@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <RR_GravRecordingBooth.label>Gravschiff-Aufnahmepult</RR_GravRecordingBooth.label>
+  <RR_GravRecordingBooth.description>Ein Aufnahmepult, so zurechtgestutzt, dass es zwischen Koje und Schott passt. Kolonisten nehmen hier Radiosendungen auf, die an einer Funkanlage abgespielt oder für einen Funkturm archiviert werden. Die Schalldämmung hält den größten Teil des Triebwerkslärms fern.\n\nEine gute Sprechstimme ist wichtiger als gute Technik: Je besser die sozialen Fähigkeiten, desto besser die Aufnahme.\n\nKann nur auf Gravschiffunterbau gebaut werden.</RR_GravRecordingBooth.description>
+
+  <RR_GravRadioTower.label>Gravschiff-Funkturm</RR_GravRadioTower.label>
+  <RR_GravRadioTower.description>Ein gedrungener, kräftig verstrebter Mast, der stehen bleibt, wenn das Schiff es nicht tut. Beim Empfangen fängt er Arbeitsangebote ferner Fremder auf. Beim Senden fängt er noch mehr auf und strahlt die Sendungen aus nahen Sendungsarchiven aus. Mechanoiden hören mit.\n\nEr braucht freien Himmel, und im Äther einer Karte ist nur Platz für einen Turm. Landet das Schiff neben einem anderen aktiven Turm, bleibt dieser hier stumm.\n\nKann nur auf Gravschiffunterbau gebaut werden.</RR_GravRadioTower.description>
+
+  <RR_GravRadioStation.label>Gravschiff-Radiostudio</RR_GravRadioStation.label>
+  <RR_GravRadioStation.description>Ein schmales Livestudio, am Deck festgeschraubt, damit niemand mitten im Satz davonrutscht. Wer hier moderiert, füllt die Stille zwischen den Aufnahmen mit Neuigkeiten, Klatsch und Ausblicken aus dem Fenster. So bleiben die Zuhörer dran, und die Sendungen des nahen Funkturms werden eher gehört.\n\nAm besten moderiert es sich in einem ruhigen eigenen Raum.\n\nKann nur auf Gravschiffunterbau gebaut werden.</RR_GravRadioStation.description>
+
+</LanguageData>

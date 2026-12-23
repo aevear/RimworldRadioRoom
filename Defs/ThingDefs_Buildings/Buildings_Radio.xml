@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 
-  <!-- Cost, work, construction skill, hit points and power are set in Source/RadioRoom/RadioConstants.cs. -->
+  <!-- Cost, work, construction skill, hit points and power are set in Source/RimRadio/RadioConstants.cs. -->
 
   <ThingDef Name="RR_RecordingBooth" ParentName="BenchBase">
     <defName>RR_RecordingBooth</defName>
     <label>recording booth</label>
     <description>A soundproofed desk with a microphone, a tape deck and a lamp that says "ON AIR" whether it is or not. Colonists record radio broadcasts here, to be played at a comms console or archived for a radio tower.\n\nA good speaking voice matters more than good equipment: the better the speaker's social skills, the better the recording.</description>
-    <thingClass>RadioRoom.Building_RecordingBooth</thingClass>
+    <thingClass>RimRadio.Building_RecordingBooth</thingClass>
     <graphicData>
       <texPath>Things/Building/RR_RecordingBooth/RR_RecordingBooth</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
@@ -44,7 +44,9 @@
         <compClass>CompPowerTrader</compClass>
         <shortCircuitInRain>true</shortCircuitInRain>
       </li>
-      <li Class="RadioRoom.CompProperties_PowerWhenUsed" />
+      <li>
+        <compClass>RimRadio.CompPowerWhenUsed</compClass>
+      </li>
       <li Class="CompProperties_Flickable" />
       <li Class="CompProperties_Breakdownable" />
     </comps>
@@ -102,12 +104,14 @@
       </li>
       <li Class="CompProperties_Flickable" />
       <li Class="CompProperties_Breakdownable" />
-      <li Class="RadioRoom.CompProperties_RadioTower" />
+      <li>
+        <compClass>RimRadio.CompRadioTower</compClass>
+      </li>
     </comps>
     <placeWorkers>
       <li>PlaceWorker_NotUnderRoof</li>
-      <li>RadioRoom.PlaceWorker_OneTowerPerMap</li>
-      <li>RadioRoom.PlaceWorker_RadioRange</li>
+      <li>RimRadio.PlaceWorker_OneTowerPerMap</li>
+      <li>RimRadio.PlaceWorker_RadioRange</li>
     </placeWorkers>
   </ThingDef>
 
@@ -115,7 +119,7 @@
     <defName>RR_RadioShowDatabase</defName>
     <label>radio show database</label>
     <description>A humming server rack that keeps every broadcast the colony has ever recorded, including the ones nobody wants to hear again. Haulers load recordings into it, and a nearby radio tower can transmit whatever is stored inside.\n\nA large archive of good recordings makes the tower more likely to reach someone. Broadcasts that have already been played still count.</description>
-    <thingClass>RadioRoom.Building_ShowDatabase</thingClass>
+    <thingClass>RimRadio.Building_ShowDatabase</thingClass>
     <graphicData>
       <texPath>Things/Building/RR_RadioShowDatabase</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -161,7 +165,7 @@
       </defaultStorageSettings>
     </building>
     <inspectorTabs>
-      <li>RadioRoom.ITab_ShowDatabaseContents</li>
+      <li>RimRadio.ITab_ShowDatabaseContents</li>
       <li>ITab_Storage</li>
     </inspectorTabs>
     <minifiedDef>MinifiedThing</minifiedDef>
@@ -175,7 +179,7 @@
       <li>RR_RadioCommunications</li>
     </researchPrerequisites>
     <placeWorkers>
-      <li>RadioRoom.PlaceWorker_RadioRange</li>
+      <li>RimRadio.PlaceWorker_RadioRange</li>
     </placeWorkers>
   </ThingDef>
 
@@ -231,14 +235,18 @@
         <compClass>CompPowerTrader</compClass>
         <shortCircuitInRain>true</shortCircuitInRain>
       </li>
-      <li Class="RadioRoom.CompProperties_PowerWhenUsed" />
+      <li>
+        <compClass>RimRadio.CompPowerWhenUsed</compClass>
+      </li>
       <li Class="CompProperties_Flickable" />
       <li Class="CompProperties_Breakdownable" />
-      <li Class="RadioRoom.CompProperties_RadioStation" />
+      <li>
+        <compClass>RimRadio.CompRadioStation</compClass>
+      </li>
     </comps>
     <placeWorkers>
       <li>PlaceWorker_PreventInteractionSpotOverlap</li>
-      <li>RadioRoom.PlaceWorker_RadioRange</li>
+      <li>RimRadio.PlaceWorker_RadioRange</li>
     </placeWorkers>
   </ThingDef>
 

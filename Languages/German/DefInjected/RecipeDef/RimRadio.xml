@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <RR_Record_Goodwill.label>Sympathie-Sendung aufnehmen</RR_Record_Goodwill.label>
+  <RR_Record_Goodwill.description>Eine Sympathie-Sendung aufnehmen.</RR_Record_Goodwill.description>
+  <RR_Record_Goodwill.jobString>Nimmt Sympathie-Sendung auf.</RR_Record_Goodwill.jobString>
+
+  <RR_Record_Animosity.label>Schmäh-Sendung aufnehmen</RR_Record_Animosity.label>
+  <RR_Record_Animosity.description>Eine Schmäh-Sendung aufnehmen.</RR_Record_Animosity.description>
+  <RR_Record_Animosity.jobString>Nimmt Schmäh-Sendung auf.</RR_Record_Animosity.jobString>
+
+  <RR_Record_Charity.label>Spenden-Sendung aufnehmen</RR_Record_Charity.label>
+  <RR_Record_Charity.description>Eine Spenden-Sendung aufnehmen.</RR_Record_Charity.description>
+  <RR_Record_Charity.jobString>Nimmt Spenden-Sendung auf.</RR_Record_Charity.jobString>
+
+  <RR_Record_Recruitment.label>Rekrutierungs-Sendung aufnehmen</RR_Record_Recruitment.label>
+  <RR_Record_Recruitment.description>Eine Rekrutierungs-Sendung aufnehmen.</RR_Record_Recruitment.description>
+  <RR_Record_Recruitment.jobString>Nimmt Rekrutierungs-Sendung auf.</RR_Record_Recruitment.jobString>
+
+  <RR_Record_Distress.label>Notruf-Sendung aufnehmen</RR_Record_Distress.label>
+  <RR_Record_Distress.description>Eine Notruf-Sendung aufnehmen.</RR_Record_Distress.description>
+  <RR_Record_Distress.jobString>Nimmt Notruf-Sendung auf.</RR_Record_Distress.jobString>
+
+  <RR_Record_Trade.label>Handels-Sendung aufnehmen</RR_Record_Trade.label>
+  <RR_Record_Trade.description>Eine Handels-Sendung aufnehmen.</RR_Record_Trade.description>
+  <RR_Record_Trade.jobString>Nimmt Handels-Sendung auf.</RR_Record_Trade.jobString>
+
+</LanguageData>

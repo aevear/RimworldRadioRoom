@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <RR_Broadcasting.description>録音ブースでラジオ放送を収録し, ラジオ放送席で司会をします.</RR_Broadcasting.description>
+  <RR_Broadcasting.gerundLabel>ラジオ</RR_Broadcasting.gerundLabel>
+  <RR_Broadcasting.labelShort>ラジオ</RR_Broadcasting.labelShort>
+  <RR_Broadcasting.pawnLabel>ラジオ担当</RR_Broadcasting.pawnLabel>
+  <RR_Broadcasting.verb>でラジオの仕事をする</RR_Broadcasting.verb>
+
+</LanguageData>

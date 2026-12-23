@@ -1,4 +1,4 @@
-# Build intermediates. Assemblies/RadioRoom.dll is committed on purpose so a clone works as a mod.
+# Build intermediates. Assemblies/RimRadio.dll is committed on purpose so a clone works as a mod.
 bin/
 obj/
 *.pdb
@@ -7,3 +7,6 @@ obj/
 .vscode/
 .idea/
 .DS_Store
+__pycache__/
+# Baked by the game when uploading to the Workshop.
+Assets.zip*

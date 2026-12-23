@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <RR_Goodwill.label>友好广播</RR_Goodwill.label>
+  <RR_Goodwill.description>称赞一个随机派系。提升好感度。</RR_Goodwill.description>
+
+  <RR_Animosity.label>敌意广播</RR_Animosity.label>
+  <RR_Animosity.description>辱骂一个随机派系。降低好感度，并可能招来袭击。</RR_Animosity.description>
+
+  <RR_Charity.label>慈善广播</RR_Charity.label>
+  <RR_Charity.description>向友好派系请求物资。</RR_Charity.description>
+
+  <RR_Recruitment.label>招募广播</RR_Recruitment.label>
+  <RR_Recruitment.description>邀请流浪者加入殖民地。</RR_Recruitment.description>
+
+  <RR_Distress.label>求救广播</RR_Distress.label>
+  <RR_Distress.description>向盟友派系请求战士支援。会等到地图上出现敌人时才播出。</RR_Distress.description>
+
+  <RR_Trade.label>贸易广播</RR_Trade.label>
+  <RR_Trade.description>呼叫商人：轨道上的商船或一支商队。</RR_Trade.description>
+
+</LanguageData>
