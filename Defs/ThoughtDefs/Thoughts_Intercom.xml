@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- DefPatches repeats the one stage for every level, with the effects from Source/RimRadio/RadioConstants.cs. -->
+
+  <ThoughtDef>
+    <defName>RR_RaisedMoodThought</defName>
+    <workerClass>ThoughtWorker_Hediff</workerClass>
+    <hediff>RR_RaisedMood</hediff>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages>
+      <li>
+        <label>good word on the intercom</label>
+        <description>There's always something nice on the intercom. Sometimes even music.</description>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RR_SettledDisputesThought</defName>
+    <thoughtClass>Thought_SituationalSocial</thoughtClass>
+    <workerClass>RimRadio.ThoughtWorker_SettledDisputes</workerClass>
+    <hediff>RR_SettledDisputes</hediff>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages>
+      <li>
+        <label>shout-outs on the intercom</label>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

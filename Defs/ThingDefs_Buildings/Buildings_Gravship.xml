@@ -3,23 +3,10 @@
 
   <!-- Smaller versions of the radio buildings for gravships. Everything not listed here comes from Buildings_Radio.xml. -->
 
-  <ThingDef ParentName="RR_RecordingBooth" MayRequire="Ludeon.RimWorld.Odyssey">
-    <defName>RR_GravRecordingBooth</defName>
-    <label>gravship recording booth</label>
-    <description>A recording desk trimmed down to fit between a bunk and a bulkhead. Colonists record radio broadcasts here, to be played at a comms console or archived for a radio tower. The soundproofing keeps out most of the engine noise.\n\nA good speaking voice matters more than good equipment: the better the speaker's social skills, the better the recording.\n\nCan only be built on gravship substructure.</description>
-    <graphicData>
-      <texPath>Things/Building/RR_GravRecordingBooth/RR_GravRecordingBooth</texPath>
-      <drawSize>(2,1)</drawSize>
-    </graphicData>
-    <size>(2,1)</size>
-    <terrainAffordanceNeeded>Substructure</terrainAffordanceNeeded>
-    <designationCategory>Odyssey</designationCategory>
-  </ThingDef>
-
   <ThingDef ParentName="RR_RadioTower" MayRequire="Ludeon.RimWorld.Odyssey">
     <defName>RR_GravRadioTower</defName>
     <label>gravship radio tower</label>
-    <description>A stubby, heavily braced mast that stays put when the ship does not. While receiving, it picks up offers of work from distant strangers. While transmitting, it picks up even more, and sends out the broadcasts archived in nearby radio show databases. Mechanoids listen too.\n\nIt needs open sky, and a map only has room on the airwaves for one tower. If the ship lands beside another working tower, this one stays silent.\n\nCan only be built on gravship substructure.</description>
+    <description>A stubby, heavily braced mast that stays put when the ship does not. Listening and radio stations anywhere on the map work through it.\n\nTransmitting can be switched on and off. Only radio stations need it on.\n\nIt needs open sky, and a map only has room on the airwaves for one tower. If the ship lands beside another tower, this one stays silent.\n\nCan only be built on gravship substructure.</description>
     <graphicData>
       <texPath>Things/Building/RR_GravRadioTower</texPath>
       <drawSize>(2,2)</drawSize>
@@ -32,15 +19,41 @@
     <designationCategory>Odyssey</designationCategory>
   </ThingDef>
 
+  <ThingDef ParentName="RR_ListeningStation" MayRequire="Ludeon.RimWorld.Odyssey">
+    <defName>RR_GravListeningStation</defName>
+    <label>gravship listening station</label>
+    <description>A narrow receiver desk with a radar screen at either end. A colonist working here combs through the static for things worth knowing.\n\nChoose what to listen for: enemy chatter, distress calls, signals from ancient sites, rumors of all kinds or what other factions are up to nearby. Most finds are new quests. Enemy chatter gives an early warning of the next raid instead. A colonist who is quick at research gets there sooner.\n\nNeeds a working radio tower on the map. It doesn't have to be transmitting.\n\nCan only be built on gravship substructure.</description>
+    <graphicData>
+      <texPath>Things/Building/RR_GravListeningStation/RR_GravListeningStation</texPath>
+      <drawSize>(2,1)</drawSize>
+    </graphicData>
+    <size>(2,1)</size>
+    <terrainAffordanceNeeded>Substructure</terrainAffordanceNeeded>
+    <designationCategory>Odyssey</designationCategory>
+  </ThingDef>
+
   <ThingDef ParentName="RR_RadioStation" MayRequire="Ludeon.RimWorld.Odyssey">
     <defName>RR_GravRadioStation</defName>
     <label>gravship radio station</label>
-    <description>A slim live studio console, bolted to the deck so the host doesn't slide away mid-sentence. A colonist hosting here fills the silence between recordings with news, gossip and views from the window, so listeners stay tuned and the nearby radio tower's broadcasts are more likely to be heard.\n\nHosts work best in a quiet room of their own.\n\nCan only be built on gravship substructure.</description>
+    <description>A slim live studio console, bolted to the deck so nobody slides away mid-sentence. A colonist working here talks to the rim until somebody answers.\n\nChoose what the broadcasts are for: raising goodwill, picking fights, asking for gifts, finding recruits or calling allies for help. Social skill gets results sooner and makes a better broadcast. Some broadcasts can be aimed at a faction of your choice.\n\nNeeds a working radio tower on the map, with transmitting switched on.\n\nCan only be built on gravship substructure.</description>
     <graphicData>
       <texPath>Things/Building/RR_GravRadioStation/RR_GravRadioStation</texPath>
-      <drawSize>(3,1)</drawSize>
+      <drawSize>(2,1)</drawSize>
     </graphicData>
-    <size>(3,1)</size>
+    <size>(2,1)</size>
+    <terrainAffordanceNeeded>Substructure</terrainAffordanceNeeded>
+    <designationCategory>Odyssey</designationCategory>
+  </ThingDef>
+
+  <ThingDef ParentName="RR_IntercomStation" MayRequire="Ludeon.RimWorld.Odyssey">
+    <defName>RR_GravIntercomStation</defName>
+    <label>gravship intercom station</label>
+    <description>A compact handset console with a loud little speaker. This is your captain speaking.\n\nChoose what the announcements are for: raising the mood, driving the work along, calming nerves or bringing people together, and with Ideology also strengthening faith or keeping slaves in line. Not every announcement works, but good Social skill helps. Effects build up with every success and fade within two days. While they are strong, colonists leave the microphone alone.\n\nEveryone within range can hear it, even through walls. Intercom speakers cover the rest of the colony.\n\nNeeds no radio tower.\n\nCan only be built on gravship substructure.</description>
+    <graphicData>
+      <texPath>Things/Building/RR_GravIntercomStation/RR_GravIntercomStation</texPath>
+      <drawSize>(2,1)</drawSize>
+    </graphicData>
+    <size>(2,1)</size>
     <terrainAffordanceNeeded>Substructure</terrainAffordanceNeeded>
     <designationCategory>Odyssey</designationCategory>
   </ThingDef>

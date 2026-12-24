@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- What a listening station can be set to. Each find is one random quest from the list that can happen at that moment, any quest the storyteller could offer (anyQuest), or a raid warning (warnsOfRaids). Other mods can add to these lists, or add targets of their own. -->
+
+  <RimRadio.ListeningTargetDef>
+    <defName>RR_EnemyChatter</defName>
+    <label>loose lips</label>
+    <description>Listen in on enemy channels. A find is kept by the radio tower until the next raid, which is then announced hours before it arrives. This never causes raids.</description>
+    <iconPath>UI/Commands/RR_Listen_Chatter</iconPath>
+    <warnsOfRaids>true</warnsOfRaids>
+  </RimRadio.ListeningTargetDef>
+
+  <RimRadio.ListeningTargetDef>
+    <defName>RR_DistressCalls</defName>
+    <label>mayday</label>
+    <description>Listen for people in trouble: refugees, crashed transport pods and shuttles, and travellers looking for shelter. Every find is a new quest.</description>
+    <iconPath>UI/Commands/RR_Listen_Distress</iconPath>
+    <quests>
+      <li>OpportunitySite_DownedRefugee</li>
+      <li>RefugeePodCrash</li>
+      <li MayRequire="Ludeon.RimWorld.Royalty">ShuttleCrash_Rescue</li>
+      <li MayRequire="Ludeon.RimWorld.Royalty">Hospitality_Refugee</li>
+      <li MayRequire="Ludeon.RimWorld.Anomaly">OpportunitySite_DistressCall</li>
+    </quests>
+  </RimRadio.ListeningTargetDef>
+
+  <!-- Hidden unless Ideology or Odyssey is active. -->
+  <RimRadio.ListeningTargetDef>
+    <defName>RR_AncientSites</defName>
+    <label>ghost signals</label>
+    <description>Listen for old machines that are still sending: armories, warehouses, refineries, launch sites and sealed complexes. Every find is a new quest.</description>
+    <iconPath>UI/Commands/RR_Listen_Ancient</iconPath>
+    <quests>
+      <li MayRequire="Ludeon.RimWorld.Ideology">OpportunitySite_AncientComplex</li>
+      <li MayRequire="Ludeon.RimWorld.Odyssey">Opportunity_AncientStructureGarrison</li>
+      <li MayRequire="Ludeon.RimWorld.Odyssey">Opportunity_AncientStructureWarehouse</li>
+      <li MayRequire="Ludeon.RimWorld.Odyssey">Opportunity_AncientStructureChemfuelRefinery</li>
+      <li MayRequire="Ludeon.RimWorld.Odyssey">Opportunity_AncientStructureLaunchSite</li>
+      <li MayRequire="Ludeon.RimWorld.Odyssey">Opportunity_AncientInfestedSettlement</li>
+    </quests>
+  </RimRadio.ListeningTargetDef>
+
+  <!-- The def name is from when it only found trade requests. Saves use it. -->
+  <RimRadio.ListeningTargetDef>
+    <defName>RR_TradeRequests</defName>
+    <label>rumor mill</label>
+    <description>Listen to everybody talk about everything. A find can be any kind of quest.</description>
+    <iconPath>UI/Commands/RR_Listen_Rumors</iconPath>
+    <anyQuest>true</anyQuest>
+  </RimRadio.ListeningTargetDef>
+
+  <RimRadio.ListeningTargetDef>
+    <defName>RR_FactionActivity</defName>
+    <label>party line</label>
+    <description>Listen in on other factions: bandit camps, work camps, stashes, prisoners and ambushes. Every find is a new quest.</description>
+    <iconPath>UI/Commands/RR_Listen_Factions</iconPath>
+    <quests>
+      <li>OpportunitySite_BanditCamp</li>
+      <li>OpportunitySite_ItemStash</li>
+      <li>OpportunitySite_PrisonerWillingToJoin</li>
+      <li MayRequire="Ludeon.RimWorld.Ideology">OpportunitySite_WorkSite</li>
+      <li MayRequire="Ludeon.RimWorld.Odyssey">OpportunitySite_AncientMercenaries</li>
+    </quests>
+  </RimRadio.ListeningTargetDef>
+
+</Defs>

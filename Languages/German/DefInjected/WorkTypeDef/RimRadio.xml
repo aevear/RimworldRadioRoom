@@ -1,10 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 
-  <RR_Broadcasting.description>Radiosendungen am Aufnahmepult aufnehmen und im Radiostudio moderieren.</RR_Broadcasting.description>
+  <RR_Broadcasting.description>Im Radiostudio für andere Fraktionen senden.</RR_Broadcasting.description>
   <RR_Broadcasting.gerundLabel>Radioarbeit</RR_Broadcasting.gerundLabel>
   <RR_Broadcasting.labelShort>Radio</RR_Broadcasting.labelShort>
   <RR_Broadcasting.pawnLabel>Funker</RR_Broadcasting.pawnLabel>
   <RR_Broadcasting.verb>Für Radioarbeit nutzen</RR_Broadcasting.verb>
+
+  <RR_Listening.description>Am Horchposten den Äther nach Quests und Orten absuchen.</RR_Listening.description>
+  <RR_Listening.gerundLabel>Horchen</RR_Listening.gerundLabel>
+  <RR_Listening.labelShort>Horchen</RR_Listening.labelShort>
+  <RR_Listening.pawnLabel>Horcher</RR_Listening.pawnLabel>
+  <RR_Listening.verb>Zum Horchen nutzen</RR_Listening.verb>
+
+  <RR_Intercom.description>An einer Sprechanlage Durchsagen für die Kolonie machen.</RR_Intercom.description>
+  <RR_Intercom.gerundLabel>Durchsagen</RR_Intercom.gerundLabel>
+  <RR_Intercom.labelShort>Durchsagen</RR_Intercom.labelShort>
+  <RR_Intercom.pawnLabel>Ansager</RR_Intercom.pawnLabel>
+  <RR_Intercom.verb>Für Durchsagen nutzen</RR_Intercom.verb>
 
 </LanguageData>

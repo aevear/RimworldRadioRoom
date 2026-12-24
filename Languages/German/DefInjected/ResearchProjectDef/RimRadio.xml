@@ -2,9 +2,9 @@
 <LanguageData>
 
   <RR_BroadcastingBasics.label>Grundlagen des Rundfunks</RR_BroadcastingBasics.label>
-  <RR_BroadcastingBasics.description>Tonaufnahmen für den Rundfunk herstellen. Schaltet das Aufnahmepult frei.</RR_BroadcastingBasics.description>
+  <RR_BroadcastingBasics.description>Einen Mast aufstellen und hören, worüber die Randwelt spricht. Schaltet den Funkturm, den Horchposten, die Sprechanlage und Durchsagelautsprecher frei.</RR_BroadcastingBasics.description>
 
   <RR_RadioCommunications.label>Funkübertragung</RR_RadioCommunications.label>
-  <RR_RadioCommunications.description>Aufgenommene Sendungen über große Entfernungen ausstrahlen. Schaltet den Funkturm, das Radiostudio und das Sendungsarchiv frei.</RR_RadioCommunications.description>
+  <RR_RadioCommunications.description>Antworten. Sendungen für andere Fraktionen über große Entfernungen ausstrahlen. Schaltet das Radiostudio frei.</RR_RadioCommunications.description>
 
 </LanguageData>

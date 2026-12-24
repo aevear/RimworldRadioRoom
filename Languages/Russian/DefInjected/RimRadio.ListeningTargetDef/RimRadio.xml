@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <RR_FactionActivity.label>общая линия</RR_FactionActivity.label>
+  <RR_FactionActivity.description>Подслушивать другие фракции: лагеря бандитов, рабочие лагеря, тайники, пленники и засады. Каждая находка — новое задание.</RR_FactionActivity.description>
+
+  <RR_AncientSites.label>призрачные сигналы</RR_AncientSites.label>
+  <RR_AncientSites.description>Искать старые машины, которые всё ещё подают сигнал: арсеналы, склады, перегонные заводы, стартовые площадки и запечатанные комплексы. Каждая находка — новое задание.</RR_AncientSites.description>
+
+  <RR_EnemyChatter.label>болтуны</RR_EnemyChatter.label>
+  <RR_EnemyChatter.description>Подслушивать вражеские каналы. Радиобашня хранит находку до следующего налёта, и тогда о нём станет известно за несколько часов. Налётов это никогда не вызывает.</RR_EnemyChatter.description>
+
+  <RR_DistressCalls.label>мэйдэй</RR_DistressCalls.label>
+  <RR_DistressCalls.description>Искать людей в беде: беженцев, разбившиеся транспортные капсулы и челноки, путников в поисках убежища. Каждая находка — новое задание.</RR_DistressCalls.description>
+
+  <RR_TradeRequests.label>фабрика слухов</RR_TradeRequests.label>
+  <RR_TradeRequests.description>Слушать, как все говорят обо всём. Находкой может стать любое задание.</RR_TradeRequests.description>
+
+</LanguageData>

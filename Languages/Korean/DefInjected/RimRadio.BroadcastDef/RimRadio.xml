@@ -2,21 +2,18 @@
 <LanguageData>
 
   <RR_Goodwill.label>우호 방송</RR_Goodwill.label>
-  <RR_Goodwill.description>무작위 세력을 칭찬합니다. 우호도가 오릅니다.</RR_Goodwill.description>
+  <RR_Goodwill.description>선택한 세력, 또는 듣고 있는 아무 세력이나 칭찬합니다. 우호도가 오릅니다.</RR_Goodwill.description>
 
   <RR_Animosity.label>적대 방송</RR_Animosity.label>
-  <RR_Animosity.description>무작위 세력을 모욕합니다. 우호도가 내려가고 습격을 부를 수 있습니다.</RR_Animosity.description>
+  <RR_Animosity.description>선택한 세력, 또는 듣고 있는 아무 세력이나 모욕합니다. 우호도가 내려가고 습격을 부를 수 있습니다.</RR_Animosity.description>
 
   <RR_Charity.label>자선 방송</RR_Charity.label>
-  <RR_Charity.description>우호적인 세력에게 물자를 부탁합니다.</RR_Charity.description>
+  <RR_Charity.description>우호적인 세력에게 선물을 부탁합니다: 은, 부품, 의약품 또는 식량.</RR_Charity.description>
 
   <RR_Recruitment.label>모집 방송</RR_Recruitment.label>
-  <RR_Recruitment.description>방랑자를 정착지로 초대합니다.</RR_Recruitment.description>
+  <RR_Recruitment.description>방랑자나 선택한 세력의 사람을 정착지로 초대합니다.</RR_Recruitment.description>
 
   <RR_Distress.label>조난 방송</RR_Distress.label>
-  <RR_Distress.description>동맹 세력에게 전투원을 요청합니다. 지도에 적이 나타날 때까지 기다립니다.</RR_Distress.description>
-
-  <RR_Trade.label>교역 방송</RR_Trade.label>
-  <RR_Trade.description>상인을 부릅니다. 궤도의 무역선이나 상단이 옵니다.</RR_Trade.description>
+  <RR_Distress.description>공격받는 동안 도움을 요청합니다. 누군가 요청하고 있는 동안에는 동맹이 대가 없이 전투원을 보낼 가능성이 높아집니다. 말솜씨가 좋을수록 효과적입니다. 지도에 적이 있을 때만 쓸 수 있습니다. 구내방송으로 이를 들은 정착민은 조금 더 잘 싸웁니다.</RR_Distress.description>
 
 </LanguageData>

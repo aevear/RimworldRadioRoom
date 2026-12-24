@@ -1,37 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 
-  <RR_RecordingBooth.label>録音ブース</RR_RecordingBooth.label>
-  <RR_RecordingBooth.description>マイクとテープデッキ, そして放送中でもそうでなくても「放送中」と光るランプを備えた防音デスク. 入植者がここでラジオ放送を収録し, 通信機で流したり, 電波塔のために保管したりできる.\n\n良い機材よりも良い話し手が大切だ. 話し手の社交スキルが高いほど, 録音の出来も良くなる.</RR_RecordingBooth.description>
-
   <RR_RadioTower.label>電波塔</RR_RadioTower.label>
-  <RR_RadioTower.description>風にうなる高い鉄塔. はるか遠くからでも見え, そして聞こえる. 受信中は, 遠くの見知らぬ人々からの仕事の依頼を拾う. 送信中はさらに多くの依頼を拾い, 近くの放送アーカイブに保管された放送を, 誰かが応えるまで何度でも流し続ける.\n\n辺境の星には聞き手があふれているが, そのすべてが人間とは限らない. メカノイドが信号をたどってコロニーまで来ることもある.\n\n屋根のない場所に建てる必要がある. 1つのマップの電波に, 2つ目の塔が入る余地はない.</RR_RadioTower.description>
+  <RR_RadioTower.description>風にうなる高い鉄塔. マップ中の傍受席とラジオ放送席はこの塔を通じて働く.\n\n送信は入れたり切ったりできる. 送信が必要なのはラジオ放送席だけ.\n\n屋根のない場所に建てる必要がある. 1つのマップの電波に, 2つ目の塔が入る余地はない.</RR_RadioTower.description>
 
-  <RR_RadioShowDatabase.label>放送アーカイブ</RR_RadioShowDatabase.label>
-  <RR_RadioShowDatabase.description>低くうなるサーバーラック. コロニーがこれまでに収録した放送を, 誰も二度と聞きたがらないものも含めてすべて保管する. 運搬担当が録音を搬入し, 近くの電波塔が中にある放送を送信できる.\n\n良い録音が数多くそろっているほど, 電波塔の放送は誰かに届きやすくなる. すでに再生した放送も引き続き有効.</RR_RadioShowDatabase.description>
+  <RR_ListeningStation.label>傍受席</RR_ListeningStation.label>
+  <RR_ListeningStation.description>壁一面の受信機と良いヘッドホン. つまみは誰にも説明しきれないほど多い. 入植者がここで雑音をかき分け, 知る価値のあることを探す.\n\n何を聞くかを選ぶ: 敵の通信, 救難信号, 古代の遺跡からの信号, あらゆるうわさ, または近くの他の派閥の動き. 発見の多くは新しいクエストになる. 敵の通信だけは, 代わりに次の襲撃を早めに知らせてくれる. 見つけるには何日もの作業が必要で, 研究が得意な入植者ほど早い.\n\nマップに稼働中の電波塔が必要. 聞くだけなら音は出ないので, 送信している必要はない.</RR_ListeningStation.description>
 
   <RR_RadioStation.label>ラジオ放送席</RR_RadioStation.label>
-  <RR_RadioStation.description>マイクとミキサー, そして長い夜の積み重ねですり減った椅子を備えた生放送用のデスク. 入植者がここで司会をし, 録音の合間をニュースや噂話, ひどい冗談で埋める. おかげで聞き手は離れず, 近くの電波塔の放送がもう少し多くの耳に届く.\n\n誰も話していないと聞き手は離れていくので, 司会者はときどき戻ってくる必要がある. 1つの電波塔に対しては, 最も良い放送席だけが有効になる.\n\n司会者には静けさが必要だ. 屋外や, ベッド, 作業台, 研究台と同じ部屋では効果が下がる.</RR_RadioStation.description>
+  <RR_RadioStation.description>マイクと世界地図, そして誰かが聞いているかもしれない土地それぞれの時計を備えた, 本格的なニュースデスク. 入植者がここで, 誰かが応えるまで辺境の星に語りかける.\n\n放送の目的を選ぶ: 友好値を上げる, けんかを売る, 贈り物を求める, 新しい仲間を探す, 同盟者に助けを求める. 聞き手を見つけるには何日もの作業が必要だ. 社交スキルが高いほど早く見つかり, 放送の品質も上がる. 良い放送ほど効果が大きく, 裏目に出にくい. 対象の派閥を選べる放送もある.\n\nマップに稼働中の電波塔があり, 送信が入っている必要がある.</RR_RadioStation.description>
 
-  <RR_Show_Goodwill.label>友好放送</RR_Show_Goodwill.label>
-  <RR_Show_Goodwill.description>他の派閥への温かい言葉が詰まった録音. 勇気, 料理, そしてとても実用的な帽子を褒めたたえている. 通信機で流せば選んだ派閥との関係が良くなり, 放送アーカイブに保管すれば電波塔から送信できる.\n\n下手な称賛は, 嘲笑にとてもよく似て聞こえる.</RR_Show_Goodwill.description>
+  <RR_IntercomStation.label>館内放送席</RR_IntercomStation.label>
+  <RR_IntercomStation.description>大きなラッパ形スピーカーが2つとマイク. 声を届けたい人のための席. 入植者がここで, 聞きたいかどうかにかかわらず近くの全員に一斉に語りかける.\n\n放送の目的を選ぶ: 心情を上げる, 作業を後押しする, 神経を落ち着かせる, 仲を深める. Ideologyがあれば, 信仰を強めることや奴隷を従わせることもできる. いつも響くとは限らないが, 社交スキルが高いほど成功しやすい. 効果は成功するたびに強まり, 2日以内に薄れる. 効果が強い間, 入植者はマイクに向かわない.\n\n範囲内の全員に, 壁越しでも聞こえる. コロニーの残りの場所には館内放送スピーカーを使う.\n\n電波塔は必要ない.</RR_IntercomStation.description>
 
-  <RR_Show_Animosity.label>敵意放送</RR_Show_Animosity.label>
-  <RR_Show_Animosity.description>他の派閥とその指導者, さらにその母親たちに対する, 入念に下調べされた侮辱の録音. 通信機で流せば選んだ派閥との関係が悪くなり, 放送アーカイブに保管すれば電波塔から送信できる.\n\n怒った聞き手は襲撃で応えることがある. 特に辛辣な録音は, メカノイドまで引き寄せたという.</RR_Show_Animosity.description>
-
-  <RR_Show_Charity.label>慈善放送</RR_Show_Charity.label>
-  <RR_Show_Charity.description>震える声と悲しげなギターの音色で助けを求める録音. 通信機で流せば友好的な派閥に贈り物を求めることができ, 放送アーカイブに保管すれば電波塔から送信できる.\n\n演技が感動的なほど, 聞き手は気前が良くなる.</RR_Show_Charity.description>
-
-  <RR_Show_Recruitment.label>勧誘放送</RR_Show_Recruitment.label>
-  <RR_Show_Recruitment.description>コロニーでの新生活への陽気な招待. 温かい食事には触れているが, 襲撃のことは伏せてある. 通信機で流せば誰かが仲間入りを願い出るかもしれない. 放送アーカイブに保管すれば電波塔から送信できる.\n\n良い録音ほど説得力があり, より有能な人を引きつける.</RR_Show_Recruitment.description>
-
-  <RR_Show_Distress.label>救難放送</RR_Show_Distress.label>
-  <RR_Show_Distress.description>助けを求める録音. 疑う者のために, 背景には銃声も入っている. マップに敵がいるときに通信機で流せば, 友好的な派閥が戦闘員を送ってくれるかもしれない. 放送アーカイブに保管すれば電波塔から送信できる.\n\n良い録音ほど多くの助けが来る. 出来の悪い録音は, コロニーが弱っていることを知られたくない相手に知らせてしまう.</RR_Show_Distress.description>
-
-  <RR_Show_Trade.label>交易放送</RR_Show_Trade.label>
-  <RR_Show_Trade.description>コロニーの商品を売り込む軽快な広告. 一度聞いたら忘れられない曲がついている. 通信機で流せば交易船やキャラバンが来るかもしれない. 放送アーカイブに保管すれば電波塔から送信できる.\n\n良い録音ほど応答が得やすく, 珍しい商人にも届く.</RR_Show_Trade.description>
-
-  <RR_UnfinishedShow.label>未完成の放送</RR_UnfinishedShow.label>
-  <RR_UnfinishedShow.description>途中まで収録された放送. いくつかの名台詞と, たくさんの咳, そして結末があるはずの場所には長い沈黙が入っている. 収録していた本人が, 録音ブースで続きから再開できる.</RR_UnfinishedShow.description>
+  <RR_IntercomSpeaker.label>館内放送スピーカー</RR_IntercomSpeaker.label>
+  <RR_IntercomSpeaker.description>マップ上の館内放送席が流す内容と, ラジオ放送席からの救援要請をすべて中継する, 壁掛けの小さなスピーカー. 範囲内の全員に壁越しでも聞こえ, しばらくの間記憶に残る.\n\n壁に取り付ける必要がある. 館内放送席もラジオ放送席もなければ何も起こらない.</RR_IntercomSpeaker.description>
 
 </LanguageData>

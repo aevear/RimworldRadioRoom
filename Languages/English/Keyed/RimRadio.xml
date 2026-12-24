@@ -1,60 +1,44 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 
-  <!-- Broadcast recordings -->
-  <RR_PlayedShowLabel>{0} (played)</RR_PlayedShowLabel>
-
-  <!-- Comms console -->
-  <RR_PlayShow>Play broadcast...</RR_PlayShow>
-  <RR_CannotPlayShow>Cannot play broadcast: {0}</RR_CannotPlayShow>
-  <RR_ShowOption>{0} ({1}) x{2}</RR_ShowOption>
-  <RR_FactionOption>{0} ({1}, {2})</RR_FactionOption>
-
-  <!-- Reasons a broadcast can't be used -->
+  <!-- Reasons a station can't be used -->
   <RR_NoFactionInReach>no faction would listen</RR_NoFactionInReach>
+  <RR_TargetUnavailable>{0} would not listen</RR_TargetUnavailable>
   <RR_NoFriendlyFaction>no friendly faction</RR_NoFriendlyFaction>
   <RR_NoHostiles>no hostiles on the map</RR_NoHostiles>
-  <RR_NoHelpers>no faction with at least {0} goodwill</RR_NoHelpers>
-  <RR_NoTrader>no trader could come</RR_NoTrader>
   <RR_NoRecruitsInSpace>nobody can walk to orbit</RR_NoRecruitsInSpace>
+  <RR_StationNoTower>no working radio tower on the map</RR_StationNoTower>
+  <RR_StationNotTransmitting>the radio tower is not transmitting</RR_StationNotTransmitting>
+  <RR_EnoughRaidWarnings>the radio tower already holds enough raid warnings</RR_EnoughRaidWarnings>
+  <RR_NobodyInEarshot>no colonist can hear it</RR_NobodyInEarshot>
+  <RR_NoSlaves>no slaves on the map</RR_NoSlaves>
+  <RR_NoFollowers>no colonist on the map follows the colony's ideoligion</RR_NoFollowers>
+  <RR_IntercomAtMaximum>the {0} is at full strength</RR_IntercomAtMaximum>
   <RR_OnlyOnePerMap>Only one {0} can be built per map.</RR_OnlyOnePerMap>
 
   <!-- Radio tower -->
-  <RR_ModeReceive>Mode: receive</RR_ModeReceive>
-  <RR_ModeTransmit>Mode: transmit</RR_ModeTransmit>
-  <RR_ModeDesc>Switch the radio tower between receiving and transmitting.\n\nReceive ({0}W): {2} more quest offers.\n\nTransmit ({1}W): {3} more quest offers, and sends out broadcasts from linked radio show databases. Mechanoids may trace the signal and raid the colony.\n\nSwitching restarts the wait for the next broadcast.</RR_ModeDesc>
-  <RR_ChooseBroadcastDesc>Choose what the radio tower transmits. Changing it restarts the wait for the next broadcast. Transmitting does not use up recordings.</RR_ChooseBroadcastDesc>
+  <RR_Transmit>Transmit</RR_Transmit>
+  <RR_TransmitDesc>Switch the radio tower's transmitter on or off.\n\nOff ({0}W): listening stations work.\n\nOn ({1}W): radio stations work, too.</RR_TransmitDesc>
   <RR_TowerNotPrimary>Inactive: another radio tower is already working on this map.</RR_TowerNotPrimary>
   <RR_TowerRoofed>Inactive: blocked by a roof.</RR_TowerRoofed>
-  <RR_TowerReceiving>Receiving: {0} more quest offers</RR_TowerReceiving>
-  <RR_TowerNoDatabase>Nothing to transmit: no radio show database within {0} cells</RR_TowerNoDatabase>
-  <RR_TowerTransmitting>Transmitting: {0} ({1} more quest offers)</RR_TowerTransmitting>
-  <RR_TowerNoShows>None stored: {0}</RR_TowerNoShows>
-  <RR_TowerChance>Daily chance: {0} = (base {1} + databases {2}) x archive {3}{4} + station {5}</RR_TowerChance>
-  <RR_TowerChanceFactor>x{0}</RR_TowerChanceFactor>
-  <RR_TowerNextCheck>Next chance in: {0}</RR_TowerNextCheck>
-  <RR_TowerWaiting>Waiting: {0}</RR_TowerWaiting>
-  <RR_MechsTracedSignal>Mechanoids have traced the radio tower's signal. Expect a raid within hours.</RR_MechsTracedSignal>
+  <RR_TowerReceiving>Receiving</RR_TowerReceiving>
+  <RR_TowerTransmitting>Transmitting</RR_TowerTransmitting>
 
-  <!-- Radio show database -->
-  <RR_DatabaseStored>Broadcasts stored: {0} / {1}</RR_DatabaseStored>
-  <RR_DatabaseEmpty>Nothing is stored here.</RR_DatabaseEmpty>
-  <RR_RemoveAll>Remove all</RR_RemoveAll>
-  <RR_RemoveAllDesc>Take every broadcast out and put it on the floor. This also turns loading off, so they aren't put straight back.</RR_RemoveAllDesc>
-  <RR_AllowLoading>Allow loading</RR_AllowLoading>
-  <RR_AllowLoadingDesc>Whether haulers load broadcasts into this database. Broadcasts already inside stay there and still count.</RR_AllowLoadingDesc>
-  <RR_LoadingOff>loading off</RR_LoadingOff>
-  <RR_DatabaseShows>{0}: {1} (archive bonus +{2})</RR_DatabaseShows>
-  <RR_LinkedToTower>Linked to radio tower</RR_LinkedToTower>
-  <RR_NotLinkedToTower>No radio tower in range</RR_NotLinkedToTower>
-
-  <!-- Radio station -->
-  <RR_StationBoost>Boost to radio tower: +{0} daily chance</RR_StationBoost>
-  <RR_StationNeedsHost>Needs a host</RR_StationNeedsHost>
-  <RR_StationNoHostNeeded>Needs a host again in: {0}</RR_StationNoHostNeeded>
-  <RR_StationProgress>Session progress: {0}</RR_StationProgress>
-  <RR_StationNoisy>Outdoors or shared room: boost x{0}</RR_StationNoisy>
-  <RR_StationNoTower>No working radio tower transmitting in range</RR_StationNoTower>
+  <!-- Stations -->
+  <RR_StationUnusable>Can't be used: {0}</RR_StationUnusable>
+  <RR_ChooseBroadcastDesc>Choose what the radio station broadcasts. Changing it keeps the progress made so far.</RR_ChooseBroadcastDesc>
+  <RR_ChooseTargetDesc>Choose which faction the {0} is aimed at. Every kind of broadcast remembers its own.</RR_ChooseTargetDesc>
+  <RR_AnyFaction>Any faction</RR_AnyFaction>
+  <RR_CallingForHelp>Calling for help. Chance that an ally sends fighters: {0} of normal</RR_CallingForHelp>
+  <RR_CallingWithoutAlly>Calling for help. There is no allied faction to answer.</RR_CallingWithoutAlly>
+  <RR_ChooseListeningTargetDesc>Choose what the listening station listens for. Changing it keeps the progress made so far.</RR_ChooseListeningTargetDesc>
+  <RR_RaidWarningsReady>Raid warnings ready: {0} of {1}</RR_RaidWarningsReady>
+  <RR_ChooseIntercomDesc>Choose what the intercom is used for. Changing it keeps the progress made so far.</RR_ChooseIntercomDesc>
+  <RR_DiscoveredByListening>While listening to radio chatter, {WORKER_nameDef} discovered</RR_DiscoveredByListening>
+  <RR_ListeningFoundNothing>{0}: nothing but static this time.</RR_ListeningFoundNothing>
+  <RR_RaidWarningStored>An enemy channel has been found. The radio tower will warn of the next raid hours before it arrives.</RR_RaidWarningStored>
+  <RR_IntercomIgnored>Nobody was really listening this time.</RR_IntercomIgnored>
+  <RR_IntercomStatus>{0}: strength {1} of {2}, {3} left</RR_IntercomStatus>
 
   <!-- Results -->
   <RR_NobodyAnswered>{0}: nobody answered.</RR_NobodyAnswered>
@@ -67,10 +51,9 @@
   <RR_LetterCharity>Gift: {0}</RR_LetterCharity>
   <RR_LetterCharityText>{0} heard the Charity Broadcast (quality: {1}) and sent a gift by drop pod: {2}.</RR_LetterCharityText>
   <RR_ListenerArrived>Someone heard the {0} and has come to the colony.</RR_ListenerArrived>
-  <RR_TraderAnswered>A trader heard the {0} and has come to trade: {1}.</RR_TraderAnswered>
-  <RR_LetterDistress>Reinforcements: {0}</RR_LetterDistress>
-  <RR_LetterDistressText>{0} heard the Distress Broadcast (quality: {1}) and sent {2} fighters to help.</RR_LetterDistressText>
-  <RR_LegendaryGoodwill>The broadcast was so stirring that {0} now thinks better of the colony.\n\nGoodwill: {1}</RR_LegendaryGoodwill>
+  <RR_ListenerArrivedFrom>Someone from {1} heard the {0} and has come to the colony.</RR_ListenerArrivedFrom>
+  <RR_LetterRaidWarning>Raid warning: {0}</RR_LetterRaidWarning>
+  <RR_LetterRaidWarningText>The radio tower picked up enemy chatter. {0} is planning an attack on the colony. Expect a raid in about {1} hours.</RR_LetterRaidWarningText>
 
   <!-- Backfires -->
   <RR_LetterBackfire>Backfired: {0}</RR_LetterBackfire>
@@ -78,6 +61,5 @@
   <RR_BackfireAnimosityText>{0} thought the insults were aimed at them.\n\nGoodwill: {1}</RR_BackfireAnimosityText>
   <RR_BackfireOffended>The {0} went badly wrong, and {1} took offense.\n\nGoodwill: {2}</RR_BackfireOffended>
   <RR_BackfireNothing>The {0} went badly wrong. Luckily, nobody important was listening.</RR_BackfireNothing>
-  <RR_BackfireDistressText>The {0} told the colony's enemies that it is vulnerable. Expect a small raid within hours.</RR_BackfireDistressText>
 
 </LanguageData>

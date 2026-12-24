@@ -3,6 +3,10 @@
 
   <RR_HostRadioStation.reportString>ведёт эфир: TargetA.</RR_HostRadioStation.reportString>
 
-  <RR_PlayShow.reportString>проигрывает: TargetB (TargetA).</RR_PlayShow.reportString>
+  <RR_WorkListeningStation.reportString>слушает эфир: TargetA.</RR_WorkListeningStation.reportString>
+
+  <RR_WorkIntercomStation.reportString>делает объявления: TargetA.</RR_WorkIntercomStation.reportString>
+
+  <RR_ListenToRadio.reportString>слушает радио.</RR_ListenToRadio.reportString>
 
 </LanguageData>

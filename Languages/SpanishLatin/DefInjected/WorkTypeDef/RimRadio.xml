@@ -1,10 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 
-  <RR_Broadcasting.description>Graba emisiones en una mesa de grabación y locuta en una estación de radio.</RR_Broadcasting.description>
+  <RR_Broadcasting.description>Emite para otras facciones desde una estación de radio.</RR_Broadcasting.description>
   <RR_Broadcasting.gerundLabel>trabajar en la radio</RR_Broadcasting.gerundLabel>
   <RR_Broadcasting.labelShort>radio</RR_Broadcasting.labelShort>
   <RR_Broadcasting.pawnLabel>Operador de radio</RR_Broadcasting.pawnLabel>
   <RR_Broadcasting.verb>Trabajar en la radio en</RR_Broadcasting.verb>
+
+  <RR_Listening.description>Busca misiones y lugares en las ondas desde una estación de escucha.</RR_Listening.description>
+  <RR_Listening.gerundLabel>escuchar las ondas</RR_Listening.gerundLabel>
+  <RR_Listening.labelShort>escucha</RR_Listening.labelShort>
+  <RR_Listening.pawnLabel>Escucha</RR_Listening.pawnLabel>
+  <RR_Listening.verb>Escuchar en</RR_Listening.verb>
+
+  <RR_Intercom.description>Da avisos a la colonia desde una estación de altavoces.</RR_Intercom.description>
+  <RR_Intercom.gerundLabel>dar avisos por altavoz</RR_Intercom.gerundLabel>
+  <RR_Intercom.labelShort>altavoz</RR_Intercom.labelShort>
+  <RR_Intercom.pawnLabel>Locutor</RR_Intercom.pawnLabel>
+  <RR_Intercom.verb>Dar avisos en</RR_Intercom.verb>
 
 </LanguageData>

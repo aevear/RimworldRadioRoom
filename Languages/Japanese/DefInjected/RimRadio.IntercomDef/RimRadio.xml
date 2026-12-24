@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <RR_RaiseMood.label>朝の番組</RR_RaiseMood.label>
+  <RR_RaiseMood.description>良い知らせ, くだらない冗談, そしてリクエスト曲. 入植者の心情が良くなります. 成功するたびに強まり, 2日以内に薄れます.</RR_RaiseMood.description>
+
+  <RR_DriveWork.label>激励トーク</RR_DriveWork.label>
+  <RR_DriveWork.description>目標と称賛, そして少しばかりの友好的な競争. 入植者の作業が速くなります. 成功するたびに強まり, 2日以内に薄れます.</RR_DriveWork.description>
+
+  <RR_CalmVoices.label>静かなひととき</RR_CalmVoices.label>
+  <RR_CalmVoices.description>やさしい声と, 数回の深呼吸. 入植者が精神崩壊しにくくなります. 成功するたびに強まり, 2日以内に薄れます.</RR_CalmVoices.description>
+
+  <RR_SettleDisputes.label>感謝とお祝いのコーナー</RR_SettleDisputes.label>
+  <RR_SettleDisputes.description>誕生日のお祝い, お礼, そして一人ひとりの名前を呼んでの温かい一言. 入植者同士の仲が良くなります. 成功するたびに強まり, 2日以内に薄れます.</RR_SettleDisputes.description>
+
+  <RR_StrengthenIdeology.label>日々の説教</RR_StrengthenIdeology.label>
+  <RR_StrengthenIdeology.description>説教と朗読. コロニーの思想を信じる人々の信仰度が毎日少しずつ上がり, 改宗させられにくくなります. 成功するたびに強まり, 2日以内に薄れます.</RR_StrengthenIdeology.description>
+
+  <RR_SuppressSlaves.label>ここの掟</RR_SuppressSlaves.label>
+  <RR_SuppressSlaves.description>規則と警告, そして誰が主人かの念押し. 奴隷を絶えず少しずつ抑圧しますが, 完全に抑圧することはできません. 成功するたびに強まり, 2日以内に薄れます.</RR_SuppressSlaves.description>
+
+</LanguageData>

@@ -1,10 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 
-  <RR_Broadcasting.description>在录音台录制无线电广播，并在直播台主持节目。</RR_Broadcasting.description>
+  <RR_Broadcasting.description>在直播台向其他派系广播。</RR_Broadcasting.description>
   <RR_Broadcasting.gerundLabel>广播</RR_Broadcasting.gerundLabel>
   <RR_Broadcasting.labelShort>广播</RR_Broadcasting.labelShort>
   <RR_Broadcasting.pawnLabel>广播员</RR_Broadcasting.pawnLabel>
   <RR_Broadcasting.verb>操作</RR_Broadcasting.verb>
+
+  <RR_Listening.description>在监听台的电波中搜寻任务和地点。</RR_Listening.description>
+  <RR_Listening.gerundLabel>监听</RR_Listening.gerundLabel>
+  <RR_Listening.labelShort>监听</RR_Listening.labelShort>
+  <RR_Listening.pawnLabel>监听员</RR_Listening.pawnLabel>
+  <RR_Listening.verb>监听</RR_Listening.verb>
+
+  <RR_Intercom.description>在内部广播台向殖民地播音。</RR_Intercom.description>
+  <RR_Intercom.gerundLabel>内部广播</RR_Intercom.gerundLabel>
+  <RR_Intercom.labelShort>播音</RR_Intercom.labelShort>
+  <RR_Intercom.pawnLabel>播音员</RR_Intercom.pawnLabel>
+  <RR_Intercom.verb>播音</RR_Intercom.verb>
 
 </LanguageData>

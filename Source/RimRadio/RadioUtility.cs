@@ -11,16 +11,23 @@ namespace RimRadio
     {
         public static bool IdeologyMatters => ModsConfig.IdeologyActive && !Find.IdeoManager.classicMode;
 
-        public static bool InRadioRange(Vector3 a, Vector3 b)
-        {
-            return (a - b).MagnitudeHorizontalSquared() <= RadioConstants.LinkRadius * RadioConstants.LinkRadius;
-        }
-
-        /// <summary>The radio tower and its gravship variant, if Odyssey is active.</summary>
+        // Each building and its gravship variant, if Odyssey is active.
         public static IEnumerable<ThingDef> TowerDefs => new[] { RadioDefOf.RR_RadioTower, RadioDefOf.RR_GravRadioTower }.Where(d => d != null);
 
-        /// <summary>The radio station and its gravship variant, if Odyssey is active.</summary>
-        public static IEnumerable<ThingDef> StationDefs => new[] { RadioDefOf.RR_RadioStation, RadioDefOf.RR_GravRadioStation }.Where(d => d != null);
+        public static IEnumerable<ThingDef> RadioStationDefs => new[] { RadioDefOf.RR_RadioStation, RadioDefOf.RR_GravRadioStation }.Where(d => d != null);
+
+        public static IEnumerable<ThingDef> ListeningStationDefs => new[] { RadioDefOf.RR_ListeningStation, RadioDefOf.RR_GravListeningStation }.Where(d => d != null);
+
+        public static IEnumerable<ThingDef> IntercomStationDefs => new[] { RadioDefOf.RR_IntercomStation, RadioDefOf.RR_GravIntercomStation }.Where(d => d != null);
+
+        /// <summary>Everything the intercom can be heard from.</summary>
+        public static IEnumerable<ThingDef> IntercomSpeakerDefs => IntercomStationDefs.Append(RadioDefOf.RR_IntercomSpeaker);
+
+        /// <summary>The station itself and its gravship variant.</summary>
+        public static IEnumerable<ThingDef> VariantsOf(ThingDef station)
+        {
+            return new[] { RadioStationDefs, ListeningStationDefs, IntercomStationDefs }.First(defs => defs.Contains(station));
+        }
 
         public static IEnumerable<Building> ColonistBuildings(Map map, IEnumerable<ThingDef> defs)
         {
@@ -34,6 +41,13 @@ namespace RimRadio
             return map == null ? null : ColonistBuildings(map, TowerDefs).FirstOrDefault()?.TryGetComp<CompRadioTower>();
         }
 
+        /// <summary>Whether the map's tower is on the air right now.</summary>
+        public static bool TransmittingOn(Map map)
+        {
+            CompRadioTower tower = TowerOn(map);
+            return tower != null && tower.Working && tower.Transmitting;
+        }
+
         public static bool InSpace(Map map)
         {
             return map.Tile.Valid && map.Tile.LayerDef.isSpace;
@@ -44,10 +58,12 @@ namespace RimRadio
             return Find.FactionManager.AllFactionsVisible.Where(f => !f.IsPlayer && !f.defeated && !f.temporary);
         }
 
-        public static IEnumerable<Faction> FriendlyFactions(int minGoodwill = -100)
+        public static IEnumerable<Faction> FriendlyFactions()
         {
-            return VisibleFactions().Where(f => f.HasGoodwill && !f.HostileTo(Faction.OfPlayer) && f.PlayerGoodwill >= minGoodwill);
+            return VisibleFactions().Where(f => f.HasGoodwill && !f.HostileTo(Faction.OfPlayer));
         }
+
+        public static bool HasAlly => VisibleFactions().Any(f => f.PlayerRelationKind == FactionRelationKind.Ally);
 
         /// <summary>Changes goodwill quietly and returns the change that was applied, for use in a letter.</summary>
         public static int ChangeGoodwill(Faction faction, int amount)
@@ -58,14 +74,13 @@ namespace RimRadio
         }
 
         /// <summary>Queues a raid a few hours from now. A null faction lets the game pick one.</summary>
-        public static bool QueueRaid(Map map, Faction faction, float pointsFactor = 1f)
+        public static bool QueueRaid(Map map, Faction faction)
         {
             if (!Find.Storyteller.difficulty.allowBigThreats)
             {
                 return false;
             }
             IncidentParms parms = StorytellerUtility.DefaultParmsNow(IncidentCategoryDefOf.ThreatBig, map);
-            parms.points *= pointsFactor;
             float points = parms.points;
             if (faction != null)
             {
@@ -87,14 +102,6 @@ namespace RimRadio
         {
             Faction mechs = Faction.OfMechanoids;
             return mechs != null && !mechs.deactivated && QueueRaid(map, mechs);
-        }
-
-        public static bool TryGiveExtraQuest()
-        {
-            // Random quests target the world, not a map.
-            IncidentDef def = IncidentDefOf.GiveQuest_Random;
-            IncidentParms parms = StorytellerUtility.DefaultParmsNow(def.category, Find.World);
-            return def.Worker.CanFireNow(parms) && def.Worker.TryExecute(parms);
         }
     }
 }

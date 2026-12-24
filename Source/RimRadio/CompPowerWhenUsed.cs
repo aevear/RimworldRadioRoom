@@ -35,21 +35,4 @@ namespace RimRadio
             power.PowerOutput = 0f - (InUse ? power.Props.PowerConsumption : power.Props.idlePowerDraw);
         }
     }
-
-    public class Building_RecordingBooth : Building_WorkTable
-    {
-        private CompPowerWhenUsed powerWhenUsed;
-
-        public override void SpawnSetup(Map map, bool respawningAfterLoad)
-        {
-            base.SpawnSetup(map, respawningAfterLoad);
-            powerWhenUsed = GetComp<CompPowerWhenUsed>();
-        }
-
-        public override void UsedThisTick()
-        {
-            base.UsedThisTick();
-            powerWhenUsed.Notify_Used();
-        }
-    }
 }

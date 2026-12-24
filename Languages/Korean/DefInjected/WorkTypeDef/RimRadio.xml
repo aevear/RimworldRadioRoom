@@ -1,10 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 
-  <RR_Broadcasting.description>녹음 부스에서 라디오 방송을 녹음하고 라디오 진행석에서 방송을 진행합니다.</RR_Broadcasting.description>
+  <RR_Broadcasting.description>라디오 진행석에서 다른 세력에게 방송합니다.</RR_Broadcasting.description>
   <RR_Broadcasting.gerundLabel>라디오 작업</RR_Broadcasting.gerundLabel>
   <RR_Broadcasting.labelShort>라디오</RR_Broadcasting.labelShort>
   <RR_Broadcasting.pawnLabel>라디오 담당</RR_Broadcasting.pawnLabel>
   <RR_Broadcasting.verb>라디오 작업</RR_Broadcasting.verb>
+
+  <RR_Listening.description>감청석에서 전파를 뒤져 퀘스트와 장소를 찾습니다.</RR_Listening.description>
+  <RR_Listening.gerundLabel>감청</RR_Listening.gerundLabel>
+  <RR_Listening.labelShort>감청</RR_Listening.labelShort>
+  <RR_Listening.pawnLabel>감청 담당</RR_Listening.pawnLabel>
+  <RR_Listening.verb>감청</RR_Listening.verb>
+
+  <RR_Intercom.description>구내방송석에서 정착지에 방송합니다.</RR_Intercom.description>
+  <RR_Intercom.gerundLabel>구내방송</RR_Intercom.gerundLabel>
+  <RR_Intercom.labelShort>구내방송</RR_Intercom.labelShort>
+  <RR_Intercom.pawnLabel>구내방송 담당</RR_Intercom.pawnLabel>
+  <RR_Intercom.verb>구내방송</RR_Intercom.verb>
 
 </LanguageData>

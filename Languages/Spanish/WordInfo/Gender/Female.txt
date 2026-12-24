@@ -1,13 +1,13 @@
-mesa de grabación
 torre de radio
 estación de radio
-mesa de grabación de gravinave
 torre de radio de gravinave
 estación de radio de gravinave
-emisión inacabada
 emisión de buena voluntad
 emisión de animosidad
 emisión benéfica
 emisión de reclutamiento
 emisión de socorro
-emisión comercial
+estación de escucha
+estación de escucha de gravinave
+estación de megafonía
+estación de megafonía de gravinave

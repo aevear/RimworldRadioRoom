@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <RR_RaisedMood.label>programa matutino</RR_RaisedMood.label>
+  <RR_RaisedMood.description>Los avisos por megafonía suben el ánimo.</RR_RaisedMood.description>
+
+  <RR_SettledDisputes.label>saludos y felicitaciones</RR_SettledDisputes.label>
+  <RR_SettledDisputes.description>Los saludos por megafonía unen más a todos.</RR_SettledDisputes.description>
+
+  <RR_WorkDrive.label>charla motivadora</RR_WorkDrive.label>
+  <RR_WorkDrive.description>Los avisos por megafonía animan a trabajar.</RR_WorkDrive.description>
+
+  <RR_CalmVoices.label>hora tranquila</RR_CalmVoices.label>
+  <RR_CalmVoices.description>La voz de la megafonía calma los nervios. Los colapsos mentales son menos probables.</RR_CalmVoices.description>
+
+  <RR_SuppressedSlave.label>normas de la casa</RR_SuppressedSlave.label>
+  <RR_SuppressedSlave.description>Los avisos por megafonía recuerdan constantemente quién manda. Reprimen un poco todo el tiempo.</RR_SuppressedSlave.description>
+
+  <RR_StrengthenedFaith.label>sermón del día</RR_StrengthenedFaith.label>
+  <RR_StrengthenedFaith.description>Los sermones por megafonía refuerzan la fe. Los intentos de conversión tienen menos efecto. La certeza aumenta un poco cada día.</RR_StrengthenedFaith.description>
+
+  <RR_RallyingCall.label>llamada al combate</RR_RallyingCall.label>
+  <RR_RallyingCall.description>La llamada de auxilio por megafonía pone a todos en pie. Luchan un poco mejor.</RR_RallyingCall.description>
+</LanguageData>

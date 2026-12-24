@@ -1,10 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 
-  <RR_Broadcasting.description>Записывать радиопередачи за столом звукозаписи и вести эфир на радиостанции.</RR_Broadcasting.description>
+  <RR_Broadcasting.description>Вести передачи для других фракций на радиостанции.</RR_Broadcasting.description>
   <RR_Broadcasting.gerundLabel>работать на радио</RR_Broadcasting.gerundLabel>
   <RR_Broadcasting.labelShort>радист</RR_Broadcasting.labelShort>
   <RR_Broadcasting.pawnLabel>Радист</RR_Broadcasting.pawnLabel>
   <RR_Broadcasting.verb>работать на радио, используя</RR_Broadcasting.verb>
+
+  <RR_Listening.description>Искать в эфире задания и места на станции прослушивания.</RR_Listening.description>
+  <RR_Listening.gerundLabel>слушать эфир</RR_Listening.gerundLabel>
+  <RR_Listening.labelShort>слухач</RR_Listening.labelShort>
+  <RR_Listening.pawnLabel>Слухач</RR_Listening.pawnLabel>
+  <RR_Listening.verb>слушать эфир, используя</RR_Listening.verb>
+
+  <RR_Intercom.description>Делать объявления для колонии на станции громкой связи.</RR_Intercom.description>
+  <RR_Intercom.gerundLabel>делать объявления</RR_Intercom.gerundLabel>
+  <RR_Intercom.labelShort>диктор</RR_Intercom.labelShort>
+  <RR_Intercom.pawnLabel>Диктор</RR_Intercom.pawnLabel>
+  <RR_Intercom.verb>делать объявления, используя</RR_Intercom.verb>
 
 </LanguageData>

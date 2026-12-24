@@ -1,10 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 
-  <RR_Broadcasting.description>Enregistrer des émissions de radio à un poste d'enregistrement et animer une station de radio.</RR_Broadcasting.description>
+  <RR_Broadcasting.description>Diffuser des émissions vers d'autres factions depuis une station de radio.</RR_Broadcasting.description>
   <RR_Broadcasting.gerundLabel>travail à la radio</RR_Broadcasting.gerundLabel>
   <RR_Broadcasting.labelShort>radio</RR_Broadcasting.labelShort>
   <RR_Broadcasting.pawnLabel>Opérateur radio</RR_Broadcasting.pawnLabel>
   <RR_Broadcasting.verb>Faire de la radio à</RR_Broadcasting.verb>
+
+  <RR_Listening.description>Chercher des quêtes et des sites sur les ondes à une station d'écoute.</RR_Listening.description>
+  <RR_Listening.gerundLabel>écoute des ondes</RR_Listening.gerundLabel>
+  <RR_Listening.labelShort>écoute</RR_Listening.labelShort>
+  <RR_Listening.pawnLabel>Écouteur</RR_Listening.pawnLabel>
+  <RR_Listening.verb>Écouter à</RR_Listening.verb>
+
+  <RR_Intercom.description>Faire des annonces à la colonie depuis une station d'interphone.</RR_Intercom.description>
+  <RR_Intercom.gerundLabel>annonces à l'interphone</RR_Intercom.gerundLabel>
+  <RR_Intercom.labelShort>annonces</RR_Intercom.labelShort>
+  <RR_Intercom.pawnLabel>Annonceur</RR_Intercom.pawnLabel>
+  <RR_Intercom.verb>Faire des annonces à</RR_Intercom.verb>
 
 </LanguageData>

@@ -1,13 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 
-  <RR_GravRecordingBooth.label>グラヴシップ用録音ブース</RR_GravRecordingBooth.label>
-  <RR_GravRecordingBooth.description>寝台と隔壁の間に収まるように切り詰めた録音デスク. 入植者がここでラジオ放送を収録し, 通信機で流したり, 電波塔のために保管したりできる. 防音材がエンジン音のほとんどをさえぎる.\n\n良い機材よりも良い話し手が大切だ. 話し手の社交スキルが高いほど, 録音の出来も良くなる.\n\nグラヴシップの土台の上にのみ建設できる.</RR_GravRecordingBooth.description>
-
   <RR_GravRadioTower.label>グラヴシップ用電波塔</RR_GravRadioTower.label>
-  <RR_GravRadioTower.description>船が揺れても動かない, ずんぐりとして頑丈に補強されたマスト. 受信中は, 遠くの見知らぬ人々からの仕事の依頼を拾う. 送信中はさらに多くの依頼を拾い, 近くの放送アーカイブに保管された放送を流す. メカノイドも聞いている.\n\n屋根のない場所が必要で, 1つのマップの電波には塔1つ分の余地しかない. 稼働中の別の電波塔のそばに着陸すると, こちらは沈黙したままになる.\n\nグラヴシップの土台の上にのみ建設できる.</RR_GravRadioTower.description>
+  <RR_GravRadioTower.description>船が揺れても動かない, ずんぐりとして頑丈に補強されたマスト. マップ中の傍受席とラジオ放送席はこの塔を通じて働く.\n\n送信は入れたり切ったりできる. 送信が必要なのはラジオ放送席だけ.\n\n屋根のない場所が必要で, 1つのマップの電波には塔1つ分の余地しかない. 別の電波塔のそばに着陸すると, こちらは沈黙したままになる.\n\nグラヴシップの土台の上にのみ建設できる.</RR_GravRadioTower.description>
+
+  <RR_GravListeningStation.label>グラヴシップ用傍受席</RR_GravListeningStation.label>
+  <RR_GravListeningStation.description>両端にレーダー画面を備えた, 細身の受信デスク. 入植者がここで雑音をかき分け, 知る価値のあることを探す.\n\n何を聞くかを選ぶ: 敵の通信, 救難信号, 古代の遺跡からの信号, あらゆるうわさ, または近くの他の派閥の動き. 発見の多くは新しいクエストになる. 敵の通信だけは, 代わりに次の襲撃を早めに知らせてくれる. 研究が得意な入植者ほど早く見つける.\n\nマップに稼働中の電波塔が必要. 送信している必要はない.\n\nグラヴシップの土台の上にのみ建設できる.</RR_GravListeningStation.description>
 
   <RR_GravRadioStation.label>グラヴシップ用ラジオ放送席</RR_GravRadioStation.label>
-  <RR_GravRadioStation.description>話の途中で司会者が滑っていかないよう, 甲板にボルトで固定された細身の生放送用コンソール. 入植者がここで司会をし, 録音の合間をニュースや噂話, 窓からの眺めで埋める. おかげで聞き手は離れず, 近くの電波塔の放送が届きやすくなる.\n\n司会には静かな専用の部屋が一番だ.\n\nグラヴシップの土台の上にのみ建設できる.</RR_GravRadioStation.description>
+  <RR_GravRadioStation.description>話の途中で誰も滑っていかないよう, 甲板にボルトで固定された細身の生放送用コンソール. 入植者がここで, 誰かが応えるまで辺境の星に語りかける.\n\n放送の目的を選ぶ: 友好値を上げる, けんかを売る, 贈り物を求める, 新しい仲間を探す, 同盟者に助けを求める. 社交スキルが高いほど早く成果が出て, 放送の品質も上がる. 対象の派閥を選べる放送もある.\n\nマップに稼働中の電波塔があり, 送信が入っている必要がある.\n\nグラヴシップの土台の上にのみ建設できる.</RR_GravRadioStation.description>
+
+  <RR_GravIntercomStation.label>グラヴシップ用館内放送席</RR_GravIntercomStation.label>
+  <RR_GravIntercomStation.description>声の大きな小型スピーカーを備えた, 受話器付きの小型コンソール. こちらは船長です.\n\n放送の目的を選ぶ: 心情を上げる, 作業を後押しする, 神経を落ち着かせる, 仲を深める. Ideologyがあれば, 信仰を強めることや奴隷を従わせることもできる. いつも響くとは限らないが, 社交スキルが高いほど成功しやすい. 効果は成功するたびに強まり, 2日以内に薄れる. 効果が強い間, 入植者はマイクに向かわない.\n\n範囲内の全員に, 壁越しでも聞こえる. コロニーの残りの場所には館内放送スピーカーを使う.\n\n電波塔は必要ない.\n\nグラヴシップの土台の上にのみ建設できる.</RR_GravIntercomStation.description>
 
 </LanguageData>

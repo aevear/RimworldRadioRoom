@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <RR_FactionActivity.label>ligne partagée</RR_FactionActivity.label>
+  <RR_FactionActivity.description>Espionner les autres factions : camps de bandits, camps de travail, caches, prisonniers et embuscades. Chaque découverte est une nouvelle quête.</RR_FactionActivity.description>
+
+  <RR_AncientSites.label>signaux fantômes</RR_AncientSites.label>
+  <RR_AncientSites.description>Chercher de vieilles machines qui émettent encore : armureries, entrepôts, raffineries, sites de lancement et complexes scellés. Chaque découverte est une nouvelle quête.</RR_AncientSites.description>
+
+  <RR_EnemyChatter.label>langues déliées</RR_EnemyChatter.label>
+  <RR_EnemyChatter.description>Espionner les canaux ennemis. La tour radio garde chaque découverte jusqu'au prochain raid, qui est alors annoncé plusieurs heures avant son arrivée. Ne provoque jamais de raids.</RR_EnemyChatter.description>
+
+  <RR_DistressCalls.label>mayday</RR_DistressCalls.label>
+  <RR_DistressCalls.description>Chercher des gens en difficulté : réfugiés, capsules de transport et navettes écrasées, voyageurs en quête d'un abri. Chaque découverte est une nouvelle quête.</RR_DistressCalls.description>
+
+  <RR_TradeRequests.label>moulin à rumeurs</RR_TradeRequests.label>
+  <RR_TradeRequests.description>Écouter tout le monde parler de tout. Une découverte peut être n'importe quelle sorte de quête.</RR_TradeRequests.description>
+
+</LanguageData>

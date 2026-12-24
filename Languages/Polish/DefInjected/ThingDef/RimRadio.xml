@@ -1,37 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 
-  <RR_RecordingBooth.label>stanowisko nagraniowe</RR_RecordingBooth.label>
-  <RR_RecordingBooth.description>Wyciszone biurko z mikrofonem, magnetofonem i lampką z napisem „NA ANTENIE”, bez względu na to, czy to prawda. Koloniści nagrywają tu audycje radiowe, które można odtworzyć na konsoli łączności lub zarchiwizować dla wieży radiowej.\n\nDobry głos znaczy więcej niż dobry sprzęt: im lepsze umiejętności społeczne, tym lepsze nagranie.</RR_RecordingBooth.description>
-
   <RR_RadioTower.label>wieża radiowa</RR_RadioTower.label>
-  <RR_RadioTower.description>Wysoki stalowy maszt, który buczy na wietrze i który widać, i słychać, z bardzo daleka. Podczas odbioru wyłapuje oferty pracy od dalekich nieznajomych. Podczas nadawania wyłapuje ich jeszcze więcej i emituje audycje z pobliskich archiwów radiowych, w kółko, aż ktoś odpowie.\n\nRubieże są pełne słuchaczy, a nie wszyscy z nich są ludźmi. Mechanoidy mogą namierzyć sygnał i trafić do kolonii.\n\nMusi stać pod gołym niebem. W eterze jednej mapy nie ma miejsca na drugą wieżę.</RR_RadioTower.description>
+  <RR_RadioTower.description>Wysoki stalowy maszt, który buczy na wietrze i który widać, i słychać, z bardzo daleka. Stacje nasłuchowe i radiowe na całej mapie działają za jego pośrednictwem.\n\nNadawanie można włączać i wyłączać. Potrzebują go tylko stacje radiowe.\n\nMusi stać pod gołym niebem. W eterze jednej mapy nie ma miejsca na drugą wieżę.</RR_RadioTower.description>
 
-  <RR_RadioShowDatabase.label>archiwum radiowe</RR_RadioShowDatabase.label>
-  <RR_RadioShowDatabase.description>Buczący regał serwerowy, który przechowuje każdą audycję nagraną przez kolonię, także te, których nikt nie chce słyszeć ponownie. Tragarze wkładają do niego nagrania, a pobliska wieża radiowa może nadać wszystko, co jest w środku.\n\nDzięki dużej kolekcji dobrych nagrań wieża ma większą szansę do kogoś dotrzeć. Odtworzone już audycje nadal się liczą.</RR_RadioShowDatabase.description>
+  <RR_ListeningStation.label>stacja nasłuchowa</RR_ListeningStation.label>
+  <RR_ListeningStation.description>Dobre słuchawki przed ścianą odbiorników z większą liczbą pokręteł, niż ktokolwiek umiałby wyjaśnić. Pracujący tu kolonista przeczesuje szumy w poszukiwaniu rzeczy, o których warto wiedzieć.\n\nWybierz, czego szukać: rozmów wroga, wezwań pomocy, sygnałów ze starożytnych miejsc, wszelkich plotek albo tego, co knują inne frakcje w okolicy. Większość odkryć to nowe zadania. Rozmowy wroga dają zamiast tego wczesne ostrzeżenie przed następnym najazdem. Wymaga to wielu dni pracy, a kolonista biegły w badaniach dojdzie do celu szybciej.\n\nWymaga działającej wieży radiowej na mapie. Wieża nie musi nadawać, bo słuchanie jest bezgłośne.</RR_ListeningStation.description>
 
   <RR_RadioStation.label>stacja radiowa</RR_RadioStation.label>
-  <RR_RadioStation.description>Studio na żywo z mikrofonem, stołem mikserskim i krzesłem wytartym przez długie noce. Prowadzący program kolonista wypełnia ciszę między nagraniami wiadomościami, plotkami i okropnymi żartami, więc słuchacze nie zmieniają stacji, a audycje z pobliskiej wieży radiowej docierają do większej liczby uszu.\n\nPubliczność odpływa, gdy na antenie nikogo nie ma, więc co jakiś czas trzeba tu wracać. Dla wieży liczy się tylko najlepsza stacja.\n\nPotrzebna jest cisza. Stacja pomaga mniej na zewnątrz albo w pokoju z łóżkami, stołami roboczymi lub badawczymi.</RR_RadioStation.description>
+  <RR_RadioStation.description>Prawdziwy pulpit prezentera wiadomości z mikrofonem, mapą świata i zegarem dla każdego miejsca, w którym ktoś może słuchać. Pracujący tu kolonista mówi do Rubieży, aż ktoś odpowie.\n\nWybierz, czemu mają służyć audycje: zwiększeniu przychylności, szukaniu zaczepki, prośbom o podarunki, szukaniu rekrutów albo wezwaniu sojuszników na pomoc. Znalezienie słuchaczy wymaga wielu dni pracy. Wysokie umiejętności społeczne przyspieszają ją i dają lepszą audycję, a lepsza audycja daje więcej i rzadziej przynosi odwrotny skutek. Niektóre audycje można skierować do wybranej frakcji.\n\nWymaga działającej wieży radiowej na mapie, z włączonym nadawaniem.</RR_RadioStation.description>
 
-  <RR_Show_Goodwill.label>Audycja życzliwości</RR_Show_Goodwill.label>
-  <RR_Show_Goodwill.description>Nagranie pełne ciepłych słów o innej frakcji: o jej odwadze, kuchni i nadzwyczaj rozsądnych kapeluszach. Odtwórz je na konsoli łączności, aby poprawić stosunki z wybraną frakcją, albo umieść w archiwum radiowym, aby nadawała je wieża radiowa.\n\nŹle wygłoszona pochwała potrafi brzmieć jak kpina.</RR_Show_Goodwill.description>
+  <RR_IntercomStation.label>stacja interkomu</RR_IntercomStation.label>
+  <RR_IntercomStation.description>Dwie wielkie tuby i mikrofon dla tych, którzy lubią być słyszani. Pracujący tu kolonista mówi do wszystkich w pobliżu naraz, czy tego chcą, czy nie.\n\nWybierz, czemu mają służyć komunikaty: poprawie nastroju, zachęcaniu do pracy, kojeniu nerwów albo zbliżaniu ludzi do siebie, a z Ideology także umacnianiu wiary lub trzymaniu niewolników w ryzach. Nie każdy komunikat trafia, ale wysokie umiejętności społeczne pomagają. Efekty rosną z każdym sukcesem i zanikają w ciągu dwóch dni. Dopóki są silne, koloniści zostawiają mikrofon w spokoju.\n\nSłyszą go wszyscy w zasięgu, nawet przez ściany. Resztę kolonii obejmą głośniki interkomu.\n\nNie potrzebuje wieży radiowej.</RR_IntercomStation.description>
 
-  <RR_Show_Animosity.label>Audycja wrogości</RR_Show_Animosity.label>
-  <RR_Show_Animosity.description>Nagranie starannie opracowanych obelg o innej frakcji, jej przywódcach i ich matkach. Odtwórz je na konsoli łączności, aby pogorszyć stosunki z wybraną frakcją, albo umieść w archiwum radiowym, aby nadawała je wieża radiowa.\n\nRozzłoszczeni słuchacze mogą odpowiedzieć najazdem, a najbardziej zjadliwe nagrania potrafią przyciągnąć mechanoidy.</RR_Show_Animosity.description>
-
-  <RR_Show_Charity.label>Audycja charytatywna</RR_Show_Charity.label>
-  <RR_Show_Charity.description>Nagrana prośba o pomoc, z drżącym głosem i smutną gitarą w tle. Odtwórz ją na konsoli łączności, aby poprosić przyjazne frakcje o dar, albo umieść w archiwum radiowym, aby nadawała ją wieża radiowa.\n\nIm bardziej wzruszający występ, tym hojniejsi słuchacze.</RR_Show_Charity.description>
-
-  <RR_Show_Recruitment.label>Audycja rekrutacyjna</RR_Show_Recruitment.label>
-  <RR_Show_Recruitment.description>Radosne zaproszenie do nowego życia w kolonii. Wspomina o ciepłych posiłkach i przemilcza najazdy. Odtwórz je na konsoli łączności, a może ktoś poprosi o przyjęcie, albo umieść w archiwum radiowym, aby nadawała je wieża radiowa.\n\nLepsze nagrania są bardziej przekonujące i przyciągają zdolniejszych ludzi.</RR_Show_Recruitment.description>
-
-  <RR_Show_Distress.label>Audycja alarmowa</RR_Show_Distress.label>
-  <RR_Show_Distress.description>Nagrane wołanie o pomoc, ze strzałami w tle dla niedowiarków. Odtwórz je na konsoli łączności, gdy na mapie są wrogowie, a przyjazna frakcja może przysłać wojowników, albo umieść w archiwum radiowym, aby nadawała je wieża radiowa.\n\nLepsze nagrania sprowadzają więcej pomocy. Złe zdradzają niewłaściwym ludziom, że kolonia jest słaba.</RR_Show_Distress.description>
-
-  <RR_Show_Trade.label>Audycja handlowa</RR_Show_Trade.label>
-  <RR_Show_Trade.description>Chwytliwa reklama towarów kolonii, z dżinglem, który bardzo trudno zapomnieć. Odtwórz ją na konsoli łączności, a może zjawi się statek handlowy lub karawana, albo umieść w archiwum radiowym, aby nadawała ją wieża radiowa.\n\nLepsze nagrania częściej doczekują się odpowiedzi i docierają do rzadszych handlarzy.</RR_Show_Trade.description>
-
-  <RR_UnfinishedShow.label>nieukończona audycja</RR_UnfinishedShow.label>
-  <RR_UnfinishedShow.description>Na wpół nagrana audycja: kilka dobrych zdań, dużo kaszlu i długa cisza tam, gdzie powinno być zakończenie. Autor nagrania może je dokończyć przy stanowisku nagraniowym.</RR_UnfinishedShow.description>
+  <RR_IntercomSpeaker.label>głośnik interkomu</RR_IntercomSpeaker.label>
+  <RR_IntercomSpeaker.description>Mały głośnik na ścianie, który przekazuje wszystko, co ogłaszają stacje interkomu na mapie, a także wezwania pomocy ze stacji radiowych. Słyszą go wszyscy w zasięgu, nawet przez ściany, i przez jakiś czas o tym pamiętają.\n\nTrzeba go zamontować na ścianie. Bez stacji interkomu lub stacji radiowej nic nie robi.</RR_IntercomSpeaker.description>
 
 </LanguageData>

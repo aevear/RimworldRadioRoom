@@ -5,172 +5,94 @@ using RimWorld.Planet;
 using RimWorld.QuestGen;
 using UnityEngine;
 using Verse;
-using Verse.AI.Group;
 
 namespace RimRadio
 {
     public class BroadcastWorker_Recruitment : BroadcastWorker
     {
-        // Rolled before the play chance, because a matching listener is more likely to answer.
-        private bool listenerSharesIdeo;
+        public override bool HasTarget => true;
 
-        public override float BaseDailyChance => RadioConstants.RecruitmentBaseDailyChance;
+        public override IEnumerable<Faction> TargetFactions()
+        {
+            return RadioUtility.VisibleFactions().Where(f => f.def.humanlikeFaction && f.def.basicMemberKind != null);
+        }
 
-        public override float DailyChanceFactor => RadioUtility.IdeologyMatters ? 1f + RadioConstants.RecruitmentIdeologyBonus : 1f;
-
-        public override AcceptanceReport CanHappenNow(Map map, bool fromTower)
+        public override AcceptanceReport CanHappenNow(Map map, Faction target)
         {
             // Recruits arrive on foot.
-            return RadioUtility.InSpace(map) ? new AcceptanceReport("RR_NoRecruitsInSpace".Translate()) : AcceptanceReport.WasAccepted;
+            if (RadioUtility.InSpace(map))
+            {
+                return new AcceptanceReport("RR_NoRecruitsInSpace".Translate());
+            }
+            // Without a target, it is a wanderer who needs no faction.
+            return target == null ? AcceptanceReport.WasAccepted : base.CanHappenNow(map, target);
         }
 
-        protected override float PlayChance(QualityCategory quality)
+        protected override RadioLogEntry Succeed(Map map, QualityCategory quality, Faction target)
         {
-            float chance = RadioConstants.RecruitmentPlayedChance[quality];
-            if (RadioUtility.IdeologyMatters)
-            {
-                listenerSharesIdeo = Rand.Chance(RadioConstants.RecruitmentIdeologyMatchChance);
-                chance += RadioConstants.RecruitmentIdeologyBonus * (listenerSharesIdeo ? 2f : 1f);
-            }
-            return chance;
-        }
-
-        protected override void Succeed(Map map, QualityCategory quality, Faction faction, bool fromTower)
-        {
-            if (fromTower)
-            {
-                listenerSharesIdeo = RadioUtility.IdeologyMatters && Rand.Chance(RadioConstants.RecruitmentIdeologyMatchChance);
-            }
             Slate slate = new Slate();
             slate.Set("map", map);
             slate.Set(QuestNode_Root_RadioRecruit.QualitySlateName, (int)quality);
-            if (listenerSharesIdeo)
+            if (target != null)
+            {
+                slate.Set(QuestNode_Root_RadioRecruit.FactionSlateName, target);
+            }
+            if (RadioUtility.IdeologyMatters && Rand.Chance(RadioConstants.RecruitmentIdeologyMatchChance))
             {
                 slate.Set(QuestNode_Root_RadioRecruit.IdeoSlateName, Faction.OfPlayer.ideos.PrimaryIdeo);
             }
             QuestUtility.GenerateQuestAndMakeAvailable(RadioDefOf.RR_RadioRecruit, slate);
             // The joiner letter is the vanilla one, so say why this person turned up.
-            Messages.Message("RR_ListenerArrived".Translate(def.label), MessageTypeDefOf.PositiveEvent);
+            string text = target == null ? "RR_ListenerArrived".Translate(def.label) : "RR_ListenerArrivedFrom".Translate(def.label, target.NameColored);
+            return SendMessage(text, MessageTypeDefOf.PositiveEvent);
         }
 
-        protected override void Backfire(Map map, QualityCategory quality, Faction faction, bool fromTower)
+        protected override RadioLogEntry Backfire(Map map, QualityCategory quality, Faction target)
         {
-            OffendFriend();
+            return Offend(target);
         }
     }
 
+    /// <summary>Has no quality and no result. While someone is calling, allies are likelier to send help (AlliedHelp.cs), and the intercom rallies the colonists (Intercom.cs).</summary>
     public class BroadcastWorker_Distress : BroadcastWorker
     {
-        public override float BaseDailyChance => RadioConstants.DistressBaseDailyChance;
+        public override bool Continuous => true;
 
-        protected override float PlayChance(QualityCategory quality)
+        public override AcceptanceReport CanChoose(Map map)
         {
-            return RadioConstants.DistressPlayedChance[quality];
+            return CanHappenNow(map, null);
         }
 
-        public override AcceptanceReport CanHappenNow(Map map, bool fromTower)
+        public override AcceptanceReport CanHappenNow(Map map, Faction target)
         {
-            if (!GenHostility.AnyHostileActiveThreatToPlayer(map))
-            {
-                return new AcceptanceReport("RR_NoHostiles".Translate());
-            }
-            if (!Helpers(map, fromTower).Any())
-            {
-                return new AcceptanceReport("RR_NoHelpers".Translate(MinGoodwill(fromTower)));
-            }
-            return true;
-        }
-
-        private int MinGoodwill(bool fromTower)
-        {
-            return fromTower ? RadioConstants.DistressTowerMinGoodwill : RadioConstants.DistressPlayedMinGoodwill;
-        }
-
-        private IEnumerable<Faction> Helpers(Map map, bool fromTower)
-        {
-            return RadioUtility.FriendlyFactions(MinGoodwill(fromTower)).Where(f => f.def.humanlikeFaction && FighterOptions(f).Any() && CanReach(f, map));
-        }
-
-        /// <summary>Only some factions can send drop pods to orbit.</summary>
-        private static bool CanReach(Faction faction, Map map)
-        {
-            return !RadioUtility.InSpace(map) || (faction.def.techLevel >= TechLevel.Industrial && faction.def.arrivalLayerWhitelist.Contains(map.Tile.LayerDef));
-        }
-
-        private static IEnumerable<PawnGenOption> FighterOptions(Faction faction)
-        {
-            if (faction.def.pawnGroupMakers == null)
-            {
-                return Enumerable.Empty<PawnGenOption>();
-            }
-            return faction.def.pawnGroupMakers.Where(m => m.kindDef == PawnGroupKindDefOf.Combat)
-                .SelectMany(m => m.options)
-                .Where(o => o.kind.RaceProps.Humanlike && o.kind.isFighter);
-        }
-
-        protected override void Succeed(Map map, QualityCategory quality, Faction faction, bool fromTower)
-        {
-            if (!Helpers(map, fromTower).TryRandomElement(out Faction helper))
-            {
-                return;
-            }
-            IncidentParms parms = new IncidentParms
-            {
-                target = map,
-                faction = helper,
-                raidArrivalMode = helper.def.techLevel >= TechLevel.Industrial ? PawnsArrivalModeDefOf.EdgeDrop : PawnsArrivalModeDefOf.EdgeWalkIn
-            };
-            if (!parms.raidArrivalMode.Worker.TryResolveRaidSpawnCenter(parms))
-            {
-                return;
-            }
-            List<Pawn> fighters = new List<Pawn>();
-            int count = Mathf.RoundToInt(RadioConstants.DistressFighters[quality]);
-            for (int i = 0; i < count; i++)
-            {
-                PawnKindDef kind = FighterOptions(helper).RandomElementByWeight(o => o.selectionWeight).kind;
-                fighters.Add(PawnGenerator.GeneratePawn(new PawnGenerationRequest(kind, helper, PawnGenerationContext.NonPlayer, map.Tile, mustBeCapableOfViolence: true)));
-            }
-            parms.raidArrivalMode.Worker.Arrive(fighters, parms);
-            RCellFinder.TryFindRandomSpotJustOutsideColony(parms.spawnCenter, map, out IntVec3 fallback);
-            LordMaker.MakeNewLord(helper, new LordJob_AssistColony(helper, fallback), map, fighters);
-
-            string text = "RR_LetterDistressText".Translate(helper.NameColored, quality.GetLabel(), count);
-            if (quality == QualityCategory.Legendary && RadioConstants.DistressLegendaryGoodwill > 0 && helper.CanChangeGoodwillFor(Faction.OfPlayer, RadioConstants.DistressLegendaryGoodwill))
-            {
-                int change = RadioUtility.ChangeGoodwill(helper, RadioConstants.DistressLegendaryGoodwill);
-                if (change != 0)
-                {
-                    text += "\n\n" + "RR_LegendaryGoodwill".Translate(helper.NameColored, change.ToStringWithSign());
-                }
-            }
-            SendLetter("RR_LetterDistress".Translate(helper.Name), text, LetterDefOf.PositiveEvent, fighters, helper);
-        }
-
-        protected override void Backfire(Map map, QualityCategory quality, Faction faction, bool fromTower)
-        {
-            bool raid = RadioUtility.QueueRaid(map, null, RadioConstants.DistressBackfireRaidFactor);
-            SendLetter("RR_LetterBackfire".Translate(def.LabelCap), (raid ? "RR_BackfireDistressText" : "RR_BackfireNothing").Translate(def.label), LetterDefOf.NegativeEvent);
+            return GenHostility.AnyHostileActiveThreatToPlayer(map) ? AcceptanceReport.WasAccepted : new AcceptanceReport("RR_NoHostiles".Translate());
         }
     }
 
-    /// <summary>The vanilla "wanderer joins" flow, with a pawn shaped by the quality of the show.</summary>
+    /// <summary>The vanilla "wanderer joins" flow, with a pawn shaped by the quality of the broadcast.</summary>
     public class QuestNode_Root_RadioRecruit : QuestNode_Root_WandererJoin_WalkIn
     {
         public const string QualitySlateName = "rrQuality";
         public const string IdeoSlateName = "rrIdeo";
+        public const string FactionSlateName = "rrFaction";
 
         public override Pawn GeneratePawn_NewTemp(Map map)
         {
             BroadcastDef broadcast = DefDatabase<BroadcastDef>.AllDefs.First(b => b.Worker is BroadcastWorker_Recruitment);
             QualityCategory quality = (QualityCategory)QuestGen.slate.Get(QualitySlateName, (int)QualityCategory.Normal);
             Ideo ideo = QuestGen.slate.Get<Ideo>(IdeoSlateName);
+            Faction faction = QuestGen.slate.Get<Faction>(FactionSlateName);
             List<TraitDef> prohibited = quality >= broadcast.goodTraitsMinQuality ? broadcast.badTraits : null;
 
-            Pawn pawn = PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDefOf.Villager, null, PawnGenerationContext.NonPlayer, map?.Tile,
+            Pawn pawn = PawnGenerator.GeneratePawn(new PawnGenerationRequest(faction?.def.basicMemberKind ?? PawnKindDefOf.Villager, faction, PawnGenerationContext.NonPlayer, map?.Tile,
                 forceGenerateNewPawn: true, colonistRelationChanceFactor: RelationWithColonistWeight, allowPregnant: true,
                 prohibitedTraits: prohibited, fixedIdeo: ideo, forceRecruitable: true));
 
+            if (faction != null)
+            {
+                // They have left it. From here on, it is the vanilla flow for a wanderer.
+                pawn.SetFaction(null);
+            }
             int offset = Mathf.RoundToInt(RadioConstants.RecruitmentSkillOffset[quality]);
             foreach (SkillRecord skill in pawn.skills.skills)
             {

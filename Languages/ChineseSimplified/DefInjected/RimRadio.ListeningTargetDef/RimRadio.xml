@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <RR_FactionActivity.label>串线闲聊</RR_FactionActivity.label>
+  <RR_FactionActivity.description>监听其他派系：匪徒营地、劳作营地、藏匿物资、囚犯和伏击。每次发现都是一个新任务。</RR_FactionActivity.description>
+
+  <RR_AncientSites.label>幽灵信号</RR_AncientSites.label>
+  <RR_AncientSites.description>搜寻仍在发出信号的古老机器：军械库、仓库、精炼厂、发射场和封闭的建筑群。每次发现都是一个新任务。</RR_AncientSites.description>
+
+  <RR_EnemyChatter.label>隔墙有耳</RR_EnemyChatter.label>
+  <RR_EnemyChatter.description>监听敌方频道。发现的情报会由无线电塔保留到下次袭击，并在袭击到来的数小时前发出预警。这绝不会引来袭击。</RR_EnemyChatter.description>
+
+  <RR_DistressCalls.label>呼救信号</RR_DistressCalls.label>
+  <RR_DistressCalls.description>搜寻陷入困境的人：难民、坠毁的运输舱和穿梭机，以及寻找庇护的旅人。每次发现都是一个新任务。</RR_DistressCalls.description>
+
+  <RR_TradeRequests.label>小道消息</RR_TradeRequests.label>
+  <RR_TradeRequests.description>听所有人谈论所有事。每次发现都可能是任何一种任务。</RR_TradeRequests.description>
+
+</LanguageData>

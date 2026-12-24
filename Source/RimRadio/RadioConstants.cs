@@ -4,8 +4,8 @@ namespace RimRadio
 {
     /// <summary>
     /// Every balance value in the mod: costs, work, power, odds and effects.
-    /// Change a value here, then rebuild (see schema.mkd). DefPatches copies the building, item, recipe
-    /// and research values onto the game's defs at startup, so they are left out of the XML on purpose.
+    /// Change a value here, then rebuild (see schema.mkd). DefPatches copies the building and research
+    /// values onto the game's defs at startup, so they are left out of the XML on purpose.
     ///
     /// Chances and bonuses are fractions: 0.05f is 5%.
     /// Time: 60 ticks = 1 second at normal speed, 2,500 ticks = 1 in-game hour, 60,000 ticks = 1 in-game day.
@@ -14,16 +14,11 @@ namespace RimRadio
     {
         // =====================================================================
         //  BUILDINGS: cost and construction. The gravship variants use the same values.
+        //
+        //  Stations: AverageDays and GuaranteedDays are the days of work a cycle takes, on average and at
+        //  most, at 100% speed. The vanilla ground-penetrating scanner has 3 and 6. Lower is faster.
+        //  The intercom's are much shorter, because its buffs fade within two days.
         // =====================================================================
-
-        public static readonly BuildingValues RecordingBooth = new BuildingValues
-        {
-            Steel = 85,
-            Components = 4,
-            WorkToBuild = 3000,
-            ConstructionSkill = 4,
-            HitPoints = 180
-        };
 
         public static readonly BuildingValues RadioTower = new BuildingValues
         {
@@ -34,32 +29,55 @@ namespace RimRadio
             HitPoints = 400
         };
 
-        public static readonly BuildingValues ShowDatabase = new BuildingValues
-        {
-            Steel = 60,
-            Components = 3,
-            WorkToBuild = 3000,
-            ConstructionSkill = 4,
-            HitPoints = 150
-        };
-
-        public static readonly BuildingValues RadioStation = new BuildingValues
+        public static readonly StationValues RadioStation = new StationValues
         {
             Steel = 95,
             Components = 5,
             WorkToBuild = 4000,
             ConstructionSkill = 4,
-            HitPoints = 200
+            HitPoints = 200,
+            AverageDays = 3.5f,
+            GuaranteedDays = 7f
+        };
+
+        public static readonly StationValues ListeningStation = new StationValues
+        {
+            Steel = 95,
+            Components = 5,
+            WorkToBuild = 4000,
+            ConstructionSkill = 4,
+            HitPoints = 200,
+            AverageDays = 3.5f,
+            GuaranteedDays = 7f
+        };
+
+        public static readonly StationValues IntercomStation = new StationValues
+        {
+            Steel = 95,
+            Components = 5,
+            WorkToBuild = 4000,
+            ConstructionSkill = 4,
+            HitPoints = 200,
+            AverageDays = 1f / 24f,
+            GuaranteedDays = 2f / 24f
+        };
+
+        public static readonly BuildingValues IntercomSpeaker = new BuildingValues
+        {
+            Steel = 20,
+            Components = 0,
+            WorkToBuild = 400,
+            ConstructionSkill = 0,
+            HitPoints = 50
         };
 
         // =====================================================================
         //  BUILDINGS: power, in watts
         // =====================================================================
 
-        public const float BoothPowerInUse = 150f;
-        public const float BoothPowerIdle = 10f;
         public const float StationPowerInUse = 75f;
-        public const float StationPowerIdle = 10f;
+        public const float StationPowerIdle = 0f;
+        public const float IntercomSpeakerPower = 10f;
         public const float TowerPowerReceiving = 50f;
         public const float TowerPowerTransmitting = 200f;
 
@@ -71,129 +89,45 @@ namespace RimRadio
         public const float RadioCommunicationsResearchCost = 2000f;
 
         // =====================================================================
-        //  RECORDING
+        //  STATIONS: all three
         // =====================================================================
 
-        public const int RecordingWork = 12500;
-        public const int RecordingSteel = 20;
-        public const int RecordingComponents = 1;
-        /// <summary>Social XP for one recording at normal work speed, before the pawn's own learning rate.</summary>
-        public const float RecordingXp = 50f;
+        /// <summary>Social or Intellectual XP, before the pawn's own learning rate. The same as the vanilla scanner.</summary>
+        public const float StationXpPerTick = 0.035f;
 
         // =====================================================================
-        //  BROADCAST ITEMS
+        //  LISTENING TO THE RADIO
         // =====================================================================
 
-        public const int ItemStackLimit = 25;
-        public const float ItemMarketValue = 80f;
-        public const int ItemHitPoints = 50;
+        /// <summary>How often pawns pick it for recreation. Going for a walk, swimming and skygazing are each 1.</summary>
+        public const float ListenToRadioWeight = 0.3f;
 
         // =====================================================================
-        //  COMMS CONSOLE
+        //  RAIDS PROVOKED BY AN ANIMOSITY BROADCAST
         // =====================================================================
-
-        /// <summary>Time to play one broadcast.</summary>
-        public const int PlayTicks = 600;
-
-        // =====================================================================
-        //  DATABASE
-        // =====================================================================
-
-        /// <summary>Broadcasts one database holds, in any mix.</summary>
-        public const int DatabaseCapacity = 200;
-        /// <summary>Time to load each broadcast. 60 ticks is one second.</summary>
-        public const int DatabaseLoadTicksPerItem = 60;
-
-        // =====================================================================
-        //  RADIO STATION
-        // =====================================================================
-
-        public const int StationSessionTicks = 4000;
-        public const float StationSessionXp = 40f;
-        /// <summary>The boost right after a session. It is added to the tower's daily chance: 0.10 turns 3% a day into 13%.</summary>
-        public const float StationMaxBoost = 0.10f;
-        /// <summary>Boost lost per day since the last session.</summary>
-        public const float StationBoostDecayPerDay = 0.01f;
-        /// <summary>Pawns only host on their own once the boost is below this.</summary>
-        public const float StationHostBelow = 0.09f;
-        /// <summary>Multiplies the boost outdoors, or in a room shared with beds or workbenches.</summary>
-        public const float StationSharedRoomFactor = 0.5f;
-
-        // =====================================================================
-        //  TOWER: chance per day that a broadcast triggers
-        //
-        //  (base + databases) x (1 + stored bonus) x the broadcast's own factor + station boost
-        //
-        //  Three databases and a decent archive give about 3% a day. A hosted station adds up to 10% on top.
-        // =====================================================================
-
-        /// <summary>Databases and stations must be within this many cells of the tower.</summary>
-        public const float LinkRadius = 20f;
-
-        public const float GoodwillBaseDailyChance = 0.01f;
-        public const float AnimosityBaseDailyChance = 0.01f;
-        public const float CharityBaseDailyChance = 0.01f;
-        public const float RecruitmentBaseDailyChance = 0.005f;
-        public const float DistressBaseDailyChance = 0.005f;
-        public const float TradeBaseDailyChance = 0.01f;
-
-        /// <summary>Added for each linked database holding the chosen broadcast.</summary>
-        public const float DatabaseDailyChance = 0.005f;
-        /// <summary>Further databases still add their contents to the stored bonus.</summary>
-        public const int MaxDatabasesCounted = 3;
-
-        /// <summary>
-        /// Stored bonus: each stored copy of the chosen broadcast raises the chance by this share of itself.
-        /// Copies that have already been played count too.
-        /// </summary>
-        public static readonly QualityTable StoredBonusPerItem = new QualityTable(
-            poor: 0.0001f, normal: 0.00025f, good: 0.0005f, excellent: 0.001f, masterwork: 0.002f, legendary: 0.003f);
-        public const float MaxStoredBonus = 0.30f;
-
-        /// <summary>
-        /// Extra multipliers for these two alone. At 1 they are below 10% of their original rate (about 52% a day
-        /// with a full setup) without a station. Lower them to make both rarer still. The station boost is added afterwards.
-        /// </summary>
-        public const float GoodwillDailyChanceFactor = 1f;
-        public const float AnimosityDailyChanceFactor = 1f;
-
-        // =====================================================================
-        //  TOWER: quests and mechanoids
-        // =====================================================================
-
-        /// <summary>Vanilla storytellers average about this many random quests a day. The bonuses below are shares of it.</summary>
-        public const float BaselineQuestsPerDay = 0.15f;
-        public const float ReceiveQuestBonus = 0.15f;
-        public const float TransmitQuestBonus = 0.40f;
-
-        /// <summary>Chance of one extra mechanoid raid for every 15 days spent transmitting.</summary>
-        public const float MechRaidChancePerQuadrum = 0.08f;
 
         /// <summary>Hours between a raid being provoked and arriving.</summary>
         public const float RaidDelayHoursMin = 4f;
         public const float RaidDelayHoursMax = 16f;
 
         // =====================================================================
-        //  BACKFIRES, for every broadcast
+        //  BACKFIRES, for every broadcast except Distress
         // =====================================================================
 
         public static readonly QualityTable BackfireChance = new QualityTable(
             poor: 0.15f, normal: 0.13f, good: 0.11f, excellent: 0.09f, masterwork: 0.07f, legendary: 0.05f);
 
-        /// <summary>Goodwill lost with a friendly faction when a Charity, Recruitment or Trade Broadcast backfires.</summary>
+        /// <summary>Goodwill lost when a Charity or Recruitment Broadcast backfires: with the targeted faction, or else a friendly one.</summary>
         public const int BackfireGoodwill = -15;
 
         // =====================================================================
         //  GOODWILL BROADCAST
         // =====================================================================
 
-        /// <summary>Share of the goodwill tables below that is applied. 0.2 is the 80% reduction.</summary>
-        public const float GoodwillPlayedEffectFactor = 0.2f;
-        public const float GoodwillTowerEffectFactor = 0.2f;
+        /// <summary>Share of the goodwill table below that is applied. 0.2 is the 80% reduction.</summary>
+        public const float GoodwillEffectFactor = 0.2f;
 
-        public static readonly QualityTable GoodwillPlayed = new QualityTable(
-            poor: 15f, normal: 22f, good: 29f, excellent: 36f, masterwork: 43f, legendary: 50f);
-        public static readonly QualityTable GoodwillTower = new QualityTable(
+        public static readonly QualityTable Goodwill = new QualityTable(
             poor: 10f, normal: 18f, good: 26f, excellent: 34f, masterwork: 42f, legendary: 50f);
 
         /// <summary>Share of the goodwill gain that is lost instead when it backfires.</summary>
@@ -204,12 +138,9 @@ namespace RimRadio
         // =====================================================================
 
         /// <summary>Share of the tables below that is applied, raid chances included. 0.2 is the 80% reduction.</summary>
-        public const float AnimosityPlayedEffectFactor = 0.2f;
-        public const float AnimosityTowerEffectFactor = 0.2f;
+        public const float AnimosityEffectFactor = 0.2f;
 
-        public static readonly QualityTable AnimosityGoodwillPlayed = new QualityTable(
-            poor: -25f, normal: -32f, good: -39f, excellent: -46f, masterwork: -53f, legendary: -60f);
-        public static readonly QualityTable AnimosityGoodwillTower = new QualityTable(
+        public static readonly QualityTable AnimosityGoodwill = new QualityTable(
             poor: -25f, normal: -32f, good: -39f, excellent: -46f, masterwork: -53f, legendary: -60f);
 
         public static readonly QualityTable AnimosityRaidChance = new QualityTable(
@@ -224,7 +155,10 @@ namespace RimRadio
         //  CHARITY BROADCAST
         // =====================================================================
 
-        /// <summary>Market value of the gift, in silver.</summary>
+        /// <summary>Share of the gift values below that is sent.</summary>
+        public const float CharityEffectFactor = 0.25f;
+
+        /// <summary>Market value of the gift in silver, before CharityEffectFactor.</summary>
         public static readonly QualityTable CharityValueMin = new QualityTable(
             poor: 100f, normal: 300f, good: 400f, excellent: 500f, masterwork: 650f, legendary: 800f);
         public static readonly QualityTable CharityValueMax = new QualityTable(
@@ -240,15 +174,7 @@ namespace RimRadio
         //  RECRUITMENT BROADCAST
         // =====================================================================
 
-        /// <summary>Chance that someone answers when it is played at a comms console.</summary>
-        public static readonly QualityTable RecruitmentPlayedChance = new QualityTable(
-            poor: 0.05f, normal: 0.14f, good: 0.23f, excellent: 0.32f, masterwork: 0.41f, legendary: 0.50f);
-
-        /// <summary>
-        /// With Ideology: added to the played chance, and again if the listener shares the colony's ideoligion.
-        /// The tower's daily chance is multiplied by 1 + this value.
-        /// </summary>
-        public const float RecruitmentIdeologyBonus = 0.10f;
+        /// <summary>With Ideology: chance that the recruit shares the colony's ideoligion.</summary>
         public const float RecruitmentIdeologyMatchChance = 0.5f;
 
         /// <summary>Levels added to each of the recruit's skills.</summary>
@@ -259,49 +185,87 @@ namespace RimRadio
         //  DISTRESS BROADCAST
         // =====================================================================
 
-        /// <summary>Chance that a faction answers when it is played at a comms console.</summary>
-        public static readonly QualityTable DistressPlayedChance = new QualityTable(
-            poor: 0.15f, normal: 0.20f, good: 0.25f, excellent: 0.30f, masterwork: 0.35f, legendary: 0.40f);
+        /// <summary>
+        /// How much likelier allies are to send free help while someone with Social 20 is calling: 10 is ten times as likely.
+        /// It rises evenly from 1 at Social 0. The game's own chance is set by the storyteller.
+        /// </summary>
+        public const float DistressMaxHelpFactor = 10f;
 
-        public static readonly QualityTable DistressFighters = new QualityTable(
-            poor: 3f, normal: 4f, good: 5f, excellent: 6f, masterwork: 7f, legendary: 8f);
+        // While someone is calling, colonists who hear it over the intercom get a small combat bonus.
 
-        /// <summary>Goodwill a faction needs before it will help. 75 is allied.</summary>
-        public const int DistressPlayedMinGoodwill = 0;
-        public const int DistressTowerMinGoodwill = 75;
+        /// <summary>In the units of the Shooting and Melee skills. The Careful Shooter trait has 5.</summary>
+        public const float RallyShootingAccuracy = 2f;
+        public const float RallyMeleeHitChance = 2f;
 
-        /// <summary>Extra goodwill with the helpers after a legendary broadcast.</summary>
-        public const int DistressLegendaryGoodwill = 10;
+        /// <summary>Share of the aiming time that is saved.</summary>
+        public const float RallyAimingTime = 0.10f;
 
-        /// <summary>Size of the raid a backfire draws, relative to a normal one.</summary>
-        public const float DistressBackfireRaidFactor = 0.5f;
+        /// <summary>Hours the bonus lasts after they last heard it.</summary>
+        public const float RallyHours = 1f;
 
         // =====================================================================
-        //  TRADE BROADCAST
+        //  LISTENING STATION: Loose Lips
         // =====================================================================
 
-        /// <summary>Chance that a trader answers when it is played at a comms console.</summary>
-        public static readonly QualityTable TradePlayedChance = new QualityTable(
-            poor: 0.10f, normal: 0.18f, good: 0.26f, excellent: 0.34f, masterwork: 0.42f, legendary: 0.50f);
+        /// <summary>Hours a raid is held back for each warning used, so that the colony can prepare.</summary>
+        public const float RaidWarningHoursMin = 8f;
+        public const float RaidWarningHoursMax = 12f;
+
+        /// <summary>Warnings the radio tower can keep. The station can't be used for Loose Lips beyond that.</summary>
+        public const int MaxRaidWarnings = 2;
+
+        // =====================================================================
+        //  INTERCOM STATION: every option
+        // =====================================================================
+
+        /// <summary>Chance that a finished cycle has any effect. The quality is rolled from the speaker's Social skill.</summary>
+        public static readonly QualityTable IntercomSuccessChance = new QualityTable(
+            poor: 0.60f, normal: 0.70f, good: 0.80f, excellent: 0.85f, masterwork: 0.90f, legendary: 0.95f);
+
+        /// <summary>Successes until a buff is at its maximum. Each adds one level, and the values below are per level.</summary>
+        public const int IntercomMaxLevel = 5;
+
+        /// <summary>Hours until a buff drops by one level. At the maximum, it takes five times this long to wear off.</summary>
+        public const float IntercomHoursPerLevel = 8f;
 
         /// <summary>
-        /// The traders it can call, with their relative odds and the lowest quality that can reach them.
-        /// A caravan also needs a faction that sends that kind and isn't hostile. Traders from other mods can be added by def name.
+        /// Colonists only go to the station by themselves while the buff is below this level. They stay until it is
+        /// at its maximum. The player can still send someone at this level or above, but not at the maximum.
         /// </summary>
-        public static readonly TraderOption[] TradeTraders =
-        {
-            new TraderOption("Caravan_Neolithic_BulkGoods", 10f),
-            new TraderOption("Caravan_Neolithic_WarMerchant", 6f),
-            new TraderOption("Caravan_Neolithic_ShamanMerchant", 4f, QualityCategory.Good),
-            new TraderOption("Caravan_Neolithic_Slaver", 2f, QualityCategory.Good),
-            new TraderOption("Caravan_Outlander_BulkGoods", 10f),
-            new TraderOption("Caravan_Outlander_CombatSupplier", 6f, QualityCategory.Normal),
-            new TraderOption("Caravan_Outlander_Exotic", 4f, QualityCategory.Good),
-            new TraderOption("Caravan_Outlander_PirateMerchant", 2f, QualityCategory.Good),
-            new TraderOption("Orbital_BulkGoods", 10f),
-            new TraderOption("Orbital_CombatSupplier", 6f, QualityCategory.Normal),
-            new TraderOption("Orbital_Exotic", 4f, QualityCategory.Good),
-            new TraderOption("Orbital_PirateMerchant", 2f, QualityCategory.Good)
-        };
+        public const int IntercomWorkBelowLevel = 4;
+
+        /// <summary>How far an intercom station and each intercom speaker can be heard, in cells. Walls don't matter.</summary>
+        public const float IntercomRadius = 8.9f;
+
+        // =====================================================================
+        //  INTERCOM STATION: buffs, per level
+        // =====================================================================
+
+        /// <summary>Morning Show: mood of every colonist.</summary>
+        public const float MoodPerLevel = 1f;
+
+        /// <summary>Pep Talk: global work speed.</summary>
+        public const float WorkSpeedPerLevel = 0.02f;
+
+        /// <summary>Quiet Hour: taken off the mental break threshold. The Steadfast trait takes off 0.09.</summary>
+        public const float MentalBreakPerLevel = 0.02f;
+
+        /// <summary>Shout-Outs: every colonist's opinion of every other colonist.</summary>
+        public const float OpinionPerLevel = 3f;
+
+        /// <summary>Daily Sermon: certainty gained per day, before the pawn's own factor. A content colonist gains 0.02 by themselves.</summary>
+        public const float CertaintyPerDayPerLevel = 0.01f;
+
+        /// <summary>Daily Sermon: how much less certainty is lost when someone else tries to convert them.</summary>
+        public const float CertaintyLossPerLevel = 0.08f;
+
+        /// <summary>
+        /// House Rules: suppression gained per day. By itself, it falls by 0.20 a day. A skullspike in view takes 0.15 off that,
+        /// a legendary terror sculpture 0.24.
+        /// </summary>
+        public const float SuppressionPerDayPerLevel = 0.05f;
+
+        /// <summary>House Rules: suppression isn't raised beyond this. Above it, the gain only makes up for what is lost.</summary>
+        public const float HouseRulesMaxSuppression = 0.70f;
     }
 }

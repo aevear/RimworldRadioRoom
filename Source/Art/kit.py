@@ -64,10 +64,6 @@ class K:
             while yy<y+h-2: s.l([(x+4,yy),(x+4+R.uniform(.35,.85)*(w-8),yy)],sh(col,1.15),1.8,False); yy+=5
         c.set_source_rgba(1,1,1,.13); c.move_to(x,y);c.line_to(x+w*.45,y);c.line_to(x+w*.2,y+h);c.line_to(x,y+h);c.fill(); c.restore()
     def gauge(s,x,y,r=11,a=-.9): s.e(x,y,r,CRM,OUT,2.4); s.c.set_source_rgb(*RED); s.c.set_line_width(2.4); s.c.arc(x,y,r*.66,-.95,-.2); s.c.stroke(); s.l([(x,y+r*.35),(x+math.cos(a)*r*.75,y+r*.35+math.sin(a)*r*.95)],OUT,1.8,False)
-    def reel(s,x,y,r,col=LITE,tape=rgb("5a3d2b")):
-        s.e(x,y,r,tape,OUT,2.4); s.e(x,y,r*.74,col,sh(OUT,1),1.6)
-        for i in range(3): a=i*2.094+.5; s.e(x+math.cos(a)*r*.42,y+math.sin(a)*r*.42,r*.2,sh(tape,.8),OUT,1.2)
-        s.e(x,y,r*.13,DARK,None)
     def faders(s,x,y,n,dx,h,cols=(LITE,RED,AMB),seed=2):
         R=random.Random(seed)
         for i in range(n): xx=x+i*dx; s.l([(xx,y),(xx,y+h)],sh(DARK,.6),2.6,False); yy=y+R.uniform(.12,.88)*h; s.r(xx-3.6,yy-2.8,7.2,5.6,cols[i%len(cols)],OUT,1.4,1.5)
@@ -89,13 +85,6 @@ class K:
         s.e(0,-12*k,12.5*k,s.grad(-24*k,0,sh(head,1.2),sh(head,.7)),OUT,3); c.arc(0,-12*k,11*k,0,7); c.clip(); c.set_source_rgba(*sh(DARK,.9),.75); c.set_line_width(1.5)
         for i in range(-4,5): c.move_to(i*5*k-14*k,-26*k);c.line_to(i*5*k+14*k,2*k); c.move_to(i*5*k+14*k,-26*k);c.line_to(i*5*k-14*k,2*k)
         c.stroke(); c.restore()
-    def mic_retro(s,x,y,k=1,col=LITE,band=RED):
-        """Chunky ribbed 1940s desk mic."""
-        x=max(x,24*k+4); y=max(y,62*k+6)
-        s.shadow(x,y+2,24*k,9*k,.4); s.e(x,y,17*k,DARK,OUT,2.6,8*k); s.l([(x,y-3),(x,y-18*k)],STEEL,6*k); X,Y,W,H=x-14*k,y-60*k,28*k,42*k
-        s.path(X,Y,W,H,13*k); s.fs(s.grad(0,0,sh(col,1.2),sh(col,.68),X,X+W),OUT,3)
-        for i in(-8,-2.7,2.7,8): s.l([(x+i*k,Y+6*k),(x+i*k,Y+17*k)],DARK,2.4*k,False); s.l([(x+i*k,Y+26*k),(x+i*k,Y+36*k)],DARK,2.4*k,False)
-        s.r(X-1.5*k,Y+18*k,W+3*k,6.5*k,band,OUT,2,2)
     def mic_cond(s,x,y,k=1,col=LITE,ring=CY,flip=1):
         """Studio condenser in a shock mount behind a pop filter."""
         x=max(x,24*k+4); y=max(y,62*k+6)
@@ -114,8 +103,6 @@ class K:
     def mug(s,x,y,k=1,col=CRM): s.shadow(x,y+3*k,12*k,8*k,.3); s.e(x+9*k,y,5*k,None,OUT,4.5*k); s.e(x,y,9*k,col,OUT,2.4); s.e(x,y,5.6*k,rgb("4a2f20"),None)
     def paper(s,x,y,w=24,h=30,a=.12):
         c=s.c; c.save(); c.translate(x,y); c.rotate(a); s.r(-w/2,-h/2,w,h,CRM,OUT,2,1); [s.l([(-w/2+4,-h/2+6+i*5),(w/2-(4 if i%3 else 9),-h/2+6+i*5)],sh(CRM,.6),1.5,False) for i in range(int((h-8)/5))]; c.restore()
-    def tapes(s,x,y,n=3,w=26,cols=(RED,CRM,CY,AMB)):
-        for i in range(n): s.r(x-w/2+(i%2)*2,y-i*7,w,8,cols[i%4],OUT,2,1.5)
     def bolts(s,x,y,w,h,m=9,r=3.2,col=LITE): [s.e(a,b,r,col,OUT,1.5) for a in(x+m,x+w-m) for b in(y+m,y+h-m)]
     def save(s,p): s.sf.write_to_png(p)
 class Desk(K):

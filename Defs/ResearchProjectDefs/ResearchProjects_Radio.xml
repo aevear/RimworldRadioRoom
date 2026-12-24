@@ -6,7 +6,7 @@
   <ResearchProjectDef>
     <defName>RR_BroadcastingBasics</defName>
     <label>broadcasting basics</label>
-    <description>Record audio for broadcast. This unlocks the recording booth.</description>
+    <description>Raise a mast and listen to what the rim is talking about. This unlocks the radio tower, the listening station, the intercom station and intercom speakers.</description>
     <techLevel>Industrial</techLevel>
     <prerequisites>
       <li>MicroelectronicsBasics</li>
@@ -18,7 +18,7 @@
   <ResearchProjectDef>
     <defName>RR_RadioCommunications</defName>
     <label>radio communications</label>
-    <description>Transmit recorded broadcasts over long distances. This unlocks the radio tower, radio station and radio show database.</description>
+    <description>Talk back. Broadcast to other factions over long distances. This unlocks the radio station.</description>
     <techLevel>Industrial</techLevel>
     <prerequisites>
       <li>RR_BroadcastingBasics</li>

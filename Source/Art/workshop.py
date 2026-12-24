@@ -4,14 +4,13 @@ python3 Source/Art/workshop.py <output folder>
 """
 import sys,os
 from designs import *
-from stations import make,D as talkshow
-from PIL import Image
+from PIL import Image,ImageChops
+import ingame
 ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","..")
 W=640
 INK,PANEL,TILE,EDGE,WHITE_,SOFT,MUTE=map(rgb,("16202b","1f2b38","2a3847","3a4b5d","f3efe2","c3ccd4","8c9aa8"))
 GOLDEN,SKY=AMB,CY
-FLOOR,GROUND,WALL=map(rgb,("5b5d60","5d5648","2e3136"))
-SHOWS={"Goodwill":"49a35c","Animosity":"c23a36","Charity":"d9a53a","Recruitment":"4a7bc8","Distress":"d9702c","Trade":"2b97a3"}
+FLOOR=rgb("5b5d60")
 
 # ---- drawing helpers -------------------------------------------------------------------------------------------------
 def text(k,x,y,t,z=14,col=SOFT,bold=False,al=0,a=1):
@@ -32,7 +31,6 @@ def put(k,sf,x,y,w,h=None,a=1,rot=0):
     """Draws a surface with its top left at x,y and w wide."""
     c=k.c; s=w/sf.get_width(); h=sf.get_height()*s; c.save(); c.translate(x+w/2,y+h/2); c.rotate(rot); c.scale(s,s); c.translate(-sf.get_width()/2,-sf.get_height()/2)
     c.set_source_surface(sf,0,0); c.get_source().set_filter(cairo.FILTER_BEST); c.paint_with_alpha(a); c.restore()
-def tex(p): return cairo.ImageSurface.create_from_png(os.path.join(ROOT,"Textures",p))
 def floor(k,x,y,w,h,col,cell,seed=1,lines=.10):
     """Ground with a faint cell grid and some speckle."""
     c=k.c; c.save(); c.rectangle(x,y,w,h); c.clip(); c.set_source_rgb(*col); c.paint(); R=random.Random(seed)
@@ -64,30 +62,14 @@ def component(k,x,y,s=1):
     k.r(x+2*s,y+1*s,14*s,10*s,rgb("a9793a"),OUT,1.3*s,2*s); k.e(x+7*s,y+6*s,3*s,LITE,OUT,1.1*s); k.r(x+11*s,y+3*s,3*s,6*s,DARK,None,0,.5)
 def bolt(k,x,y,s=1):
     c=k.c; c.new_path(); [c.line_to(x+a*s,y+b*s) for a,b in((7,0),(1,8),(5.4,8),(4,14),(11,5.4),(6.6,5.4),(9.4,0))]; c.close_path(); k.fs(rgb("f2c14a"),OUT,1.2*s)
-def flask(k,x,y,s=1):
-    c=k.c; c.new_path(); [c.line_to(x+a*s,y+b*s) for a,b in((4,0),(8,0),(8,5),(12,12),(0,12),(4,5))]; c.close_path(); k.fs(LITE,OUT,1.2*s); c.new_path(); [c.line_to(x+a*s,y+b*s) for a,b in((3,8),(9,8),(11,11.3),(1,11.3))]; c.close_path(); k.fs(SKY,None)
 def silver(k,x,y,s=1):
     for dx,dy in((0,6),(9,6),(5,1)): k.r(x+dx*s,y+dy*s,10*s,5*s,rgb("dfe5ea"),OUT,1.2*s,2*s)
-def pawn(k,x,y,shirt,hair,skin=rgb("e8bf9c"),face="south",s=1,style=0,phones=False,arm=None):
-    """A colonist of our own: rounded body, big head. x,y is the middle of the shoulders."""
-    c=k.c; c.save(); c.translate(x,y); c.scale(s,s); k.shadow(0,15,14,5,.35)
-    c.new_path(); c.move_to(-9,-1); c.curve_to(-14,8,-12,16,-7,17); c.line_to(7,17); c.curve_to(12,16,14,8,9,-1); c.close_path(); k.fs(k.grad(-2,17,sh(shirt,1.12),sh(shirt,.8)),OUT,1.8)
-    if arm: k.r(arm*10-3,3,6,8,skin,OUT,1.3,3)
-    k.e(0,-10,9.5,skin,OUT,1.8,10.5)
-    if face=="north": k.e(0,-11.5,10,hair,OUT,1.8,10.5)
-    else:
-        c.new_path(); c.arc(0,-11.5,10.2,math.pi*1.02,-.02*math.pi); c.curve_to(6,-15 if style else -12,-3,-16,-10,-11); c.close_path(); k.fs(hair,OUT,1.6)
-        dx={"south":0,"east":3,"west":-3}[face]
-        for e in(-3.4,3.4): k.e(dx+e,-8.6,1.15,OUT,None)
-    if phones: c.new_path(); c.arc(0,-11,11.2,math.pi*1.02,-.02*math.pi); c.set_source_rgb(*OUT); c.set_line_width(4.4); c.stroke_preserve(); c.set_source_rgb(*sh(DARK,1.5)); c.set_line_width(2); c.stroke(); [k.r(d*10.6-2.6,-12.5,5.2,8,RED,OUT,1.4,2) for d in(-1,1)]
-    c.restore()
 def save(k,name): k.save(os.path.join(OUTD,name)); Image.open(os.path.join(OUTD,name)).convert("RGB").quantize(256,dither=Image.Dither.NONE).save(os.path.join(OUTD,name),optimize=True)
 
 # ---- art ---------------------------------------------------------------------------------------------------------------
 def art():
-    return dict(booth=booth("A",3,"north",4).sf,tower=tower("A",3,3).sf,db=database("C",4).sf,station=make(talkshow,"north",3).sf,
-        gbooth=booth("C",2,"north",4,True).sf,gtower=tower("A",2,4,True).sf,gstation=station("C",1,"north",3,True).sf,
-        console=cairo.ImageSurface.create_from_png(os.path.join(ROOT,"Source/Art/base_game/CommsConsole_south.png")),**{n:tex("Things/Item/RR_Show_%s.png"%n) for n in SHOWS})
+    return dict(speaker=speaker_menu(3).sf,tower=tower(3,3).sf,gtower=tower(2,4,True).sf,**{n:f("north",3).sf for n,f in STATIONS.items()},
+        **{"B_"+n:broadcast_icon(n,2).sf for n in BROADCASTS},**{"L_"+n:target_icon(n,2).sf for n in TARGETS},**{"I_"+n:intercom_icon(n,2).sf for n in ANNOUNCEMENTS})
 
 # ---- banners and cards -------------------------------------------------------------------------------------------------
 def banner(name,title,sub,col):
@@ -102,18 +84,20 @@ def card(name,title,tag,sf,cells,stats,lines,col,cell=60,grav=False,cost=None):
     k.shadow(x+w/2+4,y+h-8,w*.58,h*.3+14,.5); put(k,sf,x,y,w); k.c.restore(); k.r(tx,ty,tw,th,None,EDGE,1.5,6)
     k.r(tx+8,ty+8,44,20,INK,None,0,4); text(k,tx+30,ty+22,"%d×%d"%cells,13,WHITE_,True,.5)
     X=276; text(k,X,40,title,24,WHITE_,True); text(k,X,59,tag,13,col); k.r(X,69,W-X-18,1.2,EDGE,None,0,0)
-    y=78; x=X; steel(k,x,y+1,1); x+=24; x+=text(k,x,y+12,str(cost[0]),14,WHITE_,True)+14; component(k,x,y,1.05); x+=23; x+=text(k,x,y+12,str(cost[1]),14,WHITE_,True)+16
+    y=78; x=X; steel(k,x,y+1,1); x+=24; x+=text(k,x,y+12,str(cost[0]),14,WHITE_,True)+14
+    if len(cost)>1: component(k,x,y,1.05); x+=23; x+=text(k,x,y+12,str(cost[1]),14,WHITE_,True)+16
     bolt(k,x,y-1,1.05); x+=17; text(k,x,y+12,stats,13.5)
     y=118
     for l in lines:
         k.e(X+4,y-4.5,3,col,None); y=wrap(k,X+15,y,W-X-34,l,14)+6
     assert y<H+8,(name,y); save(k,name)
-def show(name,n,sf,line,console_,tower_,back):
-    H=150; col=rgb(SHOWS[n]); k=K(W,H); k.c.set_source_rgb(*INK); k.c.paint(); k.r(1,1,W-2,H-2,PANEL,EDGE,1.5,6); k.r(1,1,5,H-2,col,None,0,2)
-    k.c.save(); k.path(18,14,122,H-28,6); k.c.clip(); k.c.set_source_rgb(*TILE); k.c.paint(); waves(k,79,H/2,.3,col,95,4,3,a=.55); k.glow(79,H/2,62,col,.35); k.c.restore(); put(k,sf,31,H/2-48,96)
-    X=158; text(k,X,36,n+" Broadcast",21,WHITE_,True); wrap(k,X,57,W-X-16,line,14,SOFT)
-    y=86
-    for lab,t,c in(("Played",console_,SKY),("Tower",tower_,GOLDEN),("Backfire",back,RED)): k.r(X,y-13,66,18,sh(c,.42),None,0,4); text(k,X+33,y,lab,12,mix(c,(1,1,1),.55),True,.5); w=text(k,X+76,y,t,13.5); assert X+76+w<W-8,(n,lab,w); y+=23
+def option(name,title,sf,col,line,*rows):
+    """Something a station can be set to: its icon, and labelled facts."""
+    H=132; k=K(W,H); k.c.set_source_rgb(*INK); k.c.paint(); k.r(1,1,W-2,H-2,PANEL,EDGE,1.5,6); k.r(1,1,5,H-2,col,None,0,2)
+    k.c.save(); k.path(18,14,122,H-28,6); k.c.clip(); k.c.set_source_rgb(*TILE); k.c.paint(); waves(k,79,H/2,.3,col,95,4,3,a=.55); k.glow(79,H/2,62,col,.35); k.c.restore(); put(k,sf,34,H/2-45,90)
+    X=158; text(k,X,38,title,21,WHITE_,True); wrap(k,X,60,W-X-16,line,14,SOFT)
+    y=90
+    for lab,t,c in rows: k.r(X,y-13,66,18,sh(c,.42),None,0,4); text(k,X+33,y,lab,12,mix(c,(1,1,1),.55),True,.5); w=text(k,X+76,y,t,13.5); assert X+76+w<W-8,(name,lab,w); y+=23
     save(k,name)
 
 def preview(A,p):
@@ -126,149 +110,106 @@ def preview(A,p):
     for i in range(n): a,b=wid(i),wid(i+1); k.l([(X-a,hy(i)),(X+b,hy(i+1))],LITE,3); k.l([(X+a,hy(i)),(X-b,hy(i+1))],LITE,3); k.l([(X-b,hy(i+1)),(X+b,hy(i+1))],STEEL,4)
     for s in(-1,1): [k.l([(X+s*wid(i),hy(i)),(X+s*wid(i+1),hy(i+1))],CRM if i%2 else RED,7) for i in range(n)]
     k.l([(X,Y),(X,Y-24)],LITE,4); k.glow(X,Y-26,40,RED,.8); k.e(X,Y-26,9,sh(RED,1.2)); 
-    text(k,268+2,112+3,"Radio Room",61,OUT,True); text(k,268,112,"Radio Room",61,WHITE_,True); text(k,270,144,"Record it. Archive it. Broadcast it to the rim.",17,rgb("f0c070"),True)
-    for i,s in enumerate(SHOWS): put(k,A[s],268+i*58,160,52)
-    put(k,A["station"],292,226,186); put(k,A["db"],488,250,62); put(k,A["db"],550,250,62)
+    text(k,268+2,112+3,"RimRadio",61,OUT,True); text(k,268,112,"RimRadio",61,WHITE_,True); text(k,270,144,"Listen in. Speak up. See who answers.",17,rgb("f0c070"),True)
+    for i,s in enumerate(["B_"+n for n in BROADCASTS]+["L_"+n for n in TARGETS]+["I_"+n for n in ANNOUNCEMENTS]): put(k,A[s],268+i%8*45,160+i//8*45,40)
+    for i,s in enumerate(("ListeningStation","RadioStation","IntercomStation")): put(k,A[s],268+i*121,290,113)
     k.save(p); Image.open(p).convert("RGB").resize((W,H),Image.LANCZOS).save(p,optimize=True)
 
-# ---- the animation: one base seen from above, one step at a time -----------------------------------------------------------
-FPS=10
-STEPS=[(3.4,"Record","A colonist records a broadcast. Better Social, better quality."),
-       (3.4,"Play it once","Use a comms console for an answer right now."),
-       (3.0,"Archive it","Played or not, every recording can go in the database."),
-       (3.6,"Transmit","The tower sends it out nonstop. Each day has a small chance to land."),
-       (3.8,"Go live","A host in a quiet radio station makes those odds much better."),
-       (4.2,"The rim answers","Gifts, traders, recruits, fighters. And now and then, it backfires.")]
-def ease(t): t=max(0,min(1,t)); return t*t*(3-2*t)
-def along(pts,t):
-    """Point at share t of the way along a path."""
-    d=[math.dist(a,b) for a,b in zip(pts,pts[1:])]; g=ease(t)*sum(d)
-    for a,b,n in zip(pts,pts[1:],d):
-        if g<=n and n: return lerp(a,b,g/n),("east" if b[0]>a[0] else "west") if abs(b[0]-a[0])>abs(b[1]-a[1]) else ("south" if b[1]>a[1] else "north")
-        g-=n
-    return pts[-1],"north"
+# ---- the animation: one colony, drawn as the game draws it (see ingame.py), one step at a time ----------------------------------
+FPS=20; BLINKS=10 # of the tower's light, over the whole loop
+STEPS=[(5.6,"Listen in","A colonist at the listening station finds quests and hears raids coming."),
+       (3.6,"Transmit","Switch the tower on air. Now the radio station can be used."),
+       (4.2,"Pick a broadcast","Make friends, pick a fight, or ask for gifts, recruits or fighters."),
+       (5.4,"Go live","A few days of talking, and someone hears it. Social helps."),
+       (6.6,"The rim answers","Good news, mostly. Now and then, a broadcast backfires.")]
 class Scene:
-    H=392; S=330 # whole picture, and the part above the caption
-    ROOMS=dict(booth=(8,8,192,150),console=(8,172,192,150),db=(214,8,180,150),station=(214,172,180,150),out=(408,0,232,330))
-    LIT=[("booth",),("booth","console"),("console","db"),("db","out"),("station","out"),("out",)]
-    def __init__(s,A):
-        s.A=A; k=K(W,s.H); floor(k,0,0,W,s.S,GROUND,48,3,.05)
-        k.r(0,0,402,s.S,WALL,None,0,0)
-        for n,r in s.ROOMS.items():
-            if n!="out": floor(k,*r,FLOOR if n!="station" else rgb("6a5444"),48,len(n))
-        for x,y,w,h in((156,158,40,14),(200,216,14,40),(200,64,14,40),(284,158,40,14)): k.r(x,y,w,h,rgb("7a6248"),OUT,1.5,0)
-        k.c.set_source_rgba(0,0,0,.6); k.c.set_line_width(2); k.c.rectangle(0,-2,402,s.S+2); k.c.stroke()
-        for n,x,y,w in(("booth",32,20,144),("station",232,178,144),("db",232,34,48),("db",280,34,48),("db",328,34,48),("tower",452,76,144)):
-            h=A[n].get_height()*w/A[n].get_width(); k.shadow(x+w/2+5,y+h-3,w*.6,h*.4+8,.45); put(k,A[n],x,y,w)
-        k.shadow(85,270,86,34,.45); put(k,A["console"],-40,140,240); s.bg=k.sf # the base game draws it 5x4 cells large on a 3x2 building
-        k.r(0,s.S,W,s.H-s.S,INK,None,0,0)
-    def label(s,k,x,y,t,col,a=1): 
-        k.c.select_font_face("Ubuntu",0,1); k.c.set_font_size(14); w=k.c.text_extents(t).x_advance+18; k.r(x-w/2,y-14,w,21,(*INK,.93*a),(*col,a),1.6,5); text(k,x,y+1,t,14,mix(col,(1,1,1),.45),True,.5,a)
-    def bar(s,k,x,y,w,p,col=GOLDEN): k.r(x,y,w,8,INK,OUT,1.5,2); k.r(x+1.5,y+1.5,max(.1,(w-3)*min(1,p)),5,col,None,0,1)
+    H=422; S=ingame.S # whole picture, and the part above the caption
+    HOST=ingame.Route((7,6),(8,5),(9,5),(9,4),(9,3),(8,2),(7,2)); RECRUIT=ingame.Route((17,7),(11,7))
+    def __init__(s): s.g=ingame.Colony(); s.captions=[s.caption(i) for i in range(len(STEPS))]; s.menu=[(s.g.icon("Broadcast_"+n),n+" Broadcast") for n in BROADCASTS]; s.options=s.menu[:4]+[(s.menu[4][0],s.menu[4][1]+" (no hostiles on the map)",False)]
+    def station(s,im,t,title,at,speed,progress):
+        """A selected station. Its text is the vanilla scanner's."""
+        s.g.select(im,at,3,1,t); s.g.pane(im,title,["User scanning speed: %d%%"%speed,"Random find interval: %.1f days"%(350/speed),"Progress to guaranteed find: %d%%"%progress])
     def frame(s,i,f,n):
         """Step i, frame f of n."""
-        t=f/FPS; p=f/n; A=s.A; k=K(W,s.H); c=k.c; c.set_source_surface(s.bg,0,0); c.paint(); pulse=.5+.5*math.sin(t*2*math.pi/1.0)
-        c.set_source_rgba(.05,.08,.11,.62)
-        for r,b in s.ROOMS.items():
-            if r not in s.LIT[i]: c.rectangle(*b); c.fill()
-        if "console" not in s.LIT[i]: # the dishes stick out above the room
-            c.save(); c.rectangle(0,130,200,42); c.rectangle(0,172,8,150); c.clip(); c.translate(-40,140); c.scale(.75,.75); c.mask_surface(A["console"],0,0); c.restore()
-        host=lambda y=296,ph=True:pawn(k,304,y,rgb("5b7f9c"),rgb("3a2a22"),face="north",phones=ph)
-        ann=lambda q,face:pawn(k,*q,rgb("b0563f"),rgb("c79a45"),face=face)
-        disc=lambda x,y,w=24,a=1,sh_="Charity":put(k,A[sh_],x-w/2,y-w/2,w,a=a)
+        t=f/FPS; g=s.g; im=g.bg.copy(); g.light(im,(sum(d for d,_,_ in STEPS[:i])+t)*BLINKS/sum(d for d,_,_ in STEPS)); q,face=s.HOST.at(t if i==3 else 99 if i>3 else 0)
+        g.doors(im,[q]); g.pawn(im,"listener",2.5,2.5,"north","Lin"); g.pawn(im,"colonist",*q,"south" if i<3 else face or "north","Rosa")
+        glide=lambda a,b,t0,d=.5:(lambda p:[u+(v-u)*p*p*(3-2*p) for u,v in zip(a,b)])(max(0,min(1,(t-t0)/d)))
         if i==0:
-            b=(104,96); rec=min(1,t/2.3); k.glow(104,38,34,RED,.25+.35*pulse*(rec<1))
-            if rec<1: waves(k,118,46,t/1.0,WHITE_,34,2,2,-2.6,-.5,.8)
-            ann(b,"north"); s.bar(k,72,122,64,rec)
-            if rec>=1: q=ease((t-2.3)/.5); disc(104,70-14*math.sin(q*math.pi)+6*q,18+22*q); s.label(k,104,146,"Charity Broadcast",rgb(SHOWS["Charity"]))
+            if .5<t<3.9: s.station(im,t-.5,"Listening station",ingame.LISTENING,125,8+(t-.5)*13); g.command(im,g.icon("Listen_Factions"),"Party line")
+            g.letter(im,t-3.9,"Quest active: Stash of Supplies",0)
         if i==1:
-            walk=min(1,t/1.1); q,face=along([(104,96),(176,112),(176,300),(80,300)],walk); 
-            ann(q,face if walk<1 else "north")
-            if walk<1: disc(q[0]+13,q[1]+7)
-            else:
-                disc(80,265,22); g=t-1.1; waves(k,80,190,g/1.0,SKY,90,3,3,a=.8)
-                if g>.9: a=ease((g-.9)/.3); y=300-ease((g-.9)/1.2)*8; s.label(k,104,138,"Gift on its way",rgb(SHOWS["Charity"]),a)
+            on=t>1.8; g.select(im,ingame.TOWER,3,3,t); g.pane(im,"Radio tower",["Transmitting" if on else "Receiving"]); g.command(im,g.icon("Transmit"),"Transmit",on)
+            g.point(im,*glide((545,105),(486,308),.7))
         if i==2:
-            walk=min(1,t/1.7); q,face=along([(80,300),(176,300),(176,84),(207,84),(256,112)],walk)
-            ann(q,face if walk<1 else "north")
-            if walk<1: disc(q[0]+12,q[1]+7)
-            else:
-                g=t-1.7; z=ease(g/.45)
-                if z<1: disc(lerp((266,112),(256,62),z)[0],lerp((266,112),(256,62),z)[1],24*(1-z*.75))
-                else: k.glow(256,60,38,SKY,.55*(1-min(1,(g-.45)/.8))); s.label(k,304,144,"Holds 200",SKY)
-        if i in(3,4,5):
-            live=i==4 and t>.9; tx,ty=524,146
-            for x in(256,304,352):
-                if i==3: k.l([(x,30),(x,20)],(*SKY,.8),2,False)
-            if i==3:
-                k.l([(256,20),(436,20),(436,146),(452,146)],(*SKY,.55),2,False)
-                for j in range(3): k.e(*s.line([(256,20),(436,20),(436,146),(452,146)],(t*.6+j/3)%1),4,SKY,OUT,1.2)
-            if i==4:
-                host()
-                if live:
-                    waves(k,268,204,t,WHITE_,30,2,2,-2.6,-.5,.8); L=[(376,226),(436,226),(436,146),(452,146)]; k.l(L,(*RED,.6),2,False)
-                    for j in range(2): k.e(*s.line(L,(t*.8+j/2)%1),4,RED,OUT,1.2)
-            c.save(); c.rectangle(402,0,238,s.S); c.clip(); waves(k,tx,ty-3,t/(1.2 if i==3 else 1),GOLDEN,118 if i==3 else 150,3 if i==3 else 4,3.2,a=.85 if i<5 else .5); c.restore(); k.glow(tx,ty-8,26+8*pulse,RED,.5)
-            if i in(3,4):
-                v=3 if i==3 else 3+10*ease((t-1.0)/1.6); x,y=452,262; k.r(x-10,y-22,164,58,(*INK,.95),EDGE,1.5,6); text(k,x,y-4,"Daily chance",13); text(k,x+144,y-3,"%d%%"%round(v),18,GOLDEN if i==3 else WHITE_,True,1); s.bar(k,x,y+10,144,v/20,GOLDEN if i==3 else RED)
-        if i==5:
-            g=t
-            # gift by pod
-            z=ease(g/.7); y=-30+z*z*300
-            if z<1: k.l([(446,y-44),(446,y-14)],(*AMB,.6),8,False); k.box(434,y-14,24,28,8,LITE,6)
-            else: k.shadow(446,284,26,9,.4); k.box(434,258,24,24,8,LITE,6); silver(k,462,268,1.05); s.label(k,456,309,"Gift",rgb(SHOWS["Charity"]),ease((g-.7)/.3))
-            # trade ship
-            if g>.9: x=670-ease((g-.9)/.8)*118; s.ship(k,x,34); 
-            if g>1.7: s.label(k,552,70,"Trade ship",rgb(SHOWS["Trade"]),ease((g-1.7)/.3))
-            # recruit walks in
-            if g>1.8: x=670-ease((g-1.8)/.9)*138; pawn(k,x,270,rgb("6d7f4a"),rgb("6b3a22"),rgb("b98058"),"west" if g<2.7 else "south",style=1)
-            if g>2.7: s.label(k,540,309,"Recruit",mix(rgb(SHOWS["Recruitment"]),WHITE_,.2),ease((g-2.7)/.3))
-        # caption
-        k.r(0,s.S,W,s.H-s.S,INK,None,0,0); k.r(0,s.S,W,2,EDGE,None,0,0)
+            done=t>3; s.station(im,t,"Radio station",ingame.RADIO,110,0); g.command(im,s.menu[2 if done else 0][0],s.menu[2 if done else 0][1])
+            if not done: g.command(im,g.question,"Any faction",slot=1)
+            if 1.2<t<=3: g.menu(im,s.options,2 if t>2 else 1 if t>1.8 else None)
+            g.point(im,*(glide((330,110),(486,308),.4) if t<1.5 else glide((486,308),(530,281),1.6)))
+        if i==3:
+            u=t-s.HOST.time
+            if u>.3: s.station(im,u-.3,"Radio station",ingame.RADIO,110,(u-.3)*13); g.command(im,*s.menu[2])
+        if i==4:
+            if t>1.3: q,face=s.RECRUIT.at(t-1.3); g.pawn(im,"recruit",*q,face or "south","Finn",outside=True)
+            g.drop(im,t,11.7,5.6)
+            g.letter(im,t-1.0,"Gift: Tulan",0); g.letter(im,t-2.4,"Wanderer joins: Finn",1,(95,151,191)); g.letter(im,t-3.8,"Backfired: Goodwill Broadcast",2,(204,196,135))
+        out=s.captions[i].copy(); out.paste(im.convert("RGB"),(0,0)); return out
+    def caption(s,i):
+        k=K(W,s.H); k.r(0,s.S,W,s.H-s.S,INK,None,0,0); k.r(0,s.S,W,2,EDGE,None,0,0)
         k.e(32,s.S+28,15,GOLDEN,None); text(k,32,s.S+34,str(i+1),18,INK,True,.5); text(k,58,s.S+25,STEPS[i][1],18,WHITE_,True); text(k,58,s.S+45,STEPS[i][2],14.5)
         for j in range(len(STEPS)): x=536+j*16; k.e(x,s.S+20,4,GOLDEN if j==i else EDGE,None)
         return Image.frombuffer("RGBA",(W,s.H),bytes(k.sf.get_data()),"raw","BGRA",k.sf.get_stride(),1).convert("RGB")
-    def line(s,pts,t):
-        d=[math.dist(a,b) for a,b in zip(pts,pts[1:])]; g=t*sum(d)
-        for a,b,n in zip(pts,pts[1:],d):
-            if g<=n: return lerp(a,b,g/n)
-            g-=n
-        return pts[-1]
-    def ship(s,k,x,y):
-        c=k.c; k.glow(x+46,y,18,SKY,.7); k.r(x+34,y-9,12,18,STEEL,OUT,2,2); c.new_path(); [c.line_to(x+a,y+b) for a,b in((-46,0),(-26,-13),(28,-13),(38,-8),(38,8),(28,13),(-26,13))]; c.close_path(); k.fs(k.grad(y-13,y+13,sh(CRM,1.05),sh(CRM,.7)),OUT,2.4); k.r(-34+x,y-5,12,10,SKY,OUT,1.6,3); [k.r(x-12+i*15,y-7,11,14,rgb(SHOWS["Trade"]),OUT,1.6,2) for i in range(3)]
-def animate(A,p):
-    s=Scene(A); fr=[s.frame(i,f,int(d*FPS)) for i,(d,_,_) in enumerate(STEPS) for f in range(int(d*FPS))]
+def animate(p):
+    s=Scene(); fr=[s.frame(i,f,round(d*FPS)) for i,(d,_,_) in enumerate(STEPS) for f in range(round(d*FPS))]
     # one shared palette, so that still areas stay identical between frames and compress away
-    pick=fr[::7]; m=Image.new("RGB",(W,s.H*len(pick))); [m.paste(x,(0,j*s.H)) for j,x in enumerate(pick)]
-    # half the colours go to large areas and half to rare ones, and the comms console gets its own greys
-    cut=lambda x,n,how=Image.Quantize.MEDIANCUT:x.quantize(n,method=how,dither=Image.Dither.NONE).getpalette()[:n*3]
-    con=fr[int(STEPS[0][0]*FPS)+2].crop((4,146,156,290)); pal=Image.new("P",(1,1)); v=cut(con,15)+cut(m,120)+cut(m,120,Image.Quantize.MAXCOVERAGE); pal.putpalette(v+v[-3:]*(256-len(v)//3)); q=[x.quantize(palette=pal,dither=Image.Dither.NONE) for x in fr]
+    pick=fr[::14]; m=Image.new("RGB",(W,s.H*len(pick))); [m.paste(x,(0,j*s.H)) for j,x in enumerate(pick)]
+    # large areas, rare colours, and a share each for the stations, the menu's icons, the grass, the recruit and the letters, which would otherwise turn grey
+    cut=lambda n,how,x=m:x.quantize(n,method=how,dither=Image.Dither.NONE).getpalette()[:n*3]; part=lambda n,*b,x=fr[-1]:cut(n,Image.Quantize.MEDIANCUT,x.crop(b)); menu=fr[round((STEPS[0][0]+STEPS[1][0]+2.5)*FPS)]
+    pal=Image.new("P",(1,1)); v=cut(74,Image.Quantize.MEDIANCUT)+cut(66,Image.Quantize.MAXCOVERAGE)+part(32,40,40,370,120)+part(24,445,209,480,358,x=menu)+part(28,440,130,640,200)+part(16,440,270,480,325)+part(15,590,220,630,350); pal.putpalette(v+v[-3:]*(256-len(v)//3)); q=[x.quantize(palette=pal,dither=Image.Dither.NONE) for x in fr]
     # pixels that didn't change become transparent (index 255), which packs far smaller
     out=[q[0]]
     for a,b in zip(q,q[1:]):
-        x=b.copy(); x.putdata([255 if u==v else v for u,v in zip(a.getdata(),b.getdata())]); out.append(x)
+        same=ImageChops.difference(Image.frombytes("L",a.size,a.tobytes()),Image.frombytes("L",b.size,b.tobytes())).point(lambda v:0 if v else 255); x=b.copy(); x.paste(255,(0,0),same); out.append(x)
     out[0].save(p,save_all=True,append_images=out[1:],duration=1000//FPS,loop=0,optimize=False,disposal=1,transparency=255)
 
 if __name__=="__main__":
     OUTD=sys.argv[1]; os.makedirs(OUTD,exist_ok=True); A=art()
-    p=os.path.join(OUTD,"01_how_it_works.gif"); animate(A,p)
-    banner("02_buildings.png","Buildings","one studio, four parts",GOLDEN)
-    card("03_recording_booth.png","Recording Booth","Production · Broadcasting basics",A["booth"],(3,1),"150W in use",["Records all six broadcasts, using ordinary *bills*.","Quality comes from the speaker's *Social* skill.","Each one takes 5 hours, 20 steel and 1 component."],GOLDEN,cost=(85,4))
-    card("04_radio_tower.png","Radio Tower","Misc · Radio communications",A["tower"],(3,3),"50W / 200W",["*Receive:* picks up extra quest offers.","*Transmit:* even more quests, and one broadcast goes out nonstop. Mechanoids may listen in.","Needs open sky. One working tower per map."],GOLDEN,cost=(150,8))
-    card("05_show_database.png","Radio Show Database","Misc · Radio communications",A["db"],(1,1),"No power",["Stores *200 broadcasts*. The tower reads them from here and never uses them up.","A bigger, better archive raises the tower's odds.","Place it within 20 cells of the tower."],GOLDEN,cell=96,cost=(60,3))
-    card("06_radio_station.png","Radio Station","Misc · Radio communications",A["station"],(3,2),"75W in use",["A live host can lift the tower's daily chance from *3% to 13%*. The boost fades day by day.","Hosting trains Social, too.","Give it a *quiet room*. Sharing one with beds or workbenches halves the boost."],GOLDEN,cost=(95,5))
-    banner("07_broadcasts.png","Broadcasts","six recordings, six kinds of trouble",SKY)
-    for i,(n,l,a,b,c) in enumerate((
-        ("Goodwill","Kind words for a faction that could use some.","You pick who hears it. Up to +10 goodwill.","A random faction warms to you.","It comes out wrong, and you lose goodwill."),
-        ("Animosity","Tell them exactly what you think of them.","You pick who to insult. It may provoke a raid.","A random faction takes offence.","A friend feels insulted as well."),
-        ("Charity","Times are hard. Surely someone can spare a little?","Silver, components, medicine or meals by pod.","The same, whenever a day's roll succeeds.","A friendly faction is annoyed by the begging."),
-        ("Recruitment","There's a bed here with your name on it.","Up to 50% chance of a recruit, more with Ideology.","Now and then, a wanderer hears the call.","A friendly faction resents the poaching."),
-        ("Distress","We're under attack. Is anyone out there?","3 to 8 fighters may come. Needs hostiles on the map.","Allies answer without being asked.","The wrong people hear it: a small raid."),
-        ("Trade","Open for business. Bring everything.","Up to 50% chance of a trade ship or caravan.","Traders drop by. Good tapes draw rare ones.","A friendly faction takes it badly."))): show("%02d_%s.png"%(8+i,n.lower()),n,A[n],l,a,b,c)
-    banner("14_gravships.png","Gravships","needs the Odyssey DLC",SKY)
+    p=os.path.join(OUTD,"01_how_it_works.gif"); animate(p)
+    number=iter(range(2,99)); name=lambda n:"%02d_%s.png"%(next(number),n)
+    banner(name("buildings"),"Buildings","one tower, three stations, one speaker",GOLDEN)
+    card(name("radio_tower"),"Radio Tower","Misc · Broadcasting basics",A["tower"],(3,3),"50W / 200W",["The listening and radio stations need it, *anywhere on the map*.","Switch it to *transmit* to use the radio station.","Needs open sky. One per map."],GOLDEN,cost=(150,8))
+    card(name("listening_station"),"Listening Station","Misc · Broadcasting basics",A["ListeningStation"],(3,1),"75W in use",["Finds *quests*, or warns of the *next raid*.","Uses *Intellectual*. Good researchers are faster.","Works whenever it and the tower have power, transmitting or not."],GOLDEN,cell=72,cost=(95,5))
+    card(name("radio_station"),"Radio Station","Misc · Radio communications",A["RadioStation"],(3,1),"75W in use",["Sends one of *five broadcasts*. Three can be aimed at *a faction you choose*.","Uses *Social*, for speed and for quality.","Needs the tower to be *transmitting*."],GOLDEN,cell=72,cost=(95,5))
+    card(name("intercom_station"),"Intercom Station","Misc · Broadcasting basics",A["IntercomStation"],(3,1),"75W in use",["Speaks to *your own colony*, in one of six ways.","Uses *Social*, for speed and for the chance that it works.","Heard *9 cells* around, through walls. Needs no tower."],GOLDEN,cell=72,cost=(95,5))
+    card("06b_intercom_speaker.png","Intercom Speaker","Misc · Broadcasting basics",A["speaker"],(1,1),"10W",["Passes on what the *intercom station* announces.","Heard *9 cells* around, through walls.","Hangs on a wall. Can be switched on and off."],GOLDEN,cell=120,cost=(20,))
+    banner(name("broadcasts"),"Broadcasts","five things a radio station can say",SKY)
+    for n,l,a,b in(
+        ("Goodwill","Kind words for a faction that could use some.","A faction warms to you: +2 to +10 goodwill.","It comes out wrong, and you lose goodwill."),
+        ("Animosity","Tell them exactly what you think of them.","A faction is insulted. It may provoke a raid.","A friend feels insulted as well."),
+        ("Charity","Times are hard. Surely someone can spare a little?","A little silver, components, medicine or meals.","A friendly faction is annoyed by the begging."),
+        ("Recruitment","There's a bed here with your name on it.","Someone asks to join. You can say no.","The faction you asked resents the poaching.")): option(name(n.lower()),n+" Broadcast",A["B_"+n],rgb(BROADCASTS[n]),l,("Answer",a,GOLDEN),("Backfire",b,RED))
+    option(name("distress"),"Distress Broadcast",A["B_Distress"],rgb(BROADCASTS["Distress"]),"We're under attack. Is anyone out there?",("Effect","Help is up to 10 times likelier. Speakers rally colonists.",GOLDEN),("Needs","Hostiles on the map. Only allies send help.",SKY))
+    banner(name("listening"),"Listening","five things a listening station can hear",SKY)
+    for n,t,l,a,b in(
+        ("Chatter","Loose Lips","They really should have changed that channel by now.","The next raid is announced 8 to 12 hours ahead.","None needed."),
+        ("Distress","Mayday","Somebody out there needs help. You could be their hero.","Refugees, crashed pods, travellers in need.","None needed. Royalty and Anomaly add more."),
+        ("Ancient","Ghost Signals","Some machines never got the message that it's over.","Armories, warehouses, refineries, launch sites.","Needs Odyssey, or Ideology for ancient complexes."),
+        ("Rumors","Rumor Mill","A friend of a friend heard something. Honest.","Any quest the storyteller could offer.","None needed. DLCs add quests of their own."),
+        ("Factions","Party Line","Everybody talks. Some of them forget who else has a radio.","Bandit camps, hidden stashes, prisoners.","None needed. Ideology and Odyssey add more.")): option(name("listen_"+n.lower()),t,A["L_"+n],rgb(TARGETS[n]),l,("Finds",a,GOLDEN),("DLC",b,SKY))
+    banner(name("intercom"),"Intercom","six things to tell your own colony",SKY)
+    grows="Five steps at most. Loses one every 8 hours."
+    for n,t,l,a,b in(
+        ("Mood","Morning Show","Good news, bad jokes and requests.","+1 mood for everyone, up to +5.",grows),
+        ("Work","Pep Talk","Goals, praise and a little friendly competition.","+2% work speed for everyone, up to +10%.",grows),
+        ("Calm","Quiet Hour","A soft voice and a few deep breaths.","Mental breaks start 2 points of mood later, up to 10.",grows),
+        ("Disputes","Shout-Outs","Birthdays, thank-yous and a kind word by name.","+3 opinion of each other, up to +15.",grows),
+        ("Ideology","Daily Sermon","Sermons and readings, in every room at once.","A little certainty every day, and harder to convert.","Needs the Ideology DLC."),
+        ("Slaves","House Rules","A reminder of who is in charge.","Suppresses a little all the time, never completely.","Needs the Ideology DLC.")): option(name("intercom_"+n.lower()),t,A["I_"+n],rgb(ANNOUNCEMENTS[n]),l,("Effect",a,GOLDEN),("Note",b,SKY))
+    banner(name("gravships"),"Gravships","needs the Odyssey DLC",SKY)
     note="Odyssey · gravship substructure only"
-    card("15_gravship_booth.png","Gravship Recording Booth",note,A["gbooth"],(2,1),"150W in use",["The recording booth, *one cell shorter*.","Same recordings, same speed, same quality.","Tape a show on the way to the next landing."],SKY,cell=72,grav=True,cost=(85,4))
-    card("16_gravship_tower.png","Gravship Radio Tower",note,A["gtower"],(2,2),"50W / 200W",["The full radio tower on *four cells instead of nine*.","Keeps its settings and timers through launch and landing.","Goes silent while parked beside a base that already has a tower."],SKY,cell=72,grav=True,cost=(150,8))
-    card("17_gravship_station.png","Gravship Radio Station",note,A["gstation"],(3,1),"75W in use",["The radio station in *half the space*.","Same bonus for a live host, and it lasts through a launch.","It still wants a quiet room, even up there."],SKY,cell=68,grav=True,cost=(95,5))
-    banner("18_faq.png","FAQ","before you ask",GOLDEN)
+    card(name("gravship_tower"),"Gravship Radio Tower",note,A["gtower"],(2,2),"50W / 200W",["The full radio tower on *four cells instead of nine*.","Keeps its settings through launch and landing.","Goes silent while parked beside a base that already has a tower."],SKY,cell=72,grav=True,cost=(150,8))
+    for n,l in(
+        ("Listening",["The listening station, *one cell shorter*.","Same finds, same speed.","New landing site, new neighbours to listen to."]),
+        ("Radio",["The radio station, *one cell shorter*.","Same five broadcasts, same quality.","Progress is kept through a launch."]),
+        ("Intercom",["The intercom station, *one cell shorter*.","Same six uses, same effects.","Works in orbit. The crew can hardly walk away."])): card(name("gravship_%s_station"%n.lower()),"Gravship %s Station"%n,note,A["Grav%sStation"%n],(2,1),"75W in use",l,SKY,cell=90,grav=True,cost=(95,5))
+    banner(name("faq"),"FAQ","before you ask",GOLDEN)
     preview(A,os.path.join(ROOT,"About","Preview.png"))

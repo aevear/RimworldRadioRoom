@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using HarmonyLib;
 using RimWorld;
 using Verse;
@@ -14,45 +15,115 @@ namespace RimRadio
 
         public static void Prefix()
         {
-            SetBuilding(RadioDefOf.RR_RecordingBooth, RadioConstants.RecordingBooth);
-            SetBuilding(RadioDefOf.RR_RadioTower, RadioConstants.RadioTower);
-            SetBuilding(RadioDefOf.RR_RadioShowDatabase, RadioConstants.ShowDatabase);
-            SetBuilding(RadioDefOf.RR_RadioStation, RadioConstants.RadioStation);
-
-            SetPower(RadioDefOf.RR_RecordingBooth, RadioConstants.BoothPowerInUse, RadioConstants.BoothPowerIdle);
-            SetPower(RadioDefOf.RR_RadioStation, RadioConstants.StationPowerInUse, RadioConstants.StationPowerIdle);
-            SetPower(RadioDefOf.RR_RadioTower, RadioConstants.TowerPowerReceiving);
-
+            SetTower(RadioDefOf.RR_RadioTower);
+            SetStation(RadioDefOf.RR_RadioStation, RadioConstants.RadioStation);
+            SetStation(RadioDefOf.RR_ListeningStation, RadioConstants.ListeningStation);
+            SetStation(RadioDefOf.RR_IntercomStation, RadioConstants.IntercomStation);
             if (ModsConfig.OdysseyActive)
             {
-                SetBuilding(RadioDefOf.RR_GravRecordingBooth, RadioConstants.RecordingBooth);
-                SetBuilding(RadioDefOf.RR_GravRadioTower, RadioConstants.RadioTower);
-                SetBuilding(RadioDefOf.RR_GravRadioStation, RadioConstants.RadioStation);
-
-                SetPower(RadioDefOf.RR_GravRecordingBooth, RadioConstants.BoothPowerInUse, RadioConstants.BoothPowerIdle);
-                SetPower(RadioDefOf.RR_GravRadioStation, RadioConstants.StationPowerInUse, RadioConstants.StationPowerIdle);
-                SetPower(RadioDefOf.RR_GravRadioTower, RadioConstants.TowerPowerReceiving);
+                SetTower(RadioDefOf.RR_GravRadioTower);
+                SetStation(RadioDefOf.RR_GravRadioStation, RadioConstants.RadioStation);
+                SetStation(RadioDefOf.RR_GravListeningStation, RadioConstants.ListeningStation);
+                SetStation(RadioDefOf.RR_GravIntercomStation, RadioConstants.IntercomStation);
             }
+
+            SetBuilding(RadioDefOf.RR_IntercomSpeaker, RadioConstants.IntercomSpeaker);
+            SetPower(RadioDefOf.RR_IntercomSpeaker, RadioConstants.IntercomSpeakerPower);
+            foreach (ThingDef speaker in RadioUtility.IntercomSpeakerDefs)
+            {
+                speaker.specialDisplayRadius = RadioConstants.IntercomRadius;
+            }
+
+            SetBuff(RadioDefOf.RR_RaisedMood);
+            SetBuff(RadioDefOf.RR_WorkDrive, StatDefOf.WorkSpeedGlobal, RadioConstants.WorkSpeedPerLevel);
+            SetBuff(RadioDefOf.RR_CalmVoices, StatDefOf.MentalBreakThreshold, -RadioConstants.MentalBreakPerLevel);
+            SetBuff(RadioDefOf.RR_SettledDisputes);
+            // The stat is null without Ideology.
+            SetBuff(RadioDefOf.RR_StrengthenedFaith, StatDefOf.CertaintyLossFactor, -RadioConstants.CertaintyLossPerLevel);
+            SetBuff(RadioDefOf.RR_SuppressedSlave);
+            SetThought(RadioDefOf.RR_RaisedMoodThought, moodPerLevel: RadioConstants.MoodPerLevel);
+            SetThought(RadioDefOf.RR_SettledDisputesThought, opinionPerLevel: RadioConstants.OpinionPerLevel);
+            SetRally(RadioDefOf.RR_RallyingCall);
 
             RadioDefOf.RR_BroadcastingBasics.baseCost = RadioConstants.BroadcastingBasicsResearchCost;
             RadioDefOf.RR_RadioCommunications.baseCost = RadioConstants.RadioCommunicationsResearchCost;
+            RadioDefOf.RR_ListenToRadio.baseChance = RadioConstants.ListenToRadioWeight;
+        }
 
-            foreach (BroadcastDef broadcast in DefDatabase<BroadcastDef>.AllDefs)
+        private static void SetTower(ThingDef def)
+        {
+            SetBuilding(def, RadioConstants.RadioTower);
+            SetPower(def, RadioConstants.TowerPowerReceiving);
+        }
+
+        private static void SetStation(ThingDef def, StationValues values)
+        {
+            SetBuilding(def, values);
+            SetPower(def, RadioConstants.StationPowerInUse, RadioConstants.StationPowerIdle);
+            CompProperties_Scanner scanner = def.GetCompProperties<CompProperties_Scanner>();
+            scanner.scanFindMtbDays = values.AverageDays;
+            scanner.scanFindGuaranteedDays = values.GuaranteedDays;
+        }
+
+        /// <summary>One stage per level. The severity is the level.</summary>
+        private static void SetBuff(HediffDef def, StatDef stat = null, float perLevel = 0f)
+        {
+            def.CompProps<HediffCompProperties_Disappears>().disappearsAfterTicks = new IntRange(Intercom.TicksPerLevel, Intercom.TicksPerLevel);
+            def.initialSeverity = 1f;
+            def.maxSeverity = RadioConstants.IntercomMaxLevel;
+            // The mood and opinion ones show up as thoughts instead.
+            bool visible = def.stages.NullOrEmpty() || def.stages[0].becomeVisible;
+            def.stages = Enumerable.Range(1, RadioConstants.IntercomMaxLevel).Select(level => new HediffStage
             {
-                broadcast.showDef.stackLimit = RadioConstants.ItemStackLimit;
-                broadcast.showDef.SetStatBaseValue(StatDefOf.MarketValue, RadioConstants.ItemMarketValue);
-                broadcast.showDef.SetStatBaseValue(StatDefOf.MaxHitPoints, RadioConstants.ItemHitPoints);
-                SetRecipe(broadcast.recipeDef);
-            }
+                minSeverity = level,
+                label = level + "/" + RadioConstants.IntercomMaxLevel,
+                becomeVisible = visible,
+                statOffsets = stat == null ? null : new List<StatModifier> { new StatModifier { stat = stat, value = perLevel * level } }
+            }).ToList();
+        }
+
+        private static void SetRally(HediffDef def)
+        {
+            int duration = (int)(RadioConstants.RallyHours * GenDate.TicksPerHour);
+            def.CompProps<HediffCompProperties_Disappears>().disappearsAfterTicks = new IntRange(duration, duration);
+            def.stages = new List<HediffStage>
+            {
+                new HediffStage
+                {
+                    statOffsets = new List<StatModifier>
+                    {
+                        new StatModifier { stat = StatDefOf.ShootingAccuracyPawn, value = RadioConstants.RallyShootingAccuracy },
+                        new StatModifier { stat = StatDefOf.MeleeHitChance, value = RadioConstants.RallyMeleeHitChance },
+                        new StatModifier { stat = StatDefOf.AimingDelayFactor, value = -RadioConstants.RallyAimingTime }
+                    }
+                }
+            };
+        }
+
+        /// <summary>Repeats the one stage in the XML, which has the translated text, for every level.</summary>
+        private static void SetThought(ThoughtDef def, float moodPerLevel = 0f, float opinionPerLevel = 0f)
+        {
+            ThoughtStage text = def.stages[0];
+            def.stages = Enumerable.Range(1, RadioConstants.IntercomMaxLevel).Select(level => new ThoughtStage
+            {
+                label = text.label,
+                labelSocial = text.labelSocial,
+                description = text.description,
+                baseMoodEffect = moodPerLevel * level,
+                baseOpinionOffset = opinionPerLevel * level
+            }).ToList();
         }
 
         private static void SetBuilding(ThingDef def, BuildingValues values)
         {
             def.costList = new List<ThingDefCountClass>
             {
-                new ThingDefCountClass(ThingDefOf.Steel, values.Steel),
-                new ThingDefCountClass(ThingDefOf.ComponentIndustrial, values.Components)
+                new ThingDefCountClass(ThingDefOf.Steel, values.Steel)
             };
+            if (values.Components > 0)
+            {
+                def.costList.Add(new ThingDefCountClass(ThingDefOf.ComponentIndustrial, values.Components));
+            }
             def.constructionSkillPrerequisite = values.ConstructionSkill;
             def.SetStatBaseValue(StatDefOf.WorkToBuild, values.WorkToBuild);
             def.SetStatBaseValue(StatDefOf.MaxHitPoints, values.HitPoints);
@@ -63,26 +134,6 @@ namespace RimRadio
             CompProperties_Power power = def.GetCompProperties<CompProperties_Power>();
             BasePowerConsumption(power) = inUse;
             power.idlePowerDraw = idle;
-        }
-
-        private static void SetRecipe(RecipeDef recipe)
-        {
-            recipe.workAmount = RadioConstants.RecordingWork;
-            // Vanilla teaches 0.1 XP per tick of work, times this factor.
-            recipe.workSkillLearnFactor = RadioConstants.RecordingXp / (RadioConstants.RecordingWork * 0.1f);
-            recipe.ingredients = new List<IngredientCount>
-            {
-                Ingredient(ThingDefOf.Steel, RadioConstants.RecordingSteel),
-                Ingredient(ThingDefOf.ComponentIndustrial, RadioConstants.RecordingComponents)
-            };
-        }
-
-        private static IngredientCount Ingredient(ThingDef def, int count)
-        {
-            IngredientCount ingredient = new IngredientCount();
-            ingredient.filter.SetAllow(def, true);
-            ingredient.SetBaseCount(count);
-            return ingredient;
         }
     }
 }

@@ -2,21 +2,18 @@
 <LanguageData>
 
   <RR_Goodwill.label>Transmissão de Boa Vontade</RR_Goodwill.label>
-  <RR_Goodwill.description>Elogia uma facção aleatória. Aumenta a boa vontade.</RR_Goodwill.description>
+  <RR_Goodwill.description>Elogia uma facção, escolhida por você ou quem estiver ouvindo. Aumenta a boa vontade.</RR_Goodwill.description>
 
   <RR_Animosity.label>Transmissão de Animosidade</RR_Animosity.label>
-  <RR_Animosity.description>Insulta uma facção aleatória. Diminui a boa vontade e pode provocar uma invasão.</RR_Animosity.description>
+  <RR_Animosity.description>Insulta uma facção, escolhida por você ou quem estiver ouvindo. Diminui a boa vontade e pode provocar uma invasão.</RR_Animosity.description>
 
   <RR_Charity.label>Transmissão de Caridade</RR_Charity.label>
-  <RR_Charity.description>Pede suprimentos às facções amigáveis.</RR_Charity.description>
+  <RR_Charity.description>Pede um presente às facções amigáveis: prata, componentes, remédios ou comida.</RR_Charity.description>
 
   <RR_Recruitment.label>Transmissão de Recrutamento</RR_Recruitment.label>
-  <RR_Recruitment.description>Convida viajantes a se juntarem à colônia.</RR_Recruitment.description>
+  <RR_Recruitment.description>Convida viajantes, ou pessoas de uma facção escolhida, a se juntarem à colônia.</RR_Recruitment.description>
 
   <RR_Distress.label>Transmissão de Socorro</RR_Distress.label>
-  <RR_Distress.description>Pede combatentes a uma facção aliada. Espera até haver inimigos no mapa.</RR_Distress.description>
-
-  <RR_Trade.label>Transmissão de Comércio</RR_Trade.label>
-  <RR_Trade.description>Chama um comerciante: uma nave em órbita ou uma caravana.</RR_Trade.description>
+  <RR_Distress.description>Pede ajuda durante um ataque. Enquanto alguém estiver chamando, os aliados têm mais chance de enviar combatentes de graça. Um bom orador ajuda. Só é possível com inimigos no mapa. Os colonos que ouvem o chamado pelos alto-falantes lutam um pouco melhor.</RR_Distress.description>
 
 </LanguageData>

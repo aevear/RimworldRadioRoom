@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <RR_RaiseMood.label>утренний эфир</RR_RaiseMood.label>
+  <RR_RaiseMood.description>Хорошие новости, плохие шутки и песни по заявкам. Настроение поселенцев улучшается. Эффект растёт с каждым успехом и угасает в течение двух дней.</RR_RaiseMood.description>
+
+  <RR_DriveWork.label>бодрая речь</RR_DriveWork.label>
+  <RR_DriveWork.description>Цели, похвала и немного дружеского соперничества. Поселенцы работают быстрее. Эффект растёт с каждым успехом и угасает в течение двух дней.</RR_DriveWork.description>
+
+  <RR_CalmVoices.label>тихий час</RR_CalmVoices.label>
+  <RR_CalmVoices.description>Мягкий голос и несколько глубоких вдохов. Нервные срывы у поселенцев случаются реже. Эффект растёт с каждым успехом и угасает в течение двух дней.</RR_CalmVoices.description>
+
+  <RR_SettleDisputes.label>приветы и поздравления</RR_SettleDisputes.label>
+  <RR_SettleDisputes.description>Дни рождения, благодарности и доброе слово каждому по имени. Поселенцы лучше относятся друг к другу. Эффект растёт с каждым успехом и угасает в течение двух дней.</RR_SettleDisputes.description>
+
+  <RR_StrengthenIdeology.label>проповедь дня</RR_StrengthenIdeology.label>
+  <RR_StrengthenIdeology.description>Проповеди и чтения. Уверенность последователей идеолигии колонии каждый день понемногу растёт, и обратить их становится труднее. Эффект растёт с каждым успехом и угасает в течение двух дней.</RR_StrengthenIdeology.description>
+
+  <RR_SuppressSlaves.label>правила распорядка</RR_SuppressSlaves.label>
+  <RR_SuppressSlaves.description>Правила, предупреждения и напоминания о том, кто здесь главный. Постоянно понемногу подавляет рабов, но не до конца. Эффект растёт с каждым успехом и угасает в течение двух дней.</RR_SuppressSlaves.description>
+
+</LanguageData>

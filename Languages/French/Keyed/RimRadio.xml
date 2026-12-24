@@ -1,60 +1,44 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 
-  <!-- Broadcast recordings -->
-  <RR_PlayedShowLabel>{0} (diffusée)</RR_PlayedShowLabel>
-
-  <!-- Comms console -->
-  <RR_PlayShow>Diffuser une émission...</RR_PlayShow>
-  <RR_CannotPlayShow>Impossible de diffuser une émission : {0}</RR_CannotPlayShow>
-  <RR_ShowOption>{0} ({1}) x{2}</RR_ShowOption>
-  <RR_FactionOption>{0} ({1}, {2})</RR_FactionOption>
-
-  <!-- Reasons a broadcast can't be used -->
+  <!-- Reasons a station can't be used -->
   <RR_NoFactionInReach>aucune faction n'écouterait</RR_NoFactionInReach>
+  <RR_TargetUnavailable>la faction {0} n'écouterait pas</RR_TargetUnavailable>
   <RR_NoFriendlyFaction>aucune faction amicale</RR_NoFriendlyFaction>
   <RR_NoHostiles>aucun ennemi sur la carte</RR_NoHostiles>
-  <RR_NoHelpers>aucune faction avec au moins {0} de bonne entente</RR_NoHelpers>
-  <RR_NoTrader>aucun marchand ne pourrait venir</RR_NoTrader>
   <RR_NoRecruitsInSpace>personne ne peut venir à pied en orbite</RR_NoRecruitsInSpace>
+  <RR_StationNoTower>aucune tour radio en fonctionnement sur la carte</RR_StationNoTower>
+  <RR_StationNotTransmitting>la tour radio n'émet pas</RR_StationNotTransmitting>
+  <RR_EnoughRaidWarnings>la tour radio garde déjà assez d'alertes de raid</RR_EnoughRaidWarnings>
+  <RR_NobodyInEarshot>aucun colon ne peut l'entendre</RR_NobodyInEarshot>
+  <RR_NoSlaves>aucun esclave sur la carte</RR_NoSlaves>
+  <RR_NoFollowers>aucun colon sur la carte ne suit l'idéoligion de la colonie</RR_NoFollowers>
+  <RR_IntercomAtMaximum>{0} : déjà à pleine puissance</RR_IntercomAtMaximum>
   <RR_OnlyOnePerMap>Un seul bâtiment de ce type par carte : {0}.</RR_OnlyOnePerMap>
 
   <!-- Radio tower -->
-  <RR_ModeReceive>Mode : réception</RR_ModeReceive>
-  <RR_ModeTransmit>Mode : émission</RR_ModeTransmit>
-  <RR_ModeDesc>Basculer la tour radio entre réception et émission.\n\nRéception ({0}W) : {2} d'offres de quêtes en plus.\n\nÉmission ({1}W) : {3} d'offres de quêtes en plus, et diffusion des émissions des archives radio reliées. Les mécanoïdes peuvent remonter le signal et attaquer la colonie.\n\nChanger de mode relance l'attente avant la prochaine diffusion.</RR_ModeDesc>
-  <RR_ChooseBroadcastDesc>Choisir ce que la tour radio diffuse. Tout changement relance l'attente avant la prochaine diffusion. La diffusion ne consomme pas les enregistrements.</RR_ChooseBroadcastDesc>
+  <RR_Transmit>Émettre</RR_Transmit>
+  <RR_TransmitDesc>Activer ou couper l'émetteur de la tour radio.\n\nCoupé ({0}W) : les stations d'écoute fonctionnent.\n\nActivé ({1}W) : les stations de radio fonctionnent aussi.</RR_TransmitDesc>
   <RR_TowerNotPrimary>Inactive : une autre tour radio fonctionne déjà sur cette carte.</RR_TowerNotPrimary>
   <RR_TowerRoofed>Inactive : bloquée par un toit.</RR_TowerRoofed>
-  <RR_TowerReceiving>Réception : {0} d'offres de quêtes en plus</RR_TowerReceiving>
-  <RR_TowerNoDatabase>Rien à diffuser : aucune archive radio à moins de {0} cases</RR_TowerNoDatabase>
-  <RR_TowerTransmitting>Diffusion : {0} ({1} d'offres de quêtes en plus)</RR_TowerTransmitting>
-  <RR_TowerNoShows>Aucun exemplaire stocké : {0}</RR_TowerNoShows>
-  <RR_TowerChance>Chance quotidienne : {0} = (base {1} + archives {2}) x collection {3}{4} + station {5}</RR_TowerChance>
-  <RR_TowerChanceFactor>x{0}</RR_TowerChanceFactor>
-  <RR_TowerNextCheck>Prochaine chance dans : {0}</RR_TowerNextCheck>
-  <RR_TowerWaiting>En attente : {0}</RR_TowerWaiting>
-  <RR_MechsTracedSignal>Des mécanoïdes ont remonté le signal de la tour radio. Attendez-vous à un raid dans quelques heures.</RR_MechsTracedSignal>
+  <RR_TowerReceiving>Réception</RR_TowerReceiving>
+  <RR_TowerTransmitting>Émission</RR_TowerTransmitting>
 
-  <!-- Radio show database -->
-  <RR_DatabaseStored>Émissions stockées : {0} / {1}</RR_DatabaseStored>
-  <RR_DatabaseEmpty>Rien n'est stocké ici.</RR_DatabaseEmpty>
-  <RR_RemoveAll>Tout retirer</RR_RemoveAll>
-  <RR_RemoveAllDesc>Sortir toutes les émissions et les poser au sol. Cela désactive aussi le chargement, pour qu'elles n'y retournent pas aussitôt.</RR_RemoveAllDesc>
-  <RR_AllowLoading>Autoriser le chargement</RR_AllowLoading>
-  <RR_AllowLoadingDesc>Détermine si les porteurs chargent des émissions dans ces archives. Les émissions déjà stockées y restent et comptent toujours.</RR_AllowLoadingDesc>
-  <RR_LoadingOff>chargement désactivé</RR_LoadingOff>
-  <RR_DatabaseShows>{0} : {1} (bonus de collection +{2})</RR_DatabaseShows>
-  <RR_LinkedToTower>Relié à une tour radio</RR_LinkedToTower>
-  <RR_NotLinkedToTower>Aucune tour radio à portée</RR_NotLinkedToTower>
-
-  <!-- Radio station -->
-  <RR_StationBoost>Bonus pour la tour radio : +{0} de chance quotidienne</RR_StationBoost>
-  <RR_StationNeedsHost>Il faut quelqu'un à l'antenne</RR_StationNeedsHost>
-  <RR_StationNoHostNeeded>Il faudra de nouveau quelqu'un à l'antenne dans : {0}</RR_StationNoHostNeeded>
-  <RR_StationProgress>Progression du direct : {0}</RR_StationProgress>
-  <RR_StationNoisy>En extérieur ou pièce partagée : bonus x{0}</RR_StationNoisy>
-  <RR_StationNoTower>Aucune tour radio en émission à portée</RR_StationNoTower>
+  <!-- Stations -->
+  <RR_StationUnusable>Inutilisable : {0}</RR_StationUnusable>
+  <RR_ChooseBroadcastDesc>Choisir ce que diffuse la station de radio. La progression est conservée en cas de changement.</RR_ChooseBroadcastDesc>
+  <RR_ChooseTargetDesc>Choisir la faction visée ({0}). Chaque type d'émission garde sa propre cible.</RR_ChooseTargetDesc>
+  <RR_AnyFaction>N'importe quelle faction</RR_AnyFaction>
+  <RR_CallingForHelp>Appel à l'aide en cours. Chances qu'un allié envoie des combattants : {0} de la normale</RR_CallingForHelp>
+  <RR_CallingWithoutAlly>Appel à l'aide en cours. Aucune faction alliée ne peut y répondre.</RR_CallingWithoutAlly>
+  <RR_ChooseListeningTargetDesc>Choisir ce que cherche la station d'écoute. La progression est conservée en cas de changement.</RR_ChooseListeningTargetDesc>
+  <RR_RaidWarningsReady>Alertes de raid prêtes : {0} sur {1}</RR_RaidWarningsReady>
+  <RR_ChooseIntercomDesc>Choisir à quoi sert l'interphone. La progression est conservée en cas de changement.</RR_ChooseIntercomDesc>
+  <RR_DiscoveredByListening>En écoutant les échanges radio, {WORKER_nameDef} a découvert</RR_DiscoveredByListening>
+  <RR_ListeningFoundNothing>{0} : rien que des parasites cette fois.</RR_ListeningFoundNothing>
+  <RR_RaidWarningStored>Un canal ennemi a été trouvé. La tour radio préviendra du prochain raid plusieurs heures avant son arrivée.</RR_RaidWarningStored>
+  <RR_IntercomIgnored>Personne n'écoutait vraiment cette fois.</RR_IntercomIgnored>
+  <RR_IntercomStatus>{0} : force {1} sur {2}, encore {3}</RR_IntercomStatus>
 
   <!-- Results -->
   <RR_NobodyAnswered>{0} : personne n'a répondu.</RR_NobodyAnswered>
@@ -66,18 +50,16 @@
   <RR_MechsProvoked>Le signal a aussi attiré l'attention des mécanoïdes. Attendez-vous à les voir dans quelques heures.</RR_MechsProvoked>
   <RR_LetterCharity>Don : {0}</RR_LetterCharity>
   <RR_LetterCharityText>L'émission de charité (qualité : {1}) a touché la faction {0}, qui envoie un don par capsule de largage : {2}.</RR_LetterCharityText>
-  <RR_ListenerArrived>Quelqu'un a entendu l'enregistrement « {0} » et s'est présenté à la colonie.</RR_ListenerArrived>
-  <RR_TraderAnswered>Un marchand a entendu l'enregistrement « {0} » et vient commercer : {1}.</RR_TraderAnswered>
-  <RR_LetterDistress>Renforts : {0}</RR_LetterDistress>
-  <RR_LetterDistressText>L'émission de détresse (qualité : {1}) a été entendue par la faction {0}. Combattants envoyés en renfort : {2}.</RR_LetterDistressText>
-  <RR_LegendaryGoodwill>L'émission était si émouvante que la faction {0} a désormais une meilleure opinion de la colonie.\n\nBonne entente : {1}</RR_LegendaryGoodwill>
+  <RR_ListenerArrived>Quelqu'un a entendu la diffusion « {0} » et s'est présenté à la colonie.</RR_ListenerArrived>
+  <RR_ListenerArrivedFrom>Quelqu'un de la faction {1} a entendu la diffusion « {0} » et s'est présenté à la colonie.</RR_ListenerArrivedFrom>
+  <RR_LetterRaidWarning>Alerte de raid : {0}</RR_LetterRaidWarning>
+  <RR_LetterRaidWarningText>La tour radio a capté des conversations ennemies. Une attaque contre la colonie se prépare. Assaillants : {0}. Attendez-vous à un raid dans environ {1} heures.</RR_LetterRaidWarningText>
 
   <!-- Backfires -->
   <RR_LetterBackfire>Raté : {0}</RR_LetterBackfire>
   <RR_BackfireGoodwillText>L'émission devait faire l'éloge de la faction {0}, mais elle a été prise pour une moquerie.\n\nBonne entente : {1}</RR_BackfireGoodwillText>
   <RR_BackfireAnimosityText>La faction {0} a cru que les insultes lui étaient destinées.\n\nBonne entente : {1}</RR_BackfireAnimosityText>
-  <RR_BackfireOffended>L'enregistrement « {0} » a très mal tourné, et la faction {1} s'en est offensée.\n\nBonne entente : {2}</RR_BackfireOffended>
-  <RR_BackfireNothing>L'enregistrement « {0} » a très mal tourné. Heureusement, personne d'important n'écoutait.</RR_BackfireNothing>
-  <RR_BackfireDistressText>L'enregistrement « {0} » a révélé aux ennemis de la colonie qu'elle était vulnérable. Attendez-vous à un petit raid dans quelques heures.</RR_BackfireDistressText>
+  <RR_BackfireOffended>La diffusion « {0} » a très mal tourné, et la faction {1} s'en est offensée.\n\nBonne entente : {2}</RR_BackfireOffended>
+  <RR_BackfireNothing>La diffusion « {0} » a très mal tourné. Heureusement, personne d'important n'écoutait.</RR_BackfireNothing>
 
 </LanguageData>

@@ -1,12 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 
-  <RR_DoBillsRecordingBooth.label>Sendungen am Aufnahmepult aufnehmen</RR_DoBillsRecordingBooth.label>
-  <RR_DoBillsRecordingBooth.gerund>Aufnahme an</RR_DoBillsRecordingBooth.gerund>
-  <RR_DoBillsRecordingBooth.verb>nutzen</RR_DoBillsRecordingBooth.verb>
-
-  <RR_HostRadioStation.label>im Radiostudio moderieren</RR_HostRadioStation.label>
-  <RR_HostRadioStation.gerund>Moderation an</RR_HostRadioStation.gerund>
+  <RR_HostRadioStation.label>im Radiostudio senden</RR_HostRadioStation.label>
+  <RR_HostRadioStation.gerund>Senden an</RR_HostRadioStation.gerund>
   <RR_HostRadioStation.verb>nutzen</RR_HostRadioStation.verb>
+
+  <RR_WorkListeningStation.label>am Horchposten horchen</RR_WorkListeningStation.label>
+  <RR_WorkListeningStation.gerund>Horchen an</RR_WorkListeningStation.gerund>
+  <RR_WorkListeningStation.verb>nutzen</RR_WorkListeningStation.verb>
+
+  <RR_WorkIntercomStation.label>an der Sprechanlage Durchsagen machen</RR_WorkIntercomStation.label>
+  <RR_WorkIntercomStation.gerund>Durchsagen an</RR_WorkIntercomStation.gerund>
+  <RR_WorkIntercomStation.verb>nutzen</RR_WorkIntercomStation.verb>
 
 </LanguageData>

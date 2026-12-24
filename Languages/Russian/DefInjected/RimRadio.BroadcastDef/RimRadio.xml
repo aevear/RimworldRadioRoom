@@ -2,21 +2,18 @@
 <LanguageData>
 
   <RR_Goodwill.label>Передача доброй воли</RR_Goodwill.label>
-  <RR_Goodwill.description>Похвалить случайную фракцию. Повышает репутацию.</RR_Goodwill.description>
+  <RR_Goodwill.description>Похвалить фракцию: выбранную или ту, что слушает. Повышает репутацию.</RR_Goodwill.description>
 
   <RR_Animosity.label>Передача вражды</RR_Animosity.label>
-  <RR_Animosity.description>Оскорбить случайную фракцию. Снижает репутацию и может спровоцировать налёт.</RR_Animosity.description>
+  <RR_Animosity.description>Оскорбить фракцию: выбранную или ту, что слушает. Снижает репутацию и может спровоцировать налёт.</RR_Animosity.description>
 
   <RR_Charity.label>Благотворительная передача</RR_Charity.label>
-  <RR_Charity.description>Попросить припасы у дружественных фракций.</RR_Charity.description>
+  <RR_Charity.description>Попросить подарок у дружественных фракций: серебро, компоненты, лекарства или еду.</RR_Charity.description>
 
   <RR_Recruitment.label>Передача о наборе</RR_Recruitment.label>
-  <RR_Recruitment.description>Пригласить странников в колонию.</RR_Recruitment.description>
+  <RR_Recruitment.description>Пригласить в колонию странников или людей из выбранной фракции.</RR_Recruitment.description>
 
   <RR_Distress.label>Передача бедствия</RR_Distress.label>
-  <RR_Distress.description>Попросить бойцов у союзной фракции. Ждёт, пока на карте не появятся враги.</RR_Distress.description>
-
-  <RR_Trade.label>Торговая передача</RR_Trade.label>
-  <RR_Trade.description>Позвать торговца: корабль на орбите или караван.</RR_Trade.description>
+  <RR_Distress.description>Звать на помощь во время нападения. Пока кто-то зовёт, союзники охотнее присылают бойцов бесплатно. Хороший оратор помогает. Возможно, только если на карте есть враги. Поселенцы, которые слышат призыв по громкой связи, сражаются немного лучше.</RR_Distress.description>
 
 </LanguageData>

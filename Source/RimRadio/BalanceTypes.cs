@@ -15,21 +15,6 @@ namespace RimRadio
         public float this[QualityCategory quality] => values[(int)quality];
     }
 
-    /// <summary>A trader that the Trade Broadcast can call. TraderKind is a TraderKindDef name.</summary>
-    public class TraderOption
-    {
-        public readonly string TraderKind;
-        public readonly float Weight;
-        public readonly QualityCategory MinQuality;
-
-        public TraderOption(string traderKind, float weight, QualityCategory minQuality = QualityCategory.Poor)
-        {
-            TraderKind = traderKind;
-            Weight = weight;
-            MinQuality = minQuality;
-        }
-    }
-
     public class BuildingValues
     {
         public int Steel;
@@ -37,5 +22,11 @@ namespace RimRadio
         public int WorkToBuild;
         public int ConstructionSkill;
         public int HitPoints;
+    }
+
+    public class StationValues : BuildingValues
+    {
+        public float AverageDays;
+        public float GuaranteedDays;
     }
 }

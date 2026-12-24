@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <RR_FactionActivity.label>혼선된 회선</RR_FactionActivity.label>
+  <RR_FactionActivity.description>다른 세력을 감청합니다: 도적 야영지, 작업 캠프, 은닉품, 포로, 매복. 발견할 때마다 새 퀘스트가 생깁니다.</RR_FactionActivity.description>
+
+  <RR_AncientSites.label>유령 신호</RR_AncientSites.label>
+  <RR_AncientSites.description>아직도 신호를 보내는 오래된 기계를 찾습니다: 무기고, 창고, 정제소, 발사장, 봉인된 시설. 발견할 때마다 새 퀘스트가 생깁니다.</RR_AncientSites.description>
+
+  <RR_EnemyChatter.label>가벼운 입</RR_EnemyChatter.label>
+  <RR_EnemyChatter.description>적의 채널을 감청합니다. 찾아낸 정보는 다음 습격까지 라디오 송신탑이 보관하며, 습격이 도착하기 몇 시간 전에 알려 줍니다. 이 때문에 습격이 생기는 일은 없습니다.</RR_EnemyChatter.description>
+
+  <RR_DistressCalls.label>메이데이</RR_DistressCalls.label>
+  <RR_DistressCalls.description>곤경에 빠진 사람들을 찾습니다: 난민, 추락한 수송 포드와 왕복선, 쉴 곳을 찾는 여행자. 발견할 때마다 새 퀘스트가 생깁니다.</RR_DistressCalls.description>
+
+  <RR_TradeRequests.label>소문 창고</RR_TradeRequests.label>
+  <RR_TradeRequests.description>모두가 하는 모든 이야기를 듣습니다. 어떤 종류의 퀘스트든 발견할 수 있습니다.</RR_TradeRequests.description>
+
+</LanguageData>

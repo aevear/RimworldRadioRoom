@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <RR_RaisedMood.label>朝の番組</RR_RaisedMood.label>
+  <RR_RaisedMood.description>館内放送が心情を良くしている.</RR_RaisedMood.description>
+
+  <RR_SettledDisputes.label>感謝とお祝いのコーナー</RR_SettledDisputes.label>
+  <RR_SettledDisputes.description>館内放送の感謝とお祝いが, みんなの仲を深めている.</RR_SettledDisputes.description>
+
+  <RR_WorkDrive.label>激励トーク</RR_WorkDrive.label>
+  <RR_WorkDrive.description>館内放送が作業を後押ししている.</RR_WorkDrive.description>
+
+  <RR_CalmVoices.label>静かなひととき</RR_CalmVoices.label>
+  <RR_CalmVoices.description>館内放送の声が神経を落ち着かせている. 精神崩壊しにくい.</RR_CalmVoices.description>
+
+  <RR_SuppressedSlave.label>ここの掟</RR_SuppressedSlave.label>
+  <RR_SuppressedSlave.description>館内放送が, 誰が主人かを絶えず思い出させている. 絶えず少しずつ抑圧する.</RR_SuppressedSlave.description>
+
+  <RR_StrengthenedFaith.label>日々の説教</RR_StrengthenedFaith.label>
+  <RR_StrengthenedFaith.description>館内放送の説教が信仰を強めている. 改宗の試みが効きにくい. 信仰度が毎日少しずつ上がる.</RR_StrengthenedFaith.description>
+
+  <RR_RallyingCall.label>奮起の呼びかけ</RR_RallyingCall.label>
+  <RR_RallyingCall.description>館内放送から流れる救援要請が, 全員を奮い立たせている. 少し戦いがうまくなる.</RR_RallyingCall.description>
+</LanguageData>

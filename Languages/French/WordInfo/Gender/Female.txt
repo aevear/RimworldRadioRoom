@@ -1,12 +1,13 @@
 tour radio
-archives radio
 station de radio
 tour radio de vaisseau
 station de radio de vaisseau
-émission inachevée
 émission de bonne entente
 émission d'animosité
 émission de charité
 émission de recrutement
 émission de détresse
-émission commerciale
+station d'écoute
+station d'écoute de vaisseau
+station d'interphone
+station d'interphone de vaisseau

@@ -3,7 +3,7 @@
   <packageId>Aevear.RimRadio</packageId>
   <name>RimRadio</name>
   <author>Aevear</author>
-  <modVersion>0.5.0</modVersion>
+  <modVersion>0.7.0</modVersion>
   <supportedVersions>
     <li>1.7</li>
   </supportedVersions>
@@ -18,19 +18,34 @@
   <loadAfter>
     <li>brrainz.harmony</li>
   </loadAfter>
-  <description>Record radio broadcasts, archive them, and send them out across the rim.
+  <description>Build a radio tower, listen in on the rest of the rim, send out broadcasts of your own, and keep your colony going over the intercom.
 
-Pawns record broadcasts at a recording booth, with quality driven by their Social skill. Play one at the comms console for an immediate effect, or load it into a radio show database so a radio tower can keep transmitting it.
+- Radio Tower: the listening and radio stations need it. Switch it to transmit to use the radio station.
+- Listening Station: a colonist with good Intellectual listens for quests, or hears of the next raid early.
+- Radio Station: a colonist with good Social sends the broadcast you choose.
+- Intercom Station: a colonist with good Social talks to your own colony. Everyone near it can hear. Needs no tower.
+- Intercom Speaker: hangs on a wall and passes on what the intercom station announces.
 
 Broadcasts:
-- Goodwill Broadcast: improves relations with a faction.
-- Animosity Broadcast: insults a faction, and may provoke a raid.
-- Charity Broadcast: asks friendly factions for silver, components, medicine or food.
-- Recruitment Broadcast: invites wanderers to join the colony.
-- Distress Broadcast: asks friendly factions for fighters while hostiles are on the map.
-- Trade Broadcast: calls a trade ship or a caravan.
+- Goodwill Broadcast: improves relations with a faction of your choice.
+- Animosity Broadcast: insults a faction of your choice, and may provoke a raid.
+- Charity Broadcast: asks factions that aren't hostile for a little silver, components, medicine or food.
+- Recruitment Broadcast: invites someone to join the colony, from a faction of your choice if you like.
+- Distress Broadcast: makes it much more likely that allies send help while enemies are attacking. Colonists who hear it over the intercom fight a little better.
 
-The radio tower also picks up extra quest offers. Transmitting brings in more of them, but mechanoids listen too.
+Intercom:
+- Morning Show: better mood.
+- Pep Talk: faster work.
+- Quiet Hour: fewer mental breaks.
+- Shout-Outs: colonists like each other more.
+- Daily Sermon: a little more certainty every day. Needs Ideology.
+- House Rules: suppresses slaves a little all the time. Needs Ideology.
 
-Requires Harmony. No DLC required. With Odyssey, smaller versions of the booth, tower and station can be built on gravships. Recruitment broadcasts take ideoligion into account if Ideology is active.</description>
+The effects build up with every success, and fade within two days.
+
+The stations are the last work types in the Work tab, for when nothing else needs doing.
+
+Requires Harmony. No DLC required. With Odyssey, smaller versions of the tower and the stations can be built on gravships. Ancient sites need Odyssey or Ideology.
+
+This mod and its translations were made with some help from AI.</description>
 </ModMetaData>

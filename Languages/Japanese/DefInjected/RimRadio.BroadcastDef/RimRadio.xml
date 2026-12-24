@@ -2,21 +2,18 @@
 <LanguageData>
 
   <RR_Goodwill.label>友好放送</RR_Goodwill.label>
-  <RR_Goodwill.description>ランダムな派閥を称賛します. 友好値が上がります.</RR_Goodwill.description>
+  <RR_Goodwill.description>選んだ派閥, または聞いている誰かを称賛します. 友好値が上がります.</RR_Goodwill.description>
 
   <RR_Animosity.label>敵意放送</RR_Animosity.label>
-  <RR_Animosity.description>ランダムな派閥を侮辱します. 友好値が下がり, 襲撃を招くことがあります.</RR_Animosity.description>
+  <RR_Animosity.description>選んだ派閥, または聞いている誰かを侮辱します. 友好値が下がり, 襲撃を招くことがあります.</RR_Animosity.description>
 
   <RR_Charity.label>慈善放送</RR_Charity.label>
-  <RR_Charity.description>友好的な派閥に物資を求めます.</RR_Charity.description>
+  <RR_Charity.description>友好的な派閥に贈り物を求めます: シルバー, コンポーネント, 薬, 食料のいずれか.</RR_Charity.description>
 
   <RR_Recruitment.label>勧誘放送</RR_Recruitment.label>
-  <RR_Recruitment.description>放浪者をコロニーに誘います.</RR_Recruitment.description>
+  <RR_Recruitment.description>放浪者, または選んだ派閥の人をコロニーに誘います.</RR_Recruitment.description>
 
   <RR_Distress.label>救難放送</RR_Distress.label>
-  <RR_Distress.description>同盟派閥に戦闘員の派遣を求めます. マップに敵が現れるまで待機します.</RR_Distress.description>
-
-  <RR_Trade.label>交易放送</RR_Trade.label>
-  <RR_Trade.description>商人を呼びます. 軌道上の交易船か, キャラバンが来ます.</RR_Trade.description>
+  <RR_Distress.description>攻撃を受けている間に助けを求めます. 誰かが呼びかけている間, 同盟派閥が無償で戦闘員を送ってくれる可能性が高まります. 話し上手なほど効果的です. マップに敵がいるときだけ使えます. 館内放送でこれを聞いた入植者は, 少し戦いがうまくなります.</RR_Distress.description>
 
 </LanguageData>

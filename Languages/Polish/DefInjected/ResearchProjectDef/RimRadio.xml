@@ -2,9 +2,9 @@
 <LanguageData>
 
   <RR_BroadcastingBasics.label>podstawy radiofonii</RR_BroadcastingBasics.label>
-  <RR_BroadcastingBasics.description>Nagrywanie dźwięku na potrzeby radia. Odblokowuje stanowisko nagraniowe.</RR_BroadcastingBasics.description>
+  <RR_BroadcastingBasics.description>Postaw maszt i posłuchaj, o czym mówią Rubieże. Odblokowuje wieżę radiową, stację nasłuchową, stację interkomu i głośniki interkomu.</RR_BroadcastingBasics.description>
 
   <RR_RadioCommunications.label>łączność radiowa</RR_RadioCommunications.label>
-  <RR_RadioCommunications.description>Nadawanie nagranych audycji na duże odległości. Odblokowuje wieżę radiową, stację radiową i archiwum radiowe.</RR_RadioCommunications.description>
+  <RR_RadioCommunications.description>Odpowiedz. Nadawanie audycji do innych frakcji na duże odległości. Odblokowuje stację radiową.</RR_RadioCommunications.description>
 
 </LanguageData>

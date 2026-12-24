@@ -1,12 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 
-  <RR_DoBillsRecordingBooth.label>enregistrer des émissions au poste d'enregistrement</RR_DoBillsRecordingBooth.label>
-  <RR_DoBillsRecordingBooth.gerund>l'enregistrement à</RR_DoBillsRecordingBooth.gerund>
-  <RR_DoBillsRecordingBooth.verb>enregistrer à</RR_DoBillsRecordingBooth.verb>
+  <RR_HostRadioStation.label>émettre à la station de radio</RR_HostRadioStation.label>
+  <RR_HostRadioStation.gerund>l'émission à</RR_HostRadioStation.gerund>
+  <RR_HostRadioStation.verb>émettre à</RR_HostRadioStation.verb>
 
-  <RR_HostRadioStation.label>animer à la station de radio</RR_HostRadioStation.label>
-  <RR_HostRadioStation.gerund>l'animation à</RR_HostRadioStation.gerund>
-  <RR_HostRadioStation.verb>animer à</RR_HostRadioStation.verb>
+  <RR_WorkListeningStation.label>écouter à la station d'écoute</RR_WorkListeningStation.label>
+  <RR_WorkListeningStation.gerund>l'écoute à</RR_WorkListeningStation.gerund>
+  <RR_WorkListeningStation.verb>écouter à</RR_WorkListeningStation.verb>
+
+  <RR_WorkIntercomStation.label>faire des annonces à la station d'interphone</RR_WorkIntercomStation.label>
+  <RR_WorkIntercomStation.gerund>les annonces à</RR_WorkIntercomStation.gerund>
+  <RR_WorkIntercomStation.verb>faire des annonces à</RR_WorkIntercomStation.verb>
 
 </LanguageData>
