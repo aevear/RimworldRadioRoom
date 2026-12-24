@@ -3,3 +3,5 @@ schmäh-sendung
 spenden-sendung
 rekrutierungs-sendung
 notruf-sendung
+sprechanlage
+gravschiff-sprechanlage

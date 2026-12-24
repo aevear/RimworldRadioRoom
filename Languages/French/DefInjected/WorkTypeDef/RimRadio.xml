@@ -13,4 +13,10 @@
   <RR_Listening.pawnLabel>Écouteur</RR_Listening.pawnLabel>
   <RR_Listening.verb>Écouter à</RR_Listening.verb>
 
+  <RR_Intercom.description>Faire des annonces à la colonie depuis une station d'interphone.</RR_Intercom.description>
+  <RR_Intercom.gerundLabel>annonces à l'interphone</RR_Intercom.gerundLabel>
+  <RR_Intercom.labelShort>annonces</RR_Intercom.labelShort>
+  <RR_Intercom.pawnLabel>Annonceur</RR_Intercom.pawnLabel>
+  <RR_Intercom.verb>Faire des annonces à</RR_Intercom.verb>
+
 </LanguageData>

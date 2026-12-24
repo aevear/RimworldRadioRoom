@@ -1,10 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 
-  <RR_FactionActivity.label>派閥の動き</RR_FactionActivity.label>
-  <RR_FactionActivity.description>他の派閥の話を傍受します: 盗賊の野営地, 隠し物資, 捕虜, 困っている旅人, 待ち伏せなど. 発見はどれも新しいクエストになります.</RR_FactionActivity.description>
+  <RR_FactionActivity.label>混線</RR_FactionActivity.label>
+  <RR_FactionActivity.description>他の派閥の話を傍受します: 盗賊の野営地, 作業キャンプ, 隠し物資, 捕虜, 待ち伏せなど. 発見はどれも新しいクエストになります.</RR_FactionActivity.description>
 
-  <RR_AncientSites.label>古代の遺跡</RR_AncientSites.label>
+  <RR_AncientSites.label>幽霊信号</RR_AncientSites.label>
   <RR_AncientSites.description>今も信号を出し続けている古い機械を探します: 武器庫, 倉庫, 精製所, 発射場, 封印された施設など. 発見はどれも新しいクエストになります.</RR_AncientSites.description>
+
+  <RR_EnemyChatter.label>口の軽い敵</RR_EnemyChatter.label>
+  <RR_EnemyChatter.description>敵のチャンネルを傍受します. 見つけた情報は次の襲撃まで電波塔に保持され, 襲撃が来る数時間前に知らされます. これが襲撃の原因になることはありません.</RR_EnemyChatter.description>
+
+  <RR_DistressCalls.label>メーデー</RR_DistressCalls.label>
+  <RR_DistressCalls.description>困っている人を探します: 難民, 墜落した輸送ポッドやシャトル, 避難先を探す旅人など. 発見はどれも新しいクエストになります.</RR_DistressCalls.description>
+
+  <RR_TradeRequests.label>うわさ話</RR_TradeRequests.label>
+  <RR_TradeRequests.description>あらゆる人の, あらゆる話を聞きます. どんな種類のクエストでも見つかる可能性があります.</RR_TradeRequests.description>
 
 </LanguageData>

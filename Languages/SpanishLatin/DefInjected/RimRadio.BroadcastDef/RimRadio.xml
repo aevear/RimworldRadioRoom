@@ -2,18 +2,18 @@
 <LanguageData>
 
   <RR_Goodwill.label>Emisión de buena voluntad</RR_Goodwill.label>
-  <RR_Goodwill.description>Elogia a una facción al azar. Mejora la buena voluntad.</RR_Goodwill.description>
+  <RR_Goodwill.description>Elogia a una facción, la que elijas o quien esté escuchando. Mejora la buena voluntad.</RR_Goodwill.description>
 
   <RR_Animosity.label>Emisión de animosidad</RR_Animosity.label>
-  <RR_Animosity.description>Insulta a una facción al azar. Empeora la buena voluntad y puede provocar un asalto.</RR_Animosity.description>
+  <RR_Animosity.description>Insulta a una facción, la que elijas o quien esté escuchando. Empeora la buena voluntad y puede provocar un asalto.</RR_Animosity.description>
 
   <RR_Charity.label>Emisión benéfica</RR_Charity.label>
   <RR_Charity.description>Pide un regalo a las facciones amistosas: plata, componentes, medicina o comida.</RR_Charity.description>
 
   <RR_Recruitment.label>Emisión de reclutamiento</RR_Recruitment.label>
-  <RR_Recruitment.description>Invita a vagabundos a unirse a la colonia.</RR_Recruitment.description>
+  <RR_Recruitment.description>Invita a vagabundos, o a gente de la facción que elijas, a unirse a la colonia.</RR_Recruitment.description>
 
   <RR_Distress.label>Emisión de socorro</RR_Distress.label>
-  <RR_Distress.description>Pide combatientes a una facción aliada. Si todavía no hay enemigos en el mapa, la torre de radio guarda la llamada y la envía cuando lleguen.</RR_Distress.description>
+  <RR_Distress.description>Pide ayuda durante un ataque. Mientras alguien esté llamando, es más probable que los aliados envíen combatientes gratis. Ayuda tener buena labia. Solo es posible si hay enemigos en el mapa. Los colonos que la oyen por los altavoces luchan un poco mejor.</RR_Distress.description>
 
 </LanguageData>

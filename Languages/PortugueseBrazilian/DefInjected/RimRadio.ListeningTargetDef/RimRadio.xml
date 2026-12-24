@@ -1,10 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 
-  <RR_FactionActivity.label>atividade de facções</RR_FactionActivity.label>
-  <RR_FactionActivity.description>Escute outras facções: acampamentos de bandidos, esconderijos, prisioneiros, viajantes em apuros e emboscadas. Cada descoberta é uma nova missão.</RR_FactionActivity.description>
+  <RR_FactionActivity.label>linha cruzada</RR_FactionActivity.label>
+  <RR_FactionActivity.description>Escute outras facções: acampamentos de bandidos, acampamentos de trabalho, esconderijos, prisioneiros e emboscadas. Cada descoberta é uma nova missão.</RR_FactionActivity.description>
 
-  <RR_AncientSites.label>locais antigos</RR_AncientSites.label>
+  <RR_AncientSites.label>sinais fantasmas</RR_AncientSites.label>
   <RR_AncientSites.description>Procure máquinas velhas que ainda transmitem: arsenais, armazéns, refinarias, locais de lançamento e complexos lacrados. Cada descoberta é uma nova missão.</RR_AncientSites.description>
+
+  <RR_EnemyChatter.label>línguas soltas</RR_EnemyChatter.label>
+  <RR_EnemyChatter.description>Escute os canais inimigos. A torre de rádio guarda cada descoberta até a próxima invasão, que então é anunciada horas antes de chegar. Isso nunca causa invasões.</RR_EnemyChatter.description>
+
+  <RR_DistressCalls.label>mayday</RR_DistressCalls.label>
+  <RR_DistressCalls.description>Procure pessoas em apuros: refugiados, cápsulas de transporte e naves acidentadas, e viajantes em busca de abrigo. Cada descoberta é uma nova missão.</RR_DistressCalls.description>
+
+  <RR_TradeRequests.label>central de boatos</RR_TradeRequests.label>
+  <RR_TradeRequests.description>Escute todo mundo falar de tudo. Uma descoberta pode ser qualquer tipo de missão.</RR_TradeRequests.description>
 
 </LanguageData>

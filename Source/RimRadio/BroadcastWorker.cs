@@ -11,27 +11,61 @@ namespace RimRadio
     {
         public BroadcastDef def;
 
-        /// <summary>Whether the effect could happen right now. The rejection reason is shown to the player.</summary>
-        public virtual AcceptanceReport CanHappenNow(Map map)
+        /// <summary>Works for as long as someone is broadcasting, instead of leading to a result.</summary>
+        public virtual bool Continuous => false;
+
+        /// <summary>Whether the player can aim it at one faction.</summary>
+        public virtual bool HasTarget => false;
+
+        /// <summary>The factions it can be aimed at right now.</summary>
+        public virtual IEnumerable<Faction> TargetFactions()
+        {
+            return Enumerable.Empty<Faction>();
+        }
+
+        /// <summary>Whether the player can pick the broadcast. The rejection reason is shown to them.</summary>
+        public virtual AcceptanceReport CanChoose(Map map)
         {
             return true;
         }
 
-        /// <summary>Returns what goes in the tower's log, or null if nothing came of it.</summary>
-        public RadioLogEntry Broadcast(Map map, QualityCategory quality)
+        /// <summary>Whether the effect could happen right now. A null target is any faction. The rejection reason is shown to the player.</summary>
+        public virtual AcceptanceReport CanHappenNow(Map map, Faction target)
         {
-            return Rand.Chance(RadioConstants.BackfireChance[quality]) ? Backfire(map, quality) : Succeed(map, quality);
+            if (!HasTarget)
+            {
+                return true;
+            }
+            if (target != null)
+            {
+                return TargetFactions().Contains(target) ? AcceptanceReport.WasAccepted : new AcceptanceReport("RR_TargetUnavailable".Translate(target.Name));
+            }
+            return TargetFactions().Any() ? AcceptanceReport.WasAccepted : new AcceptanceReport("RR_NoFactionInReach".Translate());
         }
 
-        /// <summary>Applies the effect. Returns null if it came to nothing after all.</summary>
-        protected abstract RadioLogEntry Succeed(Map map, QualityCategory quality);
+        /// <summary>Returns what goes in the tower's log, or null if nothing came of it.</summary>
+        public RadioLogEntry Broadcast(Map map, QualityCategory quality, Faction target)
+        {
+            return Rand.Chance(RadioConstants.BackfireChance[quality]) ? Backfire(map, quality, target) : Succeed(map, quality, target);
+        }
 
-        protected abstract RadioLogEntry Backfire(Map map, QualityCategory quality);
+        /// <summary>Applies the effect. Returns null if it came to nothing after all. Never called if the broadcast is continuous.</summary>
+        protected virtual RadioLogEntry Succeed(Map map, QualityCategory quality, Faction target)
+        {
+            return null;
+        }
 
-        protected RadioLogEntry OffendFriend()
+        protected virtual RadioLogEntry Backfire(Map map, QualityCategory quality, Faction target)
+        {
+            return null;
+        }
+
+        /// <summary>Annoys the faction it was aimed at, or a random friendly one if there is none.</summary>
+        protected RadioLogEntry Offend(Faction target)
         {
             string text;
-            if (RadioUtility.FriendlyFactions().Where(f => f.CanChangeGoodwillFor(Faction.OfPlayer, RadioConstants.BackfireGoodwill)).TryRandomElement(out Faction faction))
+            IEnumerable<Faction> listeners = target != null ? Gen.YieldSingle(target) : RadioUtility.FriendlyFactions();
+            if (listeners.Where(f => f.CanChangeGoodwillFor(Faction.OfPlayer, RadioConstants.BackfireGoodwill)).TryRandomElement(out Faction faction))
             {
                 int change = RadioUtility.ChangeGoodwill(faction, RadioConstants.BackfireGoodwill);
                 text = "RR_BackfireOffended".Translate(def.label, faction.NameColored, change.ToStringWithSign());
@@ -57,45 +91,45 @@ namespace RimRadio
         }
     }
 
-    /// <summary>For broadcasts aimed at one faction, picked at random.</summary>
-    public abstract class BroadcastWorker_RandomFaction : BroadcastWorker
+    /// <summary>For broadcasts about one faction: the target, or a random one if there is none.</summary>
+    public abstract class BroadcastWorker_OneFaction : BroadcastWorker
     {
-        protected abstract IEnumerable<Faction> TargetFactions();
+        public override bool HasTarget => true;
 
-        public override AcceptanceReport CanHappenNow(Map map)
+        protected sealed override RadioLogEntry Succeed(Map map, QualityCategory quality, Faction target)
         {
-            return TargetFactions().Any() ? AcceptanceReport.WasAccepted : new AcceptanceReport("RR_NoFactionInReach".Translate());
+            return TryPick(target, out Faction faction) ? SucceedWith(map, quality, faction) : null;
         }
 
-        protected override RadioLogEntry Succeed(Map map, QualityCategory quality)
+        protected sealed override RadioLogEntry Backfire(Map map, QualityCategory quality, Faction target)
         {
-            return TargetFactions().TryRandomElement(out Faction faction) ? Succeed(map, quality, faction) : null;
+            return TryPick(target, out Faction faction) ? BackfireWith(map, quality, faction) : null;
         }
 
-        protected override RadioLogEntry Backfire(Map map, QualityCategory quality)
+        private bool TryPick(Faction target, out Faction faction)
         {
-            return TargetFactions().TryRandomElement(out Faction faction) ? Backfire(map, quality, faction) : null;
+            return TargetFactions().Where(f => target == null || f == target).TryRandomElement(out faction);
         }
 
-        protected abstract RadioLogEntry Succeed(Map map, QualityCategory quality, Faction faction);
+        protected abstract RadioLogEntry SucceedWith(Map map, QualityCategory quality, Faction faction);
 
-        protected abstract RadioLogEntry Backfire(Map map, QualityCategory quality, Faction faction);
+        protected abstract RadioLogEntry BackfireWith(Map map, QualityCategory quality, Faction faction);
     }
 
-    public class BroadcastWorker_Goodwill : BroadcastWorker_RandomFaction
+    public class BroadcastWorker_Goodwill : BroadcastWorker_OneFaction
     {
-        protected override IEnumerable<Faction> TargetFactions()
+        public override IEnumerable<Faction> TargetFactions()
         {
             return RadioUtility.VisibleFactions().Where(f => f.CanChangeGoodwillFor(Faction.OfPlayer, 1) && f.PlayerGoodwill < 100);
         }
 
-        protected override RadioLogEntry Succeed(Map map, QualityCategory quality, Faction faction)
+        protected override RadioLogEntry SucceedWith(Map map, QualityCategory quality, Faction faction)
         {
             int change = RadioUtility.ChangeGoodwill(faction, Amount(quality));
             return SendLetter("RR_LetterGoodwill".Translate(faction.Name), "RR_LetterGoodwillText".Translate(faction.NameColored, quality.GetLabel(), change.ToStringWithSign()), LetterDefOf.PositiveEvent, null, faction);
         }
 
-        protected override RadioLogEntry Backfire(Map map, QualityCategory quality, Faction faction)
+        protected override RadioLogEntry BackfireWith(Map map, QualityCategory quality, Faction faction)
         {
             int change = RadioUtility.ChangeGoodwill(faction, -Mathf.Max(1, Mathf.RoundToInt(Amount(quality) * RadioConstants.GoodwillBackfireFactor)));
             return SendLetter("RR_LetterBackfire".Translate(def.LabelCap), "RR_BackfireGoodwillText".Translate(faction.NameColored, change.ToStringWithSign()), LetterDefOf.NegativeEvent, null, faction);
@@ -107,19 +141,19 @@ namespace RimRadio
         }
     }
 
-    public class BroadcastWorker_Animosity : BroadcastWorker_RandomFaction
+    public class BroadcastWorker_Animosity : BroadcastWorker_OneFaction
     {
-        protected override IEnumerable<Faction> TargetFactions()
+        public override IEnumerable<Faction> TargetFactions()
         {
             return RadioUtility.VisibleFactions().Where(f => f.CanChangeGoodwillFor(Faction.OfPlayer, -1));
         }
 
-        protected override RadioLogEntry Succeed(Map map, QualityCategory quality, Faction faction)
+        protected override RadioLogEntry SucceedWith(Map map, QualityCategory quality, Faction faction)
         {
             return Insult(map, quality, faction, "RR_LetterAnimosity".Translate(faction.Name), null);
         }
 
-        protected override RadioLogEntry Backfire(Map map, QualityCategory quality, Faction faction)
+        protected override RadioLogEntry BackfireWith(Map map, QualityCategory quality, Faction faction)
         {
             // The insult lands, but someone the colony is on good terms with takes it personally too.
             string extra = null;
@@ -172,18 +206,18 @@ namespace RimRadio
             (ThingDefOf.MealSurvivalPack, RadioConstants.CharityMealWeight)
         };
 
-        public override AcceptanceReport CanHappenNow(Map map)
+        public override AcceptanceReport CanHappenNow(Map map, Faction target)
         {
             return RadioUtility.FriendlyFactions().Any() ? AcceptanceReport.WasAccepted : new AcceptanceReport("RR_NoFriendlyFaction".Translate());
         }
 
-        protected override RadioLogEntry Succeed(Map map, QualityCategory quality)
+        protected override RadioLogEntry Succeed(Map map, QualityCategory quality, Faction target)
         {
             if (!RadioUtility.FriendlyFactions().TryRandomElement(out Faction donor) || !Gifts.TryRandomElementByWeight(g => g.weight, out var gift))
             {
                 return null;
             }
-            float value = Rand.Range(RadioConstants.CharityValueMin[quality], RadioConstants.CharityValueMax[quality]);
+            float value = Rand.Range(RadioConstants.CharityValueMin[quality], RadioConstants.CharityValueMax[quality]) * RadioConstants.CharityEffectFactor;
             int count = Mathf.Max(1, Mathf.RoundToInt(value / gift.thingDef.BaseMarketValue));
             string giftLabel = GenLabel.ThingLabel(gift.thingDef, null, count);
             List<Thing> things = new List<Thing>();
@@ -199,9 +233,9 @@ namespace RimRadio
             return SendLetter("RR_LetterCharity".Translate(donor.Name), "RR_LetterCharityText".Translate(donor.NameColored, quality.GetLabel(), giftLabel), LetterDefOf.PositiveEvent, new TargetInfo(cell, map), donor);
         }
 
-        protected override RadioLogEntry Backfire(Map map, QualityCategory quality)
+        protected override RadioLogEntry Backfire(Map map, QualityCategory quality, Faction target)
         {
-            return OffendFriend();
+            return Offend(target);
         }
     }
 }

@@ -6,7 +6,7 @@
   <RimRadio.BroadcastDef>
     <defName>RR_Goodwill</defName>
     <label>Goodwill Broadcast</label>
-    <description>Praise a random faction. Raises goodwill.</description>
+    <description>Praise a faction, one of your choice or whoever is listening. Raises goodwill.</description>
     <workerClass>RimRadio.BroadcastWorker_Goodwill</workerClass>
     <iconPath>UI/Commands/RR_Broadcast_Goodwill</iconPath>
   </RimRadio.BroadcastDef>
@@ -14,7 +14,7 @@
   <RimRadio.BroadcastDef>
     <defName>RR_Animosity</defName>
     <label>Animosity Broadcast</label>
-    <description>Insult a random faction. Lowers goodwill and may provoke a raid.</description>
+    <description>Insult a faction, one of your choice or whoever is listening. Lowers goodwill and may provoke a raid.</description>
     <workerClass>RimRadio.BroadcastWorker_Animosity</workerClass>
     <iconPath>UI/Commands/RR_Broadcast_Animosity</iconPath>
   </RimRadio.BroadcastDef>
@@ -22,7 +22,7 @@
   <RimRadio.BroadcastDef>
     <defName>RR_Charity</defName>
     <label>Charity Broadcast</label>
-    <description>Ask friendly factions for a gift: silver, components, medicine or food.</description>
+    <description>Ask any faction that isn't hostile for a small gift: silver, components, medicine or food.</description>
     <workerClass>RimRadio.BroadcastWorker_Charity</workerClass>
     <iconPath>UI/Commands/RR_Broadcast_Charity</iconPath>
   </RimRadio.BroadcastDef>
@@ -30,7 +30,7 @@
   <RimRadio.BroadcastDef>
     <defName>RR_Recruitment</defName>
     <label>Recruitment Broadcast</label>
-    <description>Invite wanderers to join the colony.</description>
+    <description>Invite wanderers, or people from a faction of your choice, to join the colony.</description>
     <workerClass>RimRadio.BroadcastWorker_Recruitment</workerClass>
     <iconPath>UI/Commands/RR_Broadcast_Recruitment</iconPath>
     <!-- Recruits drawn by broadcasts of at least this quality never have the traits below. -->
@@ -51,10 +51,9 @@
   <RimRadio.BroadcastDef>
     <defName>RR_Distress</defName>
     <label>Distress Broadcast</label>
-    <description>Ask an allied faction for fighters. If there are no hostiles on the map yet, the radio tower keeps the call and sends it when they come.</description>
+    <description>Call for help during an attack. For as long as someone is calling, allies are more likely to send fighters for free. A good speaker helps. Only possible while there are hostiles on the map. Colonists who hear it over the intercom fight a little better.</description>
     <workerClass>RimRadio.BroadcastWorker_Distress</workerClass>
     <iconPath>UI/Commands/RR_Broadcast_Distress</iconPath>
-    <heldUntilNeeded>true</heldUntilNeeded>
   </RimRadio.BroadcastDef>
 
 </Defs>

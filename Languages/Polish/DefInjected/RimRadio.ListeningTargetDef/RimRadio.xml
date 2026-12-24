@@ -1,10 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 
-  <RR_FactionActivity.label>aktywność frakcji</RR_FactionActivity.label>
-  <RR_FactionActivity.description>Podsłuchuj inne frakcje: obozy bandytów, skrytki, więźniowie, podróżni w potrzebie i zasadzki. Każde odkrycie to nowe zadanie.</RR_FactionActivity.description>
+  <RR_FactionActivity.label>wspólna linia</RR_FactionActivity.label>
+  <RR_FactionActivity.description>Podsłuchuj inne frakcje: obozy bandytów, obozy pracy, skrytki, więźniowie i zasadzki. Każde odkrycie to nowe zadanie.</RR_FactionActivity.description>
 
-  <RR_AncientSites.label>starożytne miejsca</RR_AncientSites.label>
+  <RR_AncientSites.label>widmowe sygnały</RR_AncientSites.label>
   <RR_AncientSites.description>Szukaj starych maszyn, które wciąż nadają: zbrojownie, magazyny, rafinerie, wyrzutnie i zapieczętowane kompleksy. Każde odkrycie to nowe zadanie.</RR_AncientSites.description>
+
+  <RR_EnemyChatter.label>długie języki</RR_EnemyChatter.label>
+  <RR_EnemyChatter.description>Podsłuchuj kanały wroga. Wieża radiowa przechowuje znalezisko do następnego najazdu, który zostanie wtedy zapowiedziany na kilka godzin przed nadejściem. To nigdy nie wywołuje najazdów.</RR_EnemyChatter.description>
+
+  <RR_DistressCalls.label>mayday</RR_DistressCalls.label>
+  <RR_DistressCalls.description>Szukaj ludzi w potrzebie: uchodźcy, rozbite kapsuły transportowe i promy oraz podróżni szukający schronienia. Każde odkrycie to nowe zadanie.</RR_DistressCalls.description>
+
+  <RR_TradeRequests.label>młyn plotek</RR_TradeRequests.label>
+  <RR_TradeRequests.description>Słuchaj, jak wszyscy mówią o wszystkim. Odkryciem może być każdy rodzaj zadania.</RR_TradeRequests.description>
 
 </LanguageData>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <RR_RaiseMood.label>programa matutino</RR_RaiseMood.label>
+  <RR_RaiseMood.description>Buenas noticias, chistes malos y peticiones. Los colonos están de mejor humor. Crece con cada éxito y se desvanece en dos días.</RR_RaiseMood.description>
+
+  <RR_DriveWork.label>charla motivadora</RR_DriveWork.label>
+  <RR_DriveWork.description>Metas, elogios y un poco de competencia amistosa. Los colonos trabajan más rápido. Crece con cada éxito y se desvanece en dos días.</RR_DriveWork.description>
+
+  <RR_CalmVoices.label>hora tranquila</RR_CalmVoices.label>
+  <RR_CalmVoices.description>Una voz suave y unas cuantas respiraciones profundas. Los colonos tienen menos colapsos mentales. Crece con cada éxito y se desvanece en dos días.</RR_CalmVoices.description>
+
+  <RR_SettleDisputes.label>saludos y felicitaciones</RR_SettleDisputes.label>
+  <RR_SettleDisputes.description>Cumpleaños, agradecimientos y una palabra amable para cada cual, por su nombre. Los colonos se aprecian más. Crece con cada éxito y se desvanece en dos días.</RR_SettleDisputes.description>
+
+  <RR_StrengthenIdeology.label>sermón del día</RR_StrengthenIdeology.label>
+  <RR_StrengthenIdeology.description>Sermones y lecturas. La certeza de los seguidores de la ideoligión de la colonia aumenta un poco cada día, y cuesta más convertirlos. Crece con cada éxito y se desvanece en dos días.</RR_StrengthenIdeology.description>
+
+  <RR_SuppressSlaves.label>normas de la casa</RR_SuppressSlaves.label>
+  <RR_SuppressSlaves.description>Normas, advertencias y recordatorios de quién manda. Reprime un poco a los esclavos todo el tiempo, pero nunca del todo. Crece con cada éxito y se desvanece en dos días.</RR_SuppressSlaves.description>
+
+</LanguageData>

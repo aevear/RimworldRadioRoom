@@ -5,6 +5,8 @@
 
   <RR_WorkListeningStation.reportString>horcht: TargetA.</RR_WorkListeningStation.reportString>
 
+  <RR_WorkIntercomStation.reportString>macht Durchsagen: TargetA.</RR_WorkIntercomStation.reportString>
+
   <RR_ListenToRadio.reportString>hört Radio.</RR_ListenToRadio.reportString>
 
 </LanguageData>

@@ -4,26 +4,35 @@ The detailed breakdown of the mod: design, exact numbers, code layout and the de
 
 **Balance values:** every number here is a named constant in [RadioConstants.cs](Source/RimRadio/RadioConstants.cs). If you change one, update this file too.
 
-**Contents:** [Overview](#overview) · [Research](#research) · [Buildings](#buildings) · [Broadcasts](#broadcasts) · [Listening](#listening) · [Gravships](#gravship-variants-odyssey) · [Work types](#work-types) · [Power](#power-budget) · [Saves](#saves) · [Code](#code) · [Changing the mod](#changing-the-mod) · [Art](#art) · [Decisions](#design-decisions) · [Balance notes](#balance-notes) · [Future ideas](#future-ideas)
+**Contents:** [Overview](#overview) · [Research](#research) · [Buildings](#buildings) · [Broadcasts](#broadcasts) · [Listening](#listening) · [Intercom](#intercom) · [Gravships](#gravship-variants-odyssey) · [Work types](#work-types) · [Power](#power-budget) · [Saves](#saves) · [Code](#code) · [Changing the mod](#changing-the-mod) · [Art](#art) · [Decisions](#design-decisions) · [Balance notes](#balance-notes) · [Future ideas](#future-ideas)
 
 ---
 
 ## Overview
 
-RimRadio adds a radio tower and two stations that work through it. One finds things on the world map, the other reaches out to other factions.
+RimRadio adds a radio tower and three stations. One listens to the rest of the rim, one talks to other factions, and one talks to the colony itself.
 
-**Core appeal:** communication becomes active and skill-based. A colonist does the talking or the listening, and their skill decides how well it goes.
+**Core appeal:** communication becomes active and skill-based. A colonist does the talking or the listening, and their skill decides how well it goes. It is something to do in quiet moments, not what a colony is built around: the stations come last in the work order, broadcasts and finds take a little longer than at the ground-penetrating scanner, and the effects are moderate.
 
-**Requires** Harmony. No DLC. Odyssey adds gravship variants and most ancient sites. Ideology adds ancient complexes and affects recruitment.
+**Requires** Harmony. No DLC. Each of these adds something:
+
+| DLC | Adds |
+|---|---|
+| Odyssey | Gravship variants, most ancient sites, ancient mercenaries |
+| Ideology | Ancient complexes, work camps, two intercom options, and recruits who may share the colony's ideoligion |
+| Royalty | Shuttle crashes and refugees looking for shelter, as distress calls |
+| Anomaly | Its own distress call |
 
 ```
-                      Radio Tower
-        powered ┌──────────┴──────────┐ powered and transmitting
-                ↓                     ↓
-       Listening Station        Radio Station
-         (Intellectual)            (Social)
-                ↓                     ↓
-     Quests on the world map   One of five broadcasts
+                Radio Tower                      no tower needed
+     powered ┌───────┴────────┐ powered and             │
+             │                │ transmitting            │
+             ↓                ↓                         ↓
+    Listening Station   Radio Station            Intercom Station
+      (Intellectual)      (Social)                  (Social)
+             ↓                ↓                         ↓
+     Quests, raid       One of five  ··Distress··→  Everyone near it, or near
+     warnings           broadcasts                  an Intercom Speaker
 ```
 
 Time: 60 ticks = 1 second at normal speed, 2,500 ticks = 1 in-game hour, 60,000 ticks = 1 in-game day.
@@ -34,7 +43,7 @@ Time: 60 ticks = 1 second at normal speed, 2,500 ticks = 1 in-game hour, 60,000 
 
 | Project | Cost | Prerequisites | Unlocks |
 |---|---|---|---|
-| Broadcasting basics | 1,000 | Microelectronics | Radio tower, listening station |
+| Broadcasting basics | 1,000 | Microelectronics | Radio tower, listening station, intercom station, intercom speaker |
 | Radio communications | 2,000 | Broadcasting basics, Electricity | Radio station |
 
 Both are Industrial. The gravship variants need the same research.
@@ -43,53 +52,62 @@ Both are Industrial. The gravship variants need the same research.
 
 ## Buildings
 
-| | Radio tower | Listening station | Radio station |
+| | Radio tower | Each of the three stations | Intercom speaker |
 |---|---|---|---|
-| Size | 3×3 | 3×2 | 3×2 |
-| Steel | 150 | 95 | 95 |
-| Components | 8 | 5 | 5 |
-| Work to build (ticks) | 6,000 | 4,000 | 4,000 |
-| Construction skill | 6 | 4 | 4 |
-| Hit points | 400 | 200 | 200 |
-| Power | 50W receiving, 200W transmitting | 75W in use, 10W idle | 75W in use, 10W idle |
-| Placement | Open sky, one per map | Anywhere | Anywhere |
+| Size | 3×3 | 3×1 | On a wall |
+| Steel | 150 | 95 | 20 |
+| Components | 8 | 5 | 0 |
+| Work to build (ticks) | 6,000 | 4,000 | 400 |
+| Construction skill | 6 | 4 | 0 |
+| Hit points | 400 | 200 | 50 |
+| Power | 50W receiving, 200W transmitting | 75W in use, 0W otherwise | 10W, 0W switched off |
+| Placement | Open sky, one per map | Anywhere | Any wall |
 
-All three are in the Misc build menu.
+All of them are in the Misc build menu. The stations have the same building values, but each has its own set in `RadioConstants.cs`.
 
 ### Radio tower
 
-*Transmit* is a switch:
+The tower gives nothing by itself. The listening and radio stations need it. *Transmit* is a switch:
 
-| | Power | Extra quest offers | Listening stations | Radio stations |
-|---|---|---|---|---|
-| Off | 50W | +15% | Work | Can't be used |
-| On | 200W | +40% | Work | Work |
+| | Power | Listening stations | Radio stations |
+|---|---|---|---|
+| Off | 50W | Work | Can't be used |
+| On | 200W | Work | Work |
 
-- While transmitting, there is an 8% chance of one extra mechanoid raid per 15 days.
-- The quest bonus is a daily chance of an extra random quest, as a share of the 0.15 quests a day that vanilla storytellers average. It needs no station.
-- It stops working under any roof, without power, or if another tower on the map comes first. Its daily timer only advances while it works.
-- It can hold one Distress Broadcast, see [Distress](#distress-broadcast).
-- The *Log* tab lists the last 100 results: broadcasts, backfires, traced signals and what the listening stations found. Hovering shows the full text.
+- It stops working under any roof, without power, or if another tower on the map comes first.
+- It can hold up to 2 raid warnings, see [Loose Lips](#loose-lips).
+- The *Log* tab lists the last 100 results: broadcasts, backfires, raid warnings and what the listening stations found. The intercom and the Distress Broadcast aren't in it. Hovering shows the full text.
 - A red light on the mast blinks softly while the tower has power, whether it transmits or not.
 
-### Both stations
+### All stations
 
 They are worked like the vanilla ground-penetrating scanner, and show the same information when selected.
 
-- A result takes 3 days of work on average and 6 at most, at 100% speed. The odds are the same every moment, and the progress towards the guaranteed result starts again after each one.
+| Work for a result, at 100% speed | Listening and radio | Intercom | Vanilla scanner |
+|---|---|---|---|
+| Random find interval | 3.5 days | 1 hour | 3 days |
+| Guaranteed after | 7 days | 2 hours | 6 days |
+| Resulting average, with the guarantee counted in | about 3.0 days | about 52 minutes | about 2.6 days |
+
+- The odds are the same every moment. The progress towards the guaranteed result starts again after each one.
+- The [Distress Broadcast](#distress-broadcast) is the exception. It has no result, and leaves the progress alone.
+- These are times of non-stop work. A colonist who spends a third of the day there needs about three times as many.
+- `AverageDays` and `GuaranteedDays` set the pace, separately for each station.
 - A button chooses what the station does. It applies to every selected station of that kind, and changing it keeps the progress.
-- They reach the tower from anywhere on the map, and can be indoors. Only the tower needs open sky.
+- Options that can't be picked right now are greyed out, with the reason: Distress without hostiles, and House Rules without slaves.
+- They draw no power while nobody works there. A station can only be used if the net has stored power or enough to spare for it.
+- They can be indoors. Those that need the tower reach it from anywhere on the map.
 - There is no limit per map, and each works on its own.
 - They can be uninstalled and moved.
 - If a station can't be used, it says why, and so does the right-click menu. A pawn already working there stops at once, and the progress is kept.
 
-| | Listening station | Radio station |
-|---|---|---|
-| Needs | A working tower | A working tower that is transmitting |
-| Skill, 0.035 XP a tick | Intellectual | Social |
-| Speed | Research speed | Social impact |
-| The skill also decides | Nothing else | The broadcast's quality |
-| Chooses between | [Listening targets](#listening) | [Broadcasts](#broadcasts) |
+| | Listening station | Radio station | Intercom station |
+|---|---|---|---|
+| Needs | A working tower | A working tower that is transmitting | Only power |
+| Skill, 0.035 XP a tick | Intellectual | Social | Social |
+| Speed | Research speed | Social impact | Social impact |
+| The skill also decides | Nothing else | The broadcast's quality | The chance of success |
+| Chooses between | [Listening targets](#listening) | [Broadcasts](#broadcasts) | [Intercom options](#intercom) |
 
 ### Listening to the radio
 
@@ -103,70 +121,181 @@ A small recreation activity that needs no building. It is only possible while th
 
 ## Broadcasts
 
-When a radio station gets its result, the broadcast gets a quality from the worker's Social skill, with the game's usual random roll. An awful one counts as poor. Then it either backfires or works.
+Distress works [differently](#distress-broadcast). For the others: when a radio station gets its result, the broadcast gets a quality from the worker's Social skill, with the game's usual random roll. An awful one counts as poor. Then it either backfires or works.
 
 | | Poor | Normal | Good | Excellent | Masterwork | Legendary |
 |---|---|---|---|---|---|---|
-| **Backfire chance**, all broadcasts | 15% | 13% | 11% | 9% | 7% | 5% |
+| **Backfire chance** | 15% | 13% | 11% | 9% | 7% | 5% |
 | **Goodwill** | +2 | +4 | +5 | +7 | +8 | +10 |
 | **Animosity**, goodwill | -5 | -6 | -8 | -9 | -11 | -12 |
 | **Animosity**, raid | 1% | 2.4% | 3.8% | 5.2% | 6.6% | 8% |
 | **Animosity**, mechanoid raid | 0% | 0% | 0% | 1% | 2% | 3% |
-| **Charity**, gift value in silver | 100-300 | 300-600 | 400-750 | 500-900 | 650-1,200 | 800-1,500 |
+| **Charity**, gift value in silver | 25-75 | 75-150 | 100-188 | 125-225 | 163-300 | 200-375 |
 | **Recruitment**, change to each skill | -3 | 0 | +1 | +2 | +4 | +5 |
-| **Distress**, fighters | 3 | 4 | 5 | 6 | 7 | 8 |
 
-The goodwill and Animosity numbers are after the 80% reduction (see [Decisions](#design-decisions)).
+The Goodwill and Animosity numbers are after the 80% reduction, and the Charity ones are a quarter of the original values (see [Decisions](#design-decisions)).
 
-A radio station can't be used for a broadcast that couldn't do anything, such as Charity without a friendly faction. Distress is the exception.
+A radio station can't be used for a broadcast that couldn't do anything, such as Charity without a friendly faction.
+
+### Choosing a faction
+
+Goodwill, Animosity and Recruitment have a second button, for the faction they are aimed at. The others don't.
+
+- It starts as *Any faction*, which picks a random one each time. For Recruitment, that means a wanderer without a faction.
+- Each broadcast remembers its own target, separately for each station. Choosing one applies to every selected radio station.
+- The menu only lists factions the broadcast could affect. If the chosen one stops being possible, for example because it was defeated or goodwill has reached 100, the station can't be used for it and says so.
 
 Raids arrive 4 to 16 hours after they are provoked. None come if the storyteller settings turn off big threats.
 
 ### Goodwill Broadcast
-- Targets a random visible faction whose goodwill can still rise.
+- Can be aimed at any visible faction whose goodwill can still rise. Hostile ones too, unless they are permanent enemies.
 - **Backfire:** half the gain is lost instead.
 
 ### Animosity Broadcast
-- Targets a random visible faction whose goodwill can still fall.
+- Can be aimed at any visible faction whose goodwill can still fall.
 - If the insulted faction isn't hostile, a provoked raid comes from one of the colony's enemies instead.
-- **Backfire:** the insult lands, and a friendly faction also takes half of it personally.
+- **Backfire:** the insult lands, and another, friendly faction also takes half of it personally.
 
 ### Charity Broadcast
-- Needs a faction that isn't hostile. The gift comes by drop pod.
+- Comes from a random faction that isn't hostile, and needs at least one. The gift comes by drop pod.
 - Odds: silver 60%, components 20%, medicine 10%, survival meals 10%.
 - **Backfire:** 15 goodwill lost with a friendly faction.
 
 ### Recruitment Broadcast
 - Uses the vanilla "wanderer joins" letter, so the player can refuse.
 - Excellent or better broadcasts never bring anyone with these traits: pyromaniac, slow learner, wimp, gourmand, abrasive, annoying voice, creepy breathing, jealous, greedy. The list is in `Defs/RadioDefs/Broadcasts.xml`.
+- **Aimed at a faction:** the recruit is one of its basic members, with their usual clothes, backstory and xenotype. They have left it, so its goodwill doesn't change. This works with any visible human faction, hostile ones too.
 - **Ideology:** half of the recruits share the colony's ideoligion. Classic mode counts as not having Ideology.
-- **Backfire:** 15 goodwill lost with a friendly faction.
+- **Backfire:** 15 goodwill lost with the faction it was aimed at, or with a friendly one if there was none.
 
 ### Distress Broadcast
-- Fighters come if hostiles are on the map and a faction has at least 75 goodwill (allied). They stay as long as vanilla military aid does.
-- Otherwise the tower holds the broadcast, and sends it as soon as both are true and it is transmitting. The backfire roll also waits until then.
-- A tower holds one at a time. Until it is sent, radio stations set to Distress can't be used.
-- Industrial or better factions arrive by drop pod, others on foot.
-- A legendary broadcast also gives +10 goodwill with the helpers.
-- **Backfire:** a raid at half the normal size.
+
+It has no quality, no result and no backfire. It works for as long as someone is calling.
+
+- It can only be picked while there are hostiles on the map. When the last one is gone, a station still set to it can't be used until something else is chosen.
+- Several stations don't add up, the best caller counts.
+
+**Help from allies**
+
+- The chance that allies send free help rises evenly with the caller's Social skill, from ×1 at 0 to ×5.5 at 10 and ×10 at 20. The station shows it, or says that there is no ally.
+- **What is multiplied:** the game's own free help, the friendly raid that allies sometimes send. The vanilla storytellers allow 10 to 15 a year, fewer if only some factions are allies, and only in moments of high danger. High danger is the game's own rating of the fight, so a lone enemy isn't enough.
+- **In practice:** with 15 a year and every faction allied, that is about 1% for each hour of high danger without a call, and up to 10% with one.
+- The extra help keeps the storyteller's own minimum time between two groups, 0.4 days.
+- Who comes, how many and how long they stay is up to the game.
+
+**Rallying call**
+
+- While someone is calling, colonists who can hear an intercom station or speaker get a small combat bonus. It has the same [range](#range-and-speakers) as the announcements and needs no allies.
+- +2 shooting accuracy and +2 melee hit chance, in the units of the skills, and 10% less aiming time. For comparison, the Careful Shooter trait gives +5 accuracy. The caller's skill doesn't matter.
+- It lasts for 1 hour after they last heard it, so they can take it to the front. It shows in the Health tab.
+- The radio station itself can't be heard. Without an intercom station or a speaker, there is no bonus.
 
 ---
 
 ## Listening
 
-When a listening station gets its result, it starts one random quest from its target's list, out of those that can happen right then. If none can, the log says so and the search starts over.
+When a listening station gets its result, it starts one random quest from its target's list, out of those that can happen right then. If none can, the log says so and the search starts over. Loose Lips and Rumor Mill work differently.
 
-| Target | Quests | Needs |
+| Target | Finds | Needs |
 |---|---|---|
-| Faction activity | Bandit camp*, item stash, downed refugee, prisoner willing to join | |
-| | Ancient mercenaries* | Odyssey |
-| Ancient sites | Ancient complex* | Ideology |
+| Loose Lips | A raid warning, see below | |
+| Mayday | Downed refugee, refugee pod crash | |
+| | Shuttle crash rescue (150), refugees looking for shelter | Royalty |
+| | Distress call | Anomaly |
+| Ghost Signals | Ancient complex (350) | Ideology |
 | | Garrison (the armory), warehouse, chemfuel refinery, launch site, infested settlement | Odyssey |
+| Rumor Mill | Any quest, see below | |
+| Party Line | Bandit camp (350), item stash, prisoner willing to join | |
+| | Work camp | Ideology |
+| | Ancient mercenaries (350) | Odyssey |
 
-- Those marked * need 350 threat points, a vanilla rule. A new colony has fewer.
-- *Ancient sites* is hidden without Ideology or Odyssey.
+- Numbers in brackets are the threat points a quest needs, a vanilla rule. A new colony has fewer than 350.
+- Every quest on a list that can happen is equally likely.
+- *Ghost Signals* is hidden without Ideology or Odyssey.
 - The quests are the vanilla ones, with their usual rewards, dangers and time limits.
 - The lists are in `Defs/RadioDefs/ListeningTargets.xml`. Other mods can add to them, or add targets of their own.
+
+### Rumor Mill
+
+The game picks the quest, the same way the storyteller does for its random ones. Each kind has its usual odds, and one that came up recently is less likely. Quests from DLCs and other mods are included.
+
+### Loose Lips
+
+It never causes a raid. It gives time to prepare for one that was coming anyway.
+
+1. A find is a warning, stored by the radio tower. It keeps up to 2, and they don't expire. With 2 stored, a station set to Loose Lips can't be used. The station shows how many there are.
+2. When the storyteller sends an ordinary raid, one warning is used. A letter names the faction, and the raid arrives 8 to 12 hours later.
+3. The tower needs power and open sky at that moment. Otherwise the raid comes as usual and the warning is kept.
+
+Not covered: raids that belong to a quest, raids the radio provoked (they have their own message), and threats that aren't ordinary raids, such as mech clusters, infestations and manhunters.
+
+---
+
+## Intercom
+
+An intercom station talks to the colony itself, so it only needs power. When it gets its result, a quality is rolled from the worker's Social skill, with the game's usual random roll. An awful one counts as poor. That decides whether anybody listened:
+
+| | Poor | Normal | Good | Excellent | Masterwork | Legendary |
+|---|---|---|---|---|---|---|
+| **Chance that it works**, all options | 60% | 70% | 80% | 85% | 90% | 95% |
+
+If it doesn't work, nothing is lost. A short text over the station shows how it went. Results come too often for messages.
+
+### Levels
+
+Each option has a level from 0 to 5, for the whole map. Every success adds one.
+
+| Option | For | Each level | At level 5 |
+|---|---|---|---|
+| Morning Show | Colonists | +1 mood | +5 |
+| Pep Talk | Colonists | +2% global work speed | +10% |
+| Quiet Hour | Colonists | -2 points mental break threshold | -10 points |
+| Shout-Outs | Colonists | +3 opinion of every other colonist they know | +15 |
+| Daily Sermon | Followers | +1% certainty a day | +5% a day |
+| | | 8% less certainty lost to conversion attempts | 40% less |
+| House Rules | Slaves | +5% suppression a day | +25% a day |
+
+- **Decay:** one level every 8 hours. From level 5 it takes 40 hours until everything is gone. A success starts the 8 hours over.
+- **At level 5**, the station can't be used for that option until it drops to 4.
+- **Colonists go there by themselves below level 4**, so 16 hours after it was full. Whoever is already working stays until level 5. At level 4 only the player can send someone.
+- The quality doesn't change the size of a level, only the chance to get one.
+- Different options work side by side, each with its own level and decay. The same one doesn't add up from several stations, the strongest counts.
+- The mental break threshold is the mood below which breaks can happen. For comparison, the Steadfast trait takes 9 points off it.
+- The mood and opinion buffs show as thoughts, the others in the Health tab. Stations and speakers show the level and time left of everything on the air.
+
+**How long it takes:** a level needs about 52 minutes of work divided by the chance of success, so about 1.2 hours at normal quality and 100% speed. Reaching level 5 takes about 6 hours. After that, about 2.5 hours of work every 16 hours or so keep one option between 3 and 5.
+
+### Range and speakers
+
+- An intercom station and each intercom speaker can be heard within 8.9 cells, through walls. The range is shown when one is selected or placed.
+- The speaker repeats every option that is on the air on its map, and a [Distress Broadcast](#distress-broadcast). It needs power, but no connection to the station.
+- Whoever is in range when a success comes in, or passes by later, gets the buff at the current level. Checks run about every 4 seconds.
+- They keep it when they leave, even off the map. It loses a level at the same moments as the station.
+- A station that loses power only stops new announcements. What has been announced goes on until it wears off.
+
+### The Ideology options
+
+Both work a little all the time, for as long as the pawn has the buff. They can be used even if everybody is already at 100%.
+
+- **Daily Sermon** is for colonists who follow the colony's main ideoligion. It is added to the certainty that the game gives everyone each day, which is 1% to 3% depending on mood, and shows up in the same places. Their own certainty factor applies.
+- **House Rules** is for slaves. For comparison, all per day:
+
+| | Suppression |
+|---|---|
+| Falls by itself, above 30% | -20% |
+| ...from 15% to 30% | -10% |
+| ...below 15% | -5% |
+| House Rules at level 3, 4 and 5 | +15%, +20%, +25% |
+| Skullspike in view | +15%, but it can only stop the fall |
+| Terror sculpture in view, normal and legendary | +6% and +24%, the same |
+
+- House Rules never lifts suppression above 70%, the level below which wardens suppress slaves. Above that, it only makes up for what is lost. So it can't suppress a slave completely by itself, but it slows or stops the fall of one who is.
+- It can't be picked without slaves on the map.
+- Both are hidden without Ideology and in classic mode.
+
+### Who can listen
+
+Only pawns who can hear. Colonists also need a mood. If an option would do nothing for anybody on the map, the station can't be used for it and says so. It doesn't check whether anyone is in range.
 
 ---
 
@@ -175,25 +304,26 @@ When a listening station gets its result, it starts one random quest from its ta
 | Building | Normal | Gravship |
 |---|---|---|
 | Radio tower | 3×3 | 2×2 |
-| Listening station | 3×2 | 3×1 |
-| Radio station | 3×2 | 3×1 |
+| Each station | 3×1 | 2×1 |
 
 - They share cost, research, power, work and effects with the originals, and are in the Odyssey build menu.
 - They must be built on gravship substructure.
-- State survives launch and landing: the tower's switch, timer, held broadcast and log, and each station's choice and progress.
+- The intercom speaker has no variant. It hangs on any wall, a ship's too.
+- State survives launch and landing: the tower's switch and log, and each station's choice, targets, progress and intercom levels. Raid warnings stay with the tower, too.
 - One working tower per map, counting both kinds. Beside a base with a tower, the ship's tower is silent until it leaves.
-- In orbit, a station can't be used for Recruitment, because nobody can walk there. Helpers and raids only come from factions that can reach orbit.
+- In orbit, a station can't be used for Recruitment, because nobody can walk there. Raids only come from factions that can reach orbit.
 
 ---
 
 ## Work types
 
-| | Priority | Comes right after | Needs |
-|---|---|---|---|
-| *Radio* (radio station) | 1,075 | *Warden*, the main Social work type | Social work, manipulation, talking |
-| *Listen* (listening station) | 50 | *Research* | Intellectual work, manipulation, hearing |
+| | Priority | Needs |
+|---|---|---|
+| *Radio* (radio station) | 30 | Social work, manipulation, talking |
+| *Listen* (listening station) | 20 | Intellectual work, manipulation, hearing |
+| *Intercom* (intercom station) | 10 | Social work, manipulation, talking |
 
-Mechs can't do either. Because *Listen* comes last, a colonist who also researches only gets to it when there is nothing left to research, unless the player sets priorities.
+These are the last three columns of the Work tab, after *Research* (100). A colonist only gets to them when there is nothing else to do, unless the player sets priorities. Nobody goes to the intercom by themselves while its option is at [level 4 or more](#levels). The numbers are in `Defs/WorkDefs/Work_Radio.xml`. Mechs can't do any of them.
 
 ---
 
@@ -201,17 +331,22 @@ Mechs can't do either. Because *Listen* comes last, a colonist who also research
 
 | Setup | Power |
 |---|---|
-| Tower receiving, nothing else | 50W |
+| Intercom station in use, no tower | 75W |
+| Tower receiving, all stations idle | 50W |
 | Tower receiving, listening station in use | 125W |
-| Tower transmitting, both stations idle | 220W |
-| Tower transmitting, both stations in use | 350W |
+| Tower transmitting, all three stations idle | 200W |
+| Tower transmitting, all three stations in use | 425W |
+| Each intercom speaker | 10W more |
 
 ---
 
 ## Saves
 
-- The mod can be added to an existing save. New work types start switched off for existing colonists, so *Radio* and *Listen* have to be turned on in the Work tab.
-- **From 0.5 or older:** the recording booth, database and recordings no longer exist. The game reports errors for them on the first load and drops them. Towers and their logs stay, and radio stations start out set to Goodwill. The game saves work priorities by position, so the new work type can shift those of work types from mods loaded later.
+- The mod can be added to an existing save. New work types start switched off for existing colonists, so *Radio*, *Listen* and *Intercom* have to be turned on in the Work tab.
+- **From 0.6:** the stations were 3×2 and are now 3×1 (on gravships 3×1, now 2×1). Placed ones shrink where they stand, so the seat in front may need moving. Choices and progress stay. The *Radio* work type moved to the end and *Intercom* is new, which can shift work priorities, because the game saves them by position. A Distress Broadcast the tower was holding is lost, and its extra quests and mechanoid raids are gone.
+- **From test versions of 0.7:** the intercom starts over at level 0. Buffs of 15 days are cut to 8 hours per level when the save is loaded.
+- The names of the intercom and listening options changed, but not their def names: *Shout-Outs* is still `RR_SettleDisputes`, and *Rumor Mill* is `RR_TradeRequests`.
+- **From 0.5 or older:** the recording booth, database and recordings no longer exist. The game reports errors for them on the first load and drops them. Towers and their logs stay, and radio stations start out set to Goodwill. The changes from 0.6 apply as well.
 - Def names and the names passed to `Scribe_*` calls are part of the save format. Renaming one breaks existing saves.
 
 ---
@@ -223,14 +358,18 @@ Target: RimWorld 1.7, .NET 10. The namespace is `RimRadio`, the package ID is `A
 | File in `Source/RimRadio` | Contents |
 |---|---|
 | `RadioConstants.cs` | Every balance value |
-| `BalanceTypes.cs` | The types used there: `QualityTable`, `BuildingValues` |
+| `BalanceTypes.cs` | The types used there: `QualityTable`, `BuildingValues`, `StationValues` |
 | `RimRadioMod.cs` | Entry point, applies the Harmony patches |
 | `DefPatches.cs` | Copies the constants onto the defs at startup |
-| `Defs.cs` | `RadioDefOf`, `BroadcastDef` and `ListeningTargetDef` |
+| `Defs.cs` | `RadioDefOf`, `BroadcastDef`, `ListeningTargetDef` and `IntercomDef` |
 | `BroadcastWorker.cs` | Base worker, Goodwill, Animosity and Charity |
-| `BroadcastWorker_Pawns.cs` | Recruitment (with its quest) and Distress |
-| `Stations.cs` | Both stations: when they can be used, their choice, their results, work giver and job |
-| `CompRadioTower.cs` | The tower: transmit switch, quests and raids, held broadcast and blinking light |
+| `BroadcastWorker_Pawns.cs` | Recruitment (with its quest), and when Distress is possible |
+| `AlliedHelp.cs` | Distress: makes free help from allies more likely |
+| `Intercom.cs` | The intercom's levels, range and speakers, the buff on each pawn, and the rallying call |
+| `IntercomWorker.cs` | Who each intercom option is for, and the effects that aren't plain stats |
+| `RaidWarning.cs` | Loose Lips: announces a raid and holds it back |
+| `Stations.cs` | All stations: when they can be used, their choice and target, their results, work giver and job |
+| `CompRadioTower.cs` | The tower: transmit switch, sending broadcasts, raid warnings and blinking light |
 | `RadioLog.cs` | The tower's log entries and tab |
 | `ListenToRadio.cs` | Listening to the radio for recreation |
 | `CompPowerWhenUsed.cs` | Idle and in-use power of the stations |
@@ -240,7 +379,7 @@ Target: RimWorld 1.7, .NET 10. The namespace is `RimRadio`, the package ID is `A
 
 | Folder | Contents |
 |---|---|
-| `Defs` | XML for buildings, research, work, jobs, recreation, broadcasts and listening targets |
+| `Defs` | XML for buildings, research, work, jobs, recreation, buffs and their thoughts, broadcasts, listening targets and intercom options |
 | `Languages/English/Keyed` | All text used by the code |
 | `Languages/<other language>` | Translations, see [Translations](#translations) |
 | `Odyssey/Languages` | Translations of the gravship buildings, loaded only with Odyssey through `LoadFolders.xml` |
@@ -253,23 +392,34 @@ Target: RimWorld 1.7, .NET 10. The namespace is `RimRadio`, the package ID is `A
 
 | Patch | Purpose |
 |---|---|
-| `DefGenerator.GenerateImpliedDefs_PreResolve` | Copies the constants onto buildings and research, before the game makes blueprints and frames from them |
+| `DefGenerator.GenerateImpliedDefs_PreResolve` | Copies the constants onto buildings, buffs and research, before the game makes blueprints and frames from them |
+| `IncidentWorker_RaidEnemy.TryExecuteWorker` | Loose Lips: if the tower has a warning, announces the raid and queues it for later |
+| `StorytellerComp_FactionInteraction.MakeIntervalIncidents` | Distress: while someone is calling, adds a second chance of a friendly raid, with all of the vanilla conditions |
+| `Pawn_IdeoTracker.CertaintyChangePerDay` | Daily Sermon: adds to the certainty gained each day |
 | `Workshop.SetWorkshopItemDataFrom` | Sends `Source/Workshop/steam_page.txt` as the description when this mod is uploaded. Does nothing for players or other mods |
 
 Everything else uses the game's own extension points: comps, work givers, jobs and quests.
 
 ### Things to know
 
-- The XML leaves out costs, work, hit points, power and research costs on purpose. Set there, they would be overwritten at startup.
+- The XML leaves out costs, work, hit points, power, pace, buff levels and research costs on purpose. Set there, they would be overwritten at startup.
 - The gravship defs inherit from the normal buildings and only list what differs. They are null without Odyssey.
 - `AllBuildingsColonistOfDef` reuses one list for every call. Go through `RadioUtility.ColonistBuildings`, which copies it.
 - The first tower in that list is the working one, with the normal kind before the gravship kind.
 - A raid from a faction that can't reach orbit would silently become another faction's. `RadioUtility.QueueRaid` handles this.
 - The stations extend the vanilla `CompScanner`, so its progress, inspect text and debug button come from the game. Only the roof check is left out.
 - Each work giver names the normal station in `scannerDef` and also covers its gravship variant.
+- A raid held back by Loose Lips goes back into the queue as forced, with its faction already chosen. That is how the patch knows not to hold it back twice.
+- Another mod that also patches `RaidEnemy` may see such a raid only when it arrives.
+- A buff's severity is its level. The XML has one stage with the text, and `DefPatches` repeats it for every level.
+- An option's level comes from the time it has left: every started 8 hours is one level. The station saves that time, and pawns get the same from a speaker. There is no separate counter.
+- An idle station draws 0W, so the game would keep it switched on without any power on the net. `EnoughPowerToWork` in `Stations.cs` checks for that.
+- Distress only works for storytellers that have a `StorytellerCompProperties_FactionInteraction` for friendly raids. All vanilla ones that send allies do.
+- House Rules raises the suppression need directly, in `HediffComp_HouseRules`. The stat for falling suppression can't go below 0, so it could only stop the fall.
+- `OffsetCertainty` shows a text over the pawn every time, which is why the Daily Sermon changes the daily gain instead.
 - `BroadcastWorker.Succeed` and `Backfire` return the entry for the tower's log, or null if nothing came of it.
 - The tower's light is a glow drawn over the lamp in the texture. If the lamp moves in the art, change `LightOffset` in `CompRadioTower.cs`.
-- Dev mode adds *Extra quest* to the tower, and the vanilla scanner's *Find now* button to the stations.
+- Dev mode adds the vanilla scanner's *Find now* button to the stations.
 
 ---
 
@@ -287,16 +437,22 @@ The game's assemblies are found when this folder sits in `RimWorld/Mods`; otherw
 
 **Adding a broadcast:**
 
-1. Write a `BroadcastWorker` subclass, with its numbers in `RadioConstants.cs`.
+1. Write a `BroadcastWorker` subclass, with its numbers in `RadioConstants.cs`. Use `BroadcastWorker_OneFaction` if the player should be able to aim it, and `CanChoose` if it should be greyed out at times.
 2. Add a `BroadcastDef` in `Broadcasts.xml`, and any new text in `RimRadio.xml`.
 3. Add an icon in `designs.py`, see [Art](#art).
 4. Add the new text to each [translation](#translations). Until then it shows in English.
 
 The station's menu picks it up from the def.
 
-**Adding something to listen for:** add the quest to a list in `ListeningTargets.xml`, or add another `ListeningTargetDef` with its own icon. No code needed.
+**Adding something to listen for:** add the quest to a list in `ListeningTargets.xml`, or add another `ListeningTargetDef` with its own icon. `anyQuest` makes it find any quest. No code needed.
 
-**In-game text:** names follow "X Broadcast". Descriptions have some flavour and no numbers, so they stay true when the balance changes.
+**Adding an intercom option:**
+
+1. Add a `HediffDef` in `Hediffs_Intercom.xml`, its value in `RadioConstants.cs` and a line in `DefPatches.cs`. If it isn't for all colonists, write an `IntercomWorker` subclass. If it does more than change a stat, add a `HediffComp`.
+2. Add an `IntercomDef` in `IntercomOptions.xml`, with its buff, and its worker if it has one.
+3. Add an icon under `ANNOUNCEMENTS` in `designs.py`, and translate the new text as above.
+
+**In-game text:** names of broadcasts follow "X Broadcast". Intercom options are named like radio programmes, listening targets like something overheard on the radio. Descriptions have some flavour and no numbers, so they stay true when the balance changes.
 
 ### Translations
 
@@ -327,7 +483,7 @@ The mod is in English, Chinese (Simplified), French, German, Japanese, Korean, P
 python3 Source/Art/designs.py
 ```
 
-Two textures are plain images, not drawn by a script: the light's glow (`RR_TowerLightGlow.png`) and the *Transmit* icon (`RR_Transmit.png`). Earlier designs are in the git history, under `ArtOptions`.
+Two textures are plain images, not drawn by a script: the light's glow (`RR_TowerLightGlow.png`) and the *Transmit* icon (`RR_Transmit.png`). `ArtOptions` has the designs the stations were chosen from, and `options.py`, which draws them. Older designs are in the git history of that folder.
 
 `Source/Art/workshop.py` draws the Steam Workshop graphics from the same art, and `About/Preview.png`. It also needs Pillow and the Ubuntu font. The numbers on the cards are typed into the script, so update them there when the balance changes.
 
@@ -359,19 +515,26 @@ The page text is `Source/Workshop/steam_page.txt`, and `Source/Workshop/posting.
 |---|---|
 | Why are there no recordings any more? | Until 0.5, broadcasts were recorded at a booth, stored in a database and played at the comms console. That was a lot of hauling for a small chance. Now the work at a station leads straight to the result |
 | Why like the ground-penetrating scanner? | Players already know it: put someone to work, and something turns up within a few days |
-| Why does listening work while the tower isn't transmitting? | It only receives. That leaves a safe way to use the radio, without mechanoids tracing it |
+| Why does listening work while the tower isn't transmitting? | It only receives, so it saves 150W |
+| Why does the tower give nothing by itself? | It is there for the stations. Until 0.6 it brought in extra quests, and transmitting could attract mechanoids |
 | Is there a Trade Broadcast? | Not any more. The comms console can already call traders |
 | Do factions respond differently to each kind of broadcast? | No |
 | Is there a "Radio Personality" trait? | No |
-| Is there a music or morale broadcast for colonists? | Not for now. Other mods already add radios for colonists, and this one fills the gaps they leave |
-| Do failed broadcasts have penalties? | Yes, they can backfire |
+| Is there a music or morale broadcast for colonists? | The intercom's Morning Show takes that place. Music is left to the mods that already do it |
+| Why do the intercom's buffs fade within two days? | So that it is a small daily routine, not a permanent bonus. That is also why it takes hours instead of days |
+| Why do colonists stop at level 5 and return below 4? | So they don't run back and forth all day |
+| Why does the intercom have a range? | So that there is a reason to put up speakers. Pawns remember what they heard, so not every room needs one |
+| Why does the intercom need no tower? | It only talks to the colony. It is also a reason to build a station before there is a tower |
+| Why do the Ideology options work a little at a time? | So that they are worth keeping up even with everybody at 100%, without replacing wardens and moral guides |
+| Why doesn't Loose Lips find raids? | Being punished for good work isn't fun. A warning is useful, and the raid was coming anyway |
+| Do failed broadcasts have penalties? | Yes, they can backfire. Distress can't, as it only raises a chance |
+| Can the player choose who answers a Charity Broadcast? | No. Any faction that isn't hostile may answer |
 | Limited tower range, or relays between towers? | No |
 | Can several broadcasts be sent at once? | Yes, with several radio stations. Each needs its own colonist |
 | Does pawn fame affect the colony's reputation? | No, RimWorld has no fame system |
 | How are Goodwill and Animosity weakened? | Their effects are cut by 80%, raid chances included. See `GoodwillEffectFactor` and `AnimosityEffectFactor` |
-| Why does the tower hold a Distress Broadcast? | A result takes days, so it would hardly ever fall in the middle of an attack |
-| What does "+8% mechanoid raids" mean? | An 8% chance of one extra raid per 15 days of transmitting |
-| How long do Distress fighters stay? | As long as vanilla military aid, not the 20-60 minutes first planned |
+| How is Charity weakened? | Gifts are a quarter of the original values. See `CharityEffectFactor` |
+| Why doesn't Distress send fighters itself? | It strengthens what allies do anyway, instead of adding military aid for free. The rallying call makes it useful even if nobody comes |
 
 The repository is public under Aevear, because the Steam page loads its images from it, and the mod is licensed under MIT.
 
@@ -380,16 +543,44 @@ The repository is public under Aevear, because the Steam page loads its images f
 ## Balance notes
 
 - The **tower** takes twice the components of a comms console (120 steel, 4 components), for its complexity and central role.
-- **Three days** for a result is the vanilla scanner's pace. It is the same for every broadcast, which makes Recruitment strong for its cost in time, and Goodwill rather weak. `StationAverageDays` changes the pace of all of them.
+- **3.5 days** is a little slower than the vanilla scanner. It is the same for every broadcast with a result, which makes Recruitment strong for its cost in time, and Goodwill and Charity rather weak. `AverageDays` changes the pace of a whole station.
 - The real price of a result is a colonist's **time**. Several stations only help with several colonists.
-- **Mechanoid raids** while transmitting make the switch a real choice.
+- **Pep Talk and Morning Show** help everyone, so they are worth more in a large colony. If they turn out too strong, lower the value per level first, then `IntercomHoursPerLevel`.
+- One good speaker can keep **several intercom options** going. `AverageDays` and `GuaranteedDays` of the intercom station decide how many.
+- **Distress** multiplies a small chance, so short fights will often end without help. The caller also can't fight in the meantime.
+- **House Rules** at level 5 beats a legendary terror sculpture, but costs a colonist's time every day. A slave with both, or with a collar and body strap, hardly needs wardens.
+- **Transmitting** only costs power now, so there is little reason to switch it off with power to spare.
 
 ---
 
 ## Future ideas
 
-- **More to listen for:** distress calls from others, or trade caravans passing by.
+For the radio station:
+
+- **Trade Broadcast:** a trade caravan or ship comes sooner, from a faction of your choice.
+- **Ceasefire Broadcast:** a hostile faction agrees not to raid for some days.
+- **Bluff Broadcast:** the colony sounds stronger than it is, and the next raid is smaller. If it backfires, it is bigger.
+- **Pilgrimage Broadcast** (Ideology): visitors of the colony's ideoligion drop by.
+
+For the listening station:
+
+- **Weather Report:** announces events such as solar flares, toxic fallout or cold snaps a day or two ahead.
+- **Market Watch:** finds trade requests and passing traders.
+- **Star Chatter** (Odyssey): finds asteroids and orbital sites.
+- **Machine Whispers** (Biotech): warns of mechanoid raids and mech clusters.
+
+For the intercom station:
+
+- **Bedtime Story:** colonists rest better.
+- **Study Hall:** colonists learn faster.
+- **Doctor's Orders:** patients heal faster and gain more immunity.
+- **Red Alert:** short and strong. Colonists move and aim faster for a few hours, and are tired afterwards. Only with hostiles on the map.
+
+In general:
+
+- **Alarm:** an intercom button that sends everyone to a safe area.
+- **Ideology roles:** a moral guide who is better at the Daily Sermon.
 - **Pawn fame:** skilled hosts earn a reputation.
 - **Advanced broadcasts:** propaganda aimed at specific pawns, technical broadcasts.
 - **Hospitality Broadcast:** more visitor groups through the Hospitality mod. On hold until that mod supports RimWorld 1.7.
-- **Station variants:** research, medical and morale stations.
+- **Station variants:** research and medical stations.

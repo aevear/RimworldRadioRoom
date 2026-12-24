@@ -6,7 +6,7 @@
   <ThingDef Name="RR_RadioTower" ParentName="BuildingBase">
     <defName>RR_RadioTower</defName>
     <label>radio tower</label>
-    <description>A tall steel mast that hums in the wind and can be seen, and heard, from a long way off. Listening stations and radio stations anywhere on the map work through it, and it picks up offers of work from distant strangers on its own.\n\nTransmitting can be switched on and off. While it is on, radio stations can be used and more offers come in, but the rim is full of listeners, and not all of them are human. Mechanoids may trace the signal back to the colony.\n\nMust stand under open sky. A map has no room on the airwaves for a second tower.</description>
+    <description>A tall steel mast that hums in the wind and can be seen, and heard, from a long way off. Listening and radio stations anywhere on the map work through it.\n\nTransmitting can be switched on and off. Only radio stations need it on.\n\nMust stand under open sky. A map has no room on the airwaves for a second tower.</description>
     <graphicData>
       <texPath>Things/Building/RR_RadioTower</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -58,14 +58,11 @@
     </placeWorkers>
   </ThingDef>
 
-  <ThingDef Name="RR_ListeningStation" ParentName="BuildingBase">
-    <defName>RR_ListeningStation</defName>
-    <label>listening station</label>
-    <description>A pair of good headphones, a map of the region and a receiver with more dials than anybody can explain. A colonist working here combs through the static for things worth knowing.\n\nChoose what to listen for: what other factions are up to nearby, or signals from ancient sites. Every find is a new quest. Finding one takes days of work, and a colonist who is quick at research gets there sooner.\n\nNeeds a working radio tower on the map. It doesn't have to be transmitting, because listening is silent.</description>
+  <!-- What the three stations have in common. -->
+  <ThingDef Name="RR_StationBase" ParentName="BuildingBase" Abstract="True">
     <graphicData>
-      <texPath>Things/Building/RR_ListeningStation/RR_ListeningStation</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
-      <drawSize>(3,2)</drawSize>
+      <drawSize>(3,1)</drawSize>
       <damageData>
         <cornerTL>Damage/Corner</cornerTL>
         <cornerTR>Damage/Corner</cornerTR>
@@ -86,7 +83,7 @@
       <Mass>40</Mass>
       <Flammability>0.6</Flammability>
     </statBases>
-    <size>(3,2)</size>
+    <size>(3,1)</size>
     <building>
       <destroySound>BuildingDestroyed_Metal_Big</destroySound>
     </building>
@@ -99,7 +96,127 @@
       <li>BuildingsMisc</li>
     </thingCategories>
     <designationCategory>Misc</designationCategory>
+    <constructEffect>ConstructMetal</constructEffect>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <shortCircuitInRain>true</shortCircuitInRain>
+      </li>
+      <li>
+        <compClass>RimRadio.CompPowerWhenUsed</compClass>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="CompProperties_Forbiddable" />
+    </comps>
+    <placeWorkers>
+      <li>PlaceWorker_PreventInteractionSpotOverlap</li>
+    </placeWorkers>
+  </ThingDef>
+
+  <ThingDef Name="RR_ListeningStation" ParentName="RR_StationBase">
+    <defName>RR_ListeningStation</defName>
+    <label>listening station</label>
+    <description>A pair of good headphones in front of a wall of receivers, with more dials than anybody can explain. A colonist working here combs through the static for things worth knowing.\n\nChoose what to listen for: enemy chatter, distress calls, signals from ancient sites, rumors of all kinds or what other factions are up to nearby. Most finds are new quests. Enemy chatter gives an early warning of the next raid instead. Finding something takes days of work, and a colonist who is quick at research gets there sooner.\n\nNeeds a working radio tower on the map. It doesn't have to be transmitting, because listening is silent.</description>
+    <graphicData>
+      <texPath>Things/Building/RR_ListeningStation/RR_ListeningStation</texPath>
+    </graphicData>
     <uiOrder>2102</uiOrder>
+    <researchPrerequisites>
+      <li>RR_BroadcastingBasics</li>
+    </researchPrerequisites>
+    <comps>
+      <li Class="CompProperties_Scanner">
+        <compClass>RimRadio.CompListeningStation</compClass>
+        <scanSpeedStat>ResearchSpeed</scanSpeedStat>
+        <soundWorking>ScannerLongRangeMineral_Ambience</soundWorking>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef Name="RR_RadioStation" ParentName="RR_StationBase">
+    <defName>RR_RadioStation</defName>
+    <label>radio station</label>
+    <description>A proper news desk with a microphone, a map of the world and a clock for every place somebody might be listening. A colonist working here talks to the rim until somebody answers.\n\nChoose what the broadcasts are for: raising goodwill, picking fights, asking for gifts, finding recruits or calling allies for help. Finding an audience takes days of work. Social skill gets there sooner and makes a better broadcast, and a better broadcast does more and backfires less. Some broadcasts can be aimed at a faction of your choice.\n\nNeeds a working radio tower on the map, with transmitting switched on.</description>
+    <graphicData>
+      <texPath>Things/Building/RR_RadioStation/RR_RadioStation</texPath>
+    </graphicData>
+    <uiOrder>2103</uiOrder>
+    <researchPrerequisites>
+      <li>RR_RadioCommunications</li>
+    </researchPrerequisites>
+    <comps>
+      <li Class="CompProperties_Scanner">
+        <compClass>RimRadio.CompRadioStation</compClass>
+        <scanSpeedStat>SocialImpact</scanSpeedStat>
+        <soundWorking>ScannerLongRangeMineral_Ambience</soundWorking>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef Name="RR_IntercomStation" ParentName="RR_StationBase">
+    <defName>RR_IntercomStation</defName>
+    <label>intercom station</label>
+    <description>Two big horns and a microphone, for people who like to be heard. A colonist working here talks to everyone nearby at once, whether they asked for it or not.\n\nChoose what the announcements are for: raising the mood, driving the work along, calming nerves or bringing people together, and with Ideology also strengthening faith or keeping slaves in line. Not every announcement works, but good Social skill helps. Effects build up with every success and fade within two days. While they are strong, colonists leave the microphone alone.\n\nEveryone within range can hear it, even through walls. Intercom speakers cover the rest of the colony.\n\nNeeds no radio tower.</description>
+    <graphicData>
+      <texPath>Things/Building/RR_IntercomStation/RR_IntercomStation</texPath>
+    </graphicData>
+    <uiOrder>2104</uiOrder>
+    <researchPrerequisites>
+      <li>RR_BroadcastingBasics</li>
+    </researchPrerequisites>
+    <comps>
+      <li Class="CompProperties_Scanner">
+        <compClass>RimRadio.CompIntercomStation</compClass>
+        <scanSpeedStat>SocialImpact</scanSpeedStat>
+        <soundWorking>ScannerLongRangeMineral_Ambience</soundWorking>
+      </li>
+      <li>
+        <compClass>RimRadio.CompIntercomSpeaker</compClass>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- Mounted on a wall like the vanilla wall lamp. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>RR_IntercomSpeaker</defName>
+    <label>intercom speaker</label>
+    <description>A small speaker on the wall that passes on whatever the intercom stations on the map announce, and calls for help from a radio station. Everyone within range hears it, even through walls, and remembers it for a while.\n\nMust be mounted on a wall. Does nothing without an intercom or radio station.</description>
+    <rotatable>true</rotatable>
+    <graphicData>
+      <texPath>Things/Building/RR_IntercomSpeaker/RR_IntercomSpeaker</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawOffsetNorth>(0,0,0.9)</drawOffsetNorth>
+      <drawOffsetSouth>(0,0,-0.9)</drawOffsetSouth>
+      <drawOffsetWest>(-0.9,0,0)</drawOffsetWest>
+      <drawOffsetEast>(0.9,0,0)</drawOffsetEast>
+      <damageData>
+        <enabled>false</enabled>
+      </damageData>
+    </graphicData>
+    <uiIconPath>Things/Building/RR_IntercomSpeaker/RR_IntercomSpeaker_MenuIcon</uiIconPath>
+    <altitudeLayer>BuildingOnTop</altitudeLayer>
+    <passability>Standable</passability>
+    <pathCost>0</pathCost>
+    <tickerType>Rare</tickerType>
+    <statBases>
+      <Mass>2</Mass>
+      <Flammability>0.5</Flammability>
+    </statBases>
+    <terrainAffordanceNeeded IsNull="True" />
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+    <overrideMinifiedRot>North</overrideMinifiedRot>
+    <minifiedDrawOffset>(0, 0, 0.2)</minifiedDrawOffset>
+    <building>
+      <isEdifice>false</isEdifice>
+      <isAttachment>true</isAttachment>
+      <expandHomeArea>false</expandHomeArea>
+    </building>
+    <designationCategory>Misc</designationCategory>
+    <uiOrder>2105</uiOrder>
     <constructEffect>ConstructMetal</constructEffect>
     <researchPrerequisites>
       <li>RR_BroadcastingBasics</li>
@@ -107,90 +224,14 @@
     <comps>
       <li Class="CompProperties_Power">
         <compClass>CompPowerTrader</compClass>
-        <shortCircuitInRain>true</shortCircuitInRain>
-      </li>
-      <li>
-        <compClass>RimRadio.CompPowerWhenUsed</compClass>
       </li>
       <li Class="CompProperties_Flickable" />
-      <li Class="CompProperties_Breakdownable" />
-      <li Class="CompProperties_Forbiddable" />
-      <li Class="CompProperties_Scanner">
-        <compClass>RimRadio.CompListeningStation</compClass>
-        <scanSpeedStat>ResearchSpeed</scanSpeedStat>
-        <soundWorking>ScannerLongRangeMineral_Ambience</soundWorking>
+      <li>
+        <compClass>RimRadio.CompIntercomSpeaker</compClass>
       </li>
     </comps>
     <placeWorkers>
-      <li>PlaceWorker_PreventInteractionSpotOverlap</li>
-    </placeWorkers>
-  </ThingDef>
-
-  <ThingDef Name="RR_RadioStation" ParentName="BuildingBase">
-    <defName>RR_RadioStation</defName>
-    <label>radio station</label>
-    <description>A live studio desk with a microphone, a mixing board and a chair worn smooth by long nights. A colonist working here talks to the rim until somebody answers.\n\nChoose what the broadcasts are for: raising goodwill, picking fights, asking for gifts, finding recruits or calling allies for help. Finding an audience takes days of work. Social skill gets there sooner and makes a better broadcast, and a better broadcast does more and backfires less.\n\nNeeds a working radio tower on the map, with transmitting switched on.</description>
-    <graphicData>
-      <texPath>Things/Building/RR_RadioStation/RR_RadioStation</texPath>
-      <graphicClass>Graphic_Multi</graphicClass>
-      <drawSize>(3,2)</drawSize>
-      <damageData>
-        <cornerTL>Damage/Corner</cornerTL>
-        <cornerTR>Damage/Corner</cornerTR>
-        <cornerBL>Damage/Corner</cornerBL>
-        <cornerBR>Damage/Corner</cornerBR>
-      </damageData>
-    </graphicData>
-    <altitudeLayer>Building</altitudeLayer>
-    <passability>PassThroughOnly</passability>
-    <pathCost>50</pathCost>
-    <castEdgeShadows>true</castEdgeShadows>
-    <staticSunShadowHeight>0.35</staticSunShadowHeight>
-    <fillPercent>0.5</fillPercent>
-    <canOverlapZones>false</canOverlapZones>
-    <defaultPlacingRot>North</defaultPlacingRot>
-    <tickerType>Rare</tickerType>
-    <statBases>
-      <Mass>40</Mass>
-      <Flammability>0.6</Flammability>
-    </statBases>
-    <size>(3,2)</size>
-    <building>
-      <destroySound>BuildingDestroyed_Metal_Big</destroySound>
-    </building>
-    <hasInteractionCell>true</hasInteractionCell>
-    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
-    <interactionCellIcon>DiningChair</interactionCellIcon>
-    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
-    <minifiedDef>MinifiedThing</minifiedDef>
-    <thingCategories>
-      <li>BuildingsMisc</li>
-    </thingCategories>
-    <designationCategory>Misc</designationCategory>
-    <uiOrder>2103</uiOrder>
-    <constructEffect>ConstructMetal</constructEffect>
-    <researchPrerequisites>
-      <li>RR_RadioCommunications</li>
-    </researchPrerequisites>
-    <comps>
-      <li Class="CompProperties_Power">
-        <compClass>CompPowerTrader</compClass>
-        <shortCircuitInRain>true</shortCircuitInRain>
-      </li>
-      <li>
-        <compClass>RimRadio.CompPowerWhenUsed</compClass>
-      </li>
-      <li Class="CompProperties_Flickable" />
-      <li Class="CompProperties_Breakdownable" />
-      <li Class="CompProperties_Forbiddable" />
-      <li Class="CompProperties_Scanner">
-        <compClass>RimRadio.CompRadioStation</compClass>
-        <scanSpeedStat>SocialImpact</scanSpeedStat>
-        <soundWorking>ScannerLongRangeMineral_Ambience</soundWorking>
-      </li>
-    </comps>
-    <placeWorkers>
-      <li>PlaceWorker_PreventInteractionSpotOverlap</li>
+      <li>Placeworker_AttachedToWall</li>
     </placeWorkers>
   </ThingDef>
 

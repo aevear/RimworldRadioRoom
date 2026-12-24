@@ -2,12 +2,18 @@
 <LanguageData>
 
   <RR_RadioTower.label>无线电塔</RR_RadioTower.label>
-  <RR_RadioTower.description>一座高大的钢塔，在风中嗡嗡作响，从很远的地方就能看到，也能听到。整张地图上的监听台和直播台都通过它工作，它自己也会收到远方陌生人的工作邀约。\n\n发射可以打开或关闭。打开时可以使用直播台，收到的邀约也更多，但边缘世界到处都是听众，而且并不都是人类。机械族可能会循着信号找到殖民地。\n\n必须建在露天处。一张地图的电波容不下第二座塔。</RR_RadioTower.description>
+  <RR_RadioTower.description>一座高大的钢塔，在风中嗡嗡作响，从很远的地方就能看到，也能听到。整张地图上的监听台和直播台都通过它工作。\n\n发射可以打开或关闭。只有直播台需要打开发射。\n\n必须建在露天处。一张地图的电波容不下第二座塔。</RR_RadioTower.description>
 
   <RR_ListeningStation.label>监听台</RR_ListeningStation.label>
-  <RR_ListeningStation.description>一副好耳机、一张区域地图，以及一台旋钮多得没人说得清的接收机。殖民者在这里从杂音中搜寻值得知道的消息。\n\n选择要监听的内容：附近其他派系的动向，或来自远古遗址的信号。每次发现都是一个新任务。要有所发现需要好几天的工作，擅长研究的殖民者会更快。\n\n地图上需要有正常工作的无线电塔。塔不必处于发射状态，因为监听是无声的。</RR_ListeningStation.description>
+  <RR_ListeningStation.description>一整面墙的接收机，配上一副好耳机，旋钮多得没人说得清。殖民者在这里从杂音中搜寻值得知道的消息。\n\n选择要监听的内容：敌方通讯、求救信号、来自远古遗址的信号、各种传闻，或附近其他派系的动向。大多数发现都是新任务。敌方通讯则会提前预警下一次袭击。要有所发现需要好几天的工作，擅长研究的殖民者会更快。\n\n地图上需要有正常工作的无线电塔。塔不必处于发射状态，因为监听是无声的。</RR_ListeningStation.description>
 
   <RR_RadioStation.label>直播台</RR_RadioStation.label>
-  <RR_RadioStation.description>一张直播桌，配有麦克风、调音台，以及一把被漫漫长夜磨得光滑的椅子。殖民者在这里对着边缘世界说话，直到有人回应。\n\n选择广播的目的：提升好感度、挑起争端、请求礼物、寻找新成员，或呼叫盟友支援。找到听众需要好几天的工作。社交技能越高，用时越短，广播质量也越好；质量越好的广播效果越强，也越不容易适得其反。\n\n地图上需要有正常工作的无线电塔，并且已打开发射。</RR_RadioStation.description>
+  <RR_RadioStation.description>一张像模像样的新闻播报台，配有麦克风、世界地图，以及为每个可能有听众的地方准备的时钟。殖民者在这里对着边缘世界说话，直到有人回应。\n\n选择广播的目的：提升好感度、挑起争端、请求礼物、寻找新成员，或呼叫盟友支援。找到听众需要好几天的工作。社交技能越高，用时越短，广播质量也越好；质量越好的广播效果越强，也越不容易适得其反。有些广播可以指定目标派系。\n\n地图上需要有正常工作的无线电塔，并且已打开发射。</RR_RadioStation.description>
+
+  <RR_IntercomStation.label>内部广播台</RR_IntercomStation.label>
+  <RR_IntercomStation.description>两只大喇叭和一个麦克风，献给喜欢让人听见的人。殖民者在这里同时对附近所有人说话，不管他们想不想听。\n\n选择播音的目的：提振心情、推动工作、安抚神经或拉近彼此；如果有Ideology，还可以坚定信念或管束奴隶。并非每次播音都能奏效，但社交技能越高越容易成功。效果每次成功都会增强，并在两天内消退。效果强的时候，殖民者不会去碰麦克风。\n\n范围内的所有人都能听到，隔着墙也可以。用内部广播喇叭覆盖殖民地的其余地方。\n\n不需要无线电塔。</RR_IntercomStation.description>
+
+  <RR_IntercomSpeaker.label>内部广播喇叭</RR_IntercomSpeaker.label>
+  <RR_IntercomSpeaker.description>装在墙上的小喇叭，转播地图上内部广播台播出的一切，以及直播台发出的呼救。范围内的所有人都能听到，隔着墙也可以，并且会记住一段时间。\n\n必须安装在墙上。没有内部广播台或直播台时不起作用。</RR_IntercomSpeaker.description>
 
 </LanguageData>

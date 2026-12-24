@@ -19,14 +19,14 @@ HEAD=dict(Male=.04,Female=.10,Thin=.09) # sideways head offset, by body
 WALLS={(x,y) for x in range(11) for y in range(9) if x in(0,10) or y in(0,4,8) or(x==5 and y<4)}
 DOORS={(4,4):0,(9,4):0,(10,7):1} # 1: in a wall that runs up and down
 WALLS-=set(DOORS)
-LISTENING,RADIO,TOWER=(2.5,2),(7.5,2),(13.5,2.5)
+LISTENING,RADIO,TOWER=(2.5,1.5),(7.5,1.5),(13.5,2.5)
 WOOD=(133,97,67)
 TERRAIN="Terrain/Surfaces/"
 
 def names():
     n=[TERRAIN+t for t in("Soil","Concrete","WoodFloor")]+["Things/Plant/Grass/Grass"+x for x in "AB"]
     n+=["Things/Building/Linked/Wall/Wall_Atlas_Bricks","Things/Building/Door/DoorSimple_Mover","Things/Special/DropPod","Things/Skyfaller/SkyfallerShadowDropPod","Things/Item/Resource/Silver/Silver_c","Things/Mote/DustPuff"]
-    n+=["UI/Overlays/"+x for x in("SelectionBracket","GrayTextBG")]+["UI/Letters/LetterUnopened","UI/Widgets/DesButBG","UI/Developer/CheckOn","UI/Developer/CheckOff","UI/Cursors/CursorCustom"]
+    n+=["UI/Overlays/"+x for x in("SelectionBracket","GrayTextBG")]+["UI/Letters/LetterUnopened","UI/Widgets/DesButBG","UI/Developer/CheckOn","UI/Developer/CheckOff","UI/Cursors/CursorCustom","UI/Icons/QuestionMark"]
     n+=["Things/Building/Furniture/"+x for x in("Table2x2_north","DiningChair_east","DiningChair_north","LampStanding")]
     for b,_,hair,_,shirt,_,coat,_ in PEOPLE.values():
         for f in FACES: n+=[HUM+"Bodies/Naked_%s_%s"%(b,f),HUM+"Heads/%s/%s_Average_Normal_%s"%((("Female" if b=="Female" else "Male"),)*2+(f,)),HUM+"Hairs/%s_%s"%(hair,f)]+[HUM+"Apparel/%s/%s_%s_%s"%(a,a,b,f) for a in(shirt,coat) if a]
@@ -64,7 +64,7 @@ class Colony:
         base_game.fetch(names(),("Arial_medium.ttf","Calibri_tiny.TTF")); L=base_game.load; font=lambda n,z:ImageFont.truetype(os.path.join(base_game.CACHE,n),z)
         s.small,s.medium,s.tiny=font("Arial_medium.ttf",14),font("Arial_medium.ttf",20),font("Calibri_tiny.TTF",13)
         mod=lambda p:Image.open(os.path.join(ROOT,"Textures",p)).convert("RGBA")
-        s.lamp=mod("Things/Building/RR_TowerLightGlow.png"); s.icon=lambda n:mod("UI/Commands/RR_%s.png"%n); s.people={}; s.gray=L("UI/Overlays/GrayTextBG")
+        s.question=L("UI/Icons/QuestionMark"); s.lamp=mod("Things/Building/RR_TowerLightGlow.png"); s.icon=lambda n:mod("UI/Commands/RR_%s.png"%n); s.people={}; s.gray=L("UI/Overlays/GrayTextBG")
         for n,p in PEOPLE.items():
             for f in FACES: s.people[n,f]=s.person(f,*p)
             s.people[n,"west"]=s.people[n,"east"].transpose(Image.FLIP_LEFT_RIGHT)
@@ -116,7 +116,7 @@ class Colony:
                 for j in(-1,1):
                     if {(x+i,y),(x,y+j),(x+i,y+j)}<=WALLS: put(im,Image.new("RGBA",(C//2,C//2),A.getpixel((round(.5*at),round(.4*at)))),x+.5+i*.25,y+.5+j*.25-.09)
         B=lambda n,w,h,x,y:put(im,size(n,w,h),x,y)
-        for n,at in(("ListeningStation",LISTENING),("RadioStation",RADIO)): B(mod("Things/Building/RR_%s/RR_%s_north.png"%(n,n)),3,2,*at)
+        for n,at in(("ListeningStation",LISTENING),("RadioStation",RADIO)): B(mod("Things/Building/RR_%s/RR_%s_north.png"%(n,n)),3,1,*at)
         B(mod("Things/Building/RR_RadioTower.png"),3,3,*TOWER)
         F=lambda n,w,x,y,flip=False:put(im,size((lambda t:t.transpose(Image.FLIP_LEFT_RIGHT) if flip else t)(tint(L("Things/Building/Furniture/"+n),WOOD)),w),x,y)
         for y in(5.5,6.5): F("DiningChair_east",1,2.5,y); F("DiningChair_east",1,5.5,y,True)
@@ -155,9 +155,9 @@ class Colony:
             for word in l.split()+[None]:
                 if word is None or s.small.getlength(row+" "+word)>w-32: d.text((16,Y),row,(255,255,255),s.small); Y+=20; row=word or ""
                 else: row=(row+" "+word).strip()
-    def command(s,im,icon,label,on=None):
-        """The button beside the inspect pane. on: its check mark, for a toggle."""
-        x,y=446,S-89; im.alpha_composite(s.button,(x,y)); im.alpha_composite(icon.resize((64,64),Image.LANCZOS),(x+5,y+5))
+    def command(s,im,icon,label,on=None,slot=0):
+        """A button beside the inspect pane. on: its check mark, for a toggle. slot: how many buttons are to its left."""
+        x,y=446+80*slot,S-89; im.alpha_composite(s.button,(x,y)); im.alpha_composite(icon.resize((64,64),Image.LANCZOS),(x+5,y+5))
         if on is not None: im.alpha_composite(s.checks[on],(x+51,y))
         rows=[""]
         for word in label.split():
@@ -166,10 +166,10 @@ class Colony:
         Y=y+87-14*len(rows); im.alpha_composite(s.gray.resize((75,14*len(rows))),(x,Y)); d=ImageDraw.Draw(im)
         for i,r in enumerate(rows): d.text((x+37,Y+7+i*14),r,(255,255,255),s.tiny,"mm")
     def menu(s,im,options,hover):
-        """A float menu, pushed back inside the screen like the game does. options: icon and label."""
-        w=max(round(s.small.getlength(l)) for _,l in options)+53; h=30; x,y=W-w-1,S-h*len(options)-1; d=ImageDraw.Draw(im)
-        for i,(icon,l) in enumerate(options):
-            Y=y+i*h; d.rectangle((x,Y,x+w-1,Y+h),fill=(29,45,50) if i==hover else (21,25,29),outline=(97,108,122)); im.alpha_composite(icon.resize((27,27),Image.LANCZOS),(x+5,Y+2)); d.text((x+40,Y+h/2),l,(255,255,255),s.small,"lm")
+        """A float menu, pushed back inside the screen like the game does. options: icon, label, and False if it is greyed out."""
+        w=max(round(s.small.getlength(o[1])) for o in options)+53; h=30; x,y=W-w-1,S-h*len(options)-1; d=ImageDraw.Draw(im)
+        for i,(icon,l,*on) in enumerate(options):
+            on=all(on); icon=icon if on else tint(icon,(128,128,128)); Y=y+i*h; d.rectangle((x,Y,x+w-1,Y+h),fill=(29,45,50) if i==hover else (21,25,29),outline=(97,108,122)); im.alpha_composite(icon.resize((27,27),Image.LANCZOS),(x+5,Y+2)); d.text((x+40,Y+h/2),l,(255,255,255) if on else (128,128,128),s.small,"lm")
     def point(s,im,x,y): im.alpha_composite(s.cursor.crop((0,0,min(32,W-round(x)),min(32,S-round(y)))),(round(x),round(y)))
     def letter(s,im,t,label,row,col=(120,176,216)):
         """A letter dropping into the stack on the right. row counts up from the bottom."""

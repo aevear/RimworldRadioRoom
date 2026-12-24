@@ -13,4 +13,10 @@
   <RR_Listening.pawnLabel>Horcher</RR_Listening.pawnLabel>
   <RR_Listening.verb>Zum Horchen nutzen</RR_Listening.verb>
 
+  <RR_Intercom.description>An einer Sprechanlage Durchsagen für die Kolonie machen.</RR_Intercom.description>
+  <RR_Intercom.gerundLabel>Durchsagen</RR_Intercom.gerundLabel>
+  <RR_Intercom.labelShort>Durchsagen</RR_Intercom.labelShort>
+  <RR_Intercom.pawnLabel>Ansager</RR_Intercom.pawnLabel>
+  <RR_Intercom.verb>Für Durchsagen nutzen</RR_Intercom.verb>
+
 </LanguageData>

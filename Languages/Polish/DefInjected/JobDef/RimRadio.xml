@@ -5,6 +5,8 @@
 
   <RR_WorkListeningStation.reportString>prowadzi nasłuch: TargetA.</RR_WorkListeningStation.reportString>
 
+  <RR_WorkIntercomStation.reportString>nadaje komunikaty: TargetA.</RR_WorkIntercomStation.reportString>
+
   <RR_ListenToRadio.reportString>słucha radia.</RR_ListenToRadio.reportString>
 
 </LanguageData>

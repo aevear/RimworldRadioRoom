@@ -9,4 +9,8 @@
   <RR_WorkListeningStation.gerund>l'écoute à</RR_WorkListeningStation.gerund>
   <RR_WorkListeningStation.verb>écouter à</RR_WorkListeningStation.verb>
 
+  <RR_WorkIntercomStation.label>faire des annonces à la station d'interphone</RR_WorkIntercomStation.label>
+  <RR_WorkIntercomStation.gerund>les annonces à</RR_WorkIntercomStation.gerund>
+  <RR_WorkIntercomStation.verb>faire des annonces à</RR_WorkIntercomStation.verb>
+
 </LanguageData>

@@ -9,3 +9,5 @@ transmissão de recrutamento
 transmissão de socorro
 estação de escuta
 estação de escuta de gravinave
+estação de alto-falantes
+estação de alto-falantes de gravinave

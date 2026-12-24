@@ -9,3 +9,5 @@ station de radio de vaisseau
 émission de détresse
 station d'écoute
 station d'écoute de vaisseau
+station d'interphone
+station d'interphone de vaisseau

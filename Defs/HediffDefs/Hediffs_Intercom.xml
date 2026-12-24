@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- The intercom's buffs. Their duration, levels and effects are set in Source/RimRadio/RadioConstants.cs. The severity is the level. -->
+
+  <HediffDef Name="RR_IntercomBuff" Abstract="True">
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.6, 0.85, 1)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <compClass>RimRadio.HediffComp_IntercomBuff</compClass>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <!-- Hidden from the Health tab, because they show up as thoughts. -->
+  <HediffDef ParentName="RR_IntercomBuff">
+    <defName>RR_RaisedMood</defName>
+    <label>morning show</label>
+    <description>The announcements on the intercom raise the mood.</description>
+    <stages>
+      <li>
+        <becomeVisible>false</becomeVisible>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RR_IntercomBuff">
+    <defName>RR_SettledDisputes</defName>
+    <label>shout-outs</label>
+    <description>The shout-outs on the intercom bring everyone closer together.</description>
+    <stages>
+      <li>
+        <becomeVisible>false</becomeVisible>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RR_IntercomBuff">
+    <defName>RR_WorkDrive</defName>
+    <label>pep talk</label>
+    <description>The announcements on the intercom drive the work along.</description>
+  </HediffDef>
+
+  <HediffDef ParentName="RR_IntercomBuff">
+    <defName>RR_CalmVoices</defName>
+    <label>quiet hour</label>
+    <description>The voice on the intercom calms the nerves. Mental breaks are less likely.</description>
+  </HediffDef>
+
+  <HediffDef ParentName="RR_IntercomBuff">
+    <defName>RR_StrengthenedFaith</defName>
+    <label>daily sermon</label>
+    <description>The sermons on the intercom strengthen the faith. Attempts to convert this person achieve less. Certainty rises a little every day.</description>
+  </HediffDef>
+
+  <HediffDef ParentName="RR_IntercomBuff">
+    <defName>RR_SuppressedSlave</defName>
+    <label>house rules</label>
+    <description>The announcements on the intercom are a constant reminder of who is in charge. They suppress a little all the time.</description>
+    <comps>
+      <li>
+        <compClass>RimRadio.HediffComp_HouseRules</compClass>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <!-- From a Distress Broadcast, for colonists near an intercom station or speaker. It has no levels. -->
+  <HediffDef>
+    <defName>RR_RallyingCall</defName>
+    <label>rallying call</label>
+    <description>The call for help on the intercom brings everyone to their feet. They fight a little better.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.6, 0.85, 1)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+  </HediffDef>
+
+</Defs>

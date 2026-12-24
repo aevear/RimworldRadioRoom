@@ -2,7 +2,7 @@
 <LanguageData>
 
   <RR_BroadcastingBasics.label>fundamentos de radiodifusión</RR_BroadcastingBasics.label>
-  <RR_BroadcastingBasics.description>Levanta un mástil y escucha de qué habla el Borde. Desbloquea la torre de radio y la estación de escucha.</RR_BroadcastingBasics.description>
+  <RR_BroadcastingBasics.description>Levanta un mástil y escucha de qué habla el Borde. Desbloquea la torre de radio, la estación de escucha, la estación de altavoces y los altavoces de pared.</RR_BroadcastingBasics.description>
 
   <RR_RadioCommunications.label>comunicaciones por radio</RR_RadioCommunications.label>
   <RR_RadioCommunications.description>Responde. Emite para otras facciones a larga distancia. Desbloquea la estación de radio.</RR_RadioCommunications.description>

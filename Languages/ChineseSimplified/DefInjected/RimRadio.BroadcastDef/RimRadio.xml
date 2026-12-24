@@ -2,18 +2,18 @@
 <LanguageData>
 
   <RR_Goodwill.label>友好广播</RR_Goodwill.label>
-  <RR_Goodwill.description>称赞一个随机派系。提升好感度。</RR_Goodwill.description>
+  <RR_Goodwill.description>称赞一个派系，可以指定，也可以是任何正在收听的派系。提升好感度。</RR_Goodwill.description>
 
   <RR_Animosity.label>敌意广播</RR_Animosity.label>
-  <RR_Animosity.description>辱骂一个随机派系。降低好感度，并可能招来袭击。</RR_Animosity.description>
+  <RR_Animosity.description>辱骂一个派系，可以指定，也可以是任何正在收听的派系。降低好感度，并可能招来袭击。</RR_Animosity.description>
 
   <RR_Charity.label>慈善广播</RR_Charity.label>
   <RR_Charity.description>向友好派系请求礼物：白银、零部件、药品或食物。</RR_Charity.description>
 
   <RR_Recruitment.label>招募广播</RR_Recruitment.label>
-  <RR_Recruitment.description>邀请流浪者加入殖民地。</RR_Recruitment.description>
+  <RR_Recruitment.description>邀请流浪者，或你指定的派系的人加入殖民地。</RR_Recruitment.description>
 
   <RR_Distress.label>求救广播</RR_Distress.label>
-  <RR_Distress.description>向盟友派系请求战士支援。如果地图上还没有敌人，无线电塔会保留这条求救，等敌人出现时再播出。</RR_Distress.description>
+  <RR_Distress.description>在遭到攻击时呼救。只要有人在呼叫，盟友就更有可能无偿派来战士。口才好的人更有效。只有地图上有敌人时才能使用。通过内部广播听到呼救的殖民者会打得更好一些。</RR_Distress.description>
 
 </LanguageData>

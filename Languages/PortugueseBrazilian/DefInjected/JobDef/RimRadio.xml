@@ -5,6 +5,8 @@
 
   <RR_WorkListeningStation.reportString>escutando em TargetA.</RR_WorkListeningStation.reportString>
 
+  <RR_WorkIntercomStation.reportString>fazendo anúncios em TargetA.</RR_WorkIntercomStation.reportString>
+
   <RR_ListenToRadio.reportString>ouvindo rádio.</RR_ListenToRadio.reportString>
 
 </LanguageData>

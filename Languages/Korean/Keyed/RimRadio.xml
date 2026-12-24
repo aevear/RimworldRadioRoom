@@ -3,32 +3,42 @@
 
   <!-- Reasons a station can't be used -->
   <RR_NoFactionInReach>들어 줄 세력이 없음</RR_NoFactionInReach>
+  <RR_TargetUnavailable>{0}(은)는 듣지 않을 것임</RR_TargetUnavailable>
   <RR_NoFriendlyFaction>우호적인 세력이 없음</RR_NoFriendlyFaction>
   <RR_NoHostiles>지도에 적이 없음</RR_NoHostiles>
-  <RR_NoHelpers>우호도가 {0} 이상인 세력이 없음</RR_NoHelpers>
   <RR_NoRecruitsInSpace>궤도까지 걸어올 수 있는 사람은 없음</RR_NoRecruitsInSpace>
   <RR_StationNoTower>지도에 작동 중인 라디오 송신탑이 없음</RR_StationNoTower>
   <RR_StationNotTransmitting>라디오 송신탑이 송신하고 있지 않음</RR_StationNotTransmitting>
-  <RR_AlreadyHeld>라디오 송신탑이 이미 {0}(을)를 보관하고 있음</RR_AlreadyHeld>
+  <RR_EnoughRaidWarnings>라디오 송신탑이 이미 습격 경고를 충분히 보관하고 있음</RR_EnoughRaidWarnings>
+  <RR_NobodyInEarshot>들을 수 있는 정착민이 없음</RR_NobodyInEarshot>
+  <RR_NoSlaves>지도에 노예가 없음</RR_NoSlaves>
+  <RR_NoFollowers>지도에 정착지의 사상을 따르는 정착민이 없음</RR_NoFollowers>
+  <RR_IntercomAtMaximum>{0}: 이미 최대 세기</RR_IntercomAtMaximum>
   <RR_OnlyOnePerMap>{0}(은)는 지도마다 하나만 지을 수 있습니다.</RR_OnlyOnePerMap>
 
   <!-- Radio tower -->
   <RR_Transmit>송신</RR_Transmit>
-  <RR_TransmitDesc>라디오 송신탑의 송신기를 켜거나 끕니다. 감청석은 어느 쪽이든 작동합니다.\n\n꺼짐 ({0}W): 퀘스트 제안이 {2} 늘어납니다. 라디오 진행석을 사용할 수 없습니다.\n\n켜짐 ({1}W): 퀘스트 제안이 {3} 늘어나고, 라디오 진행석을 사용할 수 있습니다. 메카노이드가 신호를 추적해 정착지를 습격할 수 있습니다.</RR_TransmitDesc>
+  <RR_TransmitDesc>라디오 송신탑의 송신기를 켜거나 끕니다.\n\n꺼짐 ({0}W): 감청석이 작동합니다.\n\n켜짐 ({1}W): 라디오 진행석도 작동합니다.</RR_TransmitDesc>
   <RR_TowerNotPrimary>비활성: 이 지도에서 다른 라디오 송신탑이 이미 작동하고 있습니다.</RR_TowerNotPrimary>
   <RR_TowerRoofed>비활성: 지붕에 막혀 있습니다.</RR_TowerRoofed>
-  <RR_TowerReceiving>수신 중: 퀘스트 제안 {0} 증가</RR_TowerReceiving>
-  <RR_TowerTransmitting>송신 중: 퀘스트 제안 {0} 증가</RR_TowerTransmitting>
-  <RR_TowerHolding>{0} ({1}) 대기 중: {2}</RR_TowerHolding>
-  <RR_MechsTracedSignal>메카노이드가 라디오 송신탑의 신호를 추적했습니다. 몇 시간 안에 습격이 있을 것입니다.</RR_MechsTracedSignal>
+  <RR_TowerReceiving>수신 중</RR_TowerReceiving>
+  <RR_TowerTransmitting>송신 중</RR_TowerTransmitting>
 
   <!-- Stations -->
   <RR_StationUnusable>사용할 수 없음: {0}</RR_StationUnusable>
   <RR_ChooseBroadcastDesc>라디오 진행석에서 내보낼 방송을 고릅니다. 바꿔도 지금까지의 진행도는 유지됩니다.</RR_ChooseBroadcastDesc>
+  <RR_ChooseTargetDesc>방송의 대상 세력을 고릅니다: {0}. 방송 종류마다 대상을 따로 기억합니다.</RR_ChooseTargetDesc>
+  <RR_AnyFaction>모든 세력</RR_AnyFaction>
+  <RR_CallingForHelp>도움 요청 중. 동맹이 전투원을 보낼 확률: 평소의 {0}</RR_CallingForHelp>
+  <RR_CallingWithoutAlly>도움 요청 중. 응답할 동맹 세력이 없습니다.</RR_CallingWithoutAlly>
   <RR_ChooseListeningTargetDesc>감청석에서 무엇을 찾을지 고릅니다. 바꿔도 지금까지의 진행도는 유지됩니다.</RR_ChooseListeningTargetDesc>
+  <RR_RaidWarningsReady>준비된 습격 경고: {0} / {1}</RR_RaidWarningsReady>
+  <RR_ChooseIntercomDesc>구내방송을 무엇에 쓸지 고릅니다. 바꿔도 지금까지의 진행도는 유지됩니다.</RR_ChooseIntercomDesc>
   <RR_DiscoveredByListening>{WORKER_nameDef}(이)가 무선 교신을 감청하던 중에 뭔가 발견했습니다.</RR_DiscoveredByListening>
   <RR_ListeningFoundNothing>{0}: 이번에는 잡음뿐이었습니다.</RR_ListeningFoundNothing>
-  <RR_BroadcastHeld>{0} ({1}) 준비가 끝났습니다. 필요할 때 라디오 송신탑이 내보냅니다.</RR_BroadcastHeld>
+  <RR_RaidWarningStored>적의 채널을 찾았습니다. 다음 습격이 도착하기 몇 시간 전에 라디오 송신탑이 경고합니다.</RR_RaidWarningStored>
+  <RR_IntercomIgnored>이번에는 아무도 제대로 듣지 않았습니다.</RR_IntercomIgnored>
+  <RR_IntercomStatus>{0}: 세기 {1} / {2}, {3} 남음</RR_IntercomStatus>
 
   <!-- Results -->
   <RR_NobodyAnswered>{0}: 아무도 응답하지 않았습니다.</RR_NobodyAnswered>
@@ -41,9 +51,9 @@
   <RR_LetterCharity>선물: {0}</RR_LetterCharity>
   <RR_LetterCharityText>{0}(이)가 자선 방송을 듣고 (품질: {1}) 수송 포드로 선물을 보냈습니다: {2}.</RR_LetterCharityText>
   <RR_ListenerArrived>누군가 {0}(을)를 듣고 정착지에 찾아왔습니다.</RR_ListenerArrived>
-  <RR_LetterDistress>지원군: {0}</RR_LetterDistress>
-  <RR_LetterDistressText>{0}(이)가 조난 방송을 듣고 (품질: {1}) 전투원 {2}명을 보내 돕습니다.</RR_LetterDistressText>
-  <RR_LegendaryGoodwill>방송이 무척 감동적이어서 {0}(이)가 정착지를 더 좋게 보게 되었습니다.\n\n우호도: {1}</RR_LegendaryGoodwill>
+  <RR_ListenerArrivedFrom>{1} 출신의 누군가가 {0}(을)를 듣고 정착지에 찾아왔습니다.</RR_ListenerArrivedFrom>
+  <RR_LetterRaidWarning>습격 경고: {0}</RR_LetterRaidWarning>
+  <RR_LetterRaidWarningText>라디오 송신탑이 적의 통신을 잡아냈습니다. {0}(이)가 정착지를 공격할 계획입니다. 약 {1}시간 뒤에 습격이 있을 것입니다.</RR_LetterRaidWarningText>
 
   <!-- Backfires -->
   <RR_LetterBackfire>역효과: {0}</RR_LetterBackfire>
@@ -51,6 +61,5 @@
   <RR_BackfireAnimosityText>{0}(은)는 그 모욕이 자신들을 향한 것이라고 생각했습니다.\n\n우호도: {1}</RR_BackfireAnimosityText>
   <RR_BackfireOffended>{0}(이)가 완전히 잘못되어 {1}(이)가 불쾌해했습니다.\n\n우호도: {2}</RR_BackfireOffended>
   <RR_BackfireNothing>{0}(이)가 완전히 잘못되었습니다. 다행히 중요한 사람은 아무도 듣지 않았습니다.</RR_BackfireNothing>
-  <RR_BackfireDistressText>{0} 때문에 정착지가 취약하다는 사실이 적들에게 알려졌습니다. 몇 시간 안에 작은 습격이 있을 것입니다.</RR_BackfireDistressText>
 
 </LanguageData>

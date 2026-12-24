@@ -9,3 +9,5 @@ emisión de reclutamiento
 emisión de socorro
 estación de escucha
 estación de escucha de gravinave
+estación de megafonía
+estación de megafonía de gravinave

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <RR_RaisedMood.label>晨间节目</RR_RaisedMood.label>
+  <RR_RaisedMood.description>内部广播让心情变好。</RR_RaisedMood.description>
+
+  <RR_SettledDisputes.label>点名表扬</RR_SettledDisputes.label>
+  <RR_SettledDisputes.description>内部广播里的点名表扬让大家更亲近。</RR_SettledDisputes.description>
+
+  <RR_WorkDrive.label>动员讲话</RR_WorkDrive.label>
+  <RR_WorkDrive.description>内部广播推动着大家干活。</RR_WorkDrive.description>
+
+  <RR_CalmVoices.label>安静时光</RR_CalmVoices.label>
+  <RR_CalmVoices.description>内部广播里的声音安抚着神经。更不容易精神崩溃。</RR_CalmVoices.description>
+
+  <RR_SuppressedSlave.label>营地规矩</RR_SuppressedSlave.label>
+  <RR_SuppressedSlave.description>内部广播不断提醒着谁说了算。持续施加少量压制。</RR_SuppressedSlave.description>
+
+  <RR_StrengthenedFaith.label>每日布道</RR_StrengthenedFaith.label>
+  <RR_StrengthenedFaith.description>内部广播里的布道坚定着信念。更难被他人转化。认可度每天都会提升一点。</RR_StrengthenedFaith.description>
+
+  <RR_RallyingCall.label>战斗号召</RR_RallyingCall.label>
+  <RR_RallyingCall.description>内部广播里的呼救让所有人振作起来。他们会打得更好一些。</RR_RallyingCall.description>
+</LanguageData>

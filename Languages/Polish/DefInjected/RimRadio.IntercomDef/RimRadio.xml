@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <RR_RaiseMood.label>poranna audycja</RR_RaiseMood.label>
+  <RR_RaiseMood.description>Dobre wieści, kiepskie żarty i piosenki na życzenie. Koloniści mają lepszy nastrój. Efekt rośnie z każdym sukcesem i zanika w ciągu dwóch dni.</RR_RaiseMood.description>
+
+  <RR_DriveWork.label>mowa motywacyjna</RR_DriveWork.label>
+  <RR_DriveWork.description>Cele, pochwały i odrobina przyjaznej rywalizacji. Koloniści pracują szybciej. Efekt rośnie z każdym sukcesem i zanika w ciągu dwóch dni.</RR_DriveWork.description>
+
+  <RR_CalmVoices.label>cicha godzina</RR_CalmVoices.label>
+  <RR_CalmVoices.description>Łagodny głos i kilka głębokich oddechów. Koloniści rzadziej przeżywają załamania. Efekt rośnie z każdym sukcesem i zanika w ciągu dwóch dni.</RR_CalmVoices.description>
+
+  <RR_SettleDisputes.label>pozdrowienia</RR_SettleDisputes.label>
+  <RR_SettleDisputes.description>Urodziny, podziękowania i dobre słowo dla każdego z imienia. Koloniści bardziej się lubią. Efekt rośnie z każdym sukcesem i zanika w ciągu dwóch dni.</RR_SettleDisputes.description>
+
+  <RR_StrengthenIdeology.label>codzienne kazanie</RR_StrengthenIdeology.label>
+  <RR_StrengthenIdeology.description>Kazania i czytania. Pewność wyznawców ideologii kolonii rośnie trochę każdego dnia, a nawrócić ich jest trudniej. Efekt rośnie z każdym sukcesem i zanika w ciągu dwóch dni.</RR_StrengthenIdeology.description>
+
+  <RR_SuppressSlaves.label>regulamin</RR_SuppressSlaves.label>
+  <RR_SuppressSlaves.description>Zasady, ostrzeżenia i przypomnienia, kto tu rządzi. Stale trochę tłumi niewolników, ale nigdy całkowicie. Efekt rośnie z każdym sukcesem i zanika w ciągu dwóch dni.</RR_SuppressSlaves.description>
+
+</LanguageData>

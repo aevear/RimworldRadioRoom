@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <RR_RaisedMood.label>아침 방송</RR_RaisedMood.label>
+  <RR_RaisedMood.description>구내방송이 기분을 돋웁니다.</RR_RaisedMood.description>
+
+  <RR_SettledDisputes.label>사연과 축하</RR_SettledDisputes.label>
+  <RR_SettledDisputes.description>구내방송의 사연과 축하가 모두를 더 가깝게 합니다.</RR_SettledDisputes.description>
+
+  <RR_WorkDrive.label>격려 연설</RR_WorkDrive.label>
+  <RR_WorkDrive.description>구내방송이 일을 재촉합니다.</RR_WorkDrive.description>
+
+  <RR_CalmVoices.label>고요한 시간</RR_CalmVoices.label>
+  <RR_CalmVoices.description>구내방송의 목소리가 신경을 달래 줍니다. 정신이상을 겪을 가능성이 줄어듭니다.</RR_CalmVoices.description>
+
+  <RR_SuppressedSlave.label>생활 수칙</RR_SuppressedSlave.label>
+  <RR_SuppressedSlave.description>구내방송이 누가 주인인지 끊임없이 일깨웁니다. 복종심을 꾸준히 조금씩 올립니다.</RR_SuppressedSlave.description>
+
+  <RR_StrengthenedFaith.label>오늘의 설교</RR_StrengthenedFaith.label>
+  <RR_StrengthenedFaith.description>구내방송의 설교가 믿음을 굳혀 줍니다. 개종 시도의 효과가 줄어듭니다. 믿음이 매일 조금씩 오릅니다.</RR_StrengthenedFaith.description>
+
+  <RR_RallyingCall.label>전투 독려</RR_RallyingCall.label>
+  <RR_RallyingCall.description>구내방송에서 나오는 도움 요청이 모두를 분발하게 합니다. 조금 더 잘 싸웁니다.</RR_RallyingCall.description>
+</LanguageData>

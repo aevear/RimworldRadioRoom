@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <RR_RaiseMood.label>晨间节目</RR_RaiseMood.label>
+  <RR_RaiseMood.description>好消息、冷笑话和点歌。殖民者的心情会变好。每次成功都会增强，并在两天内消退。</RR_RaiseMood.description>
+
+  <RR_DriveWork.label>动员讲话</RR_DriveWork.label>
+  <RR_DriveWork.description>目标、表扬，再加一点友好的竞争。殖民者工作更快。每次成功都会增强，并在两天内消退。</RR_DriveWork.description>
+
+  <RR_CalmVoices.label>安静时光</RR_CalmVoices.label>
+  <RR_CalmVoices.description>柔和的声音，再做几次深呼吸。殖民者更不容易精神崩溃。每次成功都会增强，并在两天内消退。</RR_CalmVoices.description>
+
+  <RR_SettleDisputes.label>点名表扬</RR_SettleDisputes.label>
+  <RR_SettleDisputes.description>生日祝福、感谢，以及点名送给每个人的一句好话。殖民者会更喜欢彼此。每次成功都会增强，并在两天内消退。</RR_SettleDisputes.description>
+
+  <RR_StrengthenIdeology.label>每日布道</RR_StrengthenIdeology.label>
+  <RR_StrengthenIdeology.description>布道和诵读。殖民地文化的信徒的认可度每天都会提升一点，也更难被转化。每次成功都会增强，并在两天内消退。</RR_StrengthenIdeology.description>
+
+  <RR_SuppressSlaves.label>营地规矩</RR_SuppressSlaves.label>
+  <RR_SuppressSlaves.description>规矩、警告，以及提醒他们谁说了算。持续地对奴隶施加少量压制，但不足以完全压制他们。每次成功都会增强，并在两天内消退。</RR_SuppressSlaves.description>
+
+</LanguageData>

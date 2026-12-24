@@ -23,12 +23,8 @@ namespace RimRadio
 
         private bool transmitting;
 
-        // Only advances while the tower is working.
-        private int dayTicks;
-
-        // A broadcast that is waiting until it can do something. Null if there is none.
-        private BroadcastDef heldBroadcast;
-        private QualityCategory heldQuality;
+        // Raids that will be announced early, thanks to a listening station.
+        private int raidWarnings;
 
         private List<RadioLogEntry> log = new List<RadioLogEntry>();
 
@@ -54,9 +50,7 @@ namespace RimRadio
         public override void PostExposeData()
         {
             Scribe_Values.Look(ref transmitting, "transmitting", false);
-            Scribe_Values.Look(ref dayTicks, "dayTicks", 0);
-            Scribe_Defs.Look(ref heldBroadcast, "heldBroadcast");
-            Scribe_Values.Look(ref heldQuality, "heldQuality", QualityCategory.Normal);
+            Scribe_Values.Look(ref raidWarnings, "raidWarnings", 0);
             Scribe_Collections.Look(ref log, "log", LookMode.Deep);
             // Missing in saves from before the log was added.
             if (Scribe.mode == LoadSaveMode.PostLoadInit && log == null)
@@ -73,63 +67,42 @@ namespace RimRadio
         public override void CompTickRare()
         {
             UpdatePower();
-            if (!Working)
-            {
-                return;
-            }
-            dayTicks += GenTicks.TickRareInterval;
-            if (dayTicks >= GenDate.TicksPerDay)
-            {
-                dayTicks = 0;
-                DailyQuestAndRaidCheck();
-            }
-            if (transmitting && heldBroadcast != null && heldBroadcast.Worker.CanHappenNow(parent.Map))
-            {
-                BroadcastDef broadcast = heldBroadcast;
-                heldBroadcast = null;
-                Broadcast(broadcast, heldQuality);
-            }
         }
 
-        private void DailyQuestAndRaidCheck()
+        public int RaidWarnings => raidWarnings;
+
+        public AcceptanceReport CanStoreRaidWarning => raidWarnings < RadioConstants.MaxRaidWarnings
+            ? AcceptanceReport.WasAccepted
+            : new AcceptanceReport("RR_EnoughRaidWarnings".Translate());
+
+        public void StoreRaidWarning()
         {
-            if (Rand.Chance(RadioConstants.BaselineQuestsPerDay * (transmitting ? RadioConstants.TransmitQuestBonus : RadioConstants.ReceiveQuestBonus)))
-            {
-                RadioUtility.TryGiveExtraQuest();
-            }
-            if (transmitting && Rand.Chance(RadioConstants.MechRaidChancePerQuadrum / GenDate.DaysPerQuadrum) && RadioUtility.QueueMechRaid(parent.Map))
-            {
-                string text = "RR_MechsTracedSignal".Translate();
-                Messages.Message(text, parent, MessageTypeDefOf.NegativeEvent);
-                AddToLog(new RadioLogEntry(text, text));
-            }
+            raidWarnings = Mathf.Min(raidWarnings + 1, RadioConstants.MaxRaidWarnings);
+            Messages.Message("RR_RaidWarningStored".Translate(), parent, MessageTypeDefOf.PositiveEvent);
         }
 
-        /// <summary>Whether a radio station could do any good with this broadcast. The rejection reason is shown to the player.</summary>
-        public AcceptanceReport CanSend(BroadcastDef broadcast)
+        public bool TryUseRaidWarning()
         {
-            if (!broadcast.heldUntilNeeded)
+            if (raidWarnings == 0 || !Working)
             {
-                return broadcast.Worker.CanHappenNow(parent.Map);
+                return false;
             }
-            return heldBroadcast == null ? AcceptanceReport.WasAccepted : new AcceptanceReport("RR_AlreadyHeld".Translate(heldBroadcast.label));
+            raidWarnings--;
+            return true;
         }
 
-        public void Send(BroadcastDef broadcast, QualityCategory quality)
+        public void WarnOfRaid(Faction faction, int delayTicks)
         {
-            if (broadcast.heldUntilNeeded && !broadcast.Worker.CanHappenNow(parent.Map))
-            {
-                heldBroadcast = broadcast;
-                heldQuality = quality;
-                Messages.Message("RR_BroadcastHeld".Translate(broadcast.LabelCap, quality.GetLabel()), parent, MessageTypeDefOf.PositiveEvent);
-                return;
-            }
-            Broadcast(broadcast, quality);
+            string label = "RR_LetterRaidWarning".Translate(faction.Name);
+            string text = "RR_LetterRaidWarningText".Translate(faction.NameColored, Mathf.RoundToInt(delayTicks / (float)GenDate.TicksPerHour));
+            Find.LetterStack.ReceiveLetter(label, text, LetterDefOf.NegativeEvent, parent, faction);
+            AddToLog(new RadioLogEntry(label, text));
         }
 
-        private void Broadcast(BroadcastDef broadcast, QualityCategory quality)
+        /// <summary>Sends a finished broadcast. A null target is any faction.</summary>
+        public void Send(BroadcastDef broadcast, QualityCategory quality, Faction target)
         {
-            RadioLogEntry entry = broadcast.Worker.Broadcast(parent.Map, quality);
+            RadioLogEntry entry = broadcast.Worker.Broadcast(parent.Map, quality, target);
             if (entry == null)
             {
                 string text = "RR_NobodyAnswered".Translate(broadcast.LabelCap);
@@ -173,7 +146,7 @@ namespace RimRadio
             yield return new Command_Toggle
             {
                 defaultLabel = "RR_Transmit".Translate(),
-                defaultDesc = "RR_TransmitDesc".Translate(RadioConstants.TowerPowerReceiving, RadioConstants.TowerPowerTransmitting, RadioConstants.ReceiveQuestBonus.ToStringPercent(), RadioConstants.TransmitQuestBonus.ToStringPercent()),
+                defaultDesc = "RR_TransmitDesc".Translate(RadioConstants.TowerPowerReceiving, RadioConstants.TowerPowerTransmitting),
                 icon = TransmitIcon,
                 isActive = () => transmitting,
                 toggleAction = () =>
@@ -182,14 +155,6 @@ namespace RimRadio
                     UpdatePower();
                 }
             };
-            if (DebugSettings.ShowDevGizmos)
-            {
-                yield return new Command_Action
-                {
-                    defaultLabel = "DEV: Extra quest",
-                    action = () => RadioUtility.TryGiveExtraQuest()
-                };
-            }
         }
 
         public override string CompInspectStringExtra()
@@ -206,18 +171,7 @@ namespace RimRadio
             {
                 return "RR_TowerRoofed".Translate();
             }
-            string text = transmitting
-                ? "RR_TowerTransmitting".Translate(RadioConstants.TransmitQuestBonus.ToStringPercent())
-                : "RR_TowerReceiving".Translate(RadioConstants.ReceiveQuestBonus.ToStringPercent());
-            if (heldBroadcast != null)
-            {
-                AcceptanceReport report = transmitting ? heldBroadcast.Worker.CanHappenNow(parent.Map) : new AcceptanceReport("RR_StationNotTransmitting".Translate());
-                if (!report)
-                {
-                    text += "\n" + "RR_TowerHolding".Translate(heldBroadcast.LabelCap, heldQuality.GetLabel(), report.Reason);
-                }
-            }
-            return text;
+            return (transmitting ? "RR_TowerTransmitting" : "RR_TowerReceiving").Translate();
         }
     }
 }

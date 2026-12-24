@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <RR_RaisedMood.label>matinale</RR_RaisedMood.label>
+  <RR_RaisedMood.description>Les annonces de l'interphone améliorent l'humeur.</RR_RaisedMood.description>
+
+  <RR_SettledDisputes.label>dédicaces</RR_SettledDisputes.label>
+  <RR_SettledDisputes.description>Les dédicaces de l'interphone rapprochent tout le monde.</RR_SettledDisputes.description>
+
+  <RR_WorkDrive.label>discours de motivation</RR_WorkDrive.label>
+  <RR_WorkDrive.description>Les annonces de l'interphone stimulent le travail.</RR_WorkDrive.description>
+
+  <RR_CalmVoices.label>heure calme</RR_CalmVoices.label>
+  <RR_CalmVoices.description>La voix de l'interphone calme les nerfs. Les crises de nerfs sont moins probables.</RR_CalmVoices.description>
+
+  <RR_SuppressedSlave.label>règlement intérieur</RR_SuppressedSlave.label>
+  <RR_SuppressedSlave.description>Les annonces de l'interphone rappellent sans cesse qui commande. Elles répriment un peu en permanence.</RR_SuppressedSlave.description>
+
+  <RR_StrengthenedFaith.label>sermon du jour</RR_StrengthenedFaith.label>
+  <RR_StrengthenedFaith.description>Les sermons de l'interphone renforcent la foi. Les tentatives de conversion ont moins d'effet. La certitude augmente un peu chaque jour.</RR_StrengthenedFaith.description>
+
+  <RR_RallyingCall.label>appel au combat</RR_RallyingCall.label>
+  <RR_RallyingCall.description>L'appel à l'aide dans l'interphone galvanise tout le monde. Ils se battent un peu mieux.</RR_RallyingCall.description>
+</LanguageData>

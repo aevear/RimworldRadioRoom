@@ -5,6 +5,8 @@
 
   <RR_WorkListeningStation.reportString>TargetA에서 감청 중.</RR_WorkListeningStation.reportString>
 
+  <RR_WorkIntercomStation.reportString>TargetA에서 구내방송 중.</RR_WorkIntercomStation.reportString>
+
   <RR_ListenToRadio.reportString>라디오 듣는 중.</RR_ListenToRadio.reportString>
 
 </LanguageData>

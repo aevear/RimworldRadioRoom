@@ -5,9 +5,8 @@ python3 Source/Art/designs.py
 import os
 from kit import *
 ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","..")
-HULL,FOAMC,NAVY,FELT,OLIVE=map(rgb,("7d8a9c","4b4754","3f5570","4f6e55","6d7256"))
+HULL,NAVY,WHITE,INK=map(rgb,("7d8a9c","3f5570","c3c8cc","2c2f36"))
 # ---- parts
-def onair(k,x,y,w=46,h=18): k.glow(x+w/2,y+h/2,w*.5,RED,.45); k.r(x,y,w,h,RED,OUT,2.4,3); [k.l([(x+a*w,y+5),(x+a*w,y+h-5)],CRM,2.6,False) for a in(.2,.35,.55,.68,.82)]
 def mixer(cols=(LITE,RED,AMB),body=DARK,seed=2,step=11):
     def f(k,w,d):
         k.plate(0,0,w,d,body,OUT,2.6,4); n=max(3,int((w-14)/step)); x0=(w-(n-1)*step)/2; rows=1 if d<44 else 2
@@ -28,51 +27,99 @@ def receiver(col=AMB,body=DARK):
         a=x-r-16; k.r(8,8,a,d*.34,sh(col,.45),OUT,2,2); [k.l([(8+a*(i+1)/9,11),(8+a*(i+1)/9,8+d*(.26 if i%2 else .17))],sh(col,1.25),1.6,False) for i in range(8)]; k.l([(8+a*.6,10),(8+a*.6,6+d*.34)],RED,2.2,False)
         n=max(2,int(a//15)); [k.knob(14+i*(a-10)/(n-1),d*.7,5,LITE,-2+i) for i in range(n)]
     return f
-def rug(col,rad=10): return lambda k,w,d:(k.r(0,0,w,d,col,OUT,2.4,rad),k.r(5,5,w-10,d-10,None,sh(col,1.3),2,max(rad-4,1)))
 def map_(k,x,y,w,h,sea=sh(NAVY,.75),land=mix(GRN,CRM,.35),mark=RED):
     k.r(x,y,w,h,sea,OUT,2.4,3); c=k.c; c.save(); k.path(x+2,y+2,w-4,h-4,2); c.clip()
     for pts in(((.05,.2),(.24,.12),(.3,.3),(.2,.5),(.13,.42)),((.22,.55),(.31,.6),(.27,.92),(.23,.85)),((.42,.2),(.56,.12),(.6,.3),(.46,.38)),((.44,.44),(.58,.44),(.55,.85),(.49,.8)),((.6,.14),(.92,.16),(.88,.45),(.72,.55),(.63,.38)),((.8,.66),(.92,.68),(.9,.86),(.81,.84))):
         c.new_path(); [c.line_to(x+a*w,y+b*h) for a,b in pts]; c.close_path(); k.fs(land,OUT,1.4)
     c.restore(); [k.led(x+a*w,y+b*h,mark,2.6) for a,b in((.18,.3),(.52,.62),(.78,.32))]
-def wood(k,col):
-    c=k.c; c.save(); k.path(k.M+2,k.M+2,k.w-2*k.M-4,k.h-2*k.M-18,4); c.clip(); c.set_source_rgba(*sh(col,.76),.5); c.set_line_width(2)
-    n=1
-    while n*24<(k.w if k.face=="east" else k.h):
-        (c.move_to(n*24,0),c.line_to(n*24,k.h)) if k.face=="east" else (c.move_to(0,n*24),c.line_to(k.w,n*24)); n+=1
-    c.stroke(); c.restore()
-def deck(k):
+def terminal(col):
+    """A small tuning terminal: a wave on a screen above a row of knobs."""
+    def f(k,w,d): k.plate(0,0,w,d,DARK,OUT,2.6,4); k.screen(4,4,w-8,d-17,"wave",col); [k.knob(11+i*(w-22)/5,d-7.5,3.4,(LITE,col)[i%2],-2+i*.6) for i in range(6)]
+    return f
+def buttons(cols=(CRM,RED,AMB,GRN),body=DARK,step=12):
+    def f(k,w,d):
+        k.plate(0,0,w,d,body,OUT,2.6,4); nx=int((w-8)/step); ny=max(1,int((d-6)/step)); a=(w-8)/nx; b=(d-7)/ny
+        for i in range(nx):
+            for j in range(ny): k.r(4+i*a+1.5,3.5+j*b+1.5,a-3,b-3,cols[(i*5+j*3)%len(cols)],OUT,1.5,2)
+    return f
+def handset(col=RED,body=DARK):
+    def f(k,w,d):
+        k.plate(0,0,w,d,body,OUT,2.6,5); k.l([(10,d*.32),(w-10,d*.32)],col,8,True,2.5); [k.r(x-8,d*.32-8,16,16,col,OUT,2.4,5) for x in(11,w-11)]
+        [k.r(w/2-15+i*11,d*.62+j*7,8,5,CRM,OUT,1.2,1) for i in range(3) for j in range(2)]
+    return f
+def sheet(k,w,d): k.paper(w/2,d/2,w,d,.1)
+# ---- parts standing on the desk
+def goose(k,x,y,t=1,ring=RED):
+    """Paging microphone: a push button on the base and a bent neck."""
+    y=max(y,58*t+6); k.shadow(x,y+3,22*t,9*t,.4); k.r(x-17*t,y-9*t,34*t,17*t,STEEL,OUT,2.6,4*t); k.r(x+3*t,y-5*t,10*t,8*t,ring,OUT,1.6,2)
+    k.c.new_path()
+    for f,w in((OUT,7.5*t),(LITE,3.5*t)): k.c.new_path(); k.c.move_to(x-8*t,y-4*t); k.c.curve_to(x-14*t,y-34*t,x-8*t,y-46*t,x+3*t,y-46*t); k.c.set_source_rgb(*f); k.c.set_line_width(w); k.c.stroke()
+    k.r(x+1*t,y-54*t,19*t,16*t,DARK,OUT,2.6,6*t); k.l([(x+6*t,y-53*t),(x+6*t,y-39*t)],ring,2.6*t,False)
+def horn(k,x,y,t=1,col=CRM):
+    """Horn loudspeaker. Its mouth faces the viewer."""
+    x=max(x,21*t+6); y=max(y,46*t+6); k.shadow(x,y+3,20*t,8*t,.4); k.r(x-9*t,y-6*t,18*t,10*t,DARK,OUT,2.4,3); k.l([(x,y-5*t),(x,y-16*t)],STEEL,5*t)
+    k.e(x,y-26*t,19*t,k.grad(y-45*t,y-7*t,sh(col,1.12),sh(col,.78)),OUT,3); k.e(x,y-26*t,13.5*t,sh(col,.55),OUT,1.6); k.e(x,y-26*t,8*t,sh(col,.32),None); k.e(x,y-26*t,4.5*t,LITE,OUT,1.8)
+# ---- parts for the back panel
+def grille(k,x,y,w,h,col=STEEL): k.r(x,y,w,h,sh(col,.45),OUT,2.4,4); [k.e(x+6+i*(w-12)/max(1,int(w/8)-1),y+6+j*(h-12)/max(1,int(h/8)-1),1.9,sh(col,1.3),None) for i in range(int(w/8)) for j in range(max(1,int(h/8)))]
+def radar(k,x,y,r,col=GRN):
+    k.e(x,y,r,DARK,OUT,2.6); k.e(x,y,r*.85,sh(col,.38),None); [k.e(x,y,r*q,None,sh(col,.75),1.2) for q in(.3,.58)]; c=k.c; c.new_path(); c.move_to(x,y); c.arc(x,y,r*.83,-1.5,-.6); c.close_path(); c.set_source_rgba(*sh(col,1.2),.5); c.fill(); k.l([(x,y),(x+r*.68,y-r*.47)],sh(col,1.4),2,False); [k.e(x+a*r,y+b*r,2.4,sh(col,1.5),None) for a,b in((-.4,-.3),(.2,.5),(.5,-.1))]
+def clock(k,x,y,r,a=-1,b=.6): k.e(x,y,r,CRM,OUT,2.6); k.l([(x,y),(x+math.cos(a)*r*.68,y+math.sin(a)*r*.68)],OUT,2,False); k.l([(x,y),(x+math.cos(b)*r*.48,y+math.sin(b)*r*.48)],OUT,2.6,False)
+def rack(k,l,h,n,cols,body=DARK):
+    w=(l-8)/n
+    for i in range(n): k.c.save(); k.c.translate(4+i*w,3); receiver(cols[i%len(cols)],body)(k,w-3,h-6); k.c.restore()
+def deck(k,col,lit,clamp):
     """A ship's desk: deck clamps and a lit strip along the front, so it is easy to tell apart."""
-    k.desk(HULL,14); s=k.M
-    for x in(s+7,k.w-s-31): k.r(x,k.h-s-11,24,8,AMB,OUT,1.8,2)
-    k.r(k.w/2-26,k.h-s-9.5,52,5,CY,OUT,1.4,2)
-# ---- desks: each takes the side it is seen from
-def radio_station(face,scale=1):
-    k=Desk(3,2,face,scale); col=rgb("6e4631"); k.desk(col); wood(k,col)
-    k.hutch(16,42,sh(FOAMC,1.2),lambda k,l,h:(k.foam(4,3,l-8,h-6,FOAMC,15),onair(k,l/2-36,h/2-12,72,24)))
-    k.flat(.5,.5,330,120,rug(FELT,40)); k.flat(.5,.52,70,60,mixer())
-    k.flat(.31,.3,24,30,lambda k,w,d:k.paper(w/2,d/2)); k.flat(.69,.3,24,30,lambda k,w,d:k.paper(w/2,d/2,a=-.12))
-    k.props((.17,.3,lambda x,y:k.mic_dyn(x,y,1.25,LITE,RED)),(.83,.3,lambda x,y:k.mic_dyn(x,y,1.25,LITE,CY,1 if k.face=="east" else -1)),(.35,.8,lambda x,y:k.phones(x,y,.85)),(.65,.8,lambda x,y:k.phones(x,y,.85,DARK,CY)))
-    k.finish(); return k
-def listening_station(face,scale=1):
-    k=Desk(3,2,face,scale); col=rgb("6e4631"); k.desk(col); wood(k,col)
-    def panel(k,l,h):
-        k.r(5,4,l-10,h-8,sh(DARK,.95),OUT,2,3); k.gauge(26,h/2,14,-2.1); k.gauge(60,h/2,14,-1.1); map_(k,l*.24,3,l*.5,h-6); k.screen(l*.76,5,l*.21,h-10,"scope",GRN)
-    k.hutch(18,50,OLIVE,panel)
-    k.flat(.5,.45,330,112,rug(NAVY,14)); k.flat(.21,.52,104,66,receiver()); k.flat(.8,.52,96,62,receiver(GRN,sh(OLIVE,.75)))
-    k.flat(.52,.24,30,36,lambda k,w,d:k.paper(w/2,d/2,30,36,.06)); k.flat(.6,.42,24,30,lambda k,w,d:k.paper(w/2,d/2,a=-.2))
-    k.props((.47,.66,lambda x,y:k.phones(x,y,1.25,DARK,AMB)),(.93,.12,lambda x,y:k.mug(x,y,1,CRM)))
-    k.finish(); return k
-def screens(k,face_): k.hutch(10,38,DARK,face_,lambda k,l,h:(k.vents(l*.1,8,l*.2,h-16,3,sh(DARK,.5)),k.vents(l*.7,8,l*.2,h-16,3,sh(DARK,.5)),k.r(l*.38,h/2-4,l*.24,7,CY,OUT,1.6,2)))
-def grav_radio_station(face,scale=1):
-    k=Desk(3,1,face,scale); deck(k)
-    screens(k,lambda k,l,h:(k.screen(8,3,l*.27,h-6,"bars",CY,5),k.screen(l*.27+14,3,l*.42,h-6,"wave"),k.screen(l*.69+20,3,l*.31-28,h-6,"text",CY,8)))
-    k.flat(.18,.42,98,38,mixer((CY,LITE,STEEL),sh(DARK,.9))); k.flat(.76,.4,72,28,keys()); k.props((.5,.16,lambda x,y:k.mic_cond(x,y,1.12)),(.93,.36,lambda x,y:k.phones(x,y,.8,DARK,CY)))
-    k.finish(); return k
-def grav_listening_station(face,scale=1):
-    k=Desk(3,1,face,scale); deck(k)
-    screens(k,lambda k,l,h:(k.screen(8,3,l*.25,h-6,"scope",GRN),map_(k,l*.25+14,3,l*.46,h-6,sh(CY,.3),sh(CY,.75),AMB),k.screen(l*.71+20,3,l*.29-28,h-6,"text",GRN,8)))
-    k.flat(.19,.42,100,40,receiver(CY,sh(DARK,.9))); k.flat(.79,.4,84,28,keys(GRN)); k.props((.5,.42,lambda x,y:k.phones(x,y,.95,DARK,AMB)))
-    k.finish(); return k
+    k.desk(col,14); s=k.M
+    for x in(s+7,k.w-s-31): k.r(x,k.h-s-11,24,8,clamp,OUT,1.8,2)
+    k.r(k.w/2-22,k.h-s-9.5,44,5,lit,OUT,1.4,2)
+def shipback(col,lit): return lambda k,l,h:(k.vents(l*.08,8,l*.2,h-16,3,sh(col,.5)),k.vents(l*.72,8,l*.2,h-16,3,sh(col,.5)),k.r(l*.36,h/2-4,l*.28,7,lit,OUT,1.6,2))
+def make(L,col,hutch,flats=(),props=(),ship=None,hc=DARK,hh=38):
+    """A desk of L x 1 cells. hutch draws the back panel, flats lie on the desk, props stand on it. ship has the colors of a gravship desk's light strip and clamps."""
+    def f(face,scale=1):
+        k=Desk(L,1,face,scale); deck(k,col,*ship) if ship else k.desk(col,14)
+        k.hutch(10,hh,hc,hutch,shipback(hc,ship[0]) if ship else None)
+        for a in flats: k.flat(*a)
+        k.props(*[(u,v,(lambda x,y,g=g:g(k,x,y))) for u,v,g in props]); k.finish(); return k
+    return f
+# ---- the stations: each takes the side it is seen from
+radio_station=make(3,NAVY,
+    lambda k,l,h:(map_(k,l*.3,3,l*.4,h-6),[clock(k,l*q,h/2,h/2-5,a,a+2) for q,a in((.07,-1),(.17,.4),(.83,-2),(.93,2))]),
+    [(.23,.42,26,34,sheet),(.32,.45,26,34,sheet),(.76,.42,90,36,keys(AMB))],
+    [(.57,.3,lambda k,x,y:k.mic_cond(x,y,1.05,LITE,RED)),(.08,.4,lambda k,x,y:k.mug(x,y))],hc=sh(NAVY,.7))
+listening_station=make(3,sh(STEEL,.85),
+    lambda k,l,h:rack(k,l,h,4,(AMB,GRN,CY,AMB)),
+    [(.44,.42,96,42,terminal(GRN)),(.83,.42,84,40,mixer((LITE,AMB,GRN)))],
+    [(.15,.4,lambda k,x,y:k.phones(x,y,1.15,DARK,RED)),(.65,.4,lambda k,x,y:k.mug(x,y))],hc=INK,hh=42)
+intercom_station=make(3,sh(STEEL,.9),
+    lambda k,l,h:(grille(k,5,4,l*.3,h-8),k.screen(l*.34,3,l*.32,h-6,"wave",AMB),grille(k,l*.7-5,4,l*.3,h-8)),
+    [(.27,.42,60,38,buttons()),(.67,.42,60,38,mixer((LITE,RED)))],
+    [(.08,.25,lambda k,x,y:horn(k,x,y,1.2)),(.92,.25,lambda k,x,y:horn(k,x,y,1.2)),(.53,.3,lambda k,x,y:goose(k,x,y,1.1))])
+grav_radio_station=make(2,HULL,
+    lambda k,l,h:(k.screen(l*.03,3,l*.4,h-6,"bars",CY,5),k.screen(l*.46,3,l*.51,h-6,"wave")),
+    [(.2,.42,76,38,mixer((CY,LITE,STEEL),sh(DARK,.9)))],
+    [(.68,.2,lambda k,x,y:k.mic_cond(x,y,1.05)),(.89,.4,lambda k,x,y:k.phones(x,y,.85,DARK,CY))],(CY,AMB))
+grav_listening_station=make(2,HULL,
+    lambda k,l,h:(radar(k,25,h/2,h/2-2),k.screen(l*.21,3,l*.58,h-6,"wave",GRN),radar(k,l-25,h/2,h/2-2)),
+    [(.5,.42,92,34,keys(GRN))],
+    [(.13,.4,lambda k,x,y:k.phones(x,y,.95,DARK,GRN)),(.87,.4,lambda k,x,y:k.mug(x,y))],(GRN,AMB),hh=42)
+grav_intercom_station=make(2,WHITE,
+    lambda k,l,h:(grille(k,5,4,l*.44,h-8),k.screen(l*.5,3,l*.47,h-6,"wave")),
+    [(.2,.42,66,42,handset(CY,STEEL)),(.82,.42,70,38,buttons((CY,WHITE,LITE),STEEL))],
+    [(.6,.35,lambda k,x,y:goose(k,x,y,1,CY))],(CY,STEEL),sh(WHITE,.8))
+STATIONS={"RadioStation":radio_station,"ListeningStation":listening_station,"IntercomStation":intercom_station,"GravRadioStation":grav_radio_station,"GravListeningStation":grav_listening_station,"GravIntercomStation":grav_intercom_station}
+# ---- the wall speaker, drawn where the game's wall lamp is on its canvas: the game moves it onto the wall
+def speaker(face,scale=1):
+    k=K(128,128,scale)
+    if face=="north": # on the wall behind, seen from the front
+        k.shadow(64,108,36,9,.35); k.box(26,64,76,42,6,STEEL,7); grille(k,33,69,40,26); k.e(87,79,6.5,k.grad(72,86,sh(LITE,1.1),sh(LITE,.75)),OUT,2); k.led(87,92,AMB,2.8)
+    elif face=="south": # on the wall in front, so only its top shows
+        k.box(28,2,72,15,6,STEEL,4)
+    else: # on the wall to the right, so its front faces left
+        k.r(2,17,11,44,sh(STEEL,.5),OUT,2.4,3); k.box(10,10,19,64,8,STEEL,4); k.led(19,59,AMB,2.6)
+    return k
+def speaker_menu(scale=1):
+    """The same as on a wall, but in the middle."""
+    k=K(128,128,scale); k.c.translate(64,64); k.c.scale(1.4,1.4); k.c.translate(-64,-85); k.box(26,64,76,42,6,STEEL,7); grille(k,33,69,40,26); k.e(87,79,6.5,k.grad(72,86,sh(LITE,1.1),sh(LITE,.75)),OUT,2); k.led(87,92,AMB,2.8); return k
 # ---- towers
 def lerp(a,b,t): return (a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t)
 def beacon(k,x,y,r=13): k.glow(x,y,r*3.2,RED,.6); k.e(x,y,r,k.grad(y-r,y+r,sh(RED,1.35),sh(RED,.8))); k.e(x-r*.3,y-r*.35,r*.25,(1,.85,.8),None)
@@ -93,7 +140,8 @@ def tower(n,scale=1,grav=False):
     k.box(142,126,100,112,14,DARK,5); beacon(k,192,176,19); return k
 # ---- icons for the stations' choices, on a 128 x 128 canvas
 BROADCASTS={"Goodwill":"49a35c","Animosity":"c23a36","Charity":"d9a53a","Recruitment":"4a7bc8","Distress":"d9702c"}
-TARGETS={"Factions":"8b6aa8","Ancient":"2b97a3"}
+TARGETS={"Chatter":"b5423c","Distress":"d9702c","Ancient":"2b97a3","Rumors":"d9a53a","Factions":"8b6aa8"}
+ANNOUNCEMENTS={"Mood":"d9a53a","Work":"4a7bc8","Calm":"2b97a3","Disputes":"49a35c","Ideology":"8b6aa8","Slaves":"8a5a44"}
 PALE=rgb("f6f1e4")
 def poly(k,pts,f=PALE): k.c.new_path(); [k.c.line_to(*p) for p in pts]; k.c.close_path(); k.fs(f,OUT,3)
 def heart(k):
@@ -109,6 +157,31 @@ def ruin(k):
     k.r(38,81,52,8,PALE,OUT,3,1)
     for x,y in((44,54),(59,54),(74,64)): k.r(x,y,10,81-y,PALE,OUT,3,0)
     poly(k,((38,54),(38,48),(55,37),(73,48),(73,54)))
+def bubble(k):
+    k.r(38,42,46,31,PALE,OUT,3,8); poly(k,((48,71),(46,86),(62,72))); k.r(47,70,17,4,PALE,None,0,0); [k.l([(61+d*9-7,51),(61+d*9+2,55)] if d<0 else [(61+d*9+7,51),(61+d*9-2,55)],OUT,3.6,False) for d in(-1,1)]; [k.e(61+d*9,60,3.4,RED,None) for d in(-1,1)]
+def rumors(k):
+    """Two people talking over each other."""
+    for x,y,d,f in((55,50,-1,sh(PALE,.72)),(74,69,1,PALE)):
+        poly(k,((x+d*4,y+8),(x+d*19,y+22),(x+d*15,y+5)),f); k.r(x-21,y-13,42,26,f,OUT,3,9); k.r(x+d*8-6,y+4,12,6,f,None,0,1); [k.e(x+i*10,y,3.2,OUT,None) for i in(-1,0,1)]
+def face(k):
+    k.e(64,64,25,PALE,OUT,3); [k.e(64+d*9,57,3.6,OUT,None) for d in(-1,1)]; k.c.new_path(); k.c.arc(64,65,13,.25,math.pi-.25); k.c.set_source_rgb(*OUT); k.c.set_line_width(4.5); k.c.stroke()
+def pick(k):
+    k.l([(46,88),(76,50)],LITE,6,True,3); c=k.c
+    for f,w in((OUT,14),(PALE,8)): c.new_path(); c.move_to(48,44); c.curve_to(66,36,86,46,92,70); c.set_source_rgb(*f); c.set_line_width(w); c.stroke()
+def moon(k):
+    c=k.c; c.new_path(); c.arc(62,65,26,-.95,math.pi*1.25); c.curve_to(48,62,66,72,80,44); c.close_path()
+    c.new_path(); c.arc(60,64,27,.1,math.pi*1.4); c.arc_negative(71,54,22,math.pi*1.22,.55); c.close_path(); k.fs(PALE,OUT,3); [k.l([(x,y),(x+s,y),(x,y+s),(x+s,y+s)],PALE,3) for x,y,s in((74,44,10),(88,58,7))]
+def hands(k):
+    for d in(-1,1):
+        c=k.c; c.new_path(); c.arc(64+d*17,86,14,math.pi,0); c.close_path(); k.fs(PALE,OUT,3); k.e(64+d*17,60,9,PALE,OUT,3)
+    c=k.c; c.new_path(); c.move_to(64,52); c.curve_to(50,43,54,33,59,34); c.curve_to(62,34,64,37,64,39); c.curve_to(64,37,66,34,69,34); c.curve_to(74,33,78,43,64,52); c.close_path(); k.fs(RED,OUT,2.6)
+def book(k):
+    for d in(-1,1): poly(k,((64,50),(64+d*28,44),(64+d*28,78),(64,85))); [k.l([(64+d*7,58+i*8),(64+d*22,55+i*8)],sh(PALE,.6),2.6,False) for i in range(3)]
+    k.l([(64,50),(64,85)],OUT,3,False)
+def chain(k):
+    for x,y in((48,76),(80,52)):
+        k.c.save(); k.c.translate(x,y); k.c.rotate(-.64); k.r(-17,-10,34,20,None,OUT,12,10); k.r(-17,-10,34,20,None,PALE,6,10); k.c.restore()
+    k.l([(55,71),(73,57)],PALE,6,True,3)
 def broadcast_icon(n,scale=1):
     """Something sent out: waves on both sides."""
     k=K(128,128,scale); col=rgb(BROADCASTS[n])
@@ -120,11 +193,19 @@ def target_icon(n,scale=1):
     """Something picked up: a scope around it."""
     k=K(128,128,scale); col=rgb(TARGETS[n]); k.e(64,64,56,k.grad(8,120,sh(LITE,1.05),STEEL),OUT,4); k.e(64,64,46,k.grad(18,110,sh(col,.85),sh(col,.6)),OUT,3)
     k.e(64,64,34,None,sh(col,1.3),2); [k.l([(64+a*39,64+b*39),(64+a*46,64+b*46)],sh(col,1.5),3,False) for a,b in((0,1),(0,-1),(1,0),(-1,0))]
-    dict(Factions=flags,Ancient=ruin)[n](k); return k
+    dict(Chatter=bubble,Distress=alarm,Ancient=ruin,Rumors=rumors,Factions=flags)[n](k); return k
+def intercom_icon(n,scale=1):
+    """Something said out loud: a speech bubble around it."""
+    k=K(128,128,scale); col=rgb(ANNOUNCEMENTS[n]); c=k.c
+    for f,w in((OUT,8),(None,0)): c.new_path(); c.arc(64,60,51,math.pi*.80,math.pi*2.64); c.line_to(22,120); c.close_path(); f and (c.set_source_rgb(*f),c.set_line_width(w),c.stroke()) or k.fs(k.grad(8,116,sh(col,1.12),sh(col,.82)),None)
+    c.save(); c.translate(0,-4); dict(Mood=face,Work=pick,Calm=moon,Disputes=hands,Ideology=book,Slaves=chain)[n](k); c.restore(); return k
 if __name__=="__main__":
     def out(k,p): p=os.path.join(ROOT,"Textures",p+".png"); os.makedirs(os.path.dirname(p),exist_ok=True); k.save(p)
-    for n,fn in(("RadioStation",radio_station),("ListeningStation",listening_station),("GravRadioStation",grav_radio_station),("GravListeningStation",grav_listening_station)):
+    for n,fn in STATIONS.items():
         for f in("north","south","east"): out(fn(f),"Things/Building/RR_%s/RR_%s_%s"%(n,n,f))
+    for f in("north","south","east"): out(speaker(f),"Things/Building/RR_IntercomSpeaker/RR_IntercomSpeaker_"+f)
+    out(speaker_menu(),"Things/Building/RR_IntercomSpeaker/RR_IntercomSpeaker_MenuIcon")
     out(tower(3),"Things/Building/RR_RadioTower"); out(tower(2,1,True),"Things/Building/RR_GravRadioTower")
     for n in BROADCASTS: out(broadcast_icon(n),"UI/Commands/RR_Broadcast_"+n)
     for n in TARGETS: out(target_icon(n),"UI/Commands/RR_Listen_"+n)
+    for n in ANNOUNCEMENTS: out(intercom_icon(n),"UI/Commands/RR_Intercom_"+n)

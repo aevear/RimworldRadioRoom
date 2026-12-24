@@ -9,4 +9,8 @@
   <RR_WorkListeningStation.gerund>で傍受する</RR_WorkListeningStation.gerund>
   <RR_WorkListeningStation.verb>で傍受</RR_WorkListeningStation.verb>
 
+  <RR_WorkIntercomStation.label>館内放送席で放送する</RR_WorkIntercomStation.label>
+  <RR_WorkIntercomStation.gerund>で館内放送をする</RR_WorkIntercomStation.gerund>
+  <RR_WorkIntercomStation.verb>で館内放送</RR_WorkIntercomStation.verb>
+
 </LanguageData>

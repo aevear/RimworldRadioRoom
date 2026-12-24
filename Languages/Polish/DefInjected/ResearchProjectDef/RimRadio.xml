@@ -2,7 +2,7 @@
 <LanguageData>
 
   <RR_BroadcastingBasics.label>podstawy radiofonii</RR_BroadcastingBasics.label>
-  <RR_BroadcastingBasics.description>Postaw maszt i posłuchaj, o czym mówią Rubieże. Odblokowuje wieżę radiową i stację nasłuchową.</RR_BroadcastingBasics.description>
+  <RR_BroadcastingBasics.description>Postaw maszt i posłuchaj, o czym mówią Rubieże. Odblokowuje wieżę radiową, stację nasłuchową, stację interkomu i głośniki interkomu.</RR_BroadcastingBasics.description>
 
   <RR_RadioCommunications.label>łączność radiowa</RR_RadioCommunications.label>
   <RR_RadioCommunications.description>Odpowiedz. Nadawanie audycji do innych frakcji na duże odległości. Odblokowuje stację radiową.</RR_RadioCommunications.description>

@@ -16,6 +16,13 @@
   </JobDef>
 
   <JobDef>
+    <defName>RR_WorkIntercomStation</defName>
+    <driverClass>RimRadio.JobDriver_WorkStation</driverClass>
+    <reportString>making announcements at TargetA.</reportString>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+
+  <JobDef>
     <defName>RR_ListenToRadio</defName>
     <driverClass>RimRadio.JobDriver_ListenToRadio</driverClass>
     <reportString>listening to the radio.</reportString>

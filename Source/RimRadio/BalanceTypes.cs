@@ -23,4 +23,10 @@ namespace RimRadio
         public int ConstructionSkill;
         public int HitPoints;
     }
+
+    public class StationValues : BuildingValues
+    {
+        public float AverageDays;
+        public float GuaranteedDays;
+    }
 }

@@ -13,4 +13,10 @@
   <RR_Listening.pawnLabel>Слухач</RR_Listening.pawnLabel>
   <RR_Listening.verb>слушать эфир, используя</RR_Listening.verb>
 
+  <RR_Intercom.description>Делать объявления для колонии на станции громкой связи.</RR_Intercom.description>
+  <RR_Intercom.gerundLabel>делать объявления</RR_Intercom.gerundLabel>
+  <RR_Intercom.labelShort>диктор</RR_Intercom.labelShort>
+  <RR_Intercom.pawnLabel>Диктор</RR_Intercom.pawnLabel>
+  <RR_Intercom.verb>делать объявления, используя</RR_Intercom.verb>
+
 </LanguageData>

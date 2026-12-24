@@ -1,10 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 
-  <RR_FactionActivity.label>actividad de facciones</RR_FactionActivity.label>
-  <RR_FactionActivity.description>Escucha a otras facciones: campamentos de bandidos, alijos, prisioneros, viajeros en apuros y emboscadas. Cada hallazgo es una misión nueva.</RR_FactionActivity.description>
+  <RR_FactionActivity.label>línea compartida</RR_FactionActivity.label>
+  <RR_FactionActivity.description>Escucha a otras facciones: campamentos de bandidos, campamentos de trabajo, alijos, prisioneros y emboscadas. Cada hallazgo es una misión nueva.</RR_FactionActivity.description>
 
-  <RR_AncientSites.label>lugares antiguos</RR_AncientSites.label>
+  <RR_AncientSites.label>señales fantasma</RR_AncientSites.label>
   <RR_AncientSites.description>Busca máquinas viejas que siguen emitiendo: armerías, almacenes, refinerías, zonas de lanzamiento y complejos sellados. Cada hallazgo es una misión nueva.</RR_AncientSites.description>
+
+  <RR_EnemyChatter.label>lenguas sueltas</RR_EnemyChatter.label>
+  <RR_EnemyChatter.description>Escucha los canales enemigos. La torre de radio guarda cada hallazgo hasta el próximo asalto, que se anuncia horas antes de que llegue. Nunca provoca asaltos.</RR_EnemyChatter.description>
+
+  <RR_DistressCalls.label>mayday</RR_DistressCalls.label>
+  <RR_DistressCalls.description>Busca gente en apuros: refugiados, cápsulas de transporte y transbordadores estrellados, y viajeros en busca de refugio. Cada hallazgo es una misión nueva.</RR_DistressCalls.description>
+
+  <RR_TradeRequests.label>fábrica de rumores</RR_TradeRequests.label>
+  <RR_TradeRequests.description>Escucha a todo el mundo hablar de todo. Un hallazgo puede ser cualquier tipo de misión.</RR_TradeRequests.description>
 
 </LanguageData>

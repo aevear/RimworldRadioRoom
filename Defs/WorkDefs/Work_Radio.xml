@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 
-  <!-- Next to Warden (1100), the main Social work type. -->
+  <!-- All three come after Research (100), the last vanilla work type, so they are done when nothing else needs doing. -->
+
   <WorkTypeDef>
     <defName>RR_Broadcasting</defName>
     <labelShort>radio</labelShort>
@@ -9,7 +10,7 @@
     <gerundLabel>working the radio</gerundLabel>
     <description>Broadcast to other factions at a radio station.</description>
     <verb>Work the radio at</verb>
-    <naturalPriority>1075</naturalPriority>
+    <naturalPriority>30</naturalPriority>
     <relevantSkills>
       <li>Social</li>
     </relevantSkills>
@@ -19,7 +20,6 @@
     </workTags>
   </WorkTypeDef>
 
-  <!-- Right after Research (100). -->
   <WorkTypeDef>
     <defName>RR_Listening</defName>
     <labelShort>listen</labelShort>
@@ -27,12 +27,29 @@
     <gerundLabel>listening</gerundLabel>
     <description>Search the airwaves for quests and sites at a listening station.</description>
     <verb>Listen at</verb>
-    <naturalPriority>50</naturalPriority>
+    <naturalPriority>20</naturalPriority>
     <relevantSkills>
       <li>Intellectual</li>
     </relevantSkills>
     <workTags>
       <li>Intellectual</li>
+      <li>AllWork</li>
+    </workTags>
+  </WorkTypeDef>
+
+  <WorkTypeDef>
+    <defName>RR_Intercom</defName>
+    <labelShort>intercom</labelShort>
+    <pawnLabel>Announcer</pawnLabel>
+    <gerundLabel>making announcements</gerundLabel>
+    <description>Make announcements to the colony at an intercom station.</description>
+    <verb>Make announcements at</verb>
+    <naturalPriority>10</naturalPriority>
+    <relevantSkills>
+      <li>Social</li>
+    </relevantSkills>
+    <workTags>
+      <li>Social</li>
       <li>AllWork</li>
     </workTags>
   </WorkTypeDef>
@@ -65,6 +82,22 @@
     <requiredCapacities>
       <li>Manipulation</li>
       <li>Hearing</li>
+    </requiredCapacities>
+    <canBeDoneByMechs>false</canBeDoneByMechs>
+  </WorkGiverDef>
+
+  <WorkGiverDef>
+    <defName>RR_WorkIntercomStation</defName>
+    <label>make announcements at intercom station</label>
+    <giverClass>RimRadio.WorkGiver_WorkStation</giverClass>
+    <workType>RR_Intercom</workType>
+    <scannerDef>RR_IntercomStation</scannerDef>
+    <priorityInType>50</priorityInType>
+    <verb>make announcements at</verb>
+    <gerund>making announcements at</gerund>
+    <requiredCapacities>
+      <li>Manipulation</li>
+      <li>Talking</li>
     </requiredCapacities>
     <canBeDoneByMechs>false</canBeDoneByMechs>
   </WorkGiverDef>

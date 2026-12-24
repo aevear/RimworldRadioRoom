@@ -1,10 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 
-  <RR_FactionActivity.label>Aktivität von Fraktionen</RR_FactionActivity.label>
-  <RR_FactionActivity.description>Andere Fraktionen abhören: Banditenlager, Verstecke, Gefangene, gestrandete Reisende und Hinterhalte. Jeder Fund ist eine neue Quest.</RR_FactionActivity.description>
+  <RR_FactionActivity.label>offene Leitung</RR_FactionActivity.label>
+  <RR_FactionActivity.description>Andere Fraktionen abhören: Banditenlager, Arbeitslager, Verstecke, Gefangene und Hinterhalte. Jeder Fund ist eine neue Quest.</RR_FactionActivity.description>
 
-  <RR_AncientSites.label>antike Stätten</RR_AncientSites.label>
+  <RR_AncientSites.label>Geistersignale</RR_AncientSites.label>
   <RR_AncientSites.description>Nach alten Maschinen horchen, die noch senden: Waffenlager, Lagerhäuser, Raffinerien, Startplätze und versiegelte Komplexe. Jeder Fund ist eine neue Quest.</RR_AncientSites.description>
+
+  <RR_EnemyChatter.label>lose Zungen</RR_EnemyChatter.label>
+  <RR_EnemyChatter.description>Feindliche Kanäle abhören. Der Funkturm bewahrt einen Fund bis zum nächsten Überfall auf, der dann Stunden vor dem Eintreffen angekündigt wird. Löst niemals Überfälle aus.</RR_EnemyChatter.description>
+
+  <RR_DistressCalls.label>Mayday</RR_DistressCalls.label>
+  <RR_DistressCalls.description>Nach Menschen in Not horchen: Flüchtlinge, abgestürzte Transportkapseln und Raumfähren sowie Reisende auf der Suche nach Unterschlupf. Jeder Fund ist eine neue Quest.</RR_DistressCalls.description>
+
+  <RR_TradeRequests.label>Gerüchteküche</RR_TradeRequests.label>
+  <RR_TradeRequests.description>Allen bei allem zuhören. Ein Fund kann jede Art von Quest sein.</RR_TradeRequests.description>
 
 </LanguageData>

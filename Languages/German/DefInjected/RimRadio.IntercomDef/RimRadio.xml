@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <RR_RaiseMood.label>Morgensendung</RR_RaiseMood.label>
+  <RR_RaiseMood.description>Gute Nachrichten, schlechte Witze und Hörerwünsche. Kolonisten sind besserer Stimmung. Wächst mit jedem Erfolg und klingt innerhalb von zwei Tagen ab.</RR_RaiseMood.description>
+
+  <RR_DriveWork.label>Motivationsrede</RR_DriveWork.label>
+  <RR_DriveWork.description>Ziele, Lob und ein wenig freundschaftlicher Wettbewerb. Kolonisten arbeiten schneller. Wächst mit jedem Erfolg und klingt innerhalb von zwei Tagen ab.</RR_DriveWork.description>
+
+  <RR_CalmVoices.label>Ruhestunde</RR_CalmVoices.label>
+  <RR_CalmVoices.description>Eine sanfte Stimme und ein paar tiefe Atemzüge. Nervenzusammenbrüche werden seltener. Wächst mit jedem Erfolg und klingt innerhalb von zwei Tagen ab.</RR_CalmVoices.description>
+
+  <RR_SettleDisputes.label>Grüße und Dank</RR_SettleDisputes.label>
+  <RR_SettleDisputes.description>Geburtstage, Dankeschöns und ein nettes Wort für jeden, mit Namen. Kolonisten mögen einander mehr. Wächst mit jedem Erfolg und klingt innerhalb von zwei Tagen ab.</RR_SettleDisputes.description>
+
+  <RR_StrengthenIdeology.label>Tagespredigt</RR_StrengthenIdeology.label>
+  <RR_StrengthenIdeology.description>Predigten und Lesungen. Der Glaube der Anhänger der Ideologie der Kolonie steigt jeden Tag ein wenig, und sie sind schwerer zu bekehren. Wächst mit jedem Erfolg und klingt innerhalb von zwei Tagen ab.</RR_StrengthenIdeology.description>
+
+  <RR_SuppressSlaves.label>Hausordnung</RR_SuppressSlaves.label>
+  <RR_SuppressSlaves.description>Regeln, Warnungen und die Erinnerung daran, wer das Sagen hat. Unterdrückt Sklaven ständig ein wenig, aber nie vollständig. Wächst mit jedem Erfolg und klingt innerhalb von zwei Tagen ab.</RR_SuppressSlaves.description>
+
+</LanguageData>

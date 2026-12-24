@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <RR_RaiseMood.label>아침 방송</RR_RaiseMood.label>
+  <RR_RaiseMood.description>좋은 소식, 썰렁한 농담, 그리고 신청곡. 정착민의 기분이 좋아집니다. 성공할 때마다 커지고, 이틀 안에 사라집니다.</RR_RaiseMood.description>
+
+  <RR_DriveWork.label>격려 연설</RR_DriveWork.label>
+  <RR_DriveWork.description>목표와 칭찬, 그리고 약간의 선의의 경쟁. 정착민이 더 빨리 일합니다. 성공할 때마다 커지고, 이틀 안에 사라집니다.</RR_DriveWork.description>
+
+  <RR_CalmVoices.label>고요한 시간</RR_CalmVoices.label>
+  <RR_CalmVoices.description>부드러운 목소리와 몇 번의 심호흡. 정착민이 정신이상을 덜 겪습니다. 성공할 때마다 커지고, 이틀 안에 사라집니다.</RR_CalmVoices.description>
+
+  <RR_SettleDisputes.label>사연과 축하</RR_SettleDisputes.label>
+  <RR_SettleDisputes.description>생일 축하, 감사 인사, 그리고 한 사람 한 사람 이름을 불러 주는 따뜻한 말. 정착민들이 서로를 더 좋아하게 됩니다. 성공할 때마다 커지고, 이틀 안에 사라집니다.</RR_SettleDisputes.description>
+
+  <RR_StrengthenIdeology.label>오늘의 설교</RR_StrengthenIdeology.label>
+  <RR_StrengthenIdeology.description>설교와 낭독. 정착지의 사상을 따르는 사람들의 믿음이 매일 조금씩 오르고, 개종시키기 어려워집니다. 성공할 때마다 커지고, 이틀 안에 사라집니다.</RR_StrengthenIdeology.description>
+
+  <RR_SuppressSlaves.label>생활 수칙</RR_SuppressSlaves.label>
+  <RR_SuppressSlaves.description>규칙과 경고, 그리고 누가 주인인지 일깨우는 말. 노예의 복종심을 꾸준히 조금씩 올리지만, 완전히 복종시키지는 못합니다. 성공할 때마다 커지고, 이틀 안에 사라집니다.</RR_SuppressSlaves.description>
+
+</LanguageData>

@@ -2,7 +2,7 @@
 <LanguageData>
 
   <RR_BroadcastingBasics.label>основы радиовещания</RR_BroadcastingBasics.label>
-  <RR_BroadcastingBasics.description>Поставить мачту и послушать, о чём говорят окраинные миры. Открывает радиобашню и станцию прослушивания.</RR_BroadcastingBasics.description>
+  <RR_BroadcastingBasics.description>Поставить мачту и послушать, о чём говорят окраинные миры. Открывает радиобашню, станцию прослушивания, станцию громкой связи и настенные громкоговорители.</RR_BroadcastingBasics.description>
 
   <RR_RadioCommunications.label>радиосвязь</RR_RadioCommunications.label>
   <RR_RadioCommunications.description>Ответить. Вещание для других фракций на большие расстояния. Открывает радиостанцию.</RR_RadioCommunications.description>

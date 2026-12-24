@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <RR_RaiseMood.label>matinale</RR_RaiseMood.label>
+  <RR_RaiseMood.description>Bonnes nouvelles, mauvaises blagues et dédicaces. Les colons sont de meilleure humeur. L'effet grandit à chaque réussite et s'estompe en deux jours.</RR_RaiseMood.description>
+
+  <RR_DriveWork.label>discours de motivation</RR_DriveWork.label>
+  <RR_DriveWork.description>Des objectifs, des félicitations et un peu de compétition amicale. Les colons travaillent plus vite. L'effet grandit à chaque réussite et s'estompe en deux jours.</RR_DriveWork.description>
+
+  <RR_CalmVoices.label>heure calme</RR_CalmVoices.label>
+  <RR_CalmVoices.description>Une voix douce et quelques grandes respirations. Les colons risquent moins de faire une crise de nerfs. L'effet grandit à chaque réussite et s'estompe en deux jours.</RR_CalmVoices.description>
+
+  <RR_SettleDisputes.label>dédicaces</RR_SettleDisputes.label>
+  <RR_SettleDisputes.description>Anniversaires, remerciements et un mot gentil pour chacun, par son nom. Les colons s'apprécient davantage. L'effet grandit à chaque réussite et s'estompe en deux jours.</RR_SettleDisputes.description>
+
+  <RR_StrengthenIdeology.label>sermon du jour</RR_StrengthenIdeology.label>
+  <RR_StrengthenIdeology.description>Sermons et lectures. La certitude des fidèles de l'idéoligion de la colonie augmente un peu chaque jour, et ils sont plus difficiles à convertir. L'effet grandit à chaque réussite et s'estompe en deux jours.</RR_StrengthenIdeology.description>
+
+  <RR_SuppressSlaves.label>règlement intérieur</RR_SuppressSlaves.label>
+  <RR_SuppressSlaves.description>Des règles, des avertissements et des rappels de qui commande. Réprime un peu les esclaves en permanence, mais jamais complètement. L'effet grandit à chaque réussite et s'estompe en deux jours.</RR_SuppressSlaves.description>
+
+</LanguageData>

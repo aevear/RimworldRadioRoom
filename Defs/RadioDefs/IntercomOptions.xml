@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- What an intercom station can be set to. Odds and effects are set in Source/RimRadio/RadioConstants.cs. The def names are from before the options were renamed. Saves use them. -->
+
+  <RimRadio.IntercomDef>
+    <defName>RR_RaiseMood</defName>
+    <label>morning show</label>
+    <description>Good news, bad jokes and requests. Colonists are in a better mood. It builds up with every success, and fades within two days.</description>
+    <iconPath>UI/Commands/RR_Intercom_Mood</iconPath>
+    <buff>RR_RaisedMood</buff>
+  </RimRadio.IntercomDef>
+
+  <RimRadio.IntercomDef>
+    <defName>RR_DriveWork</defName>
+    <label>pep talk</label>
+    <description>Goals, praise and a little friendly competition. Colonists work faster. It builds up with every success, and fades within two days.</description>
+    <iconPath>UI/Commands/RR_Intercom_Work</iconPath>
+    <buff>RR_WorkDrive</buff>
+  </RimRadio.IntercomDef>
+
+  <RimRadio.IntercomDef>
+    <defName>RR_CalmVoices</defName>
+    <label>quiet hour</label>
+    <description>A soft voice and a few deep breaths. Colonists are less likely to have a mental break. It builds up with every success, and fades within two days.</description>
+    <iconPath>UI/Commands/RR_Intercom_Calm</iconPath>
+    <buff>RR_CalmVoices</buff>
+  </RimRadio.IntercomDef>
+
+  <RimRadio.IntercomDef>
+    <defName>RR_SettleDisputes</defName>
+    <label>shout-outs</label>
+    <description>Birthdays, thank-yous and a kind word for everyone by name. Colonists like each other more. It builds up with every success, and fades within two days.</description>
+    <iconPath>UI/Commands/RR_Intercom_Disputes</iconPath>
+    <buff>RR_SettledDisputes</buff>
+  </RimRadio.IntercomDef>
+
+  <!-- Hidden without Ideology and in classic mode. -->
+  <RimRadio.IntercomDef>
+    <defName>RR_StrengthenIdeology</defName>
+    <label>daily sermon</label>
+    <description>Sermons and readings. Followers of the colony's ideoligion become a little more certain of it every day, and are harder to convert. It builds up with every success, and fades within two days.</description>
+    <workerClass>RimRadio.IntercomWorker_StrengthenIdeology</workerClass>
+    <iconPath>UI/Commands/RR_Intercom_Ideology</iconPath>
+    <buff>RR_StrengthenedFaith</buff>
+    <needsIdeology>true</needsIdeology>
+  </RimRadio.IntercomDef>
+
+  <RimRadio.IntercomDef>
+    <defName>RR_SuppressSlaves</defName>
+    <label>house rules</label>
+    <description>Rules, warnings and reminders of who is in charge. Suppresses slaves a little all the time, but never completely. It builds up with every success, and fades within two days.</description>
+    <workerClass>RimRadio.IntercomWorker_SuppressSlaves</workerClass>
+    <iconPath>UI/Commands/RR_Intercom_Slaves</iconPath>
+    <buff>RR_SuppressedSlave</buff>
+    <needsIdeology>true</needsIdeology>
+  </RimRadio.IntercomDef>
+
+</Defs>

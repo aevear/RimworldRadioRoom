@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <RR_RaisedMoodThought.stages.0.label>nette Worte aus der Sprechanlage</RR_RaisedMoodThought.stages.0.label>
+  <RR_RaisedMoodThought.stages.0.description>Aus der Sprechanlage kommt immer etwas Nettes. Manchmal sogar Musik.</RR_RaisedMoodThought.stages.0.description>
+
+  <RR_SettledDisputesThought.stages.0.label>Grüße über die Sprechanlage</RR_SettledDisputesThought.stages.0.label>
+
+</LanguageData>

@@ -9,4 +9,8 @@
   <RR_WorkListeningStation.gerund>escuchar en</RR_WorkListeningStation.gerund>
   <RR_WorkListeningStation.verb>escuchar en</RR_WorkListeningStation.verb>
 
+  <RR_WorkIntercomStation.label>dar avisos en la estación de megafonía</RR_WorkIntercomStation.label>
+  <RR_WorkIntercomStation.gerund>dar avisos en</RR_WorkIntercomStation.gerund>
+  <RR_WorkIntercomStation.verb>dar avisos en</RR_WorkIntercomStation.verb>
+
 </LanguageData>

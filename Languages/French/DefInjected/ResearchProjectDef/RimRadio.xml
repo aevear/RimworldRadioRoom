@@ -2,7 +2,7 @@
 <LanguageData>
 
   <RR_BroadcastingBasics.label>bases de la radiodiffusion</RR_BroadcastingBasics.label>
-  <RR_BroadcastingBasics.description>Dresser un mât et écouter ce qui se raconte dans la Bordure. Débloque la tour radio et la station d'écoute.</RR_BroadcastingBasics.description>
+  <RR_BroadcastingBasics.description>Dresser un mât et écouter ce qui se raconte dans la Bordure. Débloque la tour radio, la station d'écoute, la station d'interphone et les haut-parleurs d'interphone.</RR_BroadcastingBasics.description>
 
   <RR_RadioCommunications.label>communications radio</RR_RadioCommunications.label>
   <RR_RadioCommunications.description>Répondre. Diffuser des émissions vers d'autres factions sur de longues distances. Débloque la station de radio.</RR_RadioCommunications.description>

@@ -5,6 +5,8 @@
 
   <RR_WorkListeningStation.reportString>слушает эфир: TargetA.</RR_WorkListeningStation.reportString>
 
+  <RR_WorkIntercomStation.reportString>делает объявления: TargetA.</RR_WorkIntercomStation.reportString>
+
   <RR_ListenToRadio.reportString>слушает радио.</RR_ListenToRadio.reportString>
 
 </LanguageData>

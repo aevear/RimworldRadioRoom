@@ -13,4 +13,10 @@
   <RR_Listening.pawnLabel>Escuta</RR_Listening.pawnLabel>
   <RR_Listening.verb>escutar em</RR_Listening.verb>
 
+  <RR_Intercom.description>Fazer anúncios para a colônia em uma estação de alto-falantes.</RR_Intercom.description>
+  <RR_Intercom.gerundLabel>anúncios</RR_Intercom.gerundLabel>
+  <RR_Intercom.labelShort>anúncios</RR_Intercom.labelShort>
+  <RR_Intercom.pawnLabel>Locutor</RR_Intercom.pawnLabel>
+  <RR_Intercom.verb>fazer anúncios em</RR_Intercom.verb>
+
 </LanguageData>

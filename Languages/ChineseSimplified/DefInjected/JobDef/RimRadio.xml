@@ -5,6 +5,8 @@
 
   <RR_WorkListeningStation.reportString>正在TargetA监听。</RR_WorkListeningStation.reportString>
 
+  <RR_WorkIntercomStation.reportString>正在TargetA进行内部广播。</RR_WorkIntercomStation.reportString>
+
   <RR_ListenToRadio.reportString>听广播。</RR_ListenToRadio.reportString>
 
 </LanguageData>

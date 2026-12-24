@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <RR_RaisedMood.label>Morgensendung</RR_RaisedMood.label>
+  <RR_RaisedMood.description>Die Durchsagen über die Sprechanlage heben die Stimmung.</RR_RaisedMood.description>
+
+  <RR_SettledDisputes.label>Grüße und Dank</RR_SettledDisputes.label>
+  <RR_SettledDisputes.description>Die Grüße über die Sprechanlage bringen alle einander näher.</RR_SettledDisputes.description>
+
+  <RR_WorkDrive.label>Motivationsrede</RR_WorkDrive.label>
+  <RR_WorkDrive.description>Die Durchsagen über die Sprechanlage treiben die Arbeit voran.</RR_WorkDrive.description>
+
+  <RR_CalmVoices.label>Ruhestunde</RR_CalmVoices.label>
+  <RR_CalmVoices.description>Die Stimme aus der Sprechanlage beruhigt die Nerven. Nervenzusammenbrüche sind seltener.</RR_CalmVoices.description>
+
+  <RR_SuppressedSlave.label>Hausordnung</RR_SuppressedSlave.label>
+  <RR_SuppressedSlave.description>Die Durchsagen über die Sprechanlage erinnern ständig daran, wer das Sagen hat. Das unterdrückt ständig ein wenig.</RR_SuppressedSlave.description>
+
+  <RR_StrengthenedFaith.label>Tagespredigt</RR_StrengthenedFaith.label>
+  <RR_StrengthenedFaith.description>Die Predigten über die Sprechanlage stärken den Glauben. Bekehrungsversuche bewirken weniger. Der Glaube steigt jeden Tag ein wenig.</RR_StrengthenedFaith.description>
+
+  <RR_RallyingCall.label>Kampfaufruf</RR_RallyingCall.label>
+  <RR_RallyingCall.description>Der Hilferuf über die Sprechanlage rüttelt alle auf. Sie kämpfen etwas besser.</RR_RallyingCall.description>
+</LanguageData>

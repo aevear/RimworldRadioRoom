@@ -9,3 +9,5 @@ audycja rekrutacyjna
 audycja alarmowa
 stacja nasłuchowa
 stacja nasłuchowa grawstatku
+stacja interkomu
+stacja interkomu grawstatku

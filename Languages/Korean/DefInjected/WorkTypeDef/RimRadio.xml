@@ -13,4 +13,10 @@
   <RR_Listening.pawnLabel>감청 담당</RR_Listening.pawnLabel>
   <RR_Listening.verb>감청</RR_Listening.verb>
 
+  <RR_Intercom.description>구내방송석에서 정착지에 방송합니다.</RR_Intercom.description>
+  <RR_Intercom.gerundLabel>구내방송</RR_Intercom.gerundLabel>
+  <RR_Intercom.labelShort>구내방송</RR_Intercom.labelShort>
+  <RR_Intercom.pawnLabel>구내방송 담당</RR_Intercom.pawnLabel>
+  <RR_Intercom.verb>구내방송</RR_Intercom.verb>
+
 </LanguageData>

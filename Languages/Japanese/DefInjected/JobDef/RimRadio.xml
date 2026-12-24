@@ -5,6 +5,8 @@
 
   <RR_WorkListeningStation.reportString>TargetAで傍受中.</RR_WorkListeningStation.reportString>
 
+  <RR_WorkIntercomStation.reportString>TargetAで館内放送中.</RR_WorkIntercomStation.reportString>
+
   <RR_ListenToRadio.reportString>ラジオを聴いている.</RR_ListenToRadio.reportString>
 
 </LanguageData>

@@ -3,32 +3,42 @@
 
   <!-- Reasons a station can't be used -->
   <RR_NoFactionInReach>nenhuma facção ouviria</RR_NoFactionInReach>
+  <RR_TargetUnavailable>{0} não ouviria</RR_TargetUnavailable>
   <RR_NoFriendlyFaction>nenhuma facção amigável</RR_NoFriendlyFaction>
   <RR_NoHostiles>nenhum inimigo no mapa</RR_NoHostiles>
-  <RR_NoHelpers>nenhuma facção com pelo menos {0} de boa vontade</RR_NoHelpers>
   <RR_NoRecruitsInSpace>ninguém consegue chegar à órbita a pé</RR_NoRecruitsInSpace>
   <RR_StationNoTower>nenhuma torre de rádio funcionando no mapa</RR_StationNoTower>
   <RR_StationNotTransmitting>a torre de rádio não está transmitindo</RR_StationNotTransmitting>
-  <RR_AlreadyHeld>a torre de rádio já está guardando uma {0}</RR_AlreadyHeld>
+  <RR_EnoughRaidWarnings>a torre de rádio já guarda avisos de invasão suficientes</RR_EnoughRaidWarnings>
+  <RR_NobodyInEarshot>nenhum colono consegue ouvir</RR_NobodyInEarshot>
+  <RR_NoSlaves>nenhum escravo no mapa</RR_NoSlaves>
+  <RR_NoFollowers>nenhum colono no mapa segue a ideologia da colônia</RR_NoFollowers>
+  <RR_IntercomAtMaximum>{0}: já está na força máxima</RR_IntercomAtMaximum>
   <RR_OnlyOnePerMap>Só é possível construir uma por mapa: {0}.</RR_OnlyOnePerMap>
 
   <!-- Radio tower -->
   <RR_Transmit>Transmitir</RR_Transmit>
-  <RR_TransmitDesc>Liga ou desliga o transmissor da torre de rádio. As estações de escuta funcionam nos dois casos.\n\nDesligado ({0}W): {2} mais ofertas de missões. As estações de rádio não podem ser usadas.\n\nLigado ({1}W): {3} mais ofertas de missões, e as estações de rádio podem ser usadas. Mecanoides podem rastrear o sinal e invadir a colônia.</RR_TransmitDesc>
+  <RR_TransmitDesc>Liga ou desliga o transmissor da torre de rádio.\n\nDesligado ({0}W): as estações de escuta funcionam.\n\nLigado ({1}W): as estações de rádio também funcionam.</RR_TransmitDesc>
   <RR_TowerNotPrimary>Inativa: outra torre de rádio já está funcionando neste mapa.</RR_TowerNotPrimary>
   <RR_TowerRoofed>Inativa: bloqueada por um teto.</RR_TowerRoofed>
-  <RR_TowerReceiving>Recebendo: {0} mais ofertas de missões</RR_TowerReceiving>
-  <RR_TowerTransmitting>Transmitindo: {0} mais ofertas de missões</RR_TowerTransmitting>
-  <RR_TowerHolding>{0} ({1}) em espera: {2}</RR_TowerHolding>
-  <RR_MechsTracedSignal>Mecanoides rastrearam o sinal da torre de rádio. Espere uma invasão em algumas horas.</RR_MechsTracedSignal>
+  <RR_TowerReceiving>Recebendo</RR_TowerReceiving>
+  <RR_TowerTransmitting>Transmitindo</RR_TowerTransmitting>
 
   <!-- Stations -->
   <RR_StationUnusable>Não pode ser usada: {0}</RR_StationUnusable>
   <RR_ChooseBroadcastDesc>Escolha o que a estação de rádio transmite. Mudar isso mantém o progresso já feito.</RR_ChooseBroadcastDesc>
+  <RR_ChooseTargetDesc>Escolha a facção a que a {0} se dirige. Cada tipo de transmissão guarda o próprio alvo.</RR_ChooseTargetDesc>
+  <RR_AnyFaction>Qualquer facção</RR_AnyFaction>
+  <RR_CallingForHelp>Pedindo ajuda. Chance de um aliado enviar combatentes: {0} do normal</RR_CallingForHelp>
+  <RR_CallingWithoutAlly>Pedindo ajuda. Não há facção aliada que possa responder.</RR_CallingWithoutAlly>
   <RR_ChooseListeningTargetDesc>Escolha o que a estação de escuta procura. Mudar isso mantém o progresso já feito.</RR_ChooseListeningTargetDesc>
+  <RR_RaidWarningsReady>Avisos de invasão prontos: {0} de {1}</RR_RaidWarningsReady>
+  <RR_ChooseIntercomDesc>Escolha para que o alto-falante é usado. Mudar isso mantém o progresso já feito.</RR_ChooseIntercomDesc>
   <RR_DiscoveredByListening>Ao escutar as conversas no rádio, {WORKER_nameDef} descobriu</RR_DiscoveredByListening>
   <RR_ListeningFoundNothing>{0}: só estática desta vez.</RR_ListeningFoundNothing>
-  <RR_BroadcastHeld>A {0} ({1}) está pronta. A torre de rádio vai enviá-la quando for necessário.</RR_BroadcastHeld>
+  <RR_RaidWarningStored>Um canal inimigo foi encontrado. A torre de rádio avisará sobre a próxima invasão horas antes de ela chegar.</RR_RaidWarningStored>
+  <RR_IntercomIgnored>Desta vez ninguém estava ouvindo de verdade.</RR_IntercomIgnored>
+  <RR_IntercomStatus>{0}: força {1} de {2}, restam {3}</RR_IntercomStatus>
 
   <!-- Results -->
   <RR_NobodyAnswered>{0}: ninguém respondeu.</RR_NobodyAnswered>
@@ -41,9 +51,9 @@
   <RR_LetterCharity>Presente: {0}</RR_LetterCharity>
   <RR_LetterCharityText>{0} ouviu a Transmissão de Caridade (qualidade: {1}) e enviou um presente por cápsula de transporte: {2}.</RR_LetterCharityText>
   <RR_ListenerArrived>Alguém ouviu a {0} e veio até a colônia.</RR_ListenerArrived>
-  <RR_LetterDistress>Reforços: {0}</RR_LetterDistress>
-  <RR_LetterDistressText>{0} ouviu a Transmissão de Socorro (qualidade: {1}) e enviou combatentes para ajudar: {2}.</RR_LetterDistressText>
-  <RR_LegendaryGoodwill>A transmissão foi tão emocionante que {0} agora tem uma opinião melhor sobre a colônia.\n\nBoa vontade: {1}</RR_LegendaryGoodwill>
+  <RR_ListenerArrivedFrom>Alguém da facção {1} ouviu a {0} e veio até a colônia.</RR_ListenerArrivedFrom>
+  <RR_LetterRaidWarning>Aviso de invasão: {0}</RR_LetterRaidWarning>
+  <RR_LetterRaidWarningText>A torre de rádio captou conversas inimigas. {0} planeja um ataque à colônia. Espere uma invasão em cerca de {1} horas.</RR_LetterRaidWarningText>
 
   <!-- Backfires -->
   <RR_LetterBackfire>O tiro saiu pela culatra: {0}</RR_LetterBackfire>
@@ -51,6 +61,5 @@
   <RR_BackfireAnimosityText>{0} achou que os insultos eram para a sua facção.\n\nBoa vontade: {1}</RR_BackfireAnimosityText>
   <RR_BackfireOffended>A {0} deu muito errado e ofendeu {1}.\n\nBoa vontade: {2}</RR_BackfireOffended>
   <RR_BackfireNothing>A {0} deu muito errado. Por sorte, ninguém importante estava ouvindo.</RR_BackfireNothing>
-  <RR_BackfireDistressText>A {0} revelou aos inimigos da colônia que ela está vulnerável. Espere uma pequena invasão em algumas horas.</RR_BackfireDistressText>
 
 </LanguageData>

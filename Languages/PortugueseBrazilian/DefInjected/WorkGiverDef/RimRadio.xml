@@ -9,4 +9,8 @@
   <RR_WorkListeningStation.gerund>escutando em</RR_WorkListeningStation.gerund>
   <RR_WorkListeningStation.verb>escutar em</RR_WorkListeningStation.verb>
 
+  <RR_WorkIntercomStation.label>fazer anúncios na estação de alto-falantes</RR_WorkIntercomStation.label>
+  <RR_WorkIntercomStation.gerund>fazendo anúncios em</RR_WorkIntercomStation.gerund>
+  <RR_WorkIntercomStation.verb>fazer anúncios em</RR_WorkIntercomStation.verb>
+
 </LanguageData>

@@ -13,4 +13,10 @@
   <RR_Listening.pawnLabel>监听员</RR_Listening.pawnLabel>
   <RR_Listening.verb>监听</RR_Listening.verb>
 
+  <RR_Intercom.description>在内部广播台向殖民地播音。</RR_Intercom.description>
+  <RR_Intercom.gerundLabel>内部广播</RR_Intercom.gerundLabel>
+  <RR_Intercom.labelShort>播音</RR_Intercom.labelShort>
+  <RR_Intercom.pawnLabel>播音员</RR_Intercom.pawnLabel>
+  <RR_Intercom.verb>播音</RR_Intercom.verb>
+
 </LanguageData>

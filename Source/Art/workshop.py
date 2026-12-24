@@ -68,9 +68,8 @@ def save(k,name): k.save(os.path.join(OUTD,name)); Image.open(os.path.join(OUTD,
 
 # ---- art ---------------------------------------------------------------------------------------------------------------
 def art():
-    return dict(tower=tower(3,3).sf,listening=listening_station("north",3).sf,radio=radio_station("north",3).sf,
-        gtower=tower(2,4,True).sf,glistening=grav_listening_station("north",3).sf,gradio=grav_radio_station("north",3).sf,
-        **{n:broadcast_icon(n,2).sf for n in BROADCASTS},**{n:target_icon(n,2).sf for n in TARGETS})
+    return dict(speaker=speaker_menu(3).sf,tower=tower(3,3).sf,gtower=tower(2,4,True).sf,**{n:f("north",3).sf for n,f in STATIONS.items()},
+        **{"B_"+n:broadcast_icon(n,2).sf for n in BROADCASTS},**{"L_"+n:target_icon(n,2).sf for n in TARGETS},**{"I_"+n:intercom_icon(n,2).sf for n in ANNOUNCEMENTS})
 
 # ---- banners and cards -------------------------------------------------------------------------------------------------
 def banner(name,title,sub,col):
@@ -85,7 +84,8 @@ def card(name,title,tag,sf,cells,stats,lines,col,cell=60,grav=False,cost=None):
     k.shadow(x+w/2+4,y+h-8,w*.58,h*.3+14,.5); put(k,sf,x,y,w); k.c.restore(); k.r(tx,ty,tw,th,None,EDGE,1.5,6)
     k.r(tx+8,ty+8,44,20,INK,None,0,4); text(k,tx+30,ty+22,"%d×%d"%cells,13,WHITE_,True,.5)
     X=276; text(k,X,40,title,24,WHITE_,True); text(k,X,59,tag,13,col); k.r(X,69,W-X-18,1.2,EDGE,None,0,0)
-    y=78; x=X; steel(k,x,y+1,1); x+=24; x+=text(k,x,y+12,str(cost[0]),14,WHITE_,True)+14; component(k,x,y,1.05); x+=23; x+=text(k,x,y+12,str(cost[1]),14,WHITE_,True)+16
+    y=78; x=X; steel(k,x,y+1,1); x+=24; x+=text(k,x,y+12,str(cost[0]),14,WHITE_,True)+14
+    if len(cost)>1: component(k,x,y,1.05); x+=23; x+=text(k,x,y+12,str(cost[1]),14,WHITE_,True)+16
     bolt(k,x,y-1,1.05); x+=17; text(k,x,y+12,stats,13.5)
     y=118
     for l in lines:
@@ -111,38 +111,39 @@ def preview(A,p):
     for s in(-1,1): [k.l([(X+s*wid(i),hy(i)),(X+s*wid(i+1),hy(i+1))],CRM if i%2 else RED,7) for i in range(n)]
     k.l([(X,Y),(X,Y-24)],LITE,4); k.glow(X,Y-26,40,RED,.8); k.e(X,Y-26,9,sh(RED,1.2)); 
     text(k,268+2,112+3,"RimRadio",61,OUT,True); text(k,268,112,"RimRadio",61,WHITE_,True); text(k,270,144,"Listen in. Speak up. See who answers.",17,rgb("f0c070"),True)
-    for i,s in enumerate((*BROADCASTS,*TARGETS)): put(k,A[s],268+i*51,162,46)
-    put(k,A["listening"],268,240,170); put(k,A["radio"],452,240,170)
+    for i,s in enumerate(["B_"+n for n in BROADCASTS]+["L_"+n for n in TARGETS]+["I_"+n for n in ANNOUNCEMENTS]): put(k,A[s],268+i%8*45,160+i//8*45,40)
+    for i,s in enumerate(("ListeningStation","RadioStation","IntercomStation")): put(k,A[s],268+i*121,290,113)
     k.save(p); Image.open(p).convert("RGB").resize((W,H),Image.LANCZOS).save(p,optimize=True)
 
 # ---- the animation: one colony, drawn as the game draws it (see ingame.py), one step at a time ----------------------------------
 FPS=20; BLINKS=10 # of the tower's light, over the whole loop
-STEPS=[(5.6,"Listen in","A colonist at the listening station finds quests and ancient sites."),
+STEPS=[(5.6,"Listen in","A colonist at the listening station finds quests and hears raids coming."),
        (3.6,"Transmit","Switch the tower on air. Now the radio station can be used."),
        (4.2,"Pick a broadcast","Make friends, pick a fight, or ask for gifts, recruits or fighters."),
        (5.4,"Go live","A few days of talking, and someone hears it. Social helps."),
        (6.6,"The rim answers","Good news, mostly. Now and then, a broadcast backfires.")]
 class Scene:
     H=422; S=ingame.S # whole picture, and the part above the caption
-    HOST=ingame.Route((7,6),(8,5),(9,5),(9,4),(9,3),(8,3),(7,3)); RECRUIT=ingame.Route((17,7),(11,7))
-    def __init__(s): s.g=ingame.Colony(); s.captions=[s.caption(i) for i in range(len(STEPS))]; s.menu=[(s.g.icon("Broadcast_"+n),n+" Broadcast") for n in BROADCASTS]
+    HOST=ingame.Route((7,6),(8,5),(9,5),(9,4),(9,3),(8,2),(7,2)); RECRUIT=ingame.Route((17,7),(11,7))
+    def __init__(s): s.g=ingame.Colony(); s.captions=[s.caption(i) for i in range(len(STEPS))]; s.menu=[(s.g.icon("Broadcast_"+n),n+" Broadcast") for n in BROADCASTS]; s.options=s.menu[:4]+[(s.menu[4][0],s.menu[4][1]+" (no hostiles on the map)",False)]
     def station(s,im,t,title,at,speed,progress):
         """A selected station. Its text is the vanilla scanner's."""
-        s.g.select(im,at,3,2,t); s.g.pane(im,title,["User scanning speed: %d%%"%speed,"Random find interval: %.1f days"%(300/speed),"Progress to guaranteed find: %d%%"%progress])
+        s.g.select(im,at,3,1,t); s.g.pane(im,title,["User scanning speed: %d%%"%speed,"Random find interval: %.1f days"%(350/speed),"Progress to guaranteed find: %d%%"%progress])
     def frame(s,i,f,n):
         """Step i, frame f of n."""
         t=f/FPS; g=s.g; im=g.bg.copy(); g.light(im,(sum(d for d,_,_ in STEPS[:i])+t)*BLINKS/sum(d for d,_,_ in STEPS)); q,face=s.HOST.at(t if i==3 else 99 if i>3 else 0)
-        g.doors(im,[q]); g.pawn(im,"listener",2.5,3.5,"north","Lin"); g.pawn(im,"colonist",*q,"south" if i<3 else face or "north","Rosa")
+        g.doors(im,[q]); g.pawn(im,"listener",2.5,2.5,"north","Lin"); g.pawn(im,"colonist",*q,"south" if i<3 else face or "north","Rosa")
         glide=lambda a,b,t0,d=.5:(lambda p:[u+(v-u)*p*p*(3-2*p) for u,v in zip(a,b)])(max(0,min(1,(t-t0)/d)))
         if i==0:
-            if .5<t<3.9: s.station(im,t-.5,"Listening station",ingame.LISTENING,125,8+(t-.5)*13); g.command(im,g.icon("Listen_Factions"),"Faction activity")
+            if .5<t<3.9: s.station(im,t-.5,"Listening station",ingame.LISTENING,125,8+(t-.5)*13); g.command(im,g.icon("Listen_Factions"),"Party line")
             g.letter(im,t-3.9,"Quest active: Stash of Supplies",0)
         if i==1:
-            on=t>1.8; g.select(im,ingame.TOWER,3,3,t); g.pane(im,"Radio tower",["Transmitting: 40% more quest offers" if on else "Receiving: 15% more quest offers"]); g.command(im,g.icon("Transmit"),"Transmit",on)
+            on=t>1.8; g.select(im,ingame.TOWER,3,3,t); g.pane(im,"Radio tower",["Transmitting" if on else "Receiving"]); g.command(im,g.icon("Transmit"),"Transmit",on)
             g.point(im,*glide((545,105),(486,308),.7))
         if i==2:
             done=t>3; s.station(im,t,"Radio station",ingame.RADIO,110,0); g.command(im,s.menu[2 if done else 0][0],s.menu[2 if done else 0][1])
-            if 1.2<t<=3: g.menu(im,s.menu,2 if t>2 else 1 if t>1.8 else None)
+            if not done: g.command(im,g.question,"Any faction",slot=1)
+            if 1.2<t<=3: g.menu(im,s.options,2 if t>2 else 1 if t>1.8 else None)
             g.point(im,*(glide((330,110),(486,308),.4) if t<1.5 else glide((486,308),(530,281),1.6)))
         if i==3:
             u=t-s.HOST.time
@@ -173,24 +174,42 @@ def animate(p):
 if __name__=="__main__":
     OUTD=sys.argv[1]; os.makedirs(OUTD,exist_ok=True); A=art()
     p=os.path.join(OUTD,"01_how_it_works.gif"); animate(p)
-    banner("02_buildings.png","Buildings","one tower, two stations",GOLDEN)
-    card("03_radio_tower.png","Radio Tower","Misc · Broadcasting basics",A["tower"],(3,3),"50W / 200W",["Both stations need it, *anywhere on the map*.","Brings in extra quest offers by itself.","Switch it to *transmit* for even more, and to use the radio station."],GOLDEN,cost=(150,8))
-    card("04_listening_station.png","Listening Station","Misc · Broadcasting basics",A["listening"],(3,2),"75W in use",["Finds *new quests* on the world map.","Uses *Intellectual*. Good researchers are faster.","Works whenever it and the tower have power, transmitting or not."],GOLDEN,cost=(95,5))
-    card("05_radio_station.png","Radio Station","Misc · Radio communications",A["radio"],(3,2),"75W in use",["Sends one of *five broadcasts* to the rim.","Uses *Social*, for speed and for quality.","Needs the tower to be *transmitting*. Otherwise nobody can use it."],GOLDEN,cost=(95,5))
-    banner("06_broadcasts.png","Broadcasts","five things a radio station can say",SKY)
-    for i,(n,l,a,b) in enumerate((
-        ("Goodwill","Kind words for a faction that could use some.","A random faction warms to you: +2 to +10 goodwill.","It comes out wrong, and you lose goodwill."),
-        ("Animosity","Tell them exactly what you think of them.","A random faction is insulted. It may provoke a raid.","A friend feels insulted as well."),
-        ("Charity","Times are hard. Surely someone can spare a little?","Silver, components, medicine or meals by pod.","A friendly faction is annoyed by the begging."),
-        ("Recruitment","There's a bed here with your name on it.","Someone asks to join. You can say no.","A friendly faction resents the poaching."),
-        ("Distress","We're under attack. Is anyone out there?","An ally sends 3 to 8 fighters once enemies come.","The wrong people hear it: a small raid."))): option("%02d_%s.png"%(7+i,n.lower()),n+" Broadcast",A[n],rgb(BROADCASTS[n]),l,("Answer",a,GOLDEN),("Backfire",b,RED))
-    banner("12_listening.png","Listening","two things a listening station can hear",SKY)
-    option("13_faction_activity.png","Faction Activity",A["Factions"],rgb(TARGETS["Factions"]),"Everybody talks. Some of them forget who else has a radio.",("Finds","Bandit camps, stashes, prisoners, lost travellers.",GOLDEN),("DLC","None needed. Odyssey adds ancient mercenaries.",SKY))
-    option("14_ancient_sites.png","Ancient Sites",A["Ancient"],rgb(TARGETS["Ancient"]),"Some machines never got the message that it's over.",("Finds","Armories, warehouses, refineries, launch sites.",GOLDEN),("DLC","Needs Odyssey, or Ideology for ancient complexes.",SKY))
-    banner("15_gravships.png","Gravships","needs the Odyssey DLC",SKY)
+    number=iter(range(2,99)); name=lambda n:"%02d_%s.png"%(next(number),n)
+    banner(name("buildings"),"Buildings","one tower, three stations, one speaker",GOLDEN)
+    card(name("radio_tower"),"Radio Tower","Misc · Broadcasting basics",A["tower"],(3,3),"50W / 200W",["The listening and radio stations need it, *anywhere on the map*.","Switch it to *transmit* to use the radio station.","Needs open sky. One per map."],GOLDEN,cost=(150,8))
+    card(name("listening_station"),"Listening Station","Misc · Broadcasting basics",A["ListeningStation"],(3,1),"75W in use",["Finds *quests*, or warns of the *next raid*.","Uses *Intellectual*. Good researchers are faster.","Works whenever it and the tower have power, transmitting or not."],GOLDEN,cell=72,cost=(95,5))
+    card(name("radio_station"),"Radio Station","Misc · Radio communications",A["RadioStation"],(3,1),"75W in use",["Sends one of *five broadcasts*. Three can be aimed at *a faction you choose*.","Uses *Social*, for speed and for quality.","Needs the tower to be *transmitting*."],GOLDEN,cell=72,cost=(95,5))
+    card(name("intercom_station"),"Intercom Station","Misc · Broadcasting basics",A["IntercomStation"],(3,1),"75W in use",["Speaks to *your own colony*, in one of six ways.","Uses *Social*, for speed and for the chance that it works.","Heard *9 cells* around, through walls. Needs no tower."],GOLDEN,cell=72,cost=(95,5))
+    card("06b_intercom_speaker.png","Intercom Speaker","Misc · Broadcasting basics",A["speaker"],(1,1),"10W",["Passes on what the *intercom station* announces.","Heard *9 cells* around, through walls.","Hangs on a wall. Can be switched on and off."],GOLDEN,cell=120,cost=(20,))
+    banner(name("broadcasts"),"Broadcasts","five things a radio station can say",SKY)
+    for n,l,a,b in(
+        ("Goodwill","Kind words for a faction that could use some.","A faction warms to you: +2 to +10 goodwill.","It comes out wrong, and you lose goodwill."),
+        ("Animosity","Tell them exactly what you think of them.","A faction is insulted. It may provoke a raid.","A friend feels insulted as well."),
+        ("Charity","Times are hard. Surely someone can spare a little?","A little silver, components, medicine or meals.","A friendly faction is annoyed by the begging."),
+        ("Recruitment","There's a bed here with your name on it.","Someone asks to join. You can say no.","The faction you asked resents the poaching.")): option(name(n.lower()),n+" Broadcast",A["B_"+n],rgb(BROADCASTS[n]),l,("Answer",a,GOLDEN),("Backfire",b,RED))
+    option(name("distress"),"Distress Broadcast",A["B_Distress"],rgb(BROADCASTS["Distress"]),"We're under attack. Is anyone out there?",("Effect","Help is up to 10 times likelier. Speakers rally colonists.",GOLDEN),("Needs","Hostiles on the map. Only allies send help.",SKY))
+    banner(name("listening"),"Listening","five things a listening station can hear",SKY)
+    for n,t,l,a,b in(
+        ("Chatter","Loose Lips","They really should have changed that channel by now.","The next raid is announced 8 to 12 hours ahead.","None needed."),
+        ("Distress","Mayday","Somebody out there needs help. You could be their hero.","Refugees, crashed pods, travellers in need.","None needed. Royalty and Anomaly add more."),
+        ("Ancient","Ghost Signals","Some machines never got the message that it's over.","Armories, warehouses, refineries, launch sites.","Needs Odyssey, or Ideology for ancient complexes."),
+        ("Rumors","Rumor Mill","A friend of a friend heard something. Honest.","Any quest the storyteller could offer.","None needed. DLCs add quests of their own."),
+        ("Factions","Party Line","Everybody talks. Some of them forget who else has a radio.","Bandit camps, hidden stashes, prisoners.","None needed. Ideology and Odyssey add more.")): option(name("listen_"+n.lower()),t,A["L_"+n],rgb(TARGETS[n]),l,("Finds",a,GOLDEN),("DLC",b,SKY))
+    banner(name("intercom"),"Intercom","six things to tell your own colony",SKY)
+    grows="Five steps at most. Loses one every 8 hours."
+    for n,t,l,a,b in(
+        ("Mood","Morning Show","Good news, bad jokes and requests.","+1 mood for everyone, up to +5.",grows),
+        ("Work","Pep Talk","Goals, praise and a little friendly competition.","+2% work speed for everyone, up to +10%.",grows),
+        ("Calm","Quiet Hour","A soft voice and a few deep breaths.","Mental breaks start 2 points of mood later, up to 10.",grows),
+        ("Disputes","Shout-Outs","Birthdays, thank-yous and a kind word by name.","+3 opinion of each other, up to +15.",grows),
+        ("Ideology","Daily Sermon","Sermons and readings, in every room at once.","A little certainty every day, and harder to convert.","Needs the Ideology DLC."),
+        ("Slaves","House Rules","A reminder of who is in charge.","Suppresses a little all the time, never completely.","Needs the Ideology DLC.")): option(name("intercom_"+n.lower()),t,A["I_"+n],rgb(ANNOUNCEMENTS[n]),l,("Effect",a,GOLDEN),("Note",b,SKY))
+    banner(name("gravships"),"Gravships","needs the Odyssey DLC",SKY)
     note="Odyssey · gravship substructure only"
-    card("16_gravship_tower.png","Gravship Radio Tower",note,A["gtower"],(2,2),"50W / 200W",["The full radio tower on *four cells instead of nine*.","Keeps its settings through launch and landing.","Goes silent while parked beside a base that already has a tower."],SKY,cell=72,grav=True,cost=(150,8))
-    card("17_gravship_listening_station.png","Gravship Listening Station",note,A["glistening"],(3,1),"75W in use",["The listening station in *half the space*.","Same finds, same speed.","New landing site, new neighbours to listen to."],SKY,cell=68,grav=True,cost=(95,5))
-    card("18_gravship_radio_station.png","Gravship Radio Station",note,A["gradio"],(3,1),"75W in use",["The radio station in *half the space*.","Same five broadcasts, same quality.","Progress is kept through a launch."],SKY,cell=68,grav=True,cost=(95,5))
-    banner("19_faq.png","FAQ","before you ask",GOLDEN)
+    card(name("gravship_tower"),"Gravship Radio Tower",note,A["gtower"],(2,2),"50W / 200W",["The full radio tower on *four cells instead of nine*.","Keeps its settings through launch and landing.","Goes silent while parked beside a base that already has a tower."],SKY,cell=72,grav=True,cost=(150,8))
+    for n,l in(
+        ("Listening",["The listening station, *one cell shorter*.","Same finds, same speed.","New landing site, new neighbours to listen to."]),
+        ("Radio",["The radio station, *one cell shorter*.","Same five broadcasts, same quality.","Progress is kept through a launch."]),
+        ("Intercom",["The intercom station, *one cell shorter*.","Same six uses, same effects.","Works in orbit. The crew can hardly walk away."])): card(name("gravship_%s_station"%n.lower()),"Gravship %s Station"%n,note,A["Grav%sStation"%n],(2,1),"75W in use",l,SKY,cell=90,grav=True,cost=(95,5))
+    banner(name("faq"),"FAQ","before you ask",GOLDEN)
     preview(A,os.path.join(ROOT,"About","Preview.png"))

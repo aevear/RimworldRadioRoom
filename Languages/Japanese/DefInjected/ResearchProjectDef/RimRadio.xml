@@ -2,7 +2,7 @@
 <LanguageData>
 
   <RR_BroadcastingBasics.label>放送の基礎</RR_BroadcastingBasics.label>
-  <RR_BroadcastingBasics.description>マストを立て, 辺境の星で何が話されているかに耳を傾けます. 電波塔と傍受席が利用可能になります.</RR_BroadcastingBasics.description>
+  <RR_BroadcastingBasics.description>マストを立て, 辺境の星で何が話されているかに耳を傾けます. 電波塔, 傍受席, 館内放送席, 館内放送スピーカーが利用可能になります.</RR_BroadcastingBasics.description>
 
   <RR_RadioCommunications.label>無線放送</RR_RadioCommunications.label>
   <RR_RadioCommunications.description>こちらからも話しかけます. 遠くの派閥に向けて放送します. ラジオ放送席が利用可能になります.</RR_RadioCommunications.description>

@@ -2,7 +2,7 @@
 <LanguageData>
 
   <RR_BroadcastingBasics.label>방송 기초</RR_BroadcastingBasics.label>
-  <RR_BroadcastingBasics.description>안테나 탑을 세우고 변방계에서 무슨 이야기가 오가는지 듣습니다. 라디오 송신탑과 감청석을 지을 수 있습니다.</RR_BroadcastingBasics.description>
+  <RR_BroadcastingBasics.description>안테나 탑을 세우고 변방계에서 무슨 이야기가 오가는지 듣습니다. 라디오 송신탑, 감청석, 구내방송석, 구내방송 스피커를 지을 수 있습니다.</RR_BroadcastingBasics.description>
 
   <RR_RadioCommunications.label>무선 방송</RR_RadioCommunications.label>
   <RR_RadioCommunications.description>이쪽에서도 말을 겁니다. 먼 곳의 다른 세력에게 방송합니다. 라디오 진행석을 지을 수 있습니다.</RR_RadioCommunications.description>

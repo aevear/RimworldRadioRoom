@@ -13,4 +13,10 @@
   <RR_Listening.pawnLabel>Escucha</RR_Listening.pawnLabel>
   <RR_Listening.verb>Escuchar en</RR_Listening.verb>
 
+  <RR_Intercom.description>Da avisos a la colonia desde una estación de megafonía.</RR_Intercom.description>
+  <RR_Intercom.gerundLabel>dar avisos por megafonía</RR_Intercom.gerundLabel>
+  <RR_Intercom.labelShort>megafonía</RR_Intercom.labelShort>
+  <RR_Intercom.pawnLabel>Locutor</RR_Intercom.pawnLabel>
+  <RR_Intercom.verb>Dar avisos en</RR_Intercom.verb>
+
 </LanguageData>

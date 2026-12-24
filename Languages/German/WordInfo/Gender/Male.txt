@@ -2,3 +2,4 @@ funkturm
 gravschiff-funkturm
 horchposten
 gravschiff-horchposten
+durchsagelautsprecher

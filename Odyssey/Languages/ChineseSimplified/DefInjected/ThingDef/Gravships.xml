@@ -2,12 +2,15 @@
 <LanguageData>
 
   <RR_GravRadioTower.label>逆重飞船无线电塔</RR_GravRadioTower.label>
-  <RR_GravRadioTower.description>一根粗短而加固牢靠的天线塔，即使飞船动了它也不会动。整张地图上的监听台和直播台都通过它工作，它自己也会收到远方陌生人的工作邀约。\n\n发射可以打开或关闭。打开时可以使用直播台，收到的邀约也更多，但机械族也在听。\n\n它需要露天，而且一张地图的电波只容得下一座塔。如果飞船降落在另一座塔旁边，这座塔会保持静默。\n\n只能建造在逆重飞船基架上。</RR_GravRadioTower.description>
+  <RR_GravRadioTower.description>一根粗短而加固牢靠的天线塔，即使飞船动了它也不会动。整张地图上的监听台和直播台都通过它工作。\n\n发射可以打开或关闭。只有直播台需要打开发射。\n\n它需要露天，而且一张地图的电波只容得下一座塔。如果飞船降落在另一座塔旁边，这座塔会保持静默。\n\n只能建造在逆重飞船基架上。</RR_GravRadioTower.description>
 
   <RR_GravListeningStation.label>逆重飞船监听台</RR_GravListeningStation.label>
-  <RR_GravListeningStation.description>一张窄小的接收台，附有一张飞船本周所在地区的地图。殖民者在这里从杂音中搜寻值得知道的消息。\n\n选择要监听的内容：附近其他派系的动向，或来自远古遗址的信号。每次发现都是一个新任务，擅长研究的殖民者会更快。\n\n地图上需要有正常工作的无线电塔。塔不必处于发射状态。\n\n只能建造在逆重飞船基架上。</RR_GravListeningStation.description>
+  <RR_GravListeningStation.description>一张窄小的接收台，两端各有一块雷达屏幕。殖民者在这里从杂音中搜寻值得知道的消息。\n\n选择要监听的内容：敌方通讯、求救信号、来自远古遗址的信号、各种传闻，或附近其他派系的动向。大多数发现都是新任务。敌方通讯则会提前预警下一次袭击。擅长研究的殖民者会更快。\n\n地图上需要有正常工作的无线电塔。塔不必处于发射状态。\n\n只能建造在逆重飞船基架上。</RR_GravListeningStation.description>
 
   <RR_GravRadioStation.label>逆重飞船直播台</RR_GravRadioStation.label>
-  <RR_GravRadioStation.description>一张窄小的直播控制台，用螺栓固定在甲板上，免得有人话说到一半就滑走。殖民者在这里对着边缘世界说话，直到有人回应。\n\n选择广播的目的：提升好感度、挑起争端、请求礼物、寻找新成员，或呼叫盟友支援。社交技能越高，用时越短，广播质量也越好。\n\n地图上需要有正常工作的无线电塔，并且已打开发射。\n\n只能建造在逆重飞船基架上。</RR_GravRadioStation.description>
+  <RR_GravRadioStation.description>一张窄小的直播控制台，用螺栓固定在甲板上，免得有人话说到一半就滑走。殖民者在这里对着边缘世界说话，直到有人回应。\n\n选择广播的目的：提升好感度、挑起争端、请求礼物、寻找新成员，或呼叫盟友支援。社交技能越高，用时越短，广播质量也越好。有些广播可以指定目标派系。\n\n地图上需要有正常工作的无线电塔，并且已打开发射。\n\n只能建造在逆重飞船基架上。</RR_GravRadioStation.description>
+
+  <RR_GravIntercomStation.label>逆重飞船内部广播台</RR_GravIntercomStation.label>
+  <RR_GravIntercomStation.description>一台带听筒的小型控制台，配有一只响亮的小扬声器。这里是船长广播。\n\n选择播音的目的：提振心情、推动工作、安抚神经或拉近彼此；如果有Ideology，还可以坚定信念或管束奴隶。并非每次播音都能奏效，但社交技能越高越容易成功。效果每次成功都会增强，并在两天内消退。效果强的时候，殖民者不会去碰麦克风。\n\n范围内的所有人都能听到，隔着墙也可以。用内部广播喇叭覆盖殖民地的其余地方。\n\n不需要无线电塔。\n\n只能建造在逆重飞船基架上。</RR_GravIntercomStation.description>
 
 </LanguageData>

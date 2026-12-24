@@ -9,4 +9,8 @@
   <RR_WorkListeningStation.gerund>Horchen an</RR_WorkListeningStation.gerund>
   <RR_WorkListeningStation.verb>nutzen</RR_WorkListeningStation.verb>
 
+  <RR_WorkIntercomStation.label>an der Sprechanlage Durchsagen machen</RR_WorkIntercomStation.label>
+  <RR_WorkIntercomStation.gerund>Durchsagen an</RR_WorkIntercomStation.gerund>
+  <RR_WorkIntercomStation.verb>nutzen</RR_WorkIntercomStation.verb>
+
 </LanguageData>

@@ -13,4 +13,10 @@
   <RR_Listening.pawnLabel>Nasłuchowiec</RR_Listening.pawnLabel>
   <RR_Listening.verb>Prowadź nasłuch przy</RR_Listening.verb>
 
+  <RR_Intercom.description>Nadawanie komunikatów do kolonii w stacji interkomu.</RR_Intercom.description>
+  <RR_Intercom.gerundLabel>Nadawanie komunikatów</RR_Intercom.gerundLabel>
+  <RR_Intercom.labelShort>Interkom</RR_Intercom.labelShort>
+  <RR_Intercom.pawnLabel>Spiker</RR_Intercom.pawnLabel>
+  <RR_Intercom.verb>Nadawaj komunikaty przy</RR_Intercom.verb>
+
 </LanguageData>
