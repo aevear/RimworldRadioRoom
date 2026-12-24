@@ -3,16 +3,25 @@
 
   <JobDef>
     <defName>RR_HostRadioStation</defName>
-    <driverClass>RimRadio.JobDriver_HostRadioStation</driverClass>
-    <reportString>hosting at TargetA.</reportString>
+    <driverClass>RimRadio.JobDriver_WorkStation</driverClass>
+    <reportString>broadcasting at TargetA.</reportString>
     <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
   </JobDef>
 
   <JobDef>
-    <defName>RR_PlayShow</defName>
-    <driverClass>RimRadio.JobDriver_PlayShow</driverClass>
-    <reportString>playing TargetB at TargetA.</reportString>
+    <defName>RR_WorkListeningStation</defName>
+    <driverClass>RimRadio.JobDriver_WorkStation</driverClass>
+    <reportString>listening at TargetA.</reportString>
     <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+
+  <JobDef>
+    <defName>RR_ListenToRadio</defName>
+    <driverClass>RimRadio.JobDriver_ListenToRadio</driverClass>
+    <reportString>listening to the radio.</reportString>
+    <joyDuration>4000</joyDuration>
+    <joyKind>Meditative</joyKind>
+    <isCrawlingIfDowned>false</isCrawlingIfDowned>
   </JobDef>
 
 </Defs>

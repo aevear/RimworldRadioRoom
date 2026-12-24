@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 
-  <RR_DoBillsRecordingBooth.label>録音ブースで放送を収録する</RR_DoBillsRecordingBooth.label>
-  <RR_DoBillsRecordingBooth.gerund>で収録する</RR_DoBillsRecordingBooth.gerund>
-  <RR_DoBillsRecordingBooth.verb>で収録</RR_DoBillsRecordingBooth.verb>
+  <RR_HostRadioStation.label>ラジオ放送席で放送する</RR_HostRadioStation.label>
+  <RR_HostRadioStation.gerund>で放送する</RR_HostRadioStation.gerund>
+  <RR_HostRadioStation.verb>で放送</RR_HostRadioStation.verb>
 
-  <RR_HostRadioStation.label>ラジオ放送席で司会をする</RR_HostRadioStation.label>
-  <RR_HostRadioStation.gerund>で司会をする</RR_HostRadioStation.gerund>
-  <RR_HostRadioStation.verb>で司会</RR_HostRadioStation.verb>
+  <RR_WorkListeningStation.label>傍受席で傍受する</RR_WorkListeningStation.label>
+  <RR_WorkListeningStation.gerund>で傍受する</RR_WorkListeningStation.gerund>
+  <RR_WorkListeningStation.verb>で傍受</RR_WorkListeningStation.verb>
 
 </LanguageData>

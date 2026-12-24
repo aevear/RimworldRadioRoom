@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <RR_FactionActivity.label>atividade de facções</RR_FactionActivity.label>
+  <RR_FactionActivity.description>Escute outras facções: acampamentos de bandidos, esconderijos, prisioneiros, viajantes em apuros e emboscadas. Cada descoberta é uma nova missão.</RR_FactionActivity.description>
+
+  <RR_AncientSites.label>locais antigos</RR_AncientSites.label>
+  <RR_AncientSites.description>Procure máquinas velhas que ainda transmitem: arsenais, armazéns, refinarias, locais de lançamento e complexos lacrados. Cada descoberta é uma nova missão.</RR_AncientSites.description>
+
+</LanguageData>

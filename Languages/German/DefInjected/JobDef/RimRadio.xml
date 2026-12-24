@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 
-  <RR_HostRadioStation.reportString>moderiert: TargetA.</RR_HostRadioStation.reportString>
+  <RR_HostRadioStation.reportString>sendet: TargetA.</RR_HostRadioStation.reportString>
 
-  <RR_PlayShow.reportString>spielt TargetB ab: TargetA.</RR_PlayShow.reportString>
+  <RR_WorkListeningStation.reportString>horcht: TargetA.</RR_WorkListeningStation.reportString>
+
+  <RR_ListenToRadio.reportString>hört Radio.</RR_ListenToRadio.reportString>
 
 </LanguageData>

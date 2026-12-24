@@ -2,10 +2,10 @@ wieża radiowa
 stacja radiowa
 wieża radiowa grawstatku
 stacja radiowa grawstatku
-nieukończona audycja
 audycja życzliwości
 audycja wrogości
 audycja charytatywna
 audycja rekrutacyjna
 audycja alarmowa
-audycja handlowa
+stacja nasłuchowa
+stacja nasłuchowa grawstatku

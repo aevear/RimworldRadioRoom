@@ -11,84 +11,50 @@ namespace RimRadio
 {
     public class BroadcastWorker_Recruitment : BroadcastWorker
     {
-        // Rolled before the play chance, because a matching listener is more likely to answer.
-        private bool listenerSharesIdeo;
-
-        public override float BaseDailyChance => RadioConstants.RecruitmentBaseDailyChance;
-
-        public override float DailyChanceFactor => RadioUtility.IdeologyMatters ? 1f + RadioConstants.RecruitmentIdeologyBonus : 1f;
-
-        public override AcceptanceReport CanHappenNow(Map map, bool fromTower)
+        public override AcceptanceReport CanHappenNow(Map map)
         {
             // Recruits arrive on foot.
             return RadioUtility.InSpace(map) ? new AcceptanceReport("RR_NoRecruitsInSpace".Translate()) : AcceptanceReport.WasAccepted;
         }
 
-        protected override float PlayChance(QualityCategory quality)
+        protected override RadioLogEntry Succeed(Map map, QualityCategory quality)
         {
-            float chance = RadioConstants.RecruitmentPlayedChance[quality];
-            if (RadioUtility.IdeologyMatters)
-            {
-                listenerSharesIdeo = Rand.Chance(RadioConstants.RecruitmentIdeologyMatchChance);
-                chance += RadioConstants.RecruitmentIdeologyBonus * (listenerSharesIdeo ? 2f : 1f);
-            }
-            return chance;
-        }
-
-        protected override void Succeed(Map map, QualityCategory quality, Faction faction, bool fromTower)
-        {
-            if (fromTower)
-            {
-                listenerSharesIdeo = RadioUtility.IdeologyMatters && Rand.Chance(RadioConstants.RecruitmentIdeologyMatchChance);
-            }
             Slate slate = new Slate();
             slate.Set("map", map);
             slate.Set(QuestNode_Root_RadioRecruit.QualitySlateName, (int)quality);
-            if (listenerSharesIdeo)
+            if (RadioUtility.IdeologyMatters && Rand.Chance(RadioConstants.RecruitmentIdeologyMatchChance))
             {
                 slate.Set(QuestNode_Root_RadioRecruit.IdeoSlateName, Faction.OfPlayer.ideos.PrimaryIdeo);
             }
             QuestUtility.GenerateQuestAndMakeAvailable(RadioDefOf.RR_RadioRecruit, slate);
             // The joiner letter is the vanilla one, so say why this person turned up.
-            Messages.Message("RR_ListenerArrived".Translate(def.label), MessageTypeDefOf.PositiveEvent);
+            return SendMessage("RR_ListenerArrived".Translate(def.label), MessageTypeDefOf.PositiveEvent);
         }
 
-        protected override void Backfire(Map map, QualityCategory quality, Faction faction, bool fromTower)
+        protected override RadioLogEntry Backfire(Map map, QualityCategory quality)
         {
-            OffendFriend();
+            return OffendFriend();
         }
     }
 
     public class BroadcastWorker_Distress : BroadcastWorker
     {
-        public override float BaseDailyChance => RadioConstants.DistressBaseDailyChance;
-
-        protected override float PlayChance(QualityCategory quality)
-        {
-            return RadioConstants.DistressPlayedChance[quality];
-        }
-
-        public override AcceptanceReport CanHappenNow(Map map, bool fromTower)
+        public override AcceptanceReport CanHappenNow(Map map)
         {
             if (!GenHostility.AnyHostileActiveThreatToPlayer(map))
             {
                 return new AcceptanceReport("RR_NoHostiles".Translate());
             }
-            if (!Helpers(map, fromTower).Any())
+            if (!Helpers(map).Any())
             {
-                return new AcceptanceReport("RR_NoHelpers".Translate(MinGoodwill(fromTower)));
+                return new AcceptanceReport("RR_NoHelpers".Translate(RadioConstants.DistressMinGoodwill));
             }
             return true;
         }
 
-        private int MinGoodwill(bool fromTower)
+        private IEnumerable<Faction> Helpers(Map map)
         {
-            return fromTower ? RadioConstants.DistressTowerMinGoodwill : RadioConstants.DistressPlayedMinGoodwill;
-        }
-
-        private IEnumerable<Faction> Helpers(Map map, bool fromTower)
-        {
-            return RadioUtility.FriendlyFactions(MinGoodwill(fromTower)).Where(f => f.def.humanlikeFaction && FighterOptions(f).Any() && CanReach(f, map));
+            return RadioUtility.FriendlyFactions(RadioConstants.DistressMinGoodwill).Where(f => f.def.humanlikeFaction && FighterOptions(f).Any() && CanReach(f, map));
         }
 
         /// <summary>Only some factions can send drop pods to orbit.</summary>
@@ -108,11 +74,11 @@ namespace RimRadio
                 .Where(o => o.kind.RaceProps.Humanlike && o.kind.isFighter);
         }
 
-        protected override void Succeed(Map map, QualityCategory quality, Faction faction, bool fromTower)
+        protected override RadioLogEntry Succeed(Map map, QualityCategory quality)
         {
-            if (!Helpers(map, fromTower).TryRandomElement(out Faction helper))
+            if (!Helpers(map).TryRandomElement(out Faction helper))
             {
-                return;
+                return null;
             }
             IncidentParms parms = new IncidentParms
             {
@@ -122,7 +88,7 @@ namespace RimRadio
             };
             if (!parms.raidArrivalMode.Worker.TryResolveRaidSpawnCenter(parms))
             {
-                return;
+                return null;
             }
             List<Pawn> fighters = new List<Pawn>();
             int count = Mathf.RoundToInt(RadioConstants.DistressFighters[quality]);
@@ -144,17 +110,17 @@ namespace RimRadio
                     text += "\n\n" + "RR_LegendaryGoodwill".Translate(helper.NameColored, change.ToStringWithSign());
                 }
             }
-            SendLetter("RR_LetterDistress".Translate(helper.Name), text, LetterDefOf.PositiveEvent, fighters, helper);
+            return SendLetter("RR_LetterDistress".Translate(helper.Name), text, LetterDefOf.PositiveEvent, fighters, helper);
         }
 
-        protected override void Backfire(Map map, QualityCategory quality, Faction faction, bool fromTower)
+        protected override RadioLogEntry Backfire(Map map, QualityCategory quality)
         {
             bool raid = RadioUtility.QueueRaid(map, null, RadioConstants.DistressBackfireRaidFactor);
-            SendLetter("RR_LetterBackfire".Translate(def.LabelCap), (raid ? "RR_BackfireDistressText" : "RR_BackfireNothing").Translate(def.label), LetterDefOf.NegativeEvent);
+            return SendLetter("RR_LetterBackfire".Translate(def.LabelCap), (raid ? "RR_BackfireDistressText" : "RR_BackfireNothing").Translate(def.label), LetterDefOf.NegativeEvent);
         }
     }
 
-    /// <summary>The vanilla "wanderer joins" flow, with a pawn shaped by the quality of the show.</summary>
+    /// <summary>The vanilla "wanderer joins" flow, with a pawn shaped by the quality of the broadcast.</summary>
     public class QuestNode_Root_RadioRecruit : QuestNode_Root_WandererJoin_WalkIn
     {
         public const string QualitySlateName = "rrQuality";

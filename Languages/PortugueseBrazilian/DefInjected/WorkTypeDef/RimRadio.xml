@@ -1,10 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 
-  <RR_Broadcasting.description>Gravar transmissões em uma mesa de gravação e apresentar em uma estação de rádio.</RR_Broadcasting.description>
+  <RR_Broadcasting.description>Transmitir para outras facções em uma estação de rádio.</RR_Broadcasting.description>
   <RR_Broadcasting.gerundLabel>trabalho no rádio</RR_Broadcasting.gerundLabel>
   <RR_Broadcasting.labelShort>rádio</RR_Broadcasting.labelShort>
   <RR_Broadcasting.pawnLabel>Operador de rádio</RR_Broadcasting.pawnLabel>
   <RR_Broadcasting.verb>trabalhar no rádio em</RR_Broadcasting.verb>
+
+  <RR_Listening.description>Procurar missões e locais nas ondas de rádio em uma estação de escuta.</RR_Listening.description>
+  <RR_Listening.gerundLabel>escuta</RR_Listening.gerundLabel>
+  <RR_Listening.labelShort>escuta</RR_Listening.labelShort>
+  <RR_Listening.pawnLabel>Escuta</RR_Listening.pawnLabel>
+  <RR_Listening.verb>escutar em</RR_Listening.verb>
 
 </LanguageData>

@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 
-  <RR_DoBillsRecordingBooth.label>nagrywaj audycje przy stanowisku nagraniowym</RR_DoBillsRecordingBooth.label>
-  <RR_DoBillsRecordingBooth.gerund>nagrywanie</RR_DoBillsRecordingBooth.gerund>
-  <RR_DoBillsRecordingBooth.verb>nagrywaj</RR_DoBillsRecordingBooth.verb>
+  <RR_HostRadioStation.label>nadawaj w stacji radiowej</RR_HostRadioStation.label>
+  <RR_HostRadioStation.gerund>nadawanie</RR_HostRadioStation.gerund>
+  <RR_HostRadioStation.verb>nadawaj</RR_HostRadioStation.verb>
 
-  <RR_HostRadioStation.label>prowadź program w stacji radiowej</RR_HostRadioStation.label>
-  <RR_HostRadioStation.gerund>prowadzenie programu</RR_HostRadioStation.gerund>
-  <RR_HostRadioStation.verb>prowadź program</RR_HostRadioStation.verb>
+  <RR_WorkListeningStation.label>prowadź nasłuch w stacji nasłuchowej</RR_WorkListeningStation.label>
+  <RR_WorkListeningStation.gerund>nasłuch</RR_WorkListeningStation.gerund>
+  <RR_WorkListeningStation.verb>prowadź nasłuch</RR_WorkListeningStation.verb>
 
 </LanguageData>

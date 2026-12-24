@@ -8,15 +8,12 @@
   <RR_Animosity.description>Оскорбить случайную фракцию. Снижает репутацию и может спровоцировать налёт.</RR_Animosity.description>
 
   <RR_Charity.label>Благотворительная передача</RR_Charity.label>
-  <RR_Charity.description>Попросить припасы у дружественных фракций.</RR_Charity.description>
+  <RR_Charity.description>Попросить подарок у дружественных фракций: серебро, компоненты, лекарства или еду.</RR_Charity.description>
 
   <RR_Recruitment.label>Передача о наборе</RR_Recruitment.label>
   <RR_Recruitment.description>Пригласить странников в колонию.</RR_Recruitment.description>
 
   <RR_Distress.label>Передача бедствия</RR_Distress.label>
-  <RR_Distress.description>Попросить бойцов у союзной фракции. Ждёт, пока на карте не появятся враги.</RR_Distress.description>
-
-  <RR_Trade.label>Торговая передача</RR_Trade.label>
-  <RR_Trade.description>Позвать торговца: корабль на орбите или караван.</RR_Trade.description>
+  <RR_Distress.description>Попросить бойцов у союзной фракции. Если врагов на карте ещё нет, радиобашня сохранит призыв и отправит его, когда они появятся.</RR_Distress.description>
 
 </LanguageData>

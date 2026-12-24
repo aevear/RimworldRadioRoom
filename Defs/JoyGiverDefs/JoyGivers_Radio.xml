@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- How often it is picked is set in Source/RimRadio/RadioConstants.cs. -->
+
+  <JoyGiverDef>
+    <defName>RR_ListenToRadio</defName>
+    <giverClass>RimRadio.JoyGiver_ListenToRadio</giverClass>
+    <jobDef>RR_ListenToRadio</jobDef>
+    <joyKind>Meditative</joyKind>
+    <canDoWhileInBed>true</canDoWhileInBed>
+    <requiredCapacities>
+      <li>Hearing</li>
+    </requiredCapacities>
+  </JoyGiverDef>
+
+</Defs>

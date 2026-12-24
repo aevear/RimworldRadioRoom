@@ -1,71 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 
-  <!-- Cost, work, construction skill, hit points and power are set in Source/RimRadio/RadioConstants.cs. -->
-
-  <ThingDef Name="RR_RecordingBooth" ParentName="BenchBase">
-    <defName>RR_RecordingBooth</defName>
-    <label>recording booth</label>
-    <description>A soundproofed desk with a microphone, a tape deck and a lamp that says "ON AIR" whether it is or not. Colonists record radio broadcasts here, to be played at a comms console or archived for a radio tower.\n\nA good speaking voice matters more than good equipment: the better the speaker's social skills, the better the recording.</description>
-    <thingClass>RimRadio.Building_RecordingBooth</thingClass>
-    <graphicData>
-      <texPath>Things/Building/RR_RecordingBooth/RR_RecordingBooth</texPath>
-      <graphicClass>Graphic_Multi</graphicClass>
-      <drawSize>(3,1)</drawSize>
-      <damageData>
-        <cornerTL>Damage/Corner</cornerTL>
-        <cornerTR>Damage/Corner</cornerTR>
-        <cornerBL>Damage/Corner</cornerBL>
-        <cornerBR>Damage/Corner</cornerBR>
-      </damageData>
-    </graphicData>
-    <castEdgeShadows>true</castEdgeShadows>
-    <staticSunShadowHeight>0.20</staticSunShadowHeight>
-    <altitudeLayer>Building</altitudeLayer>
-    <fillPercent>0.5</fillPercent>
-    <useHitPoints>true</useHitPoints>
-    <statBases>
-      <Flammability>1.0</Flammability>
-    </statBases>
-    <size>(3,1)</size>
-    <tickerType>Rare</tickerType>
-    <designationCategory>Production</designationCategory>
-    <uiOrder>2600</uiOrder>
-    <passability>PassThroughOnly</passability>
-    <pathCost>50</pathCost>
-    <hasInteractionCell>true</hasInteractionCell>
-    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
-    <surfaceType>Item</surfaceType>
-    <inspectorTabs>
-      <li>ITab_Bills</li>
-    </inspectorTabs>
-    <comps>
-      <li Class="CompProperties_Power">
-        <compClass>CompPowerTrader</compClass>
-        <shortCircuitInRain>true</shortCircuitInRain>
-      </li>
-      <li>
-        <compClass>RimRadio.CompPowerWhenUsed</compClass>
-      </li>
-      <li Class="CompProperties_Flickable" />
-      <li Class="CompProperties_Breakdownable" />
-    </comps>
-    <building>
-      <spawnedConceptLearnOpportunity>BillsTab</spawnedConceptLearnOpportunity>
-    </building>
-    <constructEffect>ConstructMetal</constructEffect>
-    <researchPrerequisites>
-      <li>RR_BroadcastingBasics</li>
-    </researchPrerequisites>
-    <placeWorkers>
-      <li>PlaceWorker_PreventInteractionSpotOverlap</li>
-    </placeWorkers>
-  </ThingDef>
+  <!-- Cost, work, construction skill, hit points, power and the time between finds are set in Source/RimRadio/RadioConstants.cs. -->
 
   <ThingDef Name="RR_RadioTower" ParentName="BuildingBase">
     <defName>RR_RadioTower</defName>
     <label>radio tower</label>
-    <description>A tall steel mast that hums in the wind and can be seen, and heard, from a long way off. While receiving, it picks up offers of work from distant strangers. While transmitting, it picks up even more, and sends out the broadcasts archived in nearby radio show databases, over and over, until somebody out there answers.\n\nThe rim is full of listeners, and not all of them are human. Mechanoids may trace the signal back to the colony.\n\nMust stand under open sky. A map has no room on the airwaves for a second tower.</description>
+    <description>A tall steel mast that hums in the wind and can be seen, and heard, from a long way off. Listening stations and radio stations anywhere on the map work through it, and it picks up offers of work from distant strangers on its own.\n\nTransmitting can be switched on and off. While it is on, radio stations can be used and more offers come in, but the rim is full of listeners, and not all of them are human. Mechanoids may trace the signal back to the colony.\n\nMust stand under open sky. A map has no room on the airwaves for a second tower.</description>
     <graphicData>
       <texPath>Things/Building/RR_RadioTower</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -83,10 +24,13 @@
     <canOverlapZones>false</canOverlapZones>
     <rotatable>false</rotatable>
     <tickerType>Rare</tickerType>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <inspectorTabs>
+      <li>RimRadio.ITab_RadioLog</li>
+    </inspectorTabs>
     <statBases>
       <Flammability>0.4</Flammability>
     </statBases>
-    <drawPlaceWorkersWhileSelected>true</drawPlaceWorkersWhileSelected>
     <size>(3,3)</size>
     <building>
       <destroySound>BuildingDestroyed_Metal_Big</destroySound>
@@ -96,7 +40,7 @@
     <uiOrder>2101</uiOrder>
     <constructEffect>ConstructMetal</constructEffect>
     <researchPrerequisites>
-      <li>RR_RadioCommunications</li>
+      <li>RR_BroadcastingBasics</li>
     </researchPrerequisites>
     <comps>
       <li Class="CompProperties_Power">
@@ -111,19 +55,17 @@
     <placeWorkers>
       <li>PlaceWorker_NotUnderRoof</li>
       <li>RimRadio.PlaceWorker_OneTowerPerMap</li>
-      <li>RimRadio.PlaceWorker_RadioRange</li>
     </placeWorkers>
   </ThingDef>
 
-  <ThingDef ParentName="BuildingBase">
-    <defName>RR_RadioShowDatabase</defName>
-    <label>radio show database</label>
-    <description>A humming server rack that keeps every broadcast the colony has ever recorded, including the ones nobody wants to hear again. Haulers load recordings into it, and a nearby radio tower can transmit whatever is stored inside.\n\nA large archive of good recordings makes the tower more likely to reach someone. Broadcasts that have already been played still count.</description>
-    <thingClass>RimRadio.Building_ShowDatabase</thingClass>
+  <ThingDef Name="RR_ListeningStation" ParentName="BuildingBase">
+    <defName>RR_ListeningStation</defName>
+    <label>listening station</label>
+    <description>A pair of good headphones, a map of the region and a receiver with more dials than anybody can explain. A colonist working here combs through the static for things worth knowing.\n\nChoose what to listen for: what other factions are up to nearby, or signals from ancient sites. Every find is a new quest. Finding one takes days of work, and a colonist who is quick at research gets there sooner.\n\nNeeds a working radio tower on the map. It doesn't have to be transmitting, because listening is silent.</description>
     <graphicData>
-      <texPath>Things/Building/RR_RadioShowDatabase</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>(1,1)</drawSize>
+      <texPath>Things/Building/RR_ListeningStation/RR_ListeningStation</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(3,2)</drawSize>
       <damageData>
         <cornerTL>Damage/Corner</cornerTL>
         <cornerTR>Damage/Corner</cornerTR>
@@ -135,39 +77,23 @@
     <passability>PassThroughOnly</passability>
     <pathCost>50</pathCost>
     <castEdgeShadows>true</castEdgeShadows>
-    <staticSunShadowHeight>0.5</staticSunShadowHeight>
-    <fillPercent>0.4</fillPercent>
+    <staticSunShadowHeight>0.35</staticSunShadowHeight>
+    <fillPercent>0.5</fillPercent>
     <canOverlapZones>false</canOverlapZones>
-    <preventDroppingThingsOn>true</preventDroppingThingsOn>
-    <rotatable>false</rotatable>
+    <defaultPlacingRot>North</defaultPlacingRot>
+    <tickerType>Rare</tickerType>
     <statBases>
-      <Mass>30</Mass>
-      <Flammability>0.5</Flammability>
+      <Mass>40</Mass>
+      <Flammability>0.6</Flammability>
     </statBases>
-    <drawPlaceWorkersWhileSelected>true</drawPlaceWorkersWhileSelected>
-    <size>(1,1)</size>
+    <size>(3,2)</size>
     <building>
-      <destroySound>BuildingDestroyed_Metal_Small</destroySound>
-      <fixedStorageSettings>
-        <filter>
-          <categories>
-            <li>RR_RadioShows</li>
-          </categories>
-        </filter>
-      </fixedStorageSettings>
-      <defaultStorageSettings>
-        <priority>Important</priority>
-        <filter>
-          <categories>
-            <li>RR_RadioShows</li>
-          </categories>
-        </filter>
-      </defaultStorageSettings>
+      <destroySound>BuildingDestroyed_Metal_Big</destroySound>
     </building>
-    <inspectorTabs>
-      <li>RimRadio.ITab_ShowDatabaseContents</li>
-      <li>ITab_Storage</li>
-    </inspectorTabs>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <interactionCellIcon>DiningChair</interactionCellIcon>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
     <minifiedDef>MinifiedThing</minifiedDef>
     <thingCategories>
       <li>BuildingsMisc</li>
@@ -176,17 +102,34 @@
     <uiOrder>2102</uiOrder>
     <constructEffect>ConstructMetal</constructEffect>
     <researchPrerequisites>
-      <li>RR_RadioCommunications</li>
+      <li>RR_BroadcastingBasics</li>
     </researchPrerequisites>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <shortCircuitInRain>true</shortCircuitInRain>
+      </li>
+      <li>
+        <compClass>RimRadio.CompPowerWhenUsed</compClass>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="CompProperties_Scanner">
+        <compClass>RimRadio.CompListeningStation</compClass>
+        <scanSpeedStat>ResearchSpeed</scanSpeedStat>
+        <soundWorking>ScannerLongRangeMineral_Ambience</soundWorking>
+      </li>
+    </comps>
     <placeWorkers>
-      <li>RimRadio.PlaceWorker_RadioRange</li>
+      <li>PlaceWorker_PreventInteractionSpotOverlap</li>
     </placeWorkers>
   </ThingDef>
 
   <ThingDef Name="RR_RadioStation" ParentName="BuildingBase">
     <defName>RR_RadioStation</defName>
     <label>radio station</label>
-    <description>A live studio desk with a microphone, a mixing board and a chair worn smooth by long nights. A colonist hosting here fills the silence between recordings with news, gossip and terrible jokes, so listeners stay tuned and the nearby radio tower's broadcasts reach a few more ears.\n\nAudiences drift away when nobody is on the air, so a host has to come back now and then. Only the best station counts for a tower.\n\nHosts need quiet. The station does less good outdoors, or in a room shared with beds, workbenches or research benches.</description>
+    <description>A live studio desk with a microphone, a mixing board and a chair worn smooth by long nights. A colonist working here talks to the rim until somebody answers.\n\nChoose what the broadcasts are for: raising goodwill, picking fights, asking for gifts, finding recruits or calling allies for help. Finding an audience takes days of work. Social skill gets there sooner and makes a better broadcast, and a better broadcast does more and backfires less.\n\nNeeds a working radio tower on the map, with transmitting switched on.</description>
     <graphicData>
       <texPath>Things/Building/RR_RadioStation/RR_RadioStation</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
@@ -211,7 +154,6 @@
       <Mass>40</Mass>
       <Flammability>0.6</Flammability>
     </statBases>
-    <drawPlaceWorkersWhileSelected>true</drawPlaceWorkersWhileSelected>
     <size>(3,2)</size>
     <building>
       <destroySound>BuildingDestroyed_Metal_Big</destroySound>
@@ -240,13 +182,15 @@
       </li>
       <li Class="CompProperties_Flickable" />
       <li Class="CompProperties_Breakdownable" />
-      <li>
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="CompProperties_Scanner">
         <compClass>RimRadio.CompRadioStation</compClass>
+        <scanSpeedStat>SocialImpact</scanSpeedStat>
+        <soundWorking>ScannerLongRangeMineral_Ambience</soundWorking>
       </li>
     </comps>
     <placeWorkers>
       <li>PlaceWorker_PreventInteractionSpotOverlap</li>
-      <li>RimRadio.PlaceWorker_RadioRange</li>
     </placeWorkers>
   </ThingDef>
 

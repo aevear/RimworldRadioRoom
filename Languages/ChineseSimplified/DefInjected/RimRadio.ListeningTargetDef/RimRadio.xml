@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <RR_FactionActivity.label>派系动向</RR_FactionActivity.label>
+  <RR_FactionActivity.description>监听其他派系：匪徒营地、藏匿物资、囚犯、落难旅人和伏击。每次发现都是一个新任务。</RR_FactionActivity.description>
+
+  <RR_AncientSites.label>远古遗址</RR_AncientSites.label>
+  <RR_AncientSites.description>搜寻仍在发出信号的古老机器：军械库、仓库、精炼厂、发射场和封闭的建筑群。每次发现都是一个新任务。</RR_AncientSites.description>
+
+</LanguageData>

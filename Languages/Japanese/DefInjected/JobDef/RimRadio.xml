@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 
-  <RR_HostRadioStation.reportString>TargetAで司会中.</RR_HostRadioStation.reportString>
+  <RR_HostRadioStation.reportString>TargetAで放送中.</RR_HostRadioStation.reportString>
 
-  <RR_PlayShow.reportString>TargetAでTargetBを再生中.</RR_PlayShow.reportString>
+  <RR_WorkListeningStation.reportString>TargetAで傍受中.</RR_WorkListeningStation.reportString>
+
+  <RR_ListenToRadio.reportString>ラジオを聴いている.</RR_ListenToRadio.reportString>
 
 </LanguageData>

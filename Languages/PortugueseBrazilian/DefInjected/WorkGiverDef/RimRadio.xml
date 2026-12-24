@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 
-  <RR_DoBillsRecordingBooth.label>gravar transmissões na mesa de gravação</RR_DoBillsRecordingBooth.label>
-  <RR_DoBillsRecordingBooth.gerund>gravando em</RR_DoBillsRecordingBooth.gerund>
-  <RR_DoBillsRecordingBooth.verb>gravar em</RR_DoBillsRecordingBooth.verb>
+  <RR_HostRadioStation.label>transmitir na estação de rádio</RR_HostRadioStation.label>
+  <RR_HostRadioStation.gerund>transmitindo em</RR_HostRadioStation.gerund>
+  <RR_HostRadioStation.verb>transmitir em</RR_HostRadioStation.verb>
 
-  <RR_HostRadioStation.label>apresentar na estação de rádio</RR_HostRadioStation.label>
-  <RR_HostRadioStation.gerund>apresentando em</RR_HostRadioStation.gerund>
-  <RR_HostRadioStation.verb>apresentar em</RR_HostRadioStation.verb>
+  <RR_WorkListeningStation.label>escutar na estação de escuta</RR_WorkListeningStation.label>
+  <RR_WorkListeningStation.gerund>escutando em</RR_WorkListeningStation.gerund>
+  <RR_WorkListeningStation.verb>escutar em</RR_WorkListeningStation.verb>
 
 </LanguageData>

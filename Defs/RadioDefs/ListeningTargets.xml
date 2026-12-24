@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- What a listening station can be set to. Each find is one random quest from the list that can happen at that moment. Other mods can add to these lists, or add targets of their own. -->
+
+  <RimRadio.ListeningTargetDef>
+    <defName>RR_FactionActivity</defName>
+    <label>faction activity</label>
+    <description>Listen in on other factions: bandit camps, stashes, prisoners, stranded travellers and ambushes. Every find is a new quest.</description>
+    <iconPath>UI/Commands/RR_Listen_Factions</iconPath>
+    <quests>
+      <li>OpportunitySite_BanditCamp</li>
+      <li>OpportunitySite_ItemStash</li>
+      <li>OpportunitySite_DownedRefugee</li>
+      <li>OpportunitySite_PrisonerWillingToJoin</li>
+      <li MayRequire="Ludeon.RimWorld.Odyssey">OpportunitySite_AncientMercenaries</li>
+    </quests>
+  </RimRadio.ListeningTargetDef>
+
+  <!-- Hidden unless Ideology or Odyssey is active. -->
+  <RimRadio.ListeningTargetDef>
+    <defName>RR_AncientSites</defName>
+    <label>ancient sites</label>
+    <description>Listen for old machines that are still sending: armories, warehouses, refineries, launch sites and sealed complexes. Every find is a new quest.</description>
+    <iconPath>UI/Commands/RR_Listen_Ancient</iconPath>
+    <quests>
+      <li MayRequire="Ludeon.RimWorld.Ideology">OpportunitySite_AncientComplex</li>
+      <li MayRequire="Ludeon.RimWorld.Odyssey">Opportunity_AncientStructureGarrison</li>
+      <li MayRequire="Ludeon.RimWorld.Odyssey">Opportunity_AncientStructureWarehouse</li>
+      <li MayRequire="Ludeon.RimWorld.Odyssey">Opportunity_AncientStructureChemfuelRefinery</li>
+      <li MayRequire="Ludeon.RimWorld.Odyssey">Opportunity_AncientStructureLaunchSite</li>
+      <li MayRequire="Ludeon.RimWorld.Odyssey">Opportunity_AncientInfestedSettlement</li>
+    </quests>
+  </RimRadio.ListeningTargetDef>
+
+</Defs>

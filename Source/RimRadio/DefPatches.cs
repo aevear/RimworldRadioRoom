@@ -14,36 +14,34 @@ namespace RimRadio
 
         public static void Prefix()
         {
-            SetBuilding(RadioDefOf.RR_RecordingBooth, RadioConstants.RecordingBooth);
-            SetBuilding(RadioDefOf.RR_RadioTower, RadioConstants.RadioTower);
-            SetBuilding(RadioDefOf.RR_RadioShowDatabase, RadioConstants.ShowDatabase);
-            SetBuilding(RadioDefOf.RR_RadioStation, RadioConstants.RadioStation);
-
-            SetPower(RadioDefOf.RR_RecordingBooth, RadioConstants.BoothPowerInUse, RadioConstants.BoothPowerIdle);
-            SetPower(RadioDefOf.RR_RadioStation, RadioConstants.StationPowerInUse, RadioConstants.StationPowerIdle);
-            SetPower(RadioDefOf.RR_RadioTower, RadioConstants.TowerPowerReceiving);
-
+            SetTower(RadioDefOf.RR_RadioTower);
+            SetStation(RadioDefOf.RR_RadioStation, RadioConstants.RadioStation);
+            SetStation(RadioDefOf.RR_ListeningStation, RadioConstants.ListeningStation);
             if (ModsConfig.OdysseyActive)
             {
-                SetBuilding(RadioDefOf.RR_GravRecordingBooth, RadioConstants.RecordingBooth);
-                SetBuilding(RadioDefOf.RR_GravRadioTower, RadioConstants.RadioTower);
-                SetBuilding(RadioDefOf.RR_GravRadioStation, RadioConstants.RadioStation);
-
-                SetPower(RadioDefOf.RR_GravRecordingBooth, RadioConstants.BoothPowerInUse, RadioConstants.BoothPowerIdle);
-                SetPower(RadioDefOf.RR_GravRadioStation, RadioConstants.StationPowerInUse, RadioConstants.StationPowerIdle);
-                SetPower(RadioDefOf.RR_GravRadioTower, RadioConstants.TowerPowerReceiving);
+                SetTower(RadioDefOf.RR_GravRadioTower);
+                SetStation(RadioDefOf.RR_GravRadioStation, RadioConstants.RadioStation);
+                SetStation(RadioDefOf.RR_GravListeningStation, RadioConstants.ListeningStation);
             }
 
             RadioDefOf.RR_BroadcastingBasics.baseCost = RadioConstants.BroadcastingBasicsResearchCost;
             RadioDefOf.RR_RadioCommunications.baseCost = RadioConstants.RadioCommunicationsResearchCost;
+            RadioDefOf.RR_ListenToRadio.baseChance = RadioConstants.ListenToRadioWeight;
+        }
 
-            foreach (BroadcastDef broadcast in DefDatabase<BroadcastDef>.AllDefs)
-            {
-                broadcast.showDef.stackLimit = RadioConstants.ItemStackLimit;
-                broadcast.showDef.SetStatBaseValue(StatDefOf.MarketValue, RadioConstants.ItemMarketValue);
-                broadcast.showDef.SetStatBaseValue(StatDefOf.MaxHitPoints, RadioConstants.ItemHitPoints);
-                SetRecipe(broadcast.recipeDef);
-            }
+        private static void SetTower(ThingDef def)
+        {
+            SetBuilding(def, RadioConstants.RadioTower);
+            SetPower(def, RadioConstants.TowerPowerReceiving);
+        }
+
+        private static void SetStation(ThingDef def, BuildingValues values)
+        {
+            SetBuilding(def, values);
+            SetPower(def, RadioConstants.StationPowerInUse, RadioConstants.StationPowerIdle);
+            CompProperties_Scanner scanner = def.GetCompProperties<CompProperties_Scanner>();
+            scanner.scanFindMtbDays = RadioConstants.StationAverageDays;
+            scanner.scanFindGuaranteedDays = RadioConstants.StationGuaranteedDays;
         }
 
         private static void SetBuilding(ThingDef def, BuildingValues values)
@@ -63,26 +61,6 @@ namespace RimRadio
             CompProperties_Power power = def.GetCompProperties<CompProperties_Power>();
             BasePowerConsumption(power) = inUse;
             power.idlePowerDraw = idle;
-        }
-
-        private static void SetRecipe(RecipeDef recipe)
-        {
-            recipe.workAmount = RadioConstants.RecordingWork;
-            // Vanilla teaches 0.1 XP per tick of work, times this factor.
-            recipe.workSkillLearnFactor = RadioConstants.RecordingXp / (RadioConstants.RecordingWork * 0.1f);
-            recipe.ingredients = new List<IngredientCount>
-            {
-                Ingredient(ThingDefOf.Steel, RadioConstants.RecordingSteel),
-                Ingredient(ThingDefOf.ComponentIndustrial, RadioConstants.RecordingComponents)
-            };
-        }
-
-        private static IngredientCount Ingredient(ThingDef def, int count)
-        {
-            IngredientCount ingredient = new IngredientCount();
-            ingredient.filter.SetAllow(def, true);
-            ingredient.SetBaseCount(count);
-            return ingredient;
         }
     }
 }

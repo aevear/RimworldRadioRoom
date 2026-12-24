@@ -1,10 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 
-  <RR_Broadcasting.description>録音ブースでラジオ放送を収録し, ラジオ放送席で司会をします.</RR_Broadcasting.description>
+  <RR_Broadcasting.description>ラジオ放送席で他の派閥に向けて放送します.</RR_Broadcasting.description>
   <RR_Broadcasting.gerundLabel>ラジオ</RR_Broadcasting.gerundLabel>
   <RR_Broadcasting.labelShort>ラジオ</RR_Broadcasting.labelShort>
   <RR_Broadcasting.pawnLabel>ラジオ担当</RR_Broadcasting.pawnLabel>
   <RR_Broadcasting.verb>でラジオの仕事をする</RR_Broadcasting.verb>
+
+  <RR_Listening.description>傍受席で電波の中からクエストや場所を探します.</RR_Listening.description>
+  <RR_Listening.gerundLabel>傍受</RR_Listening.gerundLabel>
+  <RR_Listening.labelShort>傍受</RR_Listening.labelShort>
+  <RR_Listening.pawnLabel>傍受担当</RR_Listening.pawnLabel>
+  <RR_Listening.verb>で傍受する</RR_Listening.verb>
 
 </LanguageData>

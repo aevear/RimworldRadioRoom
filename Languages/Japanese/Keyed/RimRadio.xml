@@ -1,60 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 
-  <!-- Broadcast recordings -->
-  <RR_PlayedShowLabel>{0} (再生済み)</RR_PlayedShowLabel>
-
-  <!-- Comms console -->
-  <RR_PlayShow>放送を流す...</RR_PlayShow>
-  <RR_CannotPlayShow>放送を流せません: {0}</RR_CannotPlayShow>
-  <RR_ShowOption>{0} ({1}) x{2}</RR_ShowOption>
-  <RR_FactionOption>{0} ({1}, {2})</RR_FactionOption>
-
-  <!-- Reasons a broadcast can't be used -->
+  <!-- Reasons a station can't be used -->
   <RR_NoFactionInReach>聞いてくれる派閥がない</RR_NoFactionInReach>
   <RR_NoFriendlyFaction>友好的な派閥がない</RR_NoFriendlyFaction>
   <RR_NoHostiles>マップに敵がいない</RR_NoHostiles>
   <RR_NoHelpers>友好値が{0}以上の派閥がない</RR_NoHelpers>
-  <RR_NoTrader>来られる商人がいない</RR_NoTrader>
   <RR_NoRecruitsInSpace>軌道上まで歩いて来られる人はいない</RR_NoRecruitsInSpace>
+  <RR_StationNoTower>マップに稼働中の電波塔がない</RR_StationNoTower>
+  <RR_StationNotTransmitting>電波塔が送信していない</RR_StationNotTransmitting>
+  <RR_AlreadyHeld>電波塔がすでに{0}を保持している</RR_AlreadyHeld>
   <RR_OnlyOnePerMap>{0}は1つのマップに1つしか建設できません.</RR_OnlyOnePerMap>
 
   <!-- Radio tower -->
-  <RR_ModeReceive>モード: 受信</RR_ModeReceive>
-  <RR_ModeTransmit>モード: 送信</RR_ModeTransmit>
-  <RR_ModeDesc>電波塔の受信と送信を切り替えます.\n\n受信 ({0}W): クエストの依頼が{2}増加.\n\n送信 ({1}W): クエストの依頼が{3}増加し, 接続された放送アーカイブの放送を流します. メカノイドが信号をたどってコロニーを襲撃することがあります.\n\n切り替えると, 次の放送までの待ち時間が最初からになります.</RR_ModeDesc>
-  <RR_ChooseBroadcastDesc>電波塔が流す放送を選びます. 変更すると, 次の放送までの待ち時間が最初からになります. 送信しても録音は消費されません.</RR_ChooseBroadcastDesc>
+  <RR_Transmit>送信</RR_Transmit>
+  <RR_TransmitDesc>電波塔の送信機を入れたり切ったりします. 傍受席はどちらの状態でも使えます.\n\nオフ ({0}W): クエストの依頼が{2}増加. ラジオ放送席は使えません.\n\nオン ({1}W): クエストの依頼が{3}増加し, ラジオ放送席が使えます. メカノイドが信号をたどってコロニーを襲撃することがあります.</RR_TransmitDesc>
   <RR_TowerNotPrimary>停止中: このマップでは別の電波塔がすでに稼働しています.</RR_TowerNotPrimary>
   <RR_TowerRoofed>停止中: 屋根にさえぎられています.</RR_TowerRoofed>
   <RR_TowerReceiving>受信中: クエストの依頼が{0}増加</RR_TowerReceiving>
-  <RR_TowerNoDatabase>流す放送がない: {0}マス以内に放送アーカイブがありません</RR_TowerNoDatabase>
-  <RR_TowerTransmitting>送信中: {0} (クエストの依頼が{1}増加)</RR_TowerTransmitting>
-  <RR_TowerNoShows>保管されていない: {0}</RR_TowerNoShows>
-  <RR_TowerChance>1日あたりの確率: {0} = (基本 {1} + アーカイブ {2}) x 収蔵 {3}{4} + 放送席 {5}</RR_TowerChance>
-  <RR_TowerChanceFactor>x{0}</RR_TowerChanceFactor>
-  <RR_TowerNextCheck>次の機会まで: {0}</RR_TowerNextCheck>
-  <RR_TowerWaiting>待機中: {0}</RR_TowerWaiting>
+  <RR_TowerTransmitting>送信中: クエストの依頼が{0}増加</RR_TowerTransmitting>
+  <RR_TowerHolding>{0} ({1}) 待機中: {2}</RR_TowerHolding>
   <RR_MechsTracedSignal>メカノイドが電波塔の信号をたどりました. 数時間以内に襲撃があるでしょう.</RR_MechsTracedSignal>
 
-  <!-- Radio show database -->
-  <RR_DatabaseStored>保管中の放送: {0} / {1}</RR_DatabaseStored>
-  <RR_DatabaseEmpty>何も保管されていません.</RR_DatabaseEmpty>
-  <RR_RemoveAll>すべて取り出す</RR_RemoveAll>
-  <RR_RemoveAllDesc>すべての放送を取り出して床に置きます. すぐに戻されないよう, 搬入もオフになります.</RR_RemoveAllDesc>
-  <RR_AllowLoading>搬入を許可</RR_AllowLoading>
-  <RR_AllowLoadingDesc>運搬担当がこのアーカイブに放送を搬入するかどうか. すでに入っている放送はそのまま残り, 引き続き有効です.</RR_AllowLoadingDesc>
-  <RR_LoadingOff>搬入オフ</RR_LoadingOff>
-  <RR_DatabaseShows>{0}: {1} (収蔵ボーナス +{2})</RR_DatabaseShows>
-  <RR_LinkedToTower>電波塔に接続中</RR_LinkedToTower>
-  <RR_NotLinkedToTower>範囲内に電波塔がない</RR_NotLinkedToTower>
-
-  <!-- Radio station -->
-  <RR_StationBoost>電波塔へのボーナス: 1日あたりの確率 +{0}</RR_StationBoost>
-  <RR_StationNeedsHost>司会者が必要</RR_StationNeedsHost>
-  <RR_StationNoHostNeeded>次に司会者が必要になるまで: {0}</RR_StationNoHostNeeded>
-  <RR_StationProgress>生放送の進行度: {0}</RR_StationProgress>
-  <RR_StationNoisy>屋外または共用の部屋: ボーナス x{0}</RR_StationNoisy>
-  <RR_StationNoTower>範囲内に送信中の電波塔がない</RR_StationNoTower>
+  <!-- Stations -->
+  <RR_StationUnusable>使用不可: {0}</RR_StationUnusable>
+  <RR_ChooseBroadcastDesc>ラジオ放送席で流す放送を選びます. 変更しても, これまでの進行度は残ります.</RR_ChooseBroadcastDesc>
+  <RR_ChooseListeningTargetDesc>傍受席で何を探すかを選びます. 変更しても, これまでの進行度は残ります.</RR_ChooseListeningTargetDesc>
+  <RR_DiscoveredByListening>{WORKER_nameDef}は無線を傍受する中で情報を見つけ,</RR_DiscoveredByListening>
+  <RR_ListeningFoundNothing>{0}: 今回は雑音だけでした.</RR_ListeningFoundNothing>
+  <RR_BroadcastHeld>{0} ({1}) の準備ができました. 必要になったときに電波塔が送信します.</RR_BroadcastHeld>
 
   <!-- Results -->
   <RR_NobodyAnswered>{0}: 応答はありませんでした.</RR_NobodyAnswered>
@@ -67,7 +41,6 @@
   <RR_LetterCharity>贈り物: {0}</RR_LetterCharity>
   <RR_LetterCharityText>{0}が慈善放送を聞き (品質: {1}), ドロップポッドで贈り物を送ってくれました: {2}.</RR_LetterCharityText>
   <RR_ListenerArrived>{0}を聞いた人がコロニーにやって来ました.</RR_ListenerArrived>
-  <RR_TraderAnswered>{0}を聞いた商人が取引にやって来ました: {1}.</RR_TraderAnswered>
   <RR_LetterDistress>援軍: {0}</RR_LetterDistress>
   <RR_LetterDistressText>{0}が救難放送を聞き (品質: {1}), {2}人の戦闘員を援軍として送ってくれました.</RR_LetterDistressText>
   <RR_LegendaryGoodwill>放送があまりに感動的だったため, {0}はコロニーを見直しました.\n\n友好値: {1}</RR_LegendaryGoodwill>

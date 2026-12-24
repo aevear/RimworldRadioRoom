@@ -1,10 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 
-  <RR_Broadcasting.description>Nagrywanie audycji przy stanowisku nagraniowym i prowadzenie programów w stacji radiowej.</RR_Broadcasting.description>
+  <RR_Broadcasting.description>Nadawanie audycji do innych frakcji w stacji radiowej.</RR_Broadcasting.description>
   <RR_Broadcasting.gerundLabel>Praca w radiu</RR_Broadcasting.gerundLabel>
   <RR_Broadcasting.labelShort>Radio</RR_Broadcasting.labelShort>
   <RR_Broadcasting.pawnLabel>Radiowiec</RR_Broadcasting.pawnLabel>
   <RR_Broadcasting.verb>Pracuj w radiu przy</RR_Broadcasting.verb>
+
+  <RR_Listening.description>Szukanie zadań i miejsc w eterze przy stacji nasłuchowej.</RR_Listening.description>
+  <RR_Listening.gerundLabel>Nasłuch</RR_Listening.gerundLabel>
+  <RR_Listening.labelShort>Nasłuch</RR_Listening.labelShort>
+  <RR_Listening.pawnLabel>Nasłuchowiec</RR_Listening.pawnLabel>
+  <RR_Listening.verb>Prowadź nasłuch przy</RR_Listening.verb>
 
 </LanguageData>

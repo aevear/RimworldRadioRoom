@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <RR_FactionActivity.label>aktywność frakcji</RR_FactionActivity.label>
+  <RR_FactionActivity.description>Podsłuchuj inne frakcje: obozy bandytów, skrytki, więźniowie, podróżni w potrzebie i zasadzki. Każde odkrycie to nowe zadanie.</RR_FactionActivity.description>
+
+  <RR_AncientSites.label>starożytne miejsca</RR_AncientSites.label>
+  <RR_AncientSites.description>Szukaj starych maszyn, które wciąż nadają: zbrojownie, magazyny, rafinerie, wyrzutnie i zapieczętowane kompleksy. Każde odkrycie to nowe zadanie.</RR_AncientSites.description>
+
+</LanguageData>

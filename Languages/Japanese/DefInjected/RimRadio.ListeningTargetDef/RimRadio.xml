@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <RR_FactionActivity.label>派閥の動き</RR_FactionActivity.label>
+  <RR_FactionActivity.description>他の派閥の話を傍受します: 盗賊の野営地, 隠し物資, 捕虜, 困っている旅人, 待ち伏せなど. 発見はどれも新しいクエストになります.</RR_FactionActivity.description>
+
+  <RR_AncientSites.label>古代の遺跡</RR_AncientSites.label>
+  <RR_AncientSites.description>今も信号を出し続けている古い機械を探します: 武器庫, 倉庫, 精製所, 発射場, 封印された施設など. 発見はどれも新しいクエストになります.</RR_AncientSites.description>
+
+</LanguageData>

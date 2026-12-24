@@ -1,60 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 
-  <!-- Broadcast recordings -->
-  <RR_PlayedShowLabel>{0} (abgespielt)</RR_PlayedShowLabel>
-
-  <!-- Comms console -->
-  <RR_PlayShow>Sendung abspielen...</RR_PlayShow>
-  <RR_CannotPlayShow>Kann Sendung nicht abspielen: {0}</RR_CannotPlayShow>
-  <RR_ShowOption>{0} ({1}) x{2}</RR_ShowOption>
-  <RR_FactionOption>{0} ({1}, {2})</RR_FactionOption>
-
-  <!-- Reasons a broadcast can't be used -->
+  <!-- Reasons a station can't be used -->
   <RR_NoFactionInReach>keine Fraktion würde zuhören</RR_NoFactionInReach>
   <RR_NoFriendlyFaction>keine freundliche Fraktion</RR_NoFriendlyFaction>
   <RR_NoHostiles>keine Feinde auf der Karte</RR_NoHostiles>
   <RR_NoHelpers>keine Fraktion mit einem Ruf von mindestens {0}</RR_NoHelpers>
-  <RR_NoTrader>kein Händler könnte kommen</RR_NoTrader>
   <RR_NoRecruitsInSpace>niemand kann zu Fuß in den Orbit kommen</RR_NoRecruitsInSpace>
+  <RR_StationNoTower>kein funktionierender Funkturm auf der Karte</RR_StationNoTower>
+  <RR_StationNotTransmitting>der Funkturm sendet nicht</RR_StationNotTransmitting>
+  <RR_AlreadyHeld>der Funkturm hält bereits eine {0} bereit</RR_AlreadyHeld>
   <RR_OnlyOnePerMap>Pro Karte kann nur ein Gebäude dieser Art gebaut werden: {0}.</RR_OnlyOnePerMap>
 
   <!-- Radio tower -->
-  <RR_ModeReceive>Modus: Empfangen</RR_ModeReceive>
-  <RR_ModeTransmit>Modus: Senden</RR_ModeTransmit>
-  <RR_ModeDesc>Den Funkturm zwischen Empfangen und Senden umschalten.\n\nEmpfangen ({0}W): {2} mehr Questangebote.\n\nSenden ({1}W): {3} mehr Questangebote, außerdem werden Sendungen aus verbundenen Sendungsarchiven ausgestrahlt. Mechanoiden könnten das Signal zurückverfolgen und die Kolonie überfallen.\n\nBeim Umschalten beginnt die Wartezeit bis zur nächsten Sendung von vorn.</RR_ModeDesc>
-  <RR_ChooseBroadcastDesc>Auswählen, was der Funkturm ausstrahlt. Bei einer Änderung beginnt die Wartezeit bis zur nächsten Sendung von vorn. Aufnahmen werden durch das Ausstrahlen nicht verbraucht.</RR_ChooseBroadcastDesc>
+  <RR_Transmit>Senden</RR_Transmit>
+  <RR_TransmitDesc>Den Sender des Funkturms ein- oder ausschalten. Horchposten funktionieren in beiden Fällen.\n\nAus ({0}W): {2} mehr Questangebote. Radiostudios können nicht benutzt werden.\n\nEin ({1}W): {3} mehr Questangebote, und Radiostudios können benutzt werden. Mechanoiden könnten das Signal zurückverfolgen und die Kolonie überfallen.</RR_TransmitDesc>
   <RR_TowerNotPrimary>Inaktiv: Auf dieser Karte arbeitet bereits ein anderer Funkturm.</RR_TowerNotPrimary>
   <RR_TowerRoofed>Inaktiv: Von einem Dach blockiert.</RR_TowerRoofed>
   <RR_TowerReceiving>Empfängt: {0} mehr Questangebote</RR_TowerReceiving>
-  <RR_TowerNoDatabase>Nichts zu senden: kein Sendungsarchiv im Umkreis von {0} Feldern</RR_TowerNoDatabase>
-  <RR_TowerTransmitting>Sendet: {0} ({1} mehr Questangebote)</RR_TowerTransmitting>
-  <RR_TowerNoShows>Nicht im Archiv: {0}</RR_TowerNoShows>
-  <RR_TowerChance>Tägliche Chance: {0} = (Basis {1} + Archive {2}) x Sammlung {3}{4} + Studio {5}</RR_TowerChance>
-  <RR_TowerChanceFactor>x{0}</RR_TowerChanceFactor>
-  <RR_TowerNextCheck>Nächste Chance in: {0}</RR_TowerNextCheck>
-  <RR_TowerWaiting>Wartet: {0}</RR_TowerWaiting>
+  <RR_TowerTransmitting>Sendet: {0} mehr Questangebote</RR_TowerTransmitting>
+  <RR_TowerHolding>{0} ({1}) wartet: {2}</RR_TowerHolding>
   <RR_MechsTracedSignal>Mechanoiden haben das Signal des Funkturms zurückverfolgt. In wenigen Stunden ist mit einem Überfall zu rechnen.</RR_MechsTracedSignal>
 
-  <!-- Radio show database -->
-  <RR_DatabaseStored>Gelagerte Sendungen: {0} / {1}</RR_DatabaseStored>
-  <RR_DatabaseEmpty>Hier ist nichts gelagert.</RR_DatabaseEmpty>
-  <RR_RemoveAll>Alle entnehmen</RR_RemoveAll>
-  <RR_RemoveAllDesc>Alle Sendungen herausnehmen und auf den Boden legen. Dadurch wird auch das Einlagern abgeschaltet, damit sie nicht gleich wieder eingeräumt werden.</RR_RemoveAllDesc>
-  <RR_AllowLoading>Einlagern erlauben</RR_AllowLoading>
-  <RR_AllowLoadingDesc>Ob Träger Sendungen in dieses Archiv einlagern. Bereits eingelagerte Sendungen bleiben darin und zählen weiterhin.</RR_AllowLoadingDesc>
-  <RR_LoadingOff>Einlagern aus</RR_LoadingOff>
-  <RR_DatabaseShows>{0}: {1} (Sammlungsbonus +{2})</RR_DatabaseShows>
-  <RR_LinkedToTower>Mit Funkturm verbunden</RR_LinkedToTower>
-  <RR_NotLinkedToTower>Kein Funkturm in Reichweite</RR_NotLinkedToTower>
-
-  <!-- Radio station -->
-  <RR_StationBoost>Bonus für den Funkturm: +{0} tägliche Chance</RR_StationBoost>
-  <RR_StationNeedsHost>Braucht einen Moderator</RR_StationNeedsHost>
-  <RR_StationNoHostNeeded>Braucht wieder einen Moderator in: {0}</RR_StationNoHostNeeded>
-  <RR_StationProgress>Fortschritt der Livesendung: {0}</RR_StationProgress>
-  <RR_StationNoisy>Im Freien oder in geteiltem Raum: Bonus x{0}</RR_StationNoisy>
-  <RR_StationNoTower>Kein sendender Funkturm in Reichweite</RR_StationNoTower>
+  <!-- Stations -->
+  <RR_StationUnusable>Nicht benutzbar: {0}</RR_StationUnusable>
+  <RR_ChooseBroadcastDesc>Auswählen, was das Radiostudio ausstrahlt. Bei einer Änderung bleibt der bisherige Fortschritt erhalten.</RR_ChooseBroadcastDesc>
+  <RR_ChooseListeningTargetDesc>Auswählen, wonach der Horchposten sucht. Bei einer Änderung bleibt der bisherige Fortschritt erhalten.</RR_ChooseListeningTargetDesc>
+  <RR_DiscoveredByListening>Beim Abhören des Funkverkehrs erfuhr {WORKER_nameDef} von |thing_dat|</RR_DiscoveredByListening>
+  <RR_ListeningFoundNothing>{0}: Diesmal war nur Rauschen zu hören.</RR_ListeningFoundNothing>
+  <RR_BroadcastHeld>{0} ({1}) ist bereit. Der Funkturm strahlt sie aus, sobald sie gebraucht wird.</RR_BroadcastHeld>
 
   <!-- Results -->
   <RR_NobodyAnswered>{0}: Niemand hat geantwortet.</RR_NobodyAnswered>
@@ -67,7 +41,6 @@
   <RR_LetterCharity>Geschenk: {0}</RR_LetterCharity>
   <RR_LetterCharityText>{0} hat die Spenden-Sendung gehört (Qualität: {1}) und ein Geschenk per Landekapsel geschickt: {2}.</RR_LetterCharityText>
   <RR_ListenerArrived>Jemand hat die {0} gehört und ist zur Kolonie gekommen.</RR_ListenerArrived>
-  <RR_TraderAnswered>Ein Händler hat die {0} gehört und möchte handeln: {1}.</RR_TraderAnswered>
   <RR_LetterDistress>Verstärkung: {0}</RR_LetterDistress>
   <RR_LetterDistressText>{0} hat die Notruf-Sendung gehört (Qualität: {1}) und Kämpfer zur Hilfe geschickt: {2}.</RR_LetterDistressText>
   <RR_LegendaryGoodwill>Die Sendung war so bewegend, dass {0} nun besser von der Kolonie denkt.\n\nRuf: {1}</RR_LegendaryGoodwill>

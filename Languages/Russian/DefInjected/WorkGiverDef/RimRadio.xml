@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 
-  <RR_DoBillsRecordingBooth.label>записывать передачи за столом звукозаписи</RR_DoBillsRecordingBooth.label>
-  <RR_DoBillsRecordingBooth.gerund>записывать, используя</RR_DoBillsRecordingBooth.gerund>
-  <RR_DoBillsRecordingBooth.verb>записывать, используя</RR_DoBillsRecordingBooth.verb>
-
   <RR_HostRadioStation.label>вести эфир на радиостанции</RR_HostRadioStation.label>
   <RR_HostRadioStation.gerund>вести эфир, используя</RR_HostRadioStation.gerund>
   <RR_HostRadioStation.verb>вести эфир, используя</RR_HostRadioStation.verb>
+
+  <RR_WorkListeningStation.label>слушать эфир на станции прослушивания</RR_WorkListeningStation.label>
+  <RR_WorkListeningStation.gerund>слушать эфир, используя</RR_WorkListeningStation.gerund>
+  <RR_WorkListeningStation.verb>слушать эфир, используя</RR_WorkListeningStation.verb>
 
 </LanguageData>

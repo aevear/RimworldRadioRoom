@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 
-  <RR_HostRadioStation.reportString>TargetA에서 방송 진행 중.</RR_HostRadioStation.reportString>
+  <RR_HostRadioStation.reportString>TargetA에서 방송 중.</RR_HostRadioStation.reportString>
 
-  <RR_PlayShow.reportString>TargetA에서 TargetB 재생 중.</RR_PlayShow.reportString>
+  <RR_WorkListeningStation.reportString>TargetA에서 감청 중.</RR_WorkListeningStation.reportString>
+
+  <RR_ListenToRadio.reportString>라디오 듣는 중.</RR_ListenToRadio.reportString>
 
 </LanguageData>

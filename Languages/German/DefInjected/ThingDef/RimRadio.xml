@@ -1,37 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 
-  <RR_RecordingBooth.label>Aufnahmepult</RR_RecordingBooth.label>
-  <RR_RecordingBooth.description>Ein schallgedämmtes Pult mit Mikrofon, Tonbandgerät und einer Lampe, auf der „AUF SENDUNG“ steht, ob es stimmt oder nicht. Kolonisten nehmen hier Radiosendungen auf, die an einer Funkanlage abgespielt oder für einen Funkturm archiviert werden.\n\nEine gute Sprechstimme ist wichtiger als gute Technik: Je besser die sozialen Fähigkeiten, desto besser die Aufnahme.</RR_RecordingBooth.description>
-
   <RR_RadioTower.label>Funkturm</RR_RadioTower.label>
-  <RR_RadioTower.description>Ein hoher Stahlmast, der im Wind summt und weithin zu sehen und zu hören ist. Beim Empfangen fängt er Arbeitsangebote ferner Fremder auf. Beim Senden fängt er noch mehr auf und strahlt die Sendungen aus nahen Sendungsarchiven aus, immer wieder, bis irgendwer da draußen antwortet.\n\nDie Randwelt ist voller Zuhörer, und nicht alle davon sind Menschen. Mechanoiden könnten das Signal bis zur Kolonie zurückverfolgen.\n\nMuss unter freiem Himmel stehen. Für einen zweiten Turm ist im Äther einer Karte kein Platz.</RR_RadioTower.description>
+  <RR_RadioTower.description>Ein hoher Stahlmast, der im Wind summt und weithin zu sehen und zu hören ist. Horchposten und Radiostudios auf der ganzen Karte arbeiten über ihn, und er fängt von selbst Arbeitsangebote ferner Fremder auf.\n\nDas Senden lässt sich ein- und ausschalten. Solange es eingeschaltet ist, können Radiostudios benutzt werden und es kommen mehr Angebote herein. Doch die Randwelt ist voller Zuhörer, und nicht alle davon sind Menschen: Mechanoiden könnten das Signal bis zur Kolonie zurückverfolgen.\n\nMuss unter freiem Himmel stehen. Für einen zweiten Turm ist im Äther einer Karte kein Platz.</RR_RadioTower.description>
 
-  <RR_RadioShowDatabase.label>Sendungsarchiv</RR_RadioShowDatabase.label>
-  <RR_RadioShowDatabase.description>Ein summender Serverschrank, der jede Sendung aufbewahrt, die die Kolonie je aufgenommen hat, auch die, die niemand noch einmal hören will. Träger lagern Aufnahmen darin ein, und ein naher Funkturm kann alles ausstrahlen, was darin liegt.\n\nMit einer großen Sammlung guter Aufnahmen erreicht der Turm eher jemanden. Bereits abgespielte Sendungen zählen weiterhin.</RR_RadioShowDatabase.description>
+  <RR_ListeningStation.label>Horchposten</RR_ListeningStation.label>
+  <RR_ListeningStation.description>Ein Paar gute Kopfhörer, eine Karte der Gegend und ein Empfänger mit mehr Reglern, als irgendwer erklären kann. Kolonisten durchkämmen hier das Rauschen nach Dingen, die man wissen sollte.\n\nWähle aus, wonach gehorcht wird: was andere Fraktionen in der Nähe treiben oder Signale antiker Stätten. Jeder Fund ist eine neue Quest. Ein Fund braucht tagelange Arbeit, und wer gut forscht, ist schneller am Ziel.\n\nBraucht einen funktionierenden Funkturm auf der Karte. Er muss nicht senden, denn Zuhören ist lautlos.</RR_ListeningStation.description>
 
   <RR_RadioStation.label>Radiostudio</RR_RadioStation.label>
-  <RR_RadioStation.description>Ein Livestudio mit Mikrofon, Mischpult und einem Stuhl, den lange Nächte glatt gesessen haben. Wer hier moderiert, füllt die Stille zwischen den Aufnahmen mit Neuigkeiten, Klatsch und furchtbaren Witzen. So bleiben die Zuhörer dran, und die Sendungen des nahen Funkturms erreichen ein paar Ohren mehr.\n\nWenn niemand auf Sendung ist, wandert das Publikum ab, also muss ab und zu wieder jemand moderieren. Für einen Turm zählt nur das beste Studio.\n\nModeratoren brauchen Ruhe. Im Freien oder in einem Raum mit Betten, Werkbänken oder Forschungstischen nützt das Studio weniger.</RR_RadioStation.description>
-
-  <RR_Show_Goodwill.label>Sympathie-Sendung</RR_Show_Goodwill.label>
-  <RR_Show_Goodwill.description>Eine Aufnahme voller warmer Worte über eine andere Fraktion: ihren Mut, ihre Küche, ihre überaus vernünftigen Hüte. An einer Funkanlage abgespielt, verbessert sie die Beziehung zu einer Fraktion nach Wahl. In einem Sendungsarchiv kann ein Funkturm sie ausstrahlen.\n\nSchlecht vorgetragenes Lob kann sehr nach Spott klingen.</RR_Show_Goodwill.description>
-
-  <RR_Show_Animosity.label>Schmäh-Sendung</RR_Show_Animosity.label>
-  <RR_Show_Animosity.description>Eine Aufnahme sorgfältig recherchierter Beleidigungen über eine andere Fraktion, ihre Anführer und deren Mütter. An einer Funkanlage abgespielt, verschlechtert sie die Beziehung zu einer Fraktion nach Wahl. In einem Sendungsarchiv kann ein Funkturm sie ausstrahlen.\n\nVerärgerte Zuhörer antworten womöglich mit einem Überfall, und die bissigsten Aufnahmen sollen schon Mechanoiden angelockt haben.</RR_Show_Animosity.description>
-
-  <RR_Show_Charity.label>Spenden-Sendung</RR_Show_Charity.label>
-  <RR_Show_Charity.description>Ein aufgezeichneter Hilferuf mit zitternder Stimme und trauriger Gitarre im Hintergrund. An einer Funkanlage abgespielt, bittet er freundliche Fraktionen um ein Geschenk. In einem Sendungsarchiv kann ein Funkturm ihn ausstrahlen.\n\nJe rührender der Vortrag, desto großzügiger die Zuhörer.</RR_Show_Charity.description>
-
-  <RR_Show_Recruitment.label>Rekrutierungs-Sendung</RR_Show_Recruitment.label>
-  <RR_Show_Recruitment.description>Eine fröhliche Einladung zu einem neuen Leben in der Kolonie. Sie erwähnt die warmen Mahlzeiten und verschweigt die Überfälle. An einer Funkanlage abgespielt, bringt sie vielleicht jemanden dazu, sich anzuschließen. In einem Sendungsarchiv kann ein Funkturm sie ausstrahlen.\n\nBessere Aufnahmen sind überzeugender und locken fähigere Leute an.</RR_Show_Recruitment.description>
-
-  <RR_Show_Distress.label>Notruf-Sendung</RR_Show_Distress.label>
-  <RR_Show_Distress.description>Ein aufgezeichneter Notruf, mit Schüssen im Hintergrund für alle, die daran zweifeln. Wird er an einer Funkanlage abgespielt, während Feinde auf der Karte sind, schickt eine freundliche Fraktion vielleicht Kämpfer. In einem Sendungsarchiv kann ein Funkturm ihn ausstrahlen.\n\nBessere Aufnahmen bringen mehr Hilfe. Schlechte verraten den falschen Leuten, dass die Kolonie schwach ist.</RR_Show_Distress.description>
-
-  <RR_Show_Trade.label>Handels-Sendung</RR_Show_Trade.label>
-  <RR_Show_Trade.description>Eine eingängige Werbung für die Waren der Kolonie, mit einer Melodie, die man kaum wieder loswird. An einer Funkanlage abgespielt, lockt sie vielleicht ein Handelsschiff oder eine Karawane an. In einem Sendungsarchiv kann ein Funkturm sie ausstrahlen.\n\nBessere Aufnahmen werden eher beantwortet und erreichen seltenere Händler.</RR_Show_Trade.description>
-
-  <RR_UnfinishedShow.label>unfertige Sendung</RR_UnfinishedShow.label>
-  <RR_UnfinishedShow.description>Eine halb aufgenommene Sendung: ein paar gute Sätze, viel Husten und eine lange Stille, wo das Ende sein sollte. Wer sie begonnen hat, kann sie an einem Aufnahmepult fortsetzen.</RR_UnfinishedShow.description>
+  <RR_RadioStation.description>Ein Livestudio mit Mikrofon, Mischpult und einem Stuhl, den lange Nächte glatt gesessen haben. Kolonisten reden hier mit der Randwelt, bis jemand antwortet.\n\nWähle aus, wozu gesendet wird: um den Ruf zu verbessern, Streit anzufangen, um Geschenke zu bitten, Rekruten zu finden oder Verbündete zu Hilfe zu rufen. Es braucht tagelange Arbeit, ein Publikum zu finden. Gute soziale Fähigkeiten führen schneller zum Ziel und ergeben bessere Sendungen, und bessere Sendungen bewirken mehr und gehen seltener nach hinten los.\n\nBraucht einen funktionierenden Funkturm auf der Karte, bei dem das Senden eingeschaltet ist.</RR_RadioStation.description>
 
 </LanguageData>

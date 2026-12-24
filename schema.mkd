@@ -1,29 +1,29 @@
-# Radio Room: Schema
+# RimRadio: Schema
 
 The detailed breakdown of the mod: design, exact numbers, code layout and the decisions behind them. For installing and playing, see [readme.md](readme.md).
 
 **Balance values:** every number here is a named constant in [RadioConstants.cs](Source/RimRadio/RadioConstants.cs). If you change one, update this file too.
 
-**Contents:** [Overview](#overview) · [Research](#research) · [Buildings](#buildings) · [Daily chance](#daily-chance) · [Broadcasts](#broadcasts) · [Gravships](#gravship-variants-odyssey) · [Work type](#work-type) · [Power](#power-budget) · [Saves](#saves) · [Code](#code) · [Changing the mod](#changing-the-mod) · [Art](#art) · [Decisions](#design-decisions) · [Balance notes](#balance-notes) · [Future ideas](#future-ideas)
+**Contents:** [Overview](#overview) · [Research](#research) · [Buildings](#buildings) · [Broadcasts](#broadcasts) · [Listening](#listening) · [Gravships](#gravship-variants-odyssey) · [Work types](#work-types) · [Power](#power-budget) · [Saves](#saves) · [Code](#code) · [Changing the mod](#changing-the-mod) · [Art](#art) · [Decisions](#design-decisions) · [Balance notes](#balance-notes) · [Future ideas](#future-ideas)
 
 ---
 
 ## Overview
 
-Radio Room extends the comms console with a broadcasting system. Players record broadcasts, build the infrastructure to transmit them, and use them to influence factions, attract resources and recruit pawns.
+RimRadio adds a radio tower and two stations that work through it. One finds things on the world map, the other reaches out to other factions.
 
-**Core appeal:** communication becomes active and skill-based. Recording quality decides how well a broadcast works.
+**Core appeal:** communication becomes active and skill-based. A colonist does the talking or the listening, and their skill decides how well it goes.
 
-**Requires** Harmony. No DLC. Odyssey adds gravship variants, and Ideology affects recruitment.
+**Requires** Harmony. No DLC. Odyssey adds gravship variants and most ancient sites. Ideology adds ancient complexes and affects recruitment.
 
 ```
-Recording Booth (records broadcasts) ──→ Comms Console (play once)
-       ↓
-Radio Show Database (stores broadcasts, played or not)
-       ↓
-Radio Tower (transmits one kind of broadcast at a time)
-       ↑
-Radio Station (optional, up to +10 points of daily chance)
+                      Radio Tower
+        powered ┌──────────┴──────────┐ powered and transmitting
+                ↓                     ↓
+       Listening Station        Radio Station
+         (Intellectual)            (Social)
+                ↓                     ↓
+     Quests on the world map   One of five broadcasts
 ```
 
 Time: 60 ticks = 1 second at normal speed, 2,500 ticks = 1 in-game hour, 60,000 ticks = 1 in-game day.
@@ -34,8 +34,8 @@ Time: 60 ticks = 1 second at normal speed, 2,500 ticks = 1 in-game hour, 60,000 
 
 | Project | Cost | Prerequisites | Unlocks |
 |---|---|---|---|
-| Broadcasting basics | 1,000 | Microelectronics (which also unlocks the comms console) | Recording booth |
-| Radio communications | 2,000 | Broadcasting basics, Electricity | Radio tower, radio station, radio show database |
+| Broadcasting basics | 1,000 | Microelectronics | Radio tower, listening station |
+| Radio communications | 2,000 | Broadcasting basics, Electricity | Radio station |
 
 Both are Industrial. The gravship variants need the same research.
 
@@ -43,113 +43,91 @@ Both are Industrial. The gravship variants need the same research.
 
 ## Buildings
 
-| | Recording booth | Radio tower | Radio show database | Radio station |
-|---|---|---|---|---|
-| Size | 3×1 | 3×3 | 1×1 | 3×2 |
-| Steel | 85 | 150 | 60 | 95 |
-| Components | 4 | 8 | 3 | 5 |
-| Work to build (ticks) | 3,000 | 6,000 | 3,000 | 4,000 |
-| Construction skill | 4 | 6 | 4 | 4 |
-| Hit points | 180 | 400 | 150 | 200 |
-| Power | 150W in use, 10W idle | 50W receiving, 200W transmitting | None | 75W in use, 10W idle |
-| Build menu | Production | Misc | Misc | Misc |
-| Placement | Anywhere, best indoors | Open sky, one per map | Anywhere | Anywhere, best in its own room |
+| | Radio tower | Listening station | Radio station |
+|---|---|---|---|
+| Size | 3×3 | 3×2 | 3×2 |
+| Steel | 150 | 95 | 95 |
+| Components | 8 | 5 | 5 |
+| Work to build (ticks) | 6,000 | 4,000 | 4,000 |
+| Construction skill | 6 | 4 | 4 |
+| Hit points | 400 | 200 | 200 |
+| Power | 50W receiving, 200W transmitting | 75W in use, 10W idle | 75W in use, 10W idle |
+| Placement | Open sky, one per map | Anywhere | Anywhere |
 
-### Recording booth
-
-- A work table with normal bills, one recipe per broadcast.
-- One recording: 12,500 ticks (5 in-game hours, about 3.5 minutes at normal speed), 20 steel and 1 component.
-- Quality comes from the Social skill, with the game's usual random roll. One recording gives about 50 Social XP before the pawn's learning rate.
-- An interrupted recording stays as an *unfinished broadcast*, which its speaker can finish later.
+All three are in the Misc build menu.
 
 ### Radio tower
 
-Two modes, switched with a button:
+*Transmit* is a switch:
 
-| Mode | Power | Extra quest offers | Other |
-|---|---|---|---|
-| Receive | 50W | +15% | |
-| Transmit | 200W | +40% | Rolls for its broadcast once a day. 8% chance of one extra mechanoid raid per 15 days |
+| | Power | Extra quest offers | Listening stations | Radio stations |
+|---|---|---|---|---|
+| Off | 50W | +15% | Work | Can't be used |
+| On | 200W | +40% | Work | Work |
 
-- Transmitting needs at least one database within 20 cells. Without one, the tower only gives the receive bonus and draws no mechanoids.
-- The quest bonus is a daily chance of an extra random quest, as a share of the 0.15 quests a day that vanilla storytellers average.
-- It stops working under any roof, without power, or if another tower on the map comes first.
-- Its timers only advance while it works. Changing the mode or the broadcast restarts the wait for the next roll.
-- If the broadcast can't do anything yet (no hostiles for Distress, for example), the roll is held until it can.
-- When a roll succeeds, one of the stored copies is picked at random, and its quality decides the effect. Nothing is used up.
-- Goodwill and Animosity hit a random faction. At the console the player picks one.
+- While transmitting, there is an 8% chance of one extra mechanoid raid per 15 days.
+- The quest bonus is a daily chance of an extra random quest, as a share of the 0.15 quests a day that vanilla storytellers average. It needs no station.
+- It stops working under any roof, without power, or if another tower on the map comes first. Its daily timer only advances while it works.
+- It can hold one Distress Broadcast, see [Distress](#distress-broadcast).
+- The *Log* tab lists the last 100 results: broadcasts, backfires, traced signals and what the listening stations found. Hovering shows the full text.
+- A red light on the mast blinks softly while the tower has power, whether it transmits or not.
 
-### Radio show database
+### Both stations
 
-A server rack that recordings are loaded into, not a shelf.
+They are worked like the vanilla ground-penetrating scanner, and show the same information when selected.
 
-- Holds 200 broadcasts, in any mix of kinds and qualities. Each takes 1 second (60 ticks) to load.
-- **Remove all** drops everything and turns loading off, so haulers don't put it straight back.
-- **Allow loading** turns loading on or off. What is stored still counts.
-- The *Contents* tab takes out single entries (dropped forbidden). The *Storage* tab sets what is accepted.
-- Links to a tower within 20 cells. No limit per map, but only three count for the flat database bonus.
-- When selected, it lists what is stored, the qualities and the archive bonus.
-- If it is destroyed or uninstalled, the contents drop.
+- A result takes 3 days of work on average and 6 at most, at 100% speed. The odds are the same every moment, and the progress towards the guaranteed result starts again after each one.
+- A button chooses what the station does. It applies to every selected station of that kind, and changing it keeps the progress.
+- They reach the tower from anywhere on the map, and can be indoors. Only the tower needs open sky.
+- There is no limit per map, and each works on its own.
+- They can be uninstalled and moved.
+- If a station can't be used, it says why, and so does the right-click menu. A pawn already working there stops at once, and the progress is kept.
 
-### Radio station
+| | Listening station | Radio station |
+|---|---|---|
+| Needs | A working tower | A working tower that is transmitting |
+| Skill, 0.035 XP a tick | Intellectual | Social |
+| Speed | Research speed | Social impact |
+| The skill also decides | Nothing else | The broadcast's quality |
+| Chooses between | [Listening targets](#listening) | [Broadcasts](#broadcasts) |
 
-- A session takes 4,000 ticks (about 1.6 in-game hours) and gives about 40 Social XP.
-- Afterwards the boost is +10 percentage points on the tower's daily chance, so 3% becomes 13%. It falls by 1 point a day.
-- Pawns only host on their own once the boost is below 9 points and a tower in range is working and set to transmit.
-- The boost is halved outdoors, or in a room shared with beds, work tables, research benches or another station.
-- Only the best station in range counts. The boost applies to whichever broadcast the tower is set to.
+### Listening to the radio
 
----
+A small recreation activity that needs no building. It is only possible while the map's tower is transmitting.
 
-## Daily chance
-
-`(base + databases) × (1 + archive bonus) × broadcast factor + station boost`
-
-| Part | Value |
-|---|---|
-| Base | 1%, or 0.5% for Recruitment and Distress |
-| Databases | +0.5% for each linked database holding the chosen broadcast, up to three |
-| Archive bonus | Each stored copy of the chosen broadcast, up to +30% in total: poor 0.01%, normal 0.025%, good 0.05%, excellent 0.1%, masterwork 0.2%, legendary 0.3% |
-| Broadcast factor | 1, or 1.1 for Recruitment with Ideology. Goodwill and Animosity each have their own constant, both 1 for now |
-| Station boost | Up to +10 percentage points |
-
-The archive bonus multiplies the chance: +30% turns 2.5% into 3.25%. Copies already played at the console count too.
-
-**Target:** about 3% a day with three databases and a decent archive, or 2% for Recruitment and Distress. A regular host brings that to about 12-13%, or one success every eight days or so. The tower shows its current chance, with each part, when selected.
+- Pawns pick it with a weight of 0.3. A walk, a swim and skygazing each have 1.
+- It lasts up to 4,000 ticks and counts as meditative recreation, like those three. It needs hearing.
+- They listen in their own room, or near where they are if they have none. Patients can listen in bed.
 
 ---
 
 ## Broadcasts
 
-All six are items recorded at the booth. They stack to 25, have 50 hit points and a market value of 80, and can't be traded. Each copy can be played once at a comms console, which takes 600 ticks. A played copy is marked *(played)*, no longer stacks with unplayed ones, and can still be archived.
-
-An awful recording counts as poor.
+When a radio station gets its result, the broadcast gets a quality from the worker's Social skill, with the game's usual random roll. An awful one counts as poor. Then it either backfires or works.
 
 | | Poor | Normal | Good | Excellent | Masterwork | Legendary |
 |---|---|---|---|---|---|---|
 | **Backfire chance**, all broadcasts | 15% | 13% | 11% | 9% | 7% | 5% |
-| **Goodwill**, console | +3 | +4 | +6 | +7 | +9 | +10 |
-| **Goodwill**, tower | +2 | +4 | +5 | +7 | +8 | +10 |
+| **Goodwill** | +2 | +4 | +5 | +7 | +8 | +10 |
 | **Animosity**, goodwill | -5 | -6 | -8 | -9 | -11 | -12 |
 | **Animosity**, raid | 1% | 2.4% | 3.8% | 5.2% | 6.6% | 8% |
 | **Animosity**, mechanoid raid | 0% | 0% | 0% | 1% | 2% | 3% |
 | **Charity**, gift value in silver | 100-300 | 300-600 | 400-750 | 500-900 | 650-1,200 | 800-1,500 |
-| **Recruitment**, chance at the console | 5% | 14% | 23% | 32% | 41% | 50% |
 | **Recruitment**, change to each skill | -3 | 0 | +1 | +2 | +4 | +5 |
-| **Distress**, chance at the console | 15% | 20% | 25% | 30% | 35% | 40% |
 | **Distress**, fighters | 3 | 4 | 5 | 6 | 7 | 8 |
-| **Trade**, chance at the console | 10% | 18% | 26% | 34% | 42% | 50% |
 
-The backfire roll comes first, then the console chance. From the tower, the daily chance replaces the console chance. Goodwill, Animosity and Charity always work at the console unless they backfire. The goodwill and Animosity numbers above are after the 80% reduction (see [Decisions](#design-decisions)).
+The goodwill and Animosity numbers are after the 80% reduction (see [Decisions](#design-decisions)).
+
+A radio station can't be used for a broadcast that couldn't do anything, such as Charity without a friendly faction. Distress is the exception.
 
 Raids arrive 4 to 16 hours after they are provoked. None come if the storyteller settings turn off big threats.
 
 ### Goodwill Broadcast
-- Targets any visible faction whose goodwill can still rise.
+- Targets a random visible faction whose goodwill can still rise.
 - **Backfire:** half the gain is lost instead.
 
 ### Animosity Broadcast
-- Targets any visible faction whose goodwill can still fall.
+- Targets a random visible faction whose goodwill can still fall.
 - If the insulted faction isn't hostile, a provoked raid comes from one of the colony's enemies instead.
 - **Backfire:** the insult lands, and a friendly faction also takes half of it personally.
 
@@ -160,33 +138,35 @@ Raids arrive 4 to 16 hours after they are provoked. None come if the storyteller
 
 ### Recruitment Broadcast
 - Uses the vanilla "wanderer joins" letter, so the player can refuse.
-- Excellent or better recordings never bring anyone with these traits: pyromaniac, slow learner, wimp, gourmand, abrasive, annoying voice, creepy breathing, jealous, greedy. The list is in `Defs/RadioDefs/Broadcasts.xml`.
-- **Ideology:** +10 points at the console, and another +10 if the listener shares the colony's ideoligion (half of them do). The tower's chance is multiplied by 1.1. Classic mode counts as not having Ideology.
+- Excellent or better broadcasts never bring anyone with these traits: pyromaniac, slow learner, wimp, gourmand, abrasive, annoying voice, creepy breathing, jealous, greedy. The list is in `Defs/RadioDefs/Broadcasts.xml`.
+- **Ideology:** half of the recruits share the colony's ideoligion. Classic mode counts as not having Ideology.
 - **Backfire:** 15 goodwill lost with a friendly faction.
 
 ### Distress Broadcast
-- Only works while hostiles are on the map.
-- Helpers need 0 goodwill at the console, or 75 (allied) from the tower. They stay as long as vanilla military aid does.
+- Fighters come if hostiles are on the map and a faction has at least 75 goodwill (allied). They stay as long as vanilla military aid does.
+- Otherwise the tower holds the broadcast, and sends it as soon as both are true and it is transmitting. The backfire roll also waits until then.
+- A tower holds one at a time. Until it is sent, radio stations set to Distress can't be used.
 - Industrial or better factions arrive by drop pod, others on foot.
-- A legendary recording also gives +10 goodwill with the helpers.
+- A legendary broadcast also gives +10 goodwill with the helpers.
 - **Backfire:** a raid at half the normal size.
 
-### Trade Broadcast
-The trader is drawn from those that could come right now, by these weights:
+---
 
-| Trader | Weight | Lowest quality | Comes as |
-|---|---|---|---|
-| Bulk goods | 10 | Any | Orbital, outlander and tribal |
-| War merchant | 6 | Any | Tribal |
-| Combat supplier | 6 | Normal | Orbital, outlander |
-| Exotic goods | 4 | Good | Orbital, outlander |
-| Shaman merchant | 4 | Good | Tribal |
-| Pirate merchant or slaver | 2 | Good | Orbital, outlander and tribal |
+## Listening
 
-- Caravans only come from factions that aren't hostile, and the game's own rules for slavers apply.
-- The Empire is left out, because trading with it needs a royal title.
-- Traders from other mods can be added to `TradeTraders` by def name. Names that don't exist are skipped.
-- **Backfire:** 15 goodwill lost with a friendly faction.
+When a listening station gets its result, it starts one random quest from its target's list, out of those that can happen right then. If none can, the log says so and the search starts over.
+
+| Target | Quests | Needs |
+|---|---|---|
+| Faction activity | Bandit camp*, item stash, downed refugee, prisoner willing to join | |
+| | Ancient mercenaries* | Odyssey |
+| Ancient sites | Ancient complex* | Ideology |
+| | Garrison (the armory), warehouse, chemfuel refinery, launch site, infested settlement | Odyssey |
+
+- Those marked * need 350 threat points, a vanilla rule. A new colony has fewer.
+- *Ancient sites* is hidden without Ideology or Odyssey.
+- The quests are the vanilla ones, with their usual rewards, dangers and time limits.
+- The lists are in `Defs/RadioDefs/ListeningTargets.xml`. Other mods can add to them, or add targets of their own.
 
 ---
 
@@ -194,23 +174,26 @@ The trader is drawn from those that could come right now, by these weights:
 
 | Building | Normal | Gravship |
 |---|---|---|
-| Recording booth | 3×1 | 2×1 |
 | Radio tower | 3×3 | 2×2 |
+| Listening station | 3×2 | 3×1 |
 | Radio station | 3×2 | 3×1 |
 
 - They share cost, research, power, work and effects with the originals, and are in the Odyssey build menu.
-- They must be built on gravship substructure. The database has no variant, since it is already 1×1 and fits on a ship.
-- State survives launch and landing: tower settings and timers, the station's boost and the archive.
+- They must be built on gravship substructure.
+- State survives launch and landing: the tower's switch, timer, held broadcast and log, and each station's choice and progress.
 - One working tower per map, counting both kinds. Beside a base with a tower, the ship's tower is silent until it leaves.
-- In orbit, Recruitment waits, because nobody can walk there. Helpers, traders and raids only come from factions that can reach orbit.
+- In orbit, a station can't be used for Recruitment, because nobody can walk there. Helpers and raids only come from factions that can reach orbit.
 
 ---
 
-## Work type
+## Work types
 
-*Radio* in the Work tab covers recording and hosting, with hosting first. Its priority is 925, just before *Construct* and after cooking and hunting, so pawns get to it without manual priorities. It needs Social work, manipulation and talking, and mechs can't do it.
+| | Priority | Comes right after | Needs |
+|---|---|---|---|
+| *Radio* (radio station) | 1,075 | *Warden*, the main Social work type | Social work, manipulation, talking |
+| *Listen* (listening station) | 50 | *Research* | Intellectual work, manipulation, hearing |
 
-Playing a broadcast at the comms console is always a manual order.
+Mechs can't do either. Because *Listen* comes last, a colonist who also researches only gets to it when there is nothing left to research, unless the player sets priorities.
 
 ---
 
@@ -219,15 +202,16 @@ Playing a broadcast at the comms console is always a manual order.
 | Setup | Power |
 |---|---|
 | Tower receiving, nothing else | 50W |
-| Tower transmitting, booth and station idle | 220W |
-| Tower transmitting, booth and station in use | 425W |
+| Tower receiving, listening station in use | 125W |
+| Tower transmitting, both stations idle | 220W |
+| Tower transmitting, both stations in use | 350W |
 
 ---
 
 ## Saves
 
-- The mod can be added to an existing save. New work types start switched off for existing colonists, so *Radio* has to be turned on in the Work tab.
-- Databases built before an update keep their storage settings, so a new kind of broadcast starts unticked in them.
+- The mod can be added to an existing save. New work types start switched off for existing colonists, so *Radio* and *Listen* have to be turned on in the Work tab.
+- **From 0.5 or older:** the recording booth, database and recordings no longer exist. The game reports errors for them on the first load and drops them. Towers and their logs stay, and radio stations start out set to Goodwill. The game saves work priorities by position, so the new work type can shift those of work types from mods loaded later.
 - Def names and the names passed to `Scribe_*` calls are part of the save format. Renaming one breaks existing saves.
 
 ---
@@ -239,26 +223,24 @@ Target: RimWorld 1.7, .NET 10. The namespace is `RimRadio`, the package ID is `A
 | File in `Source/RimRadio` | Contents |
 |---|---|
 | `RadioConstants.cs` | Every balance value |
-| `BalanceTypes.cs` | The types used there: `QualityTable`, `TraderOption`, `BuildingValues` |
+| `BalanceTypes.cs` | The types used there: `QualityTable`, `BuildingValues` |
 | `RimRadioMod.cs` | Entry point, applies the Harmony patches |
 | `DefPatches.cs` | Copies the constants onto the defs at startup |
-| `Defs.cs` | `RadioDefOf` and `BroadcastDef` |
+| `Defs.cs` | `RadioDefOf`, `BroadcastDef` and `ListeningTargetDef` |
 | `BroadcastWorker.cs` | Base worker, Goodwill, Animosity and Charity |
 | `BroadcastWorker_Pawns.cs` | Recruitment (with its quest) and Distress |
-| `BroadcastWorker_Trade.cs` | Trade |
-| `CompRadioShow.cs` | The recording: its kind and whether it has been played |
-| `ShowPlayer.cs` | Comms console menu and the job that plays a recording |
-| `CompRadioTower.cs` | Tower modes, daily rolls, chance and buttons |
-| `RadioStation.cs` | Station boost, work giver and hosting job |
-| `Building_ShowDatabase.cs` | Database storage, buttons and contents tab |
-| `CompPowerWhenUsed.cs` | Idle and in-use power, and the booth's building class |
-| `PlaceWorkers.cs` | One tower per map, link radius and lines |
+| `Stations.cs` | Both stations: when they can be used, their choice, their results, work giver and job |
+| `CompRadioTower.cs` | The tower: transmit switch, quests and raids, held broadcast and blinking light |
+| `RadioLog.cs` | The tower's log entries and tab |
+| `ListenToRadio.cs` | Listening to the radio for recreation |
+| `CompPowerWhenUsed.cs` | Idle and in-use power of the stations |
+| `PlaceWorkers.cs` | One tower per map |
 | `RadioUtility.cs` | Shared helpers: towers, factions, goodwill, raids, quests |
 | `WorkshopPage.cs` | Posts the Workshop page when the mod is uploaded |
 
 | Folder | Contents |
 |---|---|
-| `Defs` | XML for buildings, items, recipes, research, work, jobs and broadcasts |
+| `Defs` | XML for buildings, research, work, jobs, recreation, broadcasts and listening targets |
 | `Languages/English/Keyed` | All text used by the code |
 | `Languages/<other language>` | Translations, see [Translations](#translations) |
 | `Odyssey/Languages` | Translations of the gravship buildings, loaded only with Odyssey through `LoadFolders.xml` |
@@ -271,11 +253,10 @@ Target: RimWorld 1.7, .NET 10. The namespace is `RimRadio`, the package ID is `A
 
 | Patch | Purpose |
 |---|---|
-| `Building_CommsConsole.GetFloatMenuOptions` | Adds *Play broadcast...* to every comms console |
-| `DefGenerator.GenerateImpliedDefs_PreResolve` | Copies the constants onto buildings, items, recipes and research, before the game makes blueprints and frames from them |
+| `DefGenerator.GenerateImpliedDefs_PreResolve` | Copies the constants onto buildings and research, before the game makes blueprints and frames from them |
 | `Workshop.SetWorkshopItemDataFrom` | Sends `Source/Workshop/steam_page.txt` as the description when this mod is uploaded. Does nothing for players or other mods |
 
-Everything else uses the game's own extension points: comps, work givers and storage interfaces.
+Everything else uses the game's own extension points: comps, work givers, jobs and quests.
 
 ### Things to know
 
@@ -284,7 +265,11 @@ Everything else uses the game's own extension points: comps, work givers and sto
 - `AllBuildingsColonistOfDef` reuses one list for every call. Go through `RadioUtility.ColonistBuildings`, which copies it.
 - The first tower in that list is the working one, with the normal kind before the gravship kind.
 - A raid from a faction that can't reach orbit would silently become another faction's. `RadioUtility.QueueRaid` handles this.
-- Dev mode adds buttons to the tower: *Finish broadcast day*, *Broadcast now* and *Extra quest*.
+- The stations extend the vanilla `CompScanner`, so its progress, inspect text and debug button come from the game. Only the roof check is left out.
+- Each work giver names the normal station in `scannerDef` and also covers its gravship variant.
+- `BroadcastWorker.Succeed` and `Backfire` return the entry for the tower's log, or null if nothing came of it.
+- The tower's light is a glow drawn over the lamp in the texture. If the lamp moves in the art, change `LightOffset` in `CompRadioTower.cs`.
+- Dev mode adds *Extra quest* to the tower, and the vanilla scanner's *Find now* button to the stations.
 
 ---
 
@@ -303,17 +288,19 @@ The game's assemblies are found when this folder sits in `RimWorld/Mods`; otherw
 **Adding a broadcast:**
 
 1. Write a `BroadcastWorker` subclass, with its numbers in `RadioConstants.cs`.
-2. Add a `BroadcastDef` in `Broadcasts.xml`, an item in `Items_RadioShows.xml` and a recipe in `Recipes_RadioShows.xml`.
-3. Add an icon in `Textures/Things/Item` and any new text in `RimRadio.xml`.
+2. Add a `BroadcastDef` in `Broadcasts.xml`, and any new text in `RimRadio.xml`.
+3. Add an icon in `designs.py`, see [Art](#art).
 4. Add the new text to each [translation](#translations). Until then it shows in English.
 
-The console menu, tower menu and database pick it up from the def. Item and recipe values are filled in from the constants.
+The station's menu picks it up from the def.
 
-**In-game text:** names follow "X Broadcast". Item and building descriptions have some flavour and no numbers, so they stay true when the balance changes.
+**Adding something to listen for:** add the quest to a list in `ListeningTargets.xml`, or add another `ListeningTargetDef` with its own icon. No code needed.
+
+**In-game text:** names follow "X Broadcast". Descriptions have some flavour and no numbers, so they stay true when the balance changes.
 
 ### Translations
 
-The mod is in English, Chinese (Simplified), French, German, Japanese, Korean, Polish, Portuguese (Brazil), Russian, Spanish (Spain) and Spanish (Latin America). No native speaker has checked the translations yet.
+The mod is in English, Chinese (Simplified), French, German, Japanese, Korean, Polish, Portuguese (Brazil), Russian, Spanish (Spain) and Spanish (Latin America). They were made with some help from AI, and no native speaker has checked them yet.
 
 | In each language's folder | Contents |
 |---|---|
@@ -328,27 +315,19 @@ The mod is in English, Chinese (Simplified), French, German, Japanese, Korean, P
 - Keep `{0}`, `TargetA`, `\n` and `questName->` as they are.
 - Gravship text belongs in `Odyssey/Languages`. Anywhere else, the game reports translation errors to players without Odyssey.
 - `case.txt` must be lower case, because the game looks for that name and Linux tells the difference.
-- Use the game's own terms, for example for goodwill and the comms console. They are in the `.tar` files in `RimWorld/Data/Core/Languages`.
+- Use the game's own terms, for example for goodwill and scanning. They are in the `.tar` files in `RimWorld/Data/Core/Languages`.
 
 ---
 
 ## Art
 
-| Building | Normal | Gravship |
-|---|---|---|
-| Recording booth | A, Classic studio | C, Modern |
-| Radio tower | A, Lattice mast | A, Lattice mast |
-| Radio station | D, Talk show | C, Modern |
-| Radio show database | C, Server rack | |
-
-The scripts in `Source/Art` draw every option that was considered, and reproduce the installed building textures exactly. They need Python with pycairo:
+`Source/Art/designs.py` draws every building and icon straight into `Textures`. It needs Python with pycairo:
 
 ```
-python3 Source/Art/sheet.py <output folder>      # options A-C for every building
-python3 Source/Art/stations.py <output folder>   # radio station options D-I
+python3 Source/Art/designs.py
 ```
 
-Copy the results from the option's folder into `Textures/Things/Building`. The rejected options are also in the git history, under `ArtOptions`.
+Two textures are plain images, not drawn by a script: the light's glow (`RR_TowerLightGlow.png`) and the *Transmit* icon (`RR_Transmit.png`). Earlier designs are in the git history, under `ArtOptions`.
 
 `Source/Art/workshop.py` draws the Steam Workshop graphics from the same art, and `About/Preview.png`. It also needs Pillow and the Ubuntu font. The numbers on the cards are typed into the script, so update them there when the balance changes.
 
@@ -356,7 +335,19 @@ Copy the results from the option's folder into `Textures/Things/Building`. The r
 python3 Source/Art/workshop.py Source/Workshop
 ```
 
-The comms console in the animation is the game's own texture, saved as `Source/Art/base_game/CommsConsole_south.png`. It belongs to Ludeon Studios and isn't covered by the mod's MIT licence.
+The animation, `01_how_it_works.gif`, is put together from the game's own textures and drawing rules, not recorded in the game:
+
+| File in `Source/Art` | Contents |
+|---|---|
+| `workshop.py` | The steps, their captions and who walks where |
+| `ingame.py` | Draws the colony: pawns, doors, selection, buttons, menus, letters and drop pods |
+| `kit.py` | Shapes, shading and gadgets shared by all drawings |
+| `base_game.py` | Gets the game's textures and fonts from the installed game |
+| `extract` | Decodes those textures, using the game's own library |
+
+The first run fills `~/.cache/rimradio_art`. That needs `zstd`, the .NET SDK and this folder in `RimWorld/Mods`. Delete the cache after a game update to get the new art.
+
+The game's art belongs to Ludeon Studios and isn't covered by the mod's MIT licence. The animation is the only file here that has any of it.
 
 The page text is `Source/Workshop/steam_page.txt`, and `Source/Workshop/posting.md` explains how to publish it.
 
@@ -366,36 +357,39 @@ The page text is `Source/Workshop/steam_page.txt`, and `Source/Workshop/posting.
 
 | Question | Answer |
 |---|---|
-| Can broadcasts be sold to other factions? | No |
+| Why are there no recordings any more? | Until 0.5, broadcasts were recorded at a booth, stored in a database and played at the comms console. That was a lot of hauling for a small chance. Now the work at a station leads straight to the result |
+| Why like the ground-penetrating scanner? | Players already know it: put someone to work, and something turns up within a few days |
+| Why does listening work while the tower isn't transmitting? | It only receives. That leaves a safe way to use the radio, without mechanoids tracing it |
+| Is there a Trade Broadcast? | Not any more. The comms console can already call traders |
+| Do factions respond differently to each kind of broadcast? | No |
+| Is there a "Radio Personality" trait? | No |
+| Is there a music or morale broadcast for colonists? | Not for now. Other mods already add radios for colonists, and this one fills the gaps they leave |
 | Do failed broadcasts have penalties? | Yes, they can backfire |
 | Limited tower range, or relays between towers? | No |
-| Can several broadcasts be sent at once? | No, one per base |
+| Can several broadcasts be sent at once? | Yes, with several radio stations. Each needs its own colonist |
 | Does pawn fame affect the colony's reputation? | No, RimWorld has no fame system |
-| Do played broadcasts still count in the database? | Yes, a small passive amount |
-| Do stored broadcasts boost every broadcast? | No, only their own kind |
-| How are Goodwill and Animosity weakened? | Their effects are cut by 80%, at the console and from the tower, raid chances included. Their chance was meant to be 10% of the original rate, which the overall cut to about 3% a day already achieves without a station, so it isn't cut twice. `GoodwillDailyChanceFactor` and `AnimosityDailyChanceFactor` can lower it further. The station boost is added in full |
+| How are Goodwill and Animosity weakened? | Their effects are cut by 80%, raid chances included. See `GoodwillEffectFactor` and `AnimosityEffectFactor` |
+| Why does the tower hold a Distress Broadcast? | A result takes days, so it would hardly ever fall in the middle of an attack |
 | What does "+8% mechanoid raids" mean? | An 8% chance of one extra raid per 15 days of transmitting |
 | How long do Distress fighters stay? | As long as vanilla military aid, not the 20-60 minutes first planned |
 
-The repository is private under Aevear, and the mod is licensed under MIT.
+The repository is public under Aevear, because the Steam page loads its images from it, and the mod is licensed under MIT.
 
 ---
 
 ## Balance notes
 
-- The **booth** costs somewhat less than a machining table (150 steel, 5 components), since it makes one item at a time.
 - The **tower** takes twice the components of a comms console (120 steel, 4 components), for its complexity and central role.
-- **Low daily chances** make transmissions a bonus, not a guarantee.
-- The **archive cap** of +30% and the limit of three counted databases prevent endless scaling.
-- **Mechanoid raids** while transmitting make receive or transmit a real choice.
+- **Three days** for a result is the vanilla scanner's pace. It is the same for every broadcast, which makes Recruitment strong for its cost in time, and Goodwill rather weak. `StationAverageDays` changes the pace of all of them.
+- The real price of a result is a colonist's **time**. Several stations only help with several colonists.
+- **Mechanoid raids** while transmitting make the switch a real choice.
 
 ---
 
 ## Future ideas
 
-- **Degradation:** broadcasts lose quality after repeated use, and poor ones become unusable.
-- **Pawn fame:** skilled creators earn a reputation, with a "Radio Personality" trait after 10 legendary broadcasts.
-- **Faction preferences:** factions respond differently to each kind of broadcast.
+- **More to listen for:** distress calls from others, or trade caravans passing by.
+- **Pawn fame:** skilled hosts earn a reputation.
 - **Advanced broadcasts:** propaganda aimed at specific pawns, technical broadcasts.
 - **Hospitality Broadcast:** more visitor groups through the Hospitality mod. On hold until that mod supports RimWorld 1.7.
 - **Station variants:** research, medical and morale stations.

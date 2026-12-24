@@ -1,37 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 
-  <RR_RecordingBooth.label>mesa de grabación</RR_RecordingBooth.label>
-  <RR_RecordingBooth.description>Una mesa insonorizada con un micrófono, una grabadora de cinta y una lámpara que dice «EN EL AIRE», sea verdad o no. Aquí los colonos graban emisiones de radio para reproducirlas en una consola de comunicaciones o archivarlas para una torre de radio.\n\nUna buena voz importa más que un buen equipo: cuanto mejor sea la habilidad social, mejor será la grabación.</RR_RecordingBooth.description>
-
   <RR_RadioTower.label>torre de radio</RR_RadioTower.label>
-  <RR_RadioTower.description>Un alto mástil de acero que zumba con el viento y se ve, y se oye, desde muy lejos. Al recibir, capta ofertas de trabajo de desconocidos lejanos. Al transmitir, capta todavía más y emite las grabaciones de los archivos de radio cercanos, una y otra vez, hasta que alguien responde.\n\nEl Borde está lleno de oyentes, y no todos son humanos. Los mecanoides pueden rastrear la señal hasta la colonia.\n\nDebe estar a cielo abierto. En las ondas de un mapa no hay sitio para una segunda torre.</RR_RadioTower.description>
+  <RR_RadioTower.description>Un alto mástil de acero que zumba con el viento y se ve, y se oye, desde muy lejos. Las estaciones de escucha y de radio de todo el mapa funcionan a través de él, y capta por sí solo ofertas de trabajo de desconocidos lejanos.\n\nLa transmisión se puede encender y apagar. Mientras está encendida, las estaciones de radio se pueden usar y llegan más ofertas, pero el Borde está lleno de oyentes, y no todos son humanos. Los mecanoides pueden rastrear la señal hasta la colonia.\n\nDebe estar a cielo abierto. En las ondas de un mapa no hay sitio para una segunda torre.</RR_RadioTower.description>
 
-  <RR_RadioShowDatabase.label>archivo de radio</RR_RadioShowDatabase.label>
-  <RR_RadioShowDatabase.description>Un zumbante armario de servidores que guarda todas las emisiones que la colonia ha grabado, incluso las que nadie quiere volver a oír. Los transportistas guardan aquí las grabaciones, y una torre de radio cercana puede transmitir todo lo que contiene.\n\nCon una gran colección de buenas grabaciones, es más probable que la torre llegue a alguien. Las emisiones ya reproducidas siguen contando.</RR_RadioShowDatabase.description>
+  <RR_ListeningStation.label>estación de escucha</RR_ListeningStation.label>
+  <RR_ListeningStation.description>Unos buenos auriculares, un mapa de la región y un receptor con más diales de los que nadie sabe explicar. El colono que trabaja aquí rebusca entre la estática cosas que valga la pena saber.\n\nElige qué escuchar: lo que traman otras facciones de los alrededores o las señales de lugares antiguos. Cada hallazgo es una misión nueva. Encontrar algo lleva días de trabajo, y quien es hábil investigando tarda menos.\n\nNecesita una torre de radio en funcionamiento en el mapa. No hace falta que transmita, porque escuchar es silencioso.</RR_ListeningStation.description>
 
   <RR_RadioStation.label>estación de radio</RR_RadioStation.label>
-  <RR_RadioStation.description>Un estudio en directo con un micrófono, una mesa de mezclas y una silla desgastada por muchas noches largas. El colono que locuta aquí llena el silencio entre grabaciones con noticias, cotilleos y chistes malísimos, así los oyentes no cambian de emisora y las emisiones de la torre de radio cercana llegan a unos cuantos oídos más.\n\nLa audiencia se marcha cuando no hay nadie en antena, así que alguien tiene que volver de vez en cuando. Para cada torre solo cuenta la mejor estación.\n\nHace falta silencio. La estación ayuda menos al aire libre o en una sala compartida con camas, mesas de trabajo o de investigación.</RR_RadioStation.description>
-
-  <RR_Show_Goodwill.label>Emisión de buena voluntad</RR_Show_Goodwill.label>
-  <RR_Show_Goodwill.description>Una grabación llena de palabras amables sobre otra facción: su valor, su cocina, sus sombreros tan sensatos. Reprodúcela en una consola de comunicaciones para mejorar las relaciones con la facción que elijas, o guárdala en un archivo de radio para que la transmita una torre de radio.\n\nUn elogio mal dicho puede sonar mucho a burla.</RR_Show_Goodwill.description>
-
-  <RR_Show_Animosity.label>Emisión de animosidad</RR_Show_Animosity.label>
-  <RR_Show_Animosity.description>Una grabación de insultos cuidadosamente documentados sobre otra facción, sus líderes y sus madres. Reprodúcela en una consola de comunicaciones para empeorar las relaciones con la facción que elijas, o guárdala en un archivo de radio para que la transmita una torre de radio.\n\nLos oyentes enfadados pueden responder con un asalto, y se sabe que las grabaciones más hirientes atraen a los mecanoides.</RR_Show_Animosity.description>
-
-  <RR_Show_Charity.label>Emisión benéfica</RR_Show_Charity.label>
-  <RR_Show_Charity.description>Una petición de ayuda grabada, con voz temblorosa y una guitarra triste de fondo. Reprodúcela en una consola de comunicaciones para pedir un regalo a las facciones amistosas, o guárdala en un archivo de radio para que la transmita una torre de radio.\n\nCuanto más conmovedora es la actuación, más generosos son los oyentes.</RR_Show_Charity.description>
-
-  <RR_Show_Recruitment.label>Emisión de reclutamiento</RR_Show_Recruitment.label>
-  <RR_Show_Recruitment.description>Una alegre invitación a una nueva vida en la colonia. Menciona las comidas calientes y omite los asaltos. Reprodúcela en una consola de comunicaciones y quizá alguien pida unirse, o guárdala en un archivo de radio para que la transmita una torre de radio.\n\nLas mejores grabaciones son más convincentes y atraen a gente más capaz.</RR_Show_Recruitment.description>
-
-  <RR_Show_Distress.label>Emisión de socorro</RR_Show_Distress.label>
-  <RR_Show_Distress.description>Una llamada de auxilio grabada, con disparos de fondo para quien lo dude. Reprodúcela en una consola de comunicaciones mientras haya enemigos en el mapa y quizá una facción amistosa envíe combatientes, o guárdala en un archivo de radio para que la transmita una torre de radio.\n\nLas mejores grabaciones traen más ayuda. Las malas revelan a quien no deben que la colonia es débil.</RR_Show_Distress.description>
-
-  <RR_Show_Trade.label>Emisión comercial</RR_Show_Trade.label>
-  <RR_Show_Trade.description>Un anuncio pegadizo de los productos de la colonia, con una melodía muy difícil de olvidar. Reprodúcela en una consola de comunicaciones y quizá se acerque una nave comercial o una caravana, o guárdala en un archivo de radio para que la transmita una torre de radio.\n\nLas mejores grabaciones reciben respuesta más a menudo y llegan a comerciantes menos comunes.</RR_Show_Trade.description>
-
-  <RR_UnfinishedShow.label>emisión inacabada</RR_UnfinishedShow.label>
-  <RR_UnfinishedShow.description>Una emisión a medio grabar: unas pocas frases buenas, mucha tos y un largo silencio donde debería estar el final. Quien la empezó puede retomarla en una mesa de grabación.</RR_UnfinishedShow.description>
+  <RR_RadioStation.description>Un estudio en directo con un micrófono, una mesa de mezclas y una silla desgastada por muchas noches largas. El colono que trabaja aquí le habla al Borde hasta que alguien responde.\n\nElige para qué sirven las emisiones: mejorar la reputación, buscar pelea, pedir regalos, encontrar reclutas o llamar a los aliados en busca de ayuda. Encontrar audiencia lleva días de trabajo. Con buenas habilidades sociales se tarda menos y la emisión sale mejor, y una emisión mejor consigue más y fracasa menos.\n\nNecesita una torre de radio en funcionamiento en el mapa, con la transmisión encendida.</RR_RadioStation.description>
 
 </LanguageData>

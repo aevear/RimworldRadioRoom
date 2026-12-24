@@ -11,16 +11,12 @@ namespace RimRadio
     {
         public static bool IdeologyMatters => ModsConfig.IdeologyActive && !Find.IdeoManager.classicMode;
 
-        public static bool InRadioRange(Vector3 a, Vector3 b)
-        {
-            return (a - b).MagnitudeHorizontalSquared() <= RadioConstants.LinkRadius * RadioConstants.LinkRadius;
-        }
-
-        /// <summary>The radio tower and its gravship variant, if Odyssey is active.</summary>
+        // Each building and its gravship variant, if Odyssey is active.
         public static IEnumerable<ThingDef> TowerDefs => new[] { RadioDefOf.RR_RadioTower, RadioDefOf.RR_GravRadioTower }.Where(d => d != null);
 
-        /// <summary>The radio station and its gravship variant, if Odyssey is active.</summary>
-        public static IEnumerable<ThingDef> StationDefs => new[] { RadioDefOf.RR_RadioStation, RadioDefOf.RR_GravRadioStation }.Where(d => d != null);
+        public static IEnumerable<ThingDef> RadioStationDefs => new[] { RadioDefOf.RR_RadioStation, RadioDefOf.RR_GravRadioStation }.Where(d => d != null);
+
+        public static IEnumerable<ThingDef> ListeningStationDefs => new[] { RadioDefOf.RR_ListeningStation, RadioDefOf.RR_GravListeningStation }.Where(d => d != null);
 
         public static IEnumerable<Building> ColonistBuildings(Map map, IEnumerable<ThingDef> defs)
         {
@@ -32,6 +28,13 @@ namespace RimRadio
         public static CompRadioTower TowerOn(Map map)
         {
             return map == null ? null : ColonistBuildings(map, TowerDefs).FirstOrDefault()?.TryGetComp<CompRadioTower>();
+        }
+
+        /// <summary>Whether the map's tower is on the air right now.</summary>
+        public static bool TransmittingOn(Map map)
+        {
+            CompRadioTower tower = TowerOn(map);
+            return tower != null && tower.Working && tower.Transmitting;
         }
 
         public static bool InSpace(Map map)

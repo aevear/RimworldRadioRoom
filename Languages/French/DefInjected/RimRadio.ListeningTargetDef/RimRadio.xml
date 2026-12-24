@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <RR_FactionActivity.label>activité des factions</RR_FactionActivity.label>
+  <RR_FactionActivity.description>Espionner les autres factions : camps de bandits, caches, prisonniers, voyageurs en détresse et embuscades. Chaque découverte est une nouvelle quête.</RR_FactionActivity.description>
+
+  <RR_AncientSites.label>sites anciens</RR_AncientSites.label>
+  <RR_AncientSites.description>Chercher de vieilles machines qui émettent encore : armureries, entrepôts, raffineries, sites de lancement et complexes scellés. Chaque découverte est une nouvelle quête.</RR_AncientSites.description>
+
+</LanguageData>

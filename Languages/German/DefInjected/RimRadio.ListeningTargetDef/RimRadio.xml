@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <RR_FactionActivity.label>Aktivität von Fraktionen</RR_FactionActivity.label>
+  <RR_FactionActivity.description>Andere Fraktionen abhören: Banditenlager, Verstecke, Gefangene, gestrandete Reisende und Hinterhalte. Jeder Fund ist eine neue Quest.</RR_FactionActivity.description>
+
+  <RR_AncientSites.label>antike Stätten</RR_AncientSites.label>
+  <RR_AncientSites.description>Nach alten Maschinen horchen, die noch senden: Waffenlager, Lagerhäuser, Raffinerien, Startplätze und versiegelte Komplexe. Jeder Fund ist eine neue Quest.</RR_AncientSites.description>
+
+</LanguageData>

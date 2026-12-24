@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 
-  <RR_HostRadioStation.reportString>正在TargetA主持直播。</RR_HostRadioStation.reportString>
+  <RR_HostRadioStation.reportString>正在TargetA广播。</RR_HostRadioStation.reportString>
 
-  <RR_PlayShow.reportString>正在TargetA播放TargetB。</RR_PlayShow.reportString>
+  <RR_WorkListeningStation.reportString>正在TargetA监听。</RR_WorkListeningStation.reportString>
+
+  <RR_ListenToRadio.reportString>听广播。</RR_ListenToRadio.reportString>
 
 </LanguageData>

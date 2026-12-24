@@ -8,9 +8,7 @@
     <label>Goodwill Broadcast</label>
     <description>Praise a random faction. Raises goodwill.</description>
     <workerClass>RimRadio.BroadcastWorker_Goodwill</workerClass>
-    <showDef>RR_Show_Goodwill</showDef>
-    <recipeDef>RR_Record_Goodwill</recipeDef>
-    <playerPicksFaction>true</playerPicksFaction>
+    <iconPath>UI/Commands/RR_Broadcast_Goodwill</iconPath>
   </RimRadio.BroadcastDef>
 
   <RimRadio.BroadcastDef>
@@ -18,18 +16,15 @@
     <label>Animosity Broadcast</label>
     <description>Insult a random faction. Lowers goodwill and may provoke a raid.</description>
     <workerClass>RimRadio.BroadcastWorker_Animosity</workerClass>
-    <showDef>RR_Show_Animosity</showDef>
-    <recipeDef>RR_Record_Animosity</recipeDef>
-    <playerPicksFaction>true</playerPicksFaction>
+    <iconPath>UI/Commands/RR_Broadcast_Animosity</iconPath>
   </RimRadio.BroadcastDef>
 
   <RimRadio.BroadcastDef>
     <defName>RR_Charity</defName>
     <label>Charity Broadcast</label>
-    <description>Ask friendly factions for supplies.</description>
+    <description>Ask friendly factions for a gift: silver, components, medicine or food.</description>
     <workerClass>RimRadio.BroadcastWorker_Charity</workerClass>
-    <showDef>RR_Show_Charity</showDef>
-    <recipeDef>RR_Record_Charity</recipeDef>
+    <iconPath>UI/Commands/RR_Broadcast_Charity</iconPath>
   </RimRadio.BroadcastDef>
 
   <RimRadio.BroadcastDef>
@@ -37,8 +32,7 @@
     <label>Recruitment Broadcast</label>
     <description>Invite wanderers to join the colony.</description>
     <workerClass>RimRadio.BroadcastWorker_Recruitment</workerClass>
-    <showDef>RR_Show_Recruitment</showDef>
-    <recipeDef>RR_Record_Recruitment</recipeDef>
+    <iconPath>UI/Commands/RR_Broadcast_Recruitment</iconPath>
     <!-- Recruits drawn by broadcasts of at least this quality never have the traits below. -->
     <goodTraitsMinQuality>Excellent</goodTraitsMinQuality>
     <badTraits>
@@ -57,19 +51,10 @@
   <RimRadio.BroadcastDef>
     <defName>RR_Distress</defName>
     <label>Distress Broadcast</label>
-    <description>Ask an allied faction for fighters. Waits until hostiles are on the map.</description>
+    <description>Ask an allied faction for fighters. If there are no hostiles on the map yet, the radio tower keeps the call and sends it when they come.</description>
     <workerClass>RimRadio.BroadcastWorker_Distress</workerClass>
-    <showDef>RR_Show_Distress</showDef>
-    <recipeDef>RR_Record_Distress</recipeDef>
-  </RimRadio.BroadcastDef>
-
-  <RimRadio.BroadcastDef>
-    <defName>RR_Trade</defName>
-    <label>Trade Broadcast</label>
-    <description>Call a trader: a ship in orbit or a caravan.</description>
-    <workerClass>RimRadio.BroadcastWorker_Trade</workerClass>
-    <showDef>RR_Show_Trade</showDef>
-    <recipeDef>RR_Record_Trade</recipeDef>
+    <iconPath>UI/Commands/RR_Broadcast_Distress</iconPath>
+    <heldUntilNeeded>true</heldUntilNeeded>
   </RimRadio.BroadcastDef>
 
 </Defs>

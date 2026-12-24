@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 
+  <!-- Next to Warden (1100), the main Social work type. -->
   <WorkTypeDef>
     <defName>RR_Broadcasting</defName>
     <labelShort>radio</labelShort>
     <pawnLabel>Radio operator</pawnLabel>
     <gerundLabel>working the radio</gerundLabel>
-    <description>Record radio broadcasts at a recording booth and host at a radio station.</description>
+    <description>Broadcast to other factions at a radio station.</description>
     <verb>Work the radio at</verb>
-    <!-- Above construction, mining and crafting. Without manual priorities, pawns do work strictly in this order and rarely get to the bottom. -->
-    <naturalPriority>925</naturalPriority>
+    <naturalPriority>1075</naturalPriority>
     <relevantSkills>
       <li>Social</li>
     </relevantSkills>
@@ -19,37 +19,52 @@
     </workTags>
   </WorkTypeDef>
 
+  <!-- Right after Research (100). -->
+  <WorkTypeDef>
+    <defName>RR_Listening</defName>
+    <labelShort>listen</labelShort>
+    <pawnLabel>Listener</pawnLabel>
+    <gerundLabel>listening</gerundLabel>
+    <description>Search the airwaves for quests and sites at a listening station.</description>
+    <verb>Listen at</verb>
+    <naturalPriority>50</naturalPriority>
+    <relevantSkills>
+      <li>Intellectual</li>
+    </relevantSkills>
+    <workTags>
+      <li>Intellectual</li>
+      <li>AllWork</li>
+    </workTags>
+  </WorkTypeDef>
+
   <WorkGiverDef>
-    <defName>RR_DoBillsRecordingBooth</defName>
-    <label>record broadcasts at recording booth</label>
-    <giverClass>WorkGiver_DoBill</giverClass>
+    <defName>RR_HostRadioStation</defName>
+    <label>broadcast at radio station</label>
+    <giverClass>RimRadio.WorkGiver_WorkStation</giverClass>
     <workType>RR_Broadcasting</workType>
+    <scannerDef>RR_RadioStation</scannerDef>
     <priorityInType>50</priorityInType>
-    <fixedBillGiverDefs>
-      <li>RR_RecordingBooth</li>
-      <li MayRequire="Ludeon.RimWorld.Odyssey">RR_GravRecordingBooth</li>
-    </fixedBillGiverDefs>
-    <verb>record at</verb>
-    <gerund>recording at</gerund>
+    <verb>broadcast at</verb>
+    <gerund>broadcasting at</gerund>
     <requiredCapacities>
       <li>Manipulation</li>
       <li>Talking</li>
     </requiredCapacities>
-    <prioritizeSustains>true</prioritizeSustains>
     <canBeDoneByMechs>false</canBeDoneByMechs>
   </WorkGiverDef>
 
   <WorkGiverDef>
-    <defName>RR_HostRadioStation</defName>
-    <label>host at radio station</label>
-    <giverClass>RimRadio.WorkGiver_HostRadioStation</giverClass>
-    <workType>RR_Broadcasting</workType>
-    <priorityInType>100</priorityInType>
-    <verb>host at</verb>
-    <gerund>hosting at</gerund>
+    <defName>RR_WorkListeningStation</defName>
+    <label>listen at listening station</label>
+    <giverClass>RimRadio.WorkGiver_WorkStation</giverClass>
+    <workType>RR_Listening</workType>
+    <scannerDef>RR_ListeningStation</scannerDef>
+    <priorityInType>50</priorityInType>
+    <verb>listen at</verb>
+    <gerund>listening at</gerund>
     <requiredCapacities>
       <li>Manipulation</li>
-      <li>Talking</li>
+      <li>Hearing</li>
     </requiredCapacities>
     <canBeDoneByMechs>false</canBeDoneByMechs>
   </WorkGiverDef>

@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 
-  <RR_GravRecordingBooth.label>グラヴシップ用録音ブース</RR_GravRecordingBooth.label>
-  <RR_GravRecordingBooth.description>寝台と隔壁の間に収まるように切り詰めた録音デスク. 入植者がここでラジオ放送を収録し, 通信機で流したり, 電波塔のために保管したりできる. 防音材がエンジン音のほとんどをさえぎる.\n\n良い機材よりも良い話し手が大切だ. 話し手の社交スキルが高いほど, 録音の出来も良くなる.\n\nグラヴシップの土台の上にのみ建設できる.</RR_GravRecordingBooth.description>
-
   <RR_GravRadioTower.label>グラヴシップ用電波塔</RR_GravRadioTower.label>
-  <RR_GravRadioTower.description>船が揺れても動かない, ずんぐりとして頑丈に補強されたマスト. 受信中は, 遠くの見知らぬ人々からの仕事の依頼を拾う. 送信中はさらに多くの依頼を拾い, 近くの放送アーカイブに保管された放送を流す. メカノイドも聞いている.\n\n屋根のない場所が必要で, 1つのマップの電波には塔1つ分の余地しかない. 稼働中の別の電波塔のそばに着陸すると, こちらは沈黙したままになる.\n\nグラヴシップの土台の上にのみ建設できる.</RR_GravRadioTower.description>
+  <RR_GravRadioTower.description>船が揺れても動かない, ずんぐりとして頑丈に補強されたマスト. マップ中の傍受席とラジオ放送席はこの塔を通じて働き, 塔自身も遠くの見知らぬ人々からの仕事の依頼を拾う.\n\n送信は入り切りできる. 入れている間はラジオ放送席が使え, 依頼も増えるが, メカノイドも聞いている.\n\n屋根のない場所が必要で, 1つのマップの電波には塔1つ分の余地しかない. 別の電波塔のそばに着陸すると, こちらは沈黙したままになる.\n\nグラヴシップの土台の上にのみ建設できる.</RR_GravRadioTower.description>
+
+  <RR_GravListeningStation.label>グラヴシップ用傍受席</RR_GravListeningStation.label>
+  <RR_GravListeningStation.description>今週たまたま船がいる場所の地図を備えた, 細身の受信デスク. 入植者がここで雑音をかき分け, 知る価値のあることを探す.\n\n何を聞くかを選ぶ: 近くの他の派閥の動き, または古代の遺跡からの信号. 発見はどれも新しいクエストになり, 研究が得意な入植者ほど早く見つける.\n\nマップに稼働中の電波塔が必要. 送信している必要はない.\n\nグラヴシップの土台の上にのみ建設できる.</RR_GravListeningStation.description>
 
   <RR_GravRadioStation.label>グラヴシップ用ラジオ放送席</RR_GravRadioStation.label>
-  <RR_GravRadioStation.description>話の途中で司会者が滑っていかないよう, 甲板にボルトで固定された細身の生放送用コンソール. 入植者がここで司会をし, 録音の合間をニュースや噂話, 窓からの眺めで埋める. おかげで聞き手は離れず, 近くの電波塔の放送が届きやすくなる.\n\n司会には静かな専用の部屋が一番だ.\n\nグラヴシップの土台の上にのみ建設できる.</RR_GravRadioStation.description>
+  <RR_GravRadioStation.description>話の途中で誰も滑っていかないよう, 甲板にボルトで固定された細身の生放送用コンソール. 入植者がここで, 誰かが応えるまで辺境の星に語りかける.\n\n放送の目的を選ぶ: 友好値を上げる, けんかを売る, 贈り物を求める, 新しい仲間を探す, 同盟者に助けを求める. 社交スキルが高いほど早く成果が出て, 放送の品質も上がる.\n\nマップに稼働中の電波塔があり, 送信が入っている必要がある.\n\nグラヴシップの土台の上にのみ建設できる.</RR_GravRadioStation.description>
 
 </LanguageData>

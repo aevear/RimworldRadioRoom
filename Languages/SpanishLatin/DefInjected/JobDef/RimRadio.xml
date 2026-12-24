@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 
-  <RR_HostRadioStation.reportString>locutando en TargetA.</RR_HostRadioStation.reportString>
+  <RR_HostRadioStation.reportString>emitiendo en TargetA.</RR_HostRadioStation.reportString>
 
-  <RR_PlayShow.reportString>reproduciendo TargetB en TargetA.</RR_PlayShow.reportString>
+  <RR_WorkListeningStation.reportString>escuchando en TargetA.</RR_WorkListeningStation.reportString>
+
+  <RR_ListenToRadio.reportString>escuchando la radio.</RR_ListenToRadio.reportString>
 
 </LanguageData>

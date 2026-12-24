@@ -1,13 +1,11 @@
-mesa de gravação
 torre de rádio
 estação de rádio
-mesa de gravação de gravinave
 torre de rádio de gravinave
 estação de rádio de gravinave
-transmissão inacabada
 transmissão de boa vontade
 transmissão de animosidade
 transmissão de caridade
 transmissão de recrutamento
 transmissão de socorro
-transmissão de comércio
+estação de escuta
+estação de escuta de gravinave

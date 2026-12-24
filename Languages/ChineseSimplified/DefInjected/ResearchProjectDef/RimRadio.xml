@@ -2,9 +2,9 @@
 <LanguageData>
 
   <RR_BroadcastingBasics.label>广播基础</RR_BroadcastingBasics.label>
-  <RR_BroadcastingBasics.description>录制用于广播的音频。解锁录音台。</RR_BroadcastingBasics.description>
+  <RR_BroadcastingBasics.description>竖起一座天线塔，听听边缘世界都在谈论什么。解锁无线电塔和监听台。</RR_BroadcastingBasics.description>
 
   <RR_RadioCommunications.label>无线电通信</RR_RadioCommunications.label>
-  <RR_RadioCommunications.description>将录制好的广播发送到远方。解锁无线电塔、直播台和广播资料库。</RR_RadioCommunications.description>
+  <RR_RadioCommunications.description>开口回应。向远方的其他派系广播。解锁直播台。</RR_RadioCommunications.description>
 
 </LanguageData>

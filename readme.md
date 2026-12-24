@@ -1,6 +1,6 @@
-# Radio Room
+# RimRadio
 
-A RimWorld 1.7 mod. Pawns record radio broadcasts, archive them, and send them out to the rest of the rim.
+A RimWorld 1.7 mod. Build a radio tower, listen in on the rest of the rim, and send out broadcasts of your own.
 
 ## Requirements
 
@@ -11,19 +11,23 @@ A RimWorld 1.7 mod. Pawns record radio broadcasts, archive them, and send them o
 ## Install
 
 1. Put this folder in `RimWorld/Mods`.
-2. Turn on Harmony and Radio Room in the mod list, with Harmony first.
+2. Turn on Harmony and RimRadio in the mod list, with Harmony first.
 
-You can add it to an existing save. RimWorld starts new work types switched off for colonists you already have, so turn on *Radio* for someone in the Work tab, or nobody will record or host.
+You can add it to an existing save. RimWorld starts new work types switched off for colonists you already have, so turn on *Radio* and *Listen* for someone in the Work tab, or nobody will use the stations.
+
+**Updating from 0.5 or older:** the recording booth, the radio show database and all recordings are gone. A save that has them shows errors the first time it is loaded, and they disappear. Towers and radio stations stay. Keep a backup, turn on *Listen*, and look over your work priorities, because the new work type can shift them.
 
 ## How to play
 
-1. Research **broadcasting basics** and build a **recording booth**. Add bills for the broadcasts you want. Better Social skill makes better recordings.
-2. To use a broadcast right away, select a pawn, right-click a **comms console** and choose *Play broadcast...* Each recording can be played once.
-3. To keep broadcasting, research **radio communications** and build a **radio tower** under open sky, with a **radio show database** within 20 cells. Haulers load recordings into the database, including ones you have already played.
-4. Select the tower, switch it to transmit and choose a broadcast. Once a day it has a small chance to work. Transmitting never uses up recordings.
-5. For much better odds, build a **radio station** within 20 cells of the tower and let someone host there. Give it a quiet room of its own.
+1. Research **broadcasting basics** and build a **radio tower** under open sky. It brings in extra quest offers by itself.
+2. Build a **listening station** anywhere on the map and choose what to listen for. A colonist with the *Listen* work type searches for new quests. It works whenever the station and the tower have power.
+3. Research **radio communications** and build a **radio station**. Switch the tower to **Transmit** and choose one of five broadcasts. A colonist with the *Radio* work type sends it. While the tower isn't transmitting, nobody can use the station.
 
-The tower also brings in extra quest offers, and more of them while transmitting. Transmitting can attract mechanoids too.
+Both stations work like the ground-penetrating scanner: about three days of work for each result, and never more than six. Skilled colonists are faster. You can change what a station does at any time without losing progress.
+
+Transmitting brings in even more quest offers, but it can attract mechanoids. The tower's *Log* tab lists what came of it all.
+
+While the tower is transmitting, colonists sometimes listen to the radio for recreation.
 
 ## Broadcasts
 
@@ -32,15 +36,23 @@ The tower also brings in extra quest offers, and more of them while transmitting
 | Goodwill | Improves relations with a faction |
 | Animosity | Insults a faction, and may provoke a raid |
 | Charity | A friendly faction sends silver, components, medicine or food |
-| Recruitment | Someone may ask to join |
-| Distress | A friendly faction sends fighters while hostiles are on the map |
-| Trade | A trade ship or caravan comes by |
+| Recruitment | Someone asks to join |
+| Distress | An ally sends fighters. If all is quiet, the tower saves it for the next attack |
 
-Any broadcast can backfire. Better recordings do so less often.
+The quality of a broadcast depends on the colonist's Social skill. Any broadcast can backfire, but better ones do so less often.
+
+## Listening
+
+| Target | Finds |
+|---|---|
+| Faction activity | Bandit camps, item stashes, prisoners and stranded travellers. With Odyssey, also ancient mercenaries |
+| Ancient sites | With Odyssey: armories, warehouses, refineries, launch sites and infested settlements. With Ideology: ancient complexes |
+
+Every find is a normal quest, with the game's usual rules. Some need a colony of a certain strength.
 
 ## Gravships (Odyssey)
 
-The booth, tower and station have smaller gravship versions in the Odyssey build menu. They work the same, but can only be built on gravship substructure. The database already fits on a ship.
+The tower and both stations have smaller gravship versions in the Odyssey build menu. They work the same, but can only be built on gravship substructure.
 
 A map has only one working tower, so a ship's tower goes silent while it is parked beside a base that has one.
 
@@ -50,8 +62,12 @@ English, Chinese (Simplified), French, German, Japanese, Korean, Polish, Portugu
 
 The translations haven't been checked by native speakers yet, so corrections are welcome. [schema.mkd](schema.mkd#translations) explains where the text is.
 
+## AI disclosure
+
+This mod and its translations were made with some help from AI.
+
 ## More
 
 Exact numbers, how everything works, and how to change or build the mod are in [schema.mkd](schema.mkd).
 
-Licensed under [MIT](LICENSE), except for the base-game picture in `Source/Art/base_game`, which belongs to Ludeon Studios.
+Licensed under [MIT](LICENSE), except for the base-game art in the animation `Source/Workshop/01_how_it_works.gif`, which belongs to Ludeon Studios.

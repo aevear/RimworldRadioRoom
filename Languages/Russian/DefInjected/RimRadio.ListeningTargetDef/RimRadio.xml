@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <RR_FactionActivity.label>дела фракций</RR_FactionActivity.label>
+  <RR_FactionActivity.description>Подслушивать другие фракции: лагеря бандитов, тайники, пленники, путники в беде и засады. Каждая находка — новое задание.</RR_FactionActivity.description>
+
+  <RR_AncientSites.label>древние места</RR_AncientSites.label>
+  <RR_AncientSites.description>Искать старые машины, которые всё ещё подают сигнал: арсеналы, склады, перегонные заводы, стартовые площадки и запечатанные комплексы. Каждая находка — новое задание.</RR_AncientSites.description>
+
+</LanguageData>

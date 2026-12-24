@@ -1,37 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 
-  <RR_RecordingBooth.label>녹음 부스</RR_RecordingBooth.label>
-  <RR_RecordingBooth.description>마이크와 테이프 녹음기, 그리고 방송 중이든 아니든 "방송 중"이라고 켜져 있는 등이 달린 방음 책상입니다. 정착민이 이곳에서 라디오 방송을 녹음해 통신기로 재생하거나 라디오 송신탑을 위해 보관할 수 있습니다.\n\n좋은 장비보다 좋은 말솜씨가 중요합니다. 말하는 사람의 사교 기술이 높을수록 녹음도 좋아집니다.</RR_RecordingBooth.description>
-
   <RR_RadioTower.label>라디오 송신탑</RR_RadioTower.label>
-  <RR_RadioTower.description>바람에 웅웅거리는 높은 철탑으로, 아주 먼 곳에서도 보이고 들립니다. 수신 중에는 멀리 있는 낯선 이들의 일거리 제안을 잡아냅니다. 송신 중에는 더 많은 제안을 잡아내고, 근처 방송 보관소에 있는 방송을 누군가 응답할 때까지 거듭 내보냅니다.\n\n변방계에는 청취자가 가득하지만 모두가 인간은 아닙니다. 메카노이드가 신호를 따라 정착지까지 찾아올 수 있습니다.\n\n지붕이 없는 곳에 세워야 합니다. 한 지도의 전파에는 두 번째 탑이 들어설 자리가 없습니다.</RR_RadioTower.description>
+  <RR_RadioTower.description>바람에 웅웅거리는 높은 철탑으로, 아주 먼 곳에서도 보이고 들립니다. 지도 전체의 감청석과 라디오 진행석이 이 탑을 통해 작동하며, 탑 스스로도 멀리 있는 낯선 이들의 일거리 제안을 잡아냅니다.\n\n송신은 켜고 끌 수 있습니다. 켜져 있는 동안에는 라디오 진행석을 사용할 수 있고 더 많은 제안이 들어오지만, 변방계에는 청취자가 가득하고 모두가 인간은 아닙니다. 메카노이드가 신호를 따라 정착지까지 찾아올 수 있습니다.\n\n지붕이 없는 곳에 세워야 합니다. 한 지도의 전파에는 두 번째 탑이 들어설 자리가 없습니다.</RR_RadioTower.description>
 
-  <RR_RadioShowDatabase.label>방송 보관소</RR_RadioShowDatabase.label>
-  <RR_RadioShowDatabase.description>정착지가 녹음한 모든 방송을, 아무도 다시 듣고 싶어 하지 않는 것까지 보관하는 웅웅거리는 서버 랙입니다. 운반하는 사람이 녹음을 넣어 두면 근처의 라디오 송신탑이 안에 있는 방송을 송신할 수 있습니다.\n\n좋은 녹음이 많이 모일수록 송신탑이 누군가에게 닿기 쉬워집니다. 이미 재생한 방송도 계속 효과를 냅니다.</RR_RadioShowDatabase.description>
+  <RR_ListeningStation.label>감청석</RR_ListeningStation.label>
+  <RR_ListeningStation.description>좋은 헤드폰과 지역 지도, 그리고 아무도 다 설명하지 못할 만큼 다이얼이 많은 수신기입니다. 정착민이 이곳에서 잡음을 뒤져 알아 둘 만한 것을 찾습니다.\n\n무엇을 들을지 고르세요: 근처 다른 세력의 동향, 또는 고대 유적의 신호. 발견할 때마다 새 퀘스트가 생깁니다. 하나를 찾으려면 며칠 동안 작업해야 하며, 연구에 능한 정착민일수록 빠릅니다.\n\n지도에 작동 중인 라디오 송신탑이 필요합니다. 듣는 일은 조용하므로 송신 중일 필요는 없습니다.</RR_ListeningStation.description>
 
   <RR_RadioStation.label>라디오 진행석</RR_RadioStation.label>
-  <RR_RadioStation.description>마이크와 믹싱 보드, 그리고 긴 밤을 보내며 반질반질해진 의자가 있는 생방송용 책상입니다. 정착민이 이곳에서 방송을 진행하며 녹음 사이의 침묵을 소식과 소문, 끔찍한 농담으로 채웁니다. 덕분에 청취자가 떠나지 않고, 근처 라디오 송신탑의 방송이 조금 더 많은 귀에 닿습니다.\n\n아무도 진행하지 않으면 청취자가 떠나가므로 진행자가 가끔 돌아와야 합니다. 송신탑 하나에는 가장 좋은 진행석 하나만 효과를 냅니다.\n\n진행자에게는 조용한 곳이 필요합니다. 실외이거나 침대, 작업대, 연구대와 같은 방에 있으면 효과가 줄어듭니다.</RR_RadioStation.description>
-
-  <RR_Show_Goodwill.label>우호 방송</RR_Show_Goodwill.label>
-  <RR_Show_Goodwill.description>다른 세력을 향한 따뜻한 말로 가득한 녹음입니다. 그들의 용기와 요리 솜씨, 그리고 아주 실용적인 모자를 칭찬합니다. 통신기로 재생하면 선택한 세력과의 관계가 좋아지고, 방송 보관소에 넣어 두면 라디오 송신탑이 송신할 수 있습니다.\n\n서투른 칭찬은 조롱과 아주 비슷하게 들릴 수 있습니다.</RR_Show_Goodwill.description>
-
-  <RR_Show_Animosity.label>적대 방송</RR_Show_Animosity.label>
-  <RR_Show_Animosity.description>다른 세력과 그 지도자, 그리고 그들의 어머니에 대해 꼼꼼히 조사한 모욕을 담은 녹음입니다. 통신기로 재생하면 선택한 세력과의 관계가 나빠지고, 방송 보관소에 넣어 두면 라디오 송신탑이 송신할 수 있습니다.\n\n화난 청취자는 습격으로 답할 수 있으며, 가장 신랄한 녹음은 메카노이드까지 끌어들인 적이 있다고 합니다.</RR_Show_Animosity.description>
-
-  <RR_Show_Charity.label>자선 방송</RR_Show_Charity.label>
-  <RR_Show_Charity.description>떨리는 목소리와 구슬픈 기타 소리로 도움을 청하는 녹음입니다. 통신기로 재생하면 우호적인 세력에게 선물을 부탁하고, 방송 보관소에 넣어 두면 라디오 송신탑이 송신할 수 있습니다.\n\n연기가 감동적일수록 청취자도 너그러워집니다.</RR_Show_Charity.description>
-
-  <RR_Show_Recruitment.label>모집 방송</RR_Show_Recruitment.label>
-  <RR_Show_Recruitment.description>정착지에서의 새 삶으로 초대하는 경쾌한 녹음입니다. 따뜻한 식사는 언급하지만 습격 이야기는 빼놓았습니다. 통신기로 재생하면 누군가 합류를 청할 수 있고, 방송 보관소에 넣어 두면 라디오 송신탑이 송신할 수 있습니다.\n\n좋은 녹음일수록 설득력이 있고, 더 유능한 사람을 끌어들입니다.</RR_Show_Recruitment.description>
-
-  <RR_Show_Distress.label>조난 방송</RR_Show_Distress.label>
-  <RR_Show_Distress.description>도움을 청하는 녹음입니다. 의심하는 사람들을 위해 총소리도 깔아 두었습니다. 지도에 적이 있을 때 통신기로 재생하면 우호적인 세력이 전투원을 보낼 수 있고, 방송 보관소에 넣어 두면 라디오 송신탑이 송신할 수 있습니다.\n\n좋은 녹음일수록 더 많은 도움이 옵니다. 나쁜 녹음은 정착지가 약하다는 사실을 엉뚱한 사람들에게 알립니다.</RR_Show_Distress.description>
-
-  <RR_Show_Trade.label>교역 방송</RR_Show_Trade.label>
-  <RR_Show_Trade.description>정착지의 물건을 알리는 귀에 쏙 들어오는 광고입니다. 한번 들으면 잊기 힘든 노래가 붙어 있습니다. 통신기로 재생하면 무역선이나 상단이 찾아올 수 있고, 방송 보관소에 넣어 두면 라디오 송신탑이 송신할 수 있습니다.\n\n좋은 녹음일수록 응답받기 쉽고, 더 드문 상인에게도 닿습니다.</RR_Show_Trade.description>
-
-  <RR_UnfinishedShow.label>미완성 방송</RR_UnfinishedShow.label>
-  <RR_UnfinishedShow.description>절반만 녹음된 방송입니다. 괜찮은 대사 몇 줄과 수많은 기침 소리, 그리고 결말이 있어야 할 자리에 긴 침묵이 담겨 있습니다. 녹음하던 사람이 녹음 부스에서 이어서 할 수 있습니다.</RR_UnfinishedShow.description>
+  <RR_RadioStation.description>마이크와 믹싱 보드, 그리고 긴 밤을 보내며 반질반질해진 의자가 있는 생방송용 책상입니다. 정착민이 이곳에서 누군가 응답할 때까지 변방계에 말을 겁니다.\n\n방송의 목적을 고르세요: 우호도 올리기, 싸움 걸기, 선물 부탁하기, 신입 찾기, 동맹에게 도움 청하기. 청취자를 찾으려면 며칠 동안 작업해야 합니다. 사교 기술이 높을수록 더 빨리 찾고 방송의 품질도 좋아집니다. 좋은 방송일수록 효과가 크고 역효과가 적습니다.\n\n지도에 작동 중인 라디오 송신탑이 있고 송신이 켜져 있어야 합니다.</RR_RadioStation.description>
 
 </LanguageData>
