@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 
-  <!-- Odds and effects are set in Source/RimRadio/RadioConstants.cs. -->
+  <!-- Odds and effects are set in Source/RimRadio/RadioConstants.cs and the mod settings. -->
 
   <RimRadio.BroadcastDef>
     <defName>RR_Goodwill</defName>
@@ -11,12 +11,13 @@
     <iconPath>UI/Commands/RR_Broadcast_Goodwill</iconPath>
   </RimRadio.BroadcastDef>
 
+  <!-- The def name is from the broadcast that was here before. Saves use it. -->
   <RimRadio.BroadcastDef>
     <defName>RR_Animosity</defName>
-    <label>Animosity Broadcast</label>
-    <description>Insult a faction, one of your choice or whoever is listening. Lowers goodwill and may provoke a raid.</description>
-    <workerClass>RimRadio.BroadcastWorker_Animosity</workerClass>
-    <iconPath>UI/Commands/RR_Broadcast_Animosity</iconPath>
+    <label>Call-In Broadcast</label>
+    <description>Open the lines and ask the listeners for rumors. Somebody always knows something. Whoever calls in brings a new quest, of any kind.</description>
+    <workerClass>RimRadio.BroadcastWorker_CallIn</workerClass>
+    <iconPath>UI/Commands/RR_Broadcast_CallIn</iconPath>
   </RimRadio.BroadcastDef>
 
   <RimRadio.BroadcastDef>
@@ -51,7 +52,7 @@
   <RimRadio.BroadcastDef>
     <defName>RR_Distress</defName>
     <label>Distress Broadcast</label>
-    <description>Call for help during an attack. For as long as someone is calling, allies are more likely to send fighters for free. A good speaker helps. Only possible while there are hostiles on the map. Colonists who hear it over the intercom fight a little better.</description>
+    <description>Call for help during an attack. For as long as someone is calling, allies are more likely to send fighters for free. Only possible while there are hostiles on the map. Colonists who hear it over the intercom fight a little better.</description>
     <workerClass>RimRadio.BroadcastWorker_Distress</workerClass>
     <iconPath>UI/Commands/RR_Broadcast_Distress</iconPath>
   </RimRadio.BroadcastDef>

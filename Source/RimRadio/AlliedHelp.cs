@@ -8,7 +8,7 @@ namespace RimRadio
     /// <summary>
     /// Distress Broadcast: while someone is calling, allies are likelier to send the free help they sometimes send anyway.
     /// The vanilla storyteller spreads that help over the year. This adds a second, separate chance on top, sized so that both
-    /// together come to the station's factor. All of the vanilla conditions still apply.
+    /// together come to DistressHelpFactor. All of the vanilla conditions still apply.
     /// </summary>
     [HarmonyPatch(typeof(StorytellerComp_FactionInteraction), nameof(StorytellerComp_FactionInteraction.MakeIntervalIncidents))]
     public static class StorytellerComp_FactionInteraction_MakeIntervalIncidents_Patch
@@ -29,7 +29,7 @@ namespace RimRadio
             {
                 yield break;
             }
-            float extra = CompRadioStation.HelpFactorOn(map) - 1f;
+            float extra = CompRadioStation.CallingForHelpOn(map) ? RadioConstants.DistressHelpFactor - 1f : 0f;
             if (extra <= 0f || map.dangerWatcher.DangerRating < props.minDanger || map.wealthWatcher.WealthTotal < props.minWealth)
             {
                 yield break;

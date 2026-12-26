@@ -16,17 +16,4 @@
     </stages>
   </ThoughtDef>
 
-  <ThoughtDef>
-    <defName>RR_SettledDisputesThought</defName>
-    <thoughtClass>Thought_SituationalSocial</thoughtClass>
-    <workerClass>RimRadio.ThoughtWorker_SettledDisputes</workerClass>
-    <hediff>RR_SettledDisputes</hediff>
-    <validWhileDespawned>true</validWhileDespawned>
-    <stages>
-      <li>
-        <label>shout-outs on the intercom</label>
-      </li>
-    </stages>
-  </ThoughtDef>
-
 </Defs>

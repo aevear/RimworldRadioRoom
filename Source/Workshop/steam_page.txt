@@ -1,12 +1,14 @@
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/01_how_it_works.gif[/img]
 
-[b]Give your colony a voice, and a good pair of ears.[/b] Build a radio tower, listen in on the rest of the rim, send out broadcasts of your own, and keep your people going over the intercom. It's something useful to do when the colony is quiet.
+[b]Give your colony a voice, and a good pair of ears.[/b] Build a radio tower, listen in on the rest of the rim, send out broadcasts of your own, and keep your people going over the intercom.
 
-[b]Requires[/b] [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077]Harmony[/url]. No DLC needed. Odyssey adds gravship versions of the tower and stations, Ideology adds two intercom options, and most DLCs add more to listen for.
+[b]Requires[/b] [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077]Harmony[/url]. No DLC needed. Odyssey adds gravship versions, Biotech an automated listening post, Ideology a daily sermon, and most DLCs more to listen for.
 
-[b]Adding it to an existing save?[/b] Turn on [b]Radio[/b], [b]Listen[/b] and [b]Intercom[/b] for someone in the Work tab. RimWorld starts new work types switched off for colonists you already have.
+[b]Adding it to an existing save?[/b] That works. Turn on [b]Radio[/b], [b]Listen[/b] and [b]Intercom[/b] in the Work tab, because new work types start switched off.
 
-[b]Updating from an older version?[/b] A lot has changed. Please read the FAQ before you load your save.
+[b]Too strong? Too slow?[/b] Change it. Every cost, chance and effect has a slider under [b]Options > Mod settings > RimRadio[/b].
+
+[b]Updating from an older version?[/b] A lot has changed. Please read the FAQ first.
 
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/02_buildings.png[/img]
 
@@ -14,10 +16,13 @@
 The listening and radio stations don't work without it.
 
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/04_listening_station.png[/img]
-Put your best researcher behind the headphones and find out what's going on out there.
+Put your best researcher behind the headphones.
+
+[img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/04b_automated_listening_post.png[/img]
+Or let a high subcore do it, slowly.
 
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/05_radio_station.png[/img]
-Put your best talker behind the microphone. Pick a broadcast, and they keep at it until somebody answers.
+Put your best talker behind the microphone. They keep at it until somebody answers.
 
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/06_intercom_station.png[/img]
 Or let them talk to your own people. Somebody has to say good morning.
@@ -25,21 +30,23 @@ Or let them talk to your own people. Somebody has to say good morning.
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/06b_intercom_speaker.png[/img]
 Hang these up wherever the intercom station can't be heard.
 
-The listening and radio stations work like the ground-penetrating scanner: three or four days of work for a result, and never more than seven. The intercom takes about an hour. Skilled colonists are faster. All three come last in the Work tab, and use no power while nobody is there.
+The listening and radio stations work like the ground-penetrating scanner: three or four days of work for a result, and never more than seven. The intercom takes about an hour. Skilled colonists are faster. All three come last in the Work tab, and use no power while nobody is there. Slaves can only listen.
+
+One radio station and one intercom station can be used at a time. Listening stations can all run at once, but no two can listen for the same thing.
 
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/07_broadcasts.png[/img]
 
-Better Social skill makes better broadcasts. Those do more and backfire less. Goodwill, Animosity and Recruitment can be aimed at a faction you choose.
+Better Social skill makes better broadcasts. Those do more and backfire less. Goodwill and Recruitment can be aimed at a faction you choose.
 
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/08_goodwill.png[/img]
-[img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/09_animosity.png[/img]
+[img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/09_call_in.png[/img]
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/10_charity.png[/img]
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/11_recruitment.png[/img]
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/12_distress.png[/img]
 
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/13_listening.png[/img]
 
-Loose Lips warns you of a raid that was coming anyway. Every other find is a new quest.
+Hostile Comms works for as long as someone listens. Everything else brings a new quest.
 
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/14_listen_chatter.png[/img]
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/15_listen_distress.png[/img]
@@ -49,18 +56,17 @@ Loose Lips warns you of a raid that was coming anyway. Every other find is a new
 
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/19_intercom.png[/img]
 
-Every success makes the effect one step stronger, up to five. It loses a step every 8 hours. Your colonists stop at the maximum, and only come back when it has faded a bit. Whoever has heard it takes it with them.
+Every success makes the effect one step stronger, up to five. It loses a step every 8 hours. Colonists stop at the maximum, and come back when it has faded a bit. A new announcement replaces the old one.
 
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/20_intercom_mood.png[/img]
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/21_intercom_work.png[/img]
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/22_intercom_calm.png[/img]
-[img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/23_intercom_disputes.png[/img]
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/24_intercom_ideology.png[/img]
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/25_intercom_slaves.png[/img]
 
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/26_gravships.png[/img]
 
-The tower and all three stations have a smaller gravship version with the same cost, power and effects. You'll find them in the Odyssey build menu. The speaker works on ships as it is.
+Smaller, with the same cost, power and effects. You'll find them in the Odyssey build menu. The speaker works on ships as it is.
 
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/27_gravship_tower.png[/img]
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/28_gravship_listening_station.png[/img]
@@ -69,35 +75,35 @@ The tower and all three stations have a smaller gravship version with the same c
 
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/31_faq.png[/img]
 
-[b]Can I add it to an existing save?[/b]
-Yes. Remember to turn on [b]Radio[/b], [b]Listen[/b] and [b]Intercom[/b] in the Work tab.
-
-[b]What happens to my save from an older version?[/b]
-Your tower and stations stay, but the stations change size where they stand, and the tower no longer brings in quests by itself. Keep a backup, and check your work priorities. From 0.5 or older, recording booths, databases and recordings disappear, with some red errors on the first load.
+[b]What happens to my older save?[/b]
+Keep a backup. From 0.7: Animosity becomes Call-In, Shout-Outs are gone, and if two stations listen for the same thing, one is set to nothing. From 0.6 or older, stations also shrink where they stand, and work priorities can shift. Removed things cause some red errors on the first load only.
 
 [b]Can I remove it from a save?[/b]
-I haven't tested that, so I don't recommend it. Keep a backup if you try.
+I haven't tested that, so I don't recommend it. 
 
 [b]Nobody is using my station. Why?[/b]
-Select it, and it tells you what is missing. All stations need power. The listening and radio stations also need a working tower on the same map, and for the radio station it has to be transmitting. Then check the Work tab. These jobs come last, so a busy colonist may never get to them. Nobody goes to the intercom while its effect is still strong.
+Select it, and it tells you what is missing: power, a working tower, or the other station that is already in use. Then check the Work tab. These jobs come last, so busy colonists may never get to them. Nobody goes to the intercom while its effect is still strong.
 
 [b]My tower isn't doing anything.[/b]
 It needs power, open sky, and no other tower on the map. Its Log tab lists what came of your broadcasts and what your listeners found.
 
 [b]I sent a Distress Broadcast and nobody came.[/b]
-Only allies send help, and only in a dangerous attack. While someone is calling, the chance is up to 10 times as high, but it's never certain. Colonists near an intercom speaker fight a little better meanwhile.
+Only allies send help, and only in a dangerous attack. Calling makes it three times as likely, never certain.
 
-[b]Does Loose Lips cause raids?[/b]
-No. It holds back the next ordinary raid for some hours, so that you can prepare.
+[b]Hostile Comms missed a raid![/b]
+Someone has to be listening at that moment, and even then a few slip through. It covers raids by factions and mechanoids, but not drop pods, infestations, manhunters or Anomaly's threats. It never causes raids.
 
 [b]What happens in orbit?[/b]
 Everything keeps working, except Recruitment, since nobody can walk up to your ship. Only factions that can reach orbit will come.
 
 [b]Which languages does it support?[/b]
-English, Chinese (Simplified), French, German, Japanese, Korean, Polish, Portuguese (Brazil), Russian, Spanish (Spain) and Spanish (Latin America). The translations haven't been checked by native speakers yet, so please leave a comment if something reads oddly.
+English, Chinese (Simplified), French, German, Japanese, Korean, Polish, Portuguese (Brazil), Russian and Spanish. No native speaker has checked them yet, so please tell me if something reads oddly.
 
 [b]Was AI used?[/b]
-Yes. This mod and its translations were made with some help from AI.
+Yes. The art, bug fixes and translations were created by AI. The mod itself was mostly made by hand.
 
 [b]Is it compatible with other mods?[/b]
 Conflicts are unlikely. If you find one, please leave a comment with your log.
+
+[b]Where are all the numbers?[/b]
+In the [url=https://github.com/aevear/RimworldRadioRoom/tree/main/docs]documents on GitHub[/url]: every setting explained, and the thinking behind the balance.

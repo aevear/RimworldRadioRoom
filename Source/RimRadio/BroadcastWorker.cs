@@ -65,9 +65,9 @@ namespace RimRadio
         {
             string text;
             IEnumerable<Faction> listeners = target != null ? Gen.YieldSingle(target) : RadioUtility.FriendlyFactions();
-            if (listeners.Where(f => f.CanChangeGoodwillFor(Faction.OfPlayer, RadioConstants.BackfireGoodwill)).TryRandomElement(out Faction faction))
+            if (listeners.Where(f => f.CanChangeGoodwillFor(Faction.OfPlayer, -RadioConstants.BackfireGoodwillLoss)).TryRandomElement(out Faction faction))
             {
-                int change = RadioUtility.ChangeGoodwill(faction, RadioConstants.BackfireGoodwill);
+                int change = RadioUtility.ChangeGoodwill(faction, -RadioConstants.BackfireGoodwillLoss);
                 text = "RR_BackfireOffended".Translate(def.label, faction.NameColored, change.ToStringWithSign());
             }
             else
@@ -137,68 +137,36 @@ namespace RimRadio
 
         private static int Amount(QualityCategory quality)
         {
-            return Mathf.RoundToInt(RadioConstants.Goodwill[quality] * RadioConstants.GoodwillEffectFactor);
+            return Mathf.RoundToInt(RadioConstants.Goodwill[quality]);
         }
     }
 
-    public class BroadcastWorker_Animosity : BroadcastWorker_OneFaction
+    /// <summary>Listeners call in with a random quest, like those that Weak Signals finds. A good host gets a second one out of them at times.</summary>
+    public class BroadcastWorker_CallIn : BroadcastWorker
     {
-        public override IEnumerable<Faction> TargetFactions()
+        protected override RadioLogEntry Succeed(Map map, QualityCategory quality, Faction target)
         {
-            return RadioUtility.VisibleFactions().Where(f => f.CanChangeGoodwillFor(Faction.OfPlayer, -1));
+            string discoveryMethod = "RR_DiscoveredByCaller".Translate(def.label);
+            Quest quest = RadioUtility.GiveRandomQuest(discoveryMethod);
+            if (quest == null)
+            {
+                return null;
+            }
+            Quest second = Rand.Chance(RadioConstants.CallInSecondQuestChance[quality]) ? RadioUtility.GiveRandomQuest(discoveryMethod) : null;
+            return second == null
+                ? new RadioLogEntry(quest.name, quest.description)
+                : new RadioLogEntry(quest.name + ", " + second.name, quest.description + "\n\n" + second.description);
         }
 
-        protected override RadioLogEntry SucceedWith(Map map, QualityCategory quality, Faction faction)
+        protected override RadioLogEntry Backfire(Map map, QualityCategory quality, Faction target)
         {
-            return Insult(map, quality, faction, "RR_LetterAnimosity".Translate(faction.Name), null);
-        }
-
-        protected override RadioLogEntry BackfireWith(Map map, QualityCategory quality, Faction faction)
-        {
-            // The insult lands, but someone the colony is on good terms with takes it personally too.
-            string extra = null;
-            if (RadioUtility.FriendlyFactions().Where(f => f != faction && f.CanChangeGoodwillFor(Faction.OfPlayer, -1)).TryRandomElement(out Faction friend))
-            {
-                int change = RadioUtility.ChangeGoodwill(friend, Mathf.Min(-1, Mathf.RoundToInt(Amount(quality) * RadioConstants.AnimosityBackfireFactor)));
-                extra = "RR_BackfireAnimosityText".Translate(friend.NameColored, change.ToStringWithSign());
-            }
-            return Insult(map, quality, faction, "RR_LetterBackfire".Translate(def.LabelCap), extra);
-        }
-
-        private RadioLogEntry Insult(Map map, QualityCategory quality, Faction faction, string label, string extra)
-        {
-            int change = RadioUtility.ChangeGoodwill(faction, Amount(quality));
-            string text = "RR_LetterAnimosityText".Translate(faction.NameColored, quality.GetLabel(), change.ToStringWithSign());
-            if (extra != null)
-            {
-                text += "\n\n" + extra;
-            }
-            if (Rand.Chance(RadioConstants.AnimosityRaidChance[quality] * RadioConstants.AnimosityEffectFactor))
-            {
-                // A faction that still isn't hostile won't raid, but one of the colony's enemies may have been listening.
-                bool raidsItself = faction.HostileTo(Faction.OfPlayer) && faction.def.pawnGroupMakers != null
-                    && faction.def.pawnGroupMakers.Any(m => m.kindDef == PawnGroupKindDefOf.Combat);
-                if (RadioUtility.QueueRaid(map, raidsItself ? faction : null))
-                {
-                    text += "\n\n" + "RR_RaidProvoked".Translate();
-                }
-            }
-            if (Rand.Chance(RadioConstants.AnimosityMechRaidChance[quality] * RadioConstants.AnimosityEffectFactor) && RadioUtility.QueueMechRaid(map))
-            {
-                text += "\n\n" + "RR_MechsProvoked".Translate();
-            }
-            return SendLetter(label, text, LetterDefOf.NegativeEvent, null, faction);
-        }
-
-        private static int Amount(QualityCategory quality)
-        {
-            return Mathf.RoundToInt(RadioConstants.AnimosityGoodwill[quality] * RadioConstants.AnimosityEffectFactor);
+            return Offend(target);
         }
     }
 
     public class BroadcastWorker_Charity : BroadcastWorker
     {
-        private static readonly (ThingDef thingDef, float weight)[] Gifts =
+        private static (ThingDef thingDef, float weight)[] Gifts => new[]
         {
             (ThingDefOf.Silver, RadioConstants.CharitySilverWeight),
             (ThingDefOf.ComponentIndustrial, RadioConstants.CharityComponentWeight),
@@ -217,7 +185,7 @@ namespace RimRadio
             {
                 return null;
             }
-            float value = Rand.Range(RadioConstants.CharityValueMin[quality], RadioConstants.CharityValueMax[quality]) * RadioConstants.CharityEffectFactor;
+            float value = Rand.Range(RadioConstants.CharityValueMin[quality], RadioConstants.CharityValueMax[quality]);
             int count = Mathf.Max(1, Mathf.RoundToInt(value / gift.thingDef.BaseMarketValue));
             string giftLabel = GenLabel.ThingLabel(gift.thingDef, null, count);
             List<Thing> things = new List<Thing>();

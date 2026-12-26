@@ -11,6 +11,9 @@ namespace RimRadio
     /// <summary>A desk that is worked like the vanilla ground-penetrating scanner, but indoors. Most work through the map's radio tower.</summary>
     public abstract class CompStation : CompScanner
     {
+        // Not a static field, because this class is also loaded before the textures are.
+        protected static Texture2D NothingIcon => ContentFinder<Texture2D>.Get("UI/Designators/Cancel");
+
         private CompPowerWhenUsed powerWhenUsed;
 
         public abstract SkillDef Skill { get; }
@@ -23,6 +26,9 @@ namespace RimRadio
 
         /// <summary>Whether pawns should come here by themselves. The player can send them anyway, as long as the station can be used.</summary>
         public virtual bool WantsWorker => true;
+
+        /// <summary>Whether someone is working here right now.</summary>
+        public bool InUse => lastScanTick > Find.TickManager.TicksGame - 30;
 
         /// <summary>
         /// An idle station draws nothing, so the game keeps it switched on even on a net without any power. Checks that there is enough to work.
@@ -73,6 +79,12 @@ namespace RimRadio
             Used(worker);
         }
 
+        /// <summary>For stations that take turns: whether another one on the map is being used.</summary>
+        protected bool AnotherInUse<T>() where T : CompStation
+        {
+            return RadioUtility.StationsOn<T>(parent.Map).Any(s => s != this && s.InUse);
+        }
+
         /// <summary>How the work is going. The vanilla scanner's text, unless a station has its own.</summary>
         protected virtual string ProgressText()
         {
@@ -98,9 +110,10 @@ namespace RimRadio
     /// <summary>A station where the player picks what the work is for.</summary>
     public abstract class CompStation<T> : CompStation where T : RadioOptionDef, new()
     {
+        // Only a listening station can be without one.
         protected T option;
 
-        private static IEnumerable<T> Options => DefDatabase<T>.AllDefs.Where(o => o.Available);
+        protected static IEnumerable<T> Options => DefDatabase<T>.AllDefs.Where(o => o.Available);
 
         protected abstract string ChooseDesc { get; }
 
@@ -113,11 +126,13 @@ namespace RimRadio
         public override void PostSpawnSetup(bool respawningAfterLoad)
         {
             base.PostSpawnSetup(respawningAfterLoad);
-            // Also covers saves where the DLC behind the chosen option is gone.
-            if (option == null || !option.Available)
-            {
-                option = Options.First();
-            }
+            option = InitialOption(respawningAfterLoad);
+        }
+
+        /// <summary>What it is set to when it is built, placed or loaded. Also covers saves where the DLC behind the chosen option is gone.</summary>
+        protected virtual T InitialOption(bool respawningAfterLoad)
+        {
+            return option != null && option.Available ? option : Options.First();
         }
 
         public override void PostExposeData()
@@ -132,17 +147,22 @@ namespace RimRadio
             {
                 yield return gizmo;
             }
-            if (parent.Faction != Faction.OfPlayer || option == null)
+            if (parent.Faction != Faction.OfPlayer)
             {
                 yield break;
             }
             yield return new Command_Action
             {
-                defaultLabel = option.LabelCap,
-                defaultDesc = ChooseDesc + "\n\n" + option.LabelCap + ": " + option.description,
-                icon = option.Icon,
-                action = () => Find.WindowStack.Add(new FloatMenu(Options.Select(MenuOption).ToList()))
+                defaultLabel = option == null ? "RR_ListenForNothing".Translate() : option.LabelCap,
+                defaultDesc = option == null ? ChooseDesc : ChooseDesc + "\n\n" + option.LabelCap + ": " + option.description,
+                icon = option == null ? NothingIcon : option.Icon,
+                action = () => Find.WindowStack.Add(new FloatMenu(MenuOptions().ToList()))
             };
+        }
+
+        protected virtual IEnumerable<FloatMenuOption> MenuOptions()
+        {
+            return Options.Select(MenuOption);
         }
 
         private FloatMenuOption MenuOption(T candidate)
@@ -150,13 +170,14 @@ namespace RimRadio
             AcceptanceReport canChoose = CanChoose(candidate);
             if (canChoose)
             {
-                return new FloatMenuOption(candidate.LabelCap, () => ChooseForSelected(candidate), candidate.Icon, Color.white);
+                return new FloatMenuOption(candidate.LabelCap, () => Choose(candidate), candidate.Icon, Color.white);
             }
             // Without an action, the menu greys it out.
             return new FloatMenuOption(candidate.LabelCap + " (" + canChoose.Reason + ")", null, candidate.Icon, Color.gray);
         }
 
-        private static void ChooseForSelected(T chosen)
+        /// <summary>Applies to every selected station of this kind.</summary>
+        protected virtual void Choose(T chosen)
         {
             foreach (Thing thing in Find.Selector.SelectedObjects.OfType<Thing>())
             {
@@ -169,7 +190,7 @@ namespace RimRadio
         }
     }
 
-    /// <summary>Reaches out to other factions. Needs a tower that is transmitting.</summary>
+    /// <summary>Reaches out to other factions. Needs a tower that is transmitting, and only one can be used at a time.</summary>
     [StaticConstructorOnStartup]
     public class CompRadioStation : CompStation<BroadcastDef>
     {
@@ -179,9 +200,6 @@ namespace RimRadio
         private Dictionary<BroadcastDef, Faction> targets = new Dictionary<BroadcastDef, Faction>();
         private List<BroadcastDef> tmpBroadcasts;
         private List<Faction> tmpFactions;
-
-        // From the Social skill of whoever is calling for help, or was last.
-        private float helpFactor = 1f;
 
         private Faction Target => option.Worker.HasTarget ? targets.TryGetValue(option) : null;
 
@@ -200,27 +218,27 @@ namespace RimRadio
                 {
                     return report;
                 }
-                return Tower.Transmitting ? option.Worker.CanHappenNow(parent.Map, Target) : new AcceptanceReport("RR_StationNotTransmitting".Translate());
+                if (!Tower.Transmitting)
+                {
+                    return new AcceptanceReport("RR_StationNotTransmitting".Translate());
+                }
+                if (AnotherInUse<CompRadioStation>())
+                {
+                    return new AcceptanceReport("RR_OneBroadcastAtATime".Translate());
+                }
+                return option.Worker.CanHappenNow(parent.Map, Target);
             }
         }
 
-        /// <summary>How much likelier allies are to send free help to this map right now. 1 if nobody is calling for it.</summary>
-        public static float HelpFactorOn(Map map)
-        {
-            return StationsCallingOn(map).Select(s => s.helpFactor).DefaultIfEmpty(1f).Max();
-        }
+        /// <summary>Whether it could pick something up: it has power and a tower, whether or not anybody is broadcasting.</summary>
+        public bool Receiving => base.CanUseNow;
 
         public static bool CallingForHelpOn(Map map)
         {
-            return StationsCallingOn(map).Any();
+            return RadioUtility.StationsOn<CompRadioStation>(map).Any(s => s.CallingForHelp);
         }
 
-        private static IEnumerable<CompRadioStation> StationsCallingOn(Map map)
-        {
-            return RadioUtility.ColonistBuildings(map, RadioUtility.RadioStationDefs).Select(b => b.GetComp<CompRadioStation>()).Where(s => s.CallingForHelp);
-        }
-
-        private bool CallingForHelp => option.Worker.Continuous && lastScanTick > Find.TickManager.TicksGame - 30;
+        private bool CallingForHelp => option.Worker.Continuous && InUse;
 
         public override void PostExposeData()
         {
@@ -246,7 +264,6 @@ namespace RimRadio
             }
             // Counts for as long as it goes on, and leaves the progress of the other broadcasts alone.
             lastScanTick = Find.TickManager.TicksGame;
-            helpFactor = Mathf.Lerp(1f, RadioConstants.DistressMaxHelpFactor, worker.skills.GetSkill(Skill).Level / (float)SkillRecord.MaxLevel);
         }
 
         protected override void DoFind(Pawn worker)
@@ -269,7 +286,7 @@ namespace RimRadio
             {
                 return null;
             }
-            return RadioUtility.HasAlly ? "RR_CallingForHelp".Translate(helpFactor.ToStringPercent()) : "RR_CallingWithoutAlly".Translate();
+            return RadioUtility.HasAlly ? "RR_CallingForHelp".Translate(RadioConstants.DistressHelpFactor.ToStringPercent()) : "RR_CallingWithoutAlly".Translate();
         }
 
         public override IEnumerable<Gizmo> CompGetGizmosExtra()
@@ -325,9 +342,15 @@ namespace RimRadio
         }
     }
 
-    /// <summary>Finds places and events on the world map, or hears of raids early. Works whether or not the tower is transmitting.</summary>
+    /// <summary>
+    /// Finds places and events on the world map, or notices raids early. Works whether or not the tower is transmitting.
+    /// There can be several, but each listens for something else.
+    /// </summary>
     public class CompListeningStation : CompStation<ListeningTargetDef>
     {
+        // Of whoever is listening, or was last. A colonist has 1.
+        private float efficiency = 1f;
+
         public override SkillDef Skill => SkillDefOf.Intellectual;
 
         public override JobDef Job => RadioDefOf.RR_WorkListeningStation;
@@ -339,73 +362,138 @@ namespace RimRadio
             get
             {
                 AcceptanceReport report = base.CanUseNow;
-                return report && option.warnsOfRaids ? Tower.CanStoreRaidWarning : report;
+                return report && option == null ? new AcceptanceReport("RR_NothingToListenFor".Translate()) : report;
+            }
+        }
+
+        /// <summary>Chance that a raid on this map would be noticed right now. 0 if nobody is listening for one.</summary>
+        public static float RaidNoticeChanceOn(Map map)
+        {
+            return RadioUtility.StationsOn<CompListeningStation>(map).Where(s => s.option != null && s.option.warnsOfRaids && s.InUse)
+                .Select(s => RadioConstants.HostileCommsChance * s.efficiency).DefaultIfEmpty(0f).Max();
+        }
+
+        private bool TakenByAnother(ListeningTargetDef target)
+        {
+            return RadioUtility.StationsOn<CompListeningStation>(parent.Map).Any(s => s != this && s.option == target);
+        }
+
+        protected override AcceptanceReport CanChoose(ListeningTargetDef candidate)
+        {
+            return TakenByAnother(candidate) ? new AcceptanceReport("RR_AlreadyListenedFor".Translate()) : AcceptanceReport.WasAccepted;
+        }
+
+        /// <summary>
+        /// A new one takes whatever is free. When a save is loaded, one without a target stays that way,
+        /// and so does the second of two with the same target, which older versions allowed.
+        /// </summary>
+        protected override ListeningTargetDef InitialOption(bool respawningAfterLoad)
+        {
+            if (option != null && option.Available && !TakenByAnother(option))
+            {
+                return option;
+            }
+            return respawningAfterLoad ? null : Options.FirstOrDefault(o => !TakenByAnother(o));
+        }
+
+        protected override IEnumerable<FloatMenuOption> MenuOptions()
+        {
+            // Frees the target for another station.
+            return base.MenuOptions().Append(new FloatMenuOption("RR_ListenForNothing".Translate(), () => Choose(null), NothingIcon, Color.white));
+        }
+
+        /// <summary>Only this station, even if several are selected, because no two can have the same target.</summary>
+        protected override void Choose(ListeningTargetDef chosen)
+        {
+            option = chosen;
+        }
+
+        protected override void Work(Pawn worker)
+        {
+            float factor = worker.IsSlave ? RadioConstants.SlaveListeningFactor : 1f;
+            Listen(factor, worker.GetStatValue(Props.scanSpeedStat) * factor, worker);
+        }
+
+        /// <summary>One tick of listening. The vanilla scanner's Used, except that the speed isn't always a pawn's. Without a worker, it is automatic.</summary>
+        protected void Listen(float efficiency, float speed, Pawn worker)
+        {
+            this.efficiency = efficiency;
+            lastUserSpeed = speed;
+            lastScanTick = Find.TickManager.TicksGame;
+            // Counts for as long as it goes on, and leaves the progress alone.
+            if (option.warnsOfRaids)
+            {
+                return;
+            }
+            daysWorkingSinceLastFinding += speed / GenDate.TicksPerDay;
+            if (TickDoesFind(speed))
+            {
+                DoFind(worker);
+                daysWorkingSinceLastFinding = 0f;
             }
         }
 
         protected override void DoFind(Pawn worker)
         {
-            if (option.warnsOfRaids)
+            // The debug button skips CanUseNow.
+            if (option == null || option.warnsOfRaids)
             {
-                Tower?.StoreRaidWarning();
                 return;
             }
-            if (option.anyQuest)
-            {
-                // The game picks random quests for the whole world, not for a map.
-                float worldPoints = StorytellerUtility.DefaultThreatPointsNow(Find.World);
-                Slate worldSlate = new Slate();
-                worldSlate.Set("points", worldPoints);
-                QuestScriptDef any = NaturalRandomQuestChooser.ChooseNaturalRandomQuest(worldPoints, Find.World);
-                if (any != null)
-                {
-                    // Makes the storyteller less likely to pick the same one again soon.
-                    Find.World.StoryState.RecordRandomQuestFired(any);
-                }
-                StartQuest(any, worldSlate, worker);
-                return;
-            }
-            Map map = parent.Map;
-            float points = StorytellerUtility.DefaultThreatPointsNow(map);
-            Slate slate = new Slate();
-            slate.Set("map", map);
-            slate.Set("points", points);
-            option.quests.Where(q => points >= q.rootMinPoints && q.CanRun(slate, map)).TryRandomElement(out QuestScriptDef found);
-            StartQuest(found, slate, worker);
-        }
-
-        /// <summary>Without a quest, it tells the player that there was nothing to find.</summary>
-        private void StartQuest(QuestScriptDef questDef, Slate slate, Pawn worker)
-        {
-            if (questDef == null)
+            string discoveryMethod = worker == null ? "RR_DiscoveredAutomatically".Translate() : "RR_DiscoveredByListening".Translate(worker.Named("WORKER"));
+            Quest quest = option.anyQuest ? RadioUtility.GiveRandomQuest(discoveryMethod) : GiveQuestFromList(discoveryMethod);
+            if (quest == null)
             {
                 string text = "RR_ListeningFoundNothing".Translate(option.LabelCap);
                 Messages.Message(text, parent, MessageTypeDefOf.NeutralEvent);
                 Tower?.AddToLog(new RadioLogEntry(text, text));
                 return;
             }
-            string discoveryMethod = "RR_DiscoveredByListening".Translate(worker.Named("WORKER"));
-            slate.Set("discoveryMethod", discoveryMethod);
-            Quest quest = QuestUtility.GenerateQuestAndMakeAvailable(questDef, slate);
-            if (!quest.hidden && questDef.sendAvailableLetter)
-            {
-                QuestUtility.SendLetterQuestAvailable(quest, discoveryMethod);
-            }
             Tower?.AddToLog(new RadioLogEntry(quest.name, quest.description));
+        }
+
+        private Quest GiveQuestFromList(string discoveryMethod)
+        {
+            Map map = parent.Map;
+            float points = StorytellerUtility.DefaultThreatPointsNow(map);
+            Slate slate = new Slate();
+            slate.Set("map", map);
+            slate.Set("points", points);
+            return option.quests.Where(q => points >= q.rootMinPoints && q.CanRun(slate, map)).TryRandomElement(out QuestScriptDef found)
+                ? RadioUtility.GiveQuest(found, slate, discoveryMethod)
+                : null;
         }
 
         protected override string ProgressText()
         {
-            string text = base.ProgressText();
-            CompRadioTower tower = Tower;
-            return option.warnsOfRaids && tower != null ? text + "\n" + "RR_RaidWarningsReady".Translate(tower.RaidWarnings, RadioConstants.MaxRaidWarnings) : text;
+            if (option == null)
+            {
+                return null;
+            }
+            if (!option.warnsOfRaids)
+            {
+                return base.ProgressText();
+            }
+            return InUse ? "RR_WatchingForRaids".Translate((RadioConstants.HostileCommsChance * efficiency).ToStringPercent()).ToString() : null;
         }
     }
 
-    /// <summary>Talks to the colony itself, so it needs no tower. Not every cycle has an effect. Who hears it is up to the speakers, see Intercom.cs.</summary>
+    /// <summary>Listens by itself, all the time. Biotech only.</summary>
+    public class CompAutomatedListeningPost : CompListeningStation
+    {
+        public override void CompTick()
+        {
+            if (CanUseNow)
+            {
+                Listen(RadioConstants.AutomatedListeningFactor, RadioConstants.AutomatedListeningFactor, null);
+            }
+        }
+    }
+
+    /// <summary>Talks to the colony itself, so it needs no tower. Not every cycle has an effect. Who hears it is up to the speakers, see Intercom.cs. Only one can be used at a time.</summary>
     public class CompIntercomStation : CompStation<IntercomDef>
     {
-        // When each option this station has announced will have worn off.
+        // When the option this station announced last will have worn off. The others are gone, except in saves from before 0.8.
         private Dictionary<IntercomDef, int> endTicks = new Dictionary<IntercomDef, int>();
 
         public override SkillDef Skill => SkillDefOf.Social;
@@ -427,6 +515,10 @@ namespace RimRadio
                 {
                     return report;
                 }
+                if (AnotherInUse<CompIntercomStation>())
+                {
+                    return new AcceptanceReport("RR_OneIntercomAtATime".Translate());
+                }
                 if (Intercom.Level(parent.Map, option) >= RadioConstants.IntercomMaxLevel)
                 {
                     return new AcceptanceReport("RR_IntercomAtMaximum".Translate(option.label));
@@ -435,9 +527,10 @@ namespace RimRadio
             }
         }
 
-        public int TicksLeft(IntercomDef announced)
+        /// <summary>What this station has announced, with the ticks until it has worn off.</summary>
+        public IEnumerable<(IntercomDef option, int ticksLeft)> Announced()
         {
-            return endTicks.TryGetValue(announced, out int endTick) ? Mathf.Max(0, endTick - Find.TickManager.TicksGame) : 0;
+            return endTicks.Select(e => (e.Key, e.Value - Find.TickManager.TicksGame)).Where(a => a.Item2 > 0 && a.Key.Available);
         }
 
         public override void PostExposeData()
@@ -466,6 +559,11 @@ namespace RimRadio
                 return;
             }
             int level = Mathf.Min(Intercom.Level(map, option) + 1, RadioConstants.IntercomMaxLevel);
+            // A new announcement takes the place of any other.
+            foreach (CompIntercomStation station in RadioUtility.StationsOn<CompIntercomStation>(map))
+            {
+                station.endTicks.Clear();
+            }
             endTicks[option] = Find.TickManager.TicksGame + level * Intercom.TicksPerLevel;
             foreach (CompIntercomSpeaker speaker in Intercom.SpeakersOn(map).ToList())
             {
@@ -479,7 +577,7 @@ namespace RimRadio
         protected override string ProgressText()
         {
             string text = "ScanningProgressToGuaranteedFind".Translate() + ": " + (daysWorkingSinceLastFinding / Props.scanFindGuaranteedDays).ToStringPercent();
-            if (lastScanTick <= Find.TickManager.TicksGame - 30)
+            if (!InUse)
             {
                 return text;
             }

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 
-  <!-- Research costs are set in Source/RimRadio/RadioConstants.cs. -->
+  <!-- Research costs are set in Source/RimRadio/RadioConstants.cs and the mod settings. -->
 
   <ResearchProjectDef>
     <defName>RR_BroadcastingBasics</defName>

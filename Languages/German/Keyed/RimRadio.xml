@@ -9,7 +9,10 @@
   <RR_NoRecruitsInSpace>niemand kann zu Fuß in den Orbit kommen</RR_NoRecruitsInSpace>
   <RR_StationNoTower>kein funktionierender Funkturm auf der Karte</RR_StationNoTower>
   <RR_StationNotTransmitting>der Funkturm sendet nicht</RR_StationNotTransmitting>
-  <RR_EnoughRaidWarnings>der Funkturm hält bereits genug Überfallwarnungen bereit</RR_EnoughRaidWarnings>
+  <RR_OneBroadcastAtATime>es kann nur eine Sendung auf einmal laufen</RR_OneBroadcastAtATime>
+  <RR_OneIntercomAtATime>es kann nur eine Sprechanlage auf einmal benutzt werden</RR_OneIntercomAtATime>
+  <RR_AlreadyListenedFor>ein anderer Posten horcht bereits danach</RR_AlreadyListenedFor>
+  <RR_NothingToListenFor>es ist nichts zum Abhören ausgewählt</RR_NothingToListenFor>
   <RR_NobodyInEarshot>kein Kolonist kann es hören</RR_NobodyInEarshot>
   <RR_NoSlaves>keine Sklaven auf der Karte</RR_NoSlaves>
   <RR_NoFollowers>kein Kolonist auf der Karte folgt der Ideologie der Kolonie</RR_NoFollowers>
@@ -32,11 +35,14 @@
   <RR_CallingForHelp>Ruft um Hilfe. Chance, dass Verbündete Kämpfer schicken: {0} des Normalwerts</RR_CallingForHelp>
   <RR_CallingWithoutAlly>Ruft um Hilfe. Es gibt keine verbündete Fraktion, die antworten könnte.</RR_CallingWithoutAlly>
   <RR_ChooseListeningTargetDesc>Auswählen, wonach der Horchposten sucht. Bei einer Änderung bleibt der bisherige Fortschritt erhalten.</RR_ChooseListeningTargetDesc>
-  <RR_RaidWarningsReady>Bereite Überfallwarnungen: {0} von {1}</RR_RaidWarningsReady>
+  <RR_ListenForNothing>Nichts</RR_ListenForNothing>
+  <RR_WatchingForRaids>Horcht nach Überfällen. Chance, einen rechtzeitig zu bemerken: {0}</RR_WatchingForRaids>
   <RR_ChooseIntercomDesc>Auswählen, wofür die Sprechanlage genutzt wird. Bei einer Änderung bleibt der bisherige Fortschritt erhalten.</RR_ChooseIntercomDesc>
   <RR_DiscoveredByListening>Beim Abhören des Funkverkehrs erfuhr {WORKER_nameDef} von |thing_dat|</RR_DiscoveredByListening>
+  <RR_DiscoveredAutomatically>Beim Durchsuchen des Funkverkehrs erfuhr der Horchautomat von |thing_dat|</RR_DiscoveredAutomatically>
+  <RR_DiscoveredByCaller>Jemand rief bei der {0} an und erzählte der Kolonie von |thing_dat|</RR_DiscoveredByCaller>
+  <RR_DiscoveredByStation>Dank des besseren Empfangs erfuhr das Radiostudio von |thing_dat|</RR_DiscoveredByStation>
   <RR_ListeningFoundNothing>{0}: Diesmal war nur Rauschen zu hören.</RR_ListeningFoundNothing>
-  <RR_RaidWarningStored>Ein feindlicher Kanal wurde gefunden. Der Funkturm warnt vor dem nächsten Überfall, Stunden bevor er eintrifft.</RR_RaidWarningStored>
   <RR_IntercomIgnored>Diesmal hat niemand richtig zugehört.</RR_IntercomIgnored>
   <RR_IntercomStatus>{0}: Stärke {1} von {2}, noch {3}</RR_IntercomStatus>
 
@@ -44,10 +50,6 @@
   <RR_NobodyAnswered>{0}: Niemand hat geantwortet.</RR_NobodyAnswered>
   <RR_LetterGoodwill>Sympathie-Sendung: {0}</RR_LetterGoodwill>
   <RR_LetterGoodwillText>{0} hat eine Sendung voller Lob über sich gehört (Qualität: {1}).\n\nRuf: {2}</RR_LetterGoodwillText>
-  <RR_LetterAnimosity>Schmäh-Sendung: {0}</RR_LetterAnimosity>
-  <RR_LetterAnimosityText>{0} hat eine Sendung voller Beleidigungen über sich gehört (Qualität: {1}).\n\nRuf: {2}</RR_LetterAnimosityText>
-  <RR_RaidProvoked>Die Sendung hat jemanden so verärgert, dass ein Angriff geplant wird. In wenigen Stunden ist mit einem Überfall zu rechnen.</RR_RaidProvoked>
-  <RR_MechsProvoked>Das Signal hat auch Mechanoiden angelockt. Sie dürften in wenigen Stunden eintreffen.</RR_MechsProvoked>
   <RR_LetterCharity>Geschenk: {0}</RR_LetterCharity>
   <RR_LetterCharityText>{0} hat die Spenden-Sendung gehört (Qualität: {1}) und ein Geschenk per Landekapsel geschickt: {2}.</RR_LetterCharityText>
   <RR_ListenerArrived>Jemand hat die {0} gehört und ist zur Kolonie gekommen.</RR_ListenerArrived>
@@ -58,8 +60,73 @@
   <!-- Backfires -->
   <RR_LetterBackfire>Nach hinten losgegangen: {0}</RR_LetterBackfire>
   <RR_BackfireGoodwillText>Das Lob in der Sendung klang für {0} nach Spott.\n\nRuf: {1}</RR_BackfireGoodwillText>
-  <RR_BackfireAnimosityText>{0} hat die Beleidigungen auf sich bezogen.\n\nRuf: {1}</RR_BackfireAnimosityText>
   <RR_BackfireOffended>Die {0} ging gründlich schief, und {1} fühlt sich beleidigt.\n\nRuf: {2}</RR_BackfireOffended>
   <RR_BackfireNothing>Die {0} ging gründlich schief. Zum Glück hat niemand Wichtiges zugehört.</RR_BackfireNothing>
+
+  <!-- Mod settings -->
+  <RR_SettingsPage_Buildings>Gebäude</RR_SettingsPage_Buildings>
+  <RR_SettingsPage_Stations>Stationen</RR_SettingsPage_Stations>
+  <RR_SettingsPage_Broadcasts>Sendungen</RR_SettingsPage_Broadcasts>
+  <RR_SettingsPage_Listening>Horchen</RR_SettingsPage_Listening>
+  <RR_SettingsPage_Intercom>Durchsagen</RR_SettingsPage_Intercom>
+  <RR_SettingsNeedRestart>Änderungen auf dieser Seite wirken erst nach einem Neustart des Spiels.</RR_SettingsNeedRestart>
+  <RR_SettingsApplyAtOnce>Änderungen auf dieser Seite wirken, sobald das Fenster geschlossen wird.</RR_SettingsApplyAtOnce>
+  <RR_SettingsReset>Zurücksetzen</RR_SettingsReset>
+  <RR_SettingsResetAll>Alles zurücksetzen</RR_SettingsResetAll>
+  <RR_SettingsTip>{0}\n\nStandard: {1}\nVon {2} bis {3}</RR_SettingsTip>
+  <RR_Set_Steel>Stahl</RR_Set_Steel>
+  <RR_Set_Components>Komponenten</RR_Set_Components>
+  <RR_Set_HighSubcores>Subkerne (Oberstufe)</RR_Set_HighSubcores>
+  <RR_Set_WorkToBuild>Bauaufwand</RR_Set_WorkToBuild>
+  <RR_Set_ConstructionSkill>nötige Baufähigkeit</RR_Set_ConstructionSkill>
+  <RR_Set_HitPoints>Trefferpunkte</RR_Set_HitPoints>
+  <RR_Set_AverageHours>durchschnittliche Arbeit für ein Ergebnis</RR_Set_AverageHours>
+  <RR_Set_GuaranteedHours>höchste Arbeit für ein Ergebnis</RR_Set_GuaranteedHours>
+  <RR_Set_StationPowerInUse>Stationen: Strom bei Benutzung</RR_Set_StationPowerInUse>
+  <RR_Set_StationPowerIdle>Stationen: Strom im Leerlauf</RR_Set_StationPowerIdle>
+  <RR_Set_IntercomSpeakerPower>Durchsagelautsprecher: Strom</RR_Set_IntercomSpeakerPower>
+  <RR_Set_AutomatedListeningPostPower>Horchautomat: Strom</RR_Set_AutomatedListeningPostPower>
+  <RR_Set_TowerPowerReceiving>Funkturm: Strom beim Empfangen</RR_Set_TowerPowerReceiving>
+  <RR_Set_TowerPowerTransmitting>Funkturm: Strom beim Senden</RR_Set_TowerPowerTransmitting>
+  <RR_Set_BroadcastingBasicsResearchCost>Forschungskosten: Grundlagen des Rundfunks</RR_Set_BroadcastingBasicsResearchCost>
+  <RR_Set_RadioCommunicationsResearchCost>Forschungskosten: Funkübertragung</RR_Set_RadioCommunicationsResearchCost>
+  <RR_Set_StationXpPerTick>Erfahrung pro Tick Arbeit</RR_Set_StationXpPerTick>
+  <RR_Set_ListenToRadioWeight>Radiohören zur Erholung: Häufigkeit</RR_Set_ListenToRadioWeight>
+  <RR_Set_RadioStationQuestBonus>Radiostudio: Chance auf eine zusätzliche Quest</RR_Set_RadioStationQuestBonus>
+  <RR_Set_BackfireChance>Chance, dass eine Sendung nach hinten losgeht</RR_Set_BackfireChance>
+  <RR_Set_BackfireGoodwillLoss>Rufverlust, wenn eine Sendung nach hinten losgeht</RR_Set_BackfireGoodwillLoss>
+  <RR_Set_Goodwill>Sympathie-Sendung: Rufgewinn</RR_Set_Goodwill>
+  <RR_Set_GoodwillBackfireFactor>Sympathie-Sendung: Anteil, der bei einem Fehlschlag verloren geht</RR_Set_GoodwillBackfireFactor>
+  <RR_Set_CallInSecondQuestChance>Hörer-Sendung: Chance auf eine zweite Quest</RR_Set_CallInSecondQuestChance>
+  <RR_Set_CharityValueMin>Spenden-Sendung: niedrigster Wert des Geschenks</RR_Set_CharityValueMin>
+  <RR_Set_CharityValueMax>Spenden-Sendung: höchster Wert des Geschenks</RR_Set_CharityValueMax>
+  <RR_Set_CharitySilverWeight>Spenden-Sendung: Gewicht von Silber</RR_Set_CharitySilverWeight>
+  <RR_Set_CharityComponentWeight>Spenden-Sendung: Gewicht von Komponenten</RR_Set_CharityComponentWeight>
+  <RR_Set_CharityMedicineWeight>Spenden-Sendung: Gewicht von Medizin</RR_Set_CharityMedicineWeight>
+  <RR_Set_CharityMealWeight>Spenden-Sendung: Gewicht von Mahlzeiten</RR_Set_CharityMealWeight>
+  <RR_Set_RecruitmentIdeologyMatchChance>Rekrutierungs-Sendung: Chance auf die Ideologie der Kolonie</RR_Set_RecruitmentIdeologyMatchChance>
+  <RR_Set_RecruitmentSkillOffset>Rekrutierungs-Sendung: zusätzliche Fähigkeitsstufen</RR_Set_RecruitmentSkillOffset>
+  <RR_Set_DistressHelpFactor>Notruf-Sendung: Chance, dass Verbündete helfen</RR_Set_DistressHelpFactor>
+  <RR_Set_RallyShootingAccuracy>Kampfaufruf: Schussgenauigkeit</RR_Set_RallyShootingAccuracy>
+  <RR_Set_RallyMeleeHitChance>Kampfaufruf: Nahkampf-Trefferchance</RR_Set_RallyMeleeHitChance>
+  <RR_Set_RallyAimingTime>Kampfaufruf: gesparte Zielzeit</RR_Set_RallyAimingTime>
+  <RR_Set_RallyHours>Kampfaufruf: Dauer</RR_Set_RallyHours>
+  <RR_Set_SlaveListeningFactor>Wie gut Sklaven horchen</RR_Set_SlaveListeningFactor>
+  <RR_Set_AutomatedListeningFactor>Horchautomat: wie gut er horcht</RR_Set_AutomatedListeningFactor>
+  <RR_Set_HostileCommsChance>Feindlicher Funk: Chance, einen Überfall zu bemerken</RR_Set_HostileCommsChance>
+  <RR_Set_RaidDelayHoursMin>Feindlicher Funk: kürzeste Verzögerung</RR_Set_RaidDelayHoursMin>
+  <RR_Set_RaidDelayHoursMax>Feindlicher Funk: längste Verzögerung</RR_Set_RaidDelayHoursMax>
+  <RR_Set_IntercomSuccessChance>Chance, dass eine Durchsage ankommt</RR_Set_IntercomSuccessChance>
+  <RR_Set_IntercomMaxLevel>Höchste Stufe</RR_Set_IntercomMaxLevel>
+  <RR_Set_IntercomHoursPerLevel>Zeit bis zum Verlust einer Stufe</RR_Set_IntercomHoursPerLevel>
+  <RR_Set_IntercomWorkBelowLevel>Kolonisten kommen zurück unter Stufe</RR_Set_IntercomWorkBelowLevel>
+  <RR_Set_IntercomRadius>Reichweite in Feldern</RR_Set_IntercomRadius>
+  <RR_Set_MoodPerLevel>Morgensendung: Stimmung pro Stufe</RR_Set_MoodPerLevel>
+  <RR_Set_WorkSpeedPerLevel>Motivationsrede: Arbeitstempo pro Stufe</RR_Set_WorkSpeedPerLevel>
+  <RR_Set_MentalBreakPerLevel>Beruhigende Klänge: Schwelle für Zusammenbrüche pro Stufe</RR_Set_MentalBreakPerLevel>
+  <RR_Set_CertaintyPerDayPerLevel>Tagespredigt: Glaube pro Tag und Stufe</RR_Set_CertaintyPerDayPerLevel>
+  <RR_Set_CertaintyLossPerLevel>Tagespredigt: geringerer Glaubensverlust pro Stufe</RR_Set_CertaintyLossPerLevel>
+  <RR_Set_SuppressionPerDayPerLevel>Sklaven unterdrücken: Unterdrückung pro Tag und Stufe</RR_Set_SuppressionPerDayPerLevel>
+  <RR_Set_SuppressSlavesMaxSuppression>Sklaven unterdrücken: höchste Unterdrückung</RR_Set_SuppressSlavesMaxSuppression>
 
 </LanguageData>

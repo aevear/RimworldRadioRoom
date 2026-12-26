@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 
-  <!-- How often it is picked is set in Source/RimRadio/RadioConstants.cs. -->
+  <!-- How often it is picked is set in Source/RimRadio/RadioConstants.cs and the mod settings. -->
 
   <JoyGiverDef>
     <defName>RR_ListenToRadio</defName>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <RR_AutomatedListeningPost.label>puesto de escucha automático</RR_AutomatedListeningPost.label>
+  <RR_AutomatedListeningPost.description>Un subnúcleo avanzado conectado directamente a un receptor. Nunca duerme, nunca se queja y entiende parte de lo que oye.\n\nElige qué escuchar, igual que en una estación de escucha. Funciona todo el tiempo y no necesita a nadie, pero lo hace mucho peor que un colono.\n\nNecesita una torre de radio en funcionamiento en el mapa. No hace falta que transmita.</RR_AutomatedListeningPost.description>
+
+</LanguageData>

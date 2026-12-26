@@ -9,7 +9,10 @@
   <RR_NoRecruitsInSpace>没有人能步行进入轨道</RR_NoRecruitsInSpace>
   <RR_StationNoTower>地图上没有正常工作的无线电塔</RR_StationNoTower>
   <RR_StationNotTransmitting>无线电塔未在发射</RR_StationNotTransmitting>
-  <RR_EnoughRaidWarnings>无线电塔已经保留了足够的袭击预警</RR_EnoughRaidWarnings>
+  <RR_OneBroadcastAtATime>同一时间只能进行一场广播</RR_OneBroadcastAtATime>
+  <RR_OneIntercomAtATime>同一时间只能使用一个内部广播台</RR_OneIntercomAtATime>
+  <RR_AlreadyListenedFor>另一个监听台已经在监听它</RR_AlreadyListenedFor>
+  <RR_NothingToListenFor>没有选择监听内容</RR_NothingToListenFor>
   <RR_NobodyInEarshot>没有殖民者能听到</RR_NobodyInEarshot>
   <RR_NoSlaves>地图上没有奴隶</RR_NoSlaves>
   <RR_NoFollowers>地图上没有信奉殖民地文化的殖民者</RR_NoFollowers>
@@ -32,11 +35,14 @@
   <RR_CallingForHelp>正在呼救。盟友派来战士的几率：平时的{0}</RR_CallingForHelp>
   <RR_CallingWithoutAlly>正在呼救。没有能够回应的盟友派系。</RR_CallingWithoutAlly>
   <RR_ChooseListeningTargetDesc>选择监听台要搜寻的内容。更改后会保留已有进度。</RR_ChooseListeningTargetDesc>
-  <RR_RaidWarningsReady>可用的袭击预警：{0}/{1}</RR_RaidWarningsReady>
+  <RR_ListenForNothing>无</RR_ListenForNothing>
+  <RR_WatchingForRaids>正在监听袭击。及时发现的几率：{0}</RR_WatchingForRaids>
   <RR_ChooseIntercomDesc>选择内部广播的用途。更改后会保留已有进度。</RR_ChooseIntercomDesc>
   <RR_DiscoveredByListening>在监听无线电通话时，{WORKER_nameDef}发现了</RR_DiscoveredByListening>
+  <RR_DiscoveredAutomatically>在筛选无线电通话时，自动监听站发现了</RR_DiscoveredAutomatically>
+  <RR_DiscoveredByCaller>一位听众打进{0}的热线，向殖民地透露了</RR_DiscoveredByCaller>
+  <RR_DiscoveredByStation>凭借更好的接收效果，直播台收到了</RR_DiscoveredByStation>
   <RR_ListeningFoundNothing>{0}：这次只听到了杂音。</RR_ListeningFoundNothing>
-  <RR_RaidWarningStored>找到了一个敌方频道。下次袭击到来的数小时前，无线电塔会发出预警。</RR_RaidWarningStored>
   <RR_IntercomIgnored>这次没人认真听。</RR_IntercomIgnored>
   <RR_IntercomStatus>{0}：强度{1}/{2}，剩余{3}</RR_IntercomStatus>
 
@@ -44,10 +50,6 @@
   <RR_NobodyAnswered>{0}：无人回应。</RR_NobodyAnswered>
   <RR_LetterGoodwill>友好广播：{0}</RR_LetterGoodwill>
   <RR_LetterGoodwillText>{0}听到了一段称赞他们的广播（品质：{1}）。\n\n好感度：{2}</RR_LetterGoodwillText>
-  <RR_LetterAnimosity>敌意广播：{0}</RR_LetterAnimosity>
-  <RR_LetterAnimosityText>{0}听到了一段辱骂他们的广播（品质：{1}）。\n\n好感度：{2}</RR_LetterAnimosityText>
-  <RR_RaidProvoked>这段广播激怒了某些人，他们正在策划进攻。预计数小时内会有袭击。</RR_RaidProvoked>
-  <RR_MechsProvoked>信号还引起了机械族的注意。预计它们会在数小时内到达。</RR_MechsProvoked>
   <RR_LetterCharity>礼物：{0}</RR_LetterCharity>
   <RR_LetterCharityText>{0}听到了慈善广播（品质：{1}），并用运输舱送来了礼物：{2}。</RR_LetterCharityText>
   <RR_ListenerArrived>有人听到了{0}，来到了殖民地。</RR_ListenerArrived>
@@ -58,8 +60,73 @@
   <!-- Backfires -->
   <RR_LetterBackfire>适得其反：{0}</RR_LetterBackfire>
   <RR_BackfireGoodwillText>本想称赞{0}的广播听起来却像是嘲讽。\n\n好感度：{1}</RR_BackfireGoodwillText>
-  <RR_BackfireAnimosityText>{0}认为那些辱骂是针对他们的。\n\n好感度：{1}</RR_BackfireAnimosityText>
   <RR_BackfireOffended>{0}彻底搞砸了，{1}感到被冒犯。\n\n好感度：{2}</RR_BackfireOffended>
   <RR_BackfireNothing>{0}彻底搞砸了。幸好没有什么重要人物在听。</RR_BackfireNothing>
+
+  <!-- Mod settings -->
+  <RR_SettingsPage_Buildings>建筑</RR_SettingsPage_Buildings>
+  <RR_SettingsPage_Stations>工作台</RR_SettingsPage_Stations>
+  <RR_SettingsPage_Broadcasts>广播</RR_SettingsPage_Broadcasts>
+  <RR_SettingsPage_Listening>监听</RR_SettingsPage_Listening>
+  <RR_SettingsPage_Intercom>内部广播</RR_SettingsPage_Intercom>
+  <RR_SettingsNeedRestart>此页的更改需要重启游戏才能生效。</RR_SettingsNeedRestart>
+  <RR_SettingsApplyAtOnce>此页的更改会在关闭窗口后生效。</RR_SettingsApplyAtOnce>
+  <RR_SettingsReset>重置</RR_SettingsReset>
+  <RR_SettingsResetAll>全部重置</RR_SettingsResetAll>
+  <RR_SettingsTip>{0}\n\n默认：{1}\n范围：{2}到{3}</RR_SettingsTip>
+  <RR_Set_Steel>钢铁</RR_Set_Steel>
+  <RR_Set_Components>零部件</RR_Set_Components>
+  <RR_Set_HighSubcores>次生核心（高级）</RR_Set_HighSubcores>
+  <RR_Set_WorkToBuild>建造工作量</RR_Set_WorkToBuild>
+  <RR_Set_ConstructionSkill>所需建造技能</RR_Set_ConstructionSkill>
+  <RR_Set_HitPoints>耐久度</RR_Set_HitPoints>
+  <RR_Set_AverageHours>获得结果的平均工作时间</RR_Set_AverageHours>
+  <RR_Set_GuaranteedHours>获得结果的最长工作时间</RR_Set_GuaranteedHours>
+  <RR_Set_StationPowerInUse>工作台：使用时耗电</RR_Set_StationPowerInUse>
+  <RR_Set_StationPowerIdle>工作台：闲置时耗电</RR_Set_StationPowerIdle>
+  <RR_Set_IntercomSpeakerPower>内部广播喇叭：耗电</RR_Set_IntercomSpeakerPower>
+  <RR_Set_AutomatedListeningPostPower>自动监听站：耗电</RR_Set_AutomatedListeningPostPower>
+  <RR_Set_TowerPowerReceiving>无线电塔：接收时耗电</RR_Set_TowerPowerReceiving>
+  <RR_Set_TowerPowerTransmitting>无线电塔：发射时耗电</RR_Set_TowerPowerTransmitting>
+  <RR_Set_BroadcastingBasicsResearchCost>研究成本：广播基础</RR_Set_BroadcastingBasicsResearchCost>
+  <RR_Set_RadioCommunicationsResearchCost>研究成本：无线电通信</RR_Set_RadioCommunicationsResearchCost>
+  <RR_Set_StationXpPerTick>每工作一刻获得的经验</RR_Set_StationXpPerTick>
+  <RR_Set_ListenToRadioWeight>以听广播作为娱乐的频率</RR_Set_ListenToRadioWeight>
+  <RR_Set_RadioStationQuestBonus>直播台：额外任务的几率</RR_Set_RadioStationQuestBonus>
+  <RR_Set_BackfireChance>广播适得其反的几率</RR_Set_BackfireChance>
+  <RR_Set_BackfireGoodwillLoss>广播适得其反时失去的好感度</RR_Set_BackfireGoodwillLoss>
+  <RR_Set_Goodwill>友好广播：获得的好感度</RR_Set_Goodwill>
+  <RR_Set_GoodwillBackfireFactor>友好广播：适得其反时失去的比例</RR_Set_GoodwillBackfireFactor>
+  <RR_Set_CallInSecondQuestChance>热线广播：第二个任务的几率</RR_Set_CallInSecondQuestChance>
+  <RR_Set_CharityValueMin>慈善广播：礼物最低价值</RR_Set_CharityValueMin>
+  <RR_Set_CharityValueMax>慈善广播：礼物最高价值</RR_Set_CharityValueMax>
+  <RR_Set_CharitySilverWeight>慈善广播：白银的权重</RR_Set_CharitySilverWeight>
+  <RR_Set_CharityComponentWeight>慈善广播：零部件的权重</RR_Set_CharityComponentWeight>
+  <RR_Set_CharityMedicineWeight>慈善广播：药品的权重</RR_Set_CharityMedicineWeight>
+  <RR_Set_CharityMealWeight>慈善广播：食物的权重</RR_Set_CharityMealWeight>
+  <RR_Set_RecruitmentIdeologyMatchChance>招募广播：信奉殖民地文化的几率</RR_Set_RecruitmentIdeologyMatchChance>
+  <RR_Set_RecruitmentSkillOffset>招募广播：增加的技能等级</RR_Set_RecruitmentSkillOffset>
+  <RR_Set_DistressHelpFactor>求救广播：盟友支援的几率</RR_Set_DistressHelpFactor>
+  <RR_Set_RallyShootingAccuracy>战斗号召：射击精度</RR_Set_RallyShootingAccuracy>
+  <RR_Set_RallyMeleeHitChance>战斗号召：近战命中率</RR_Set_RallyMeleeHitChance>
+  <RR_Set_RallyAimingTime>战斗号召：节省的瞄准时间</RR_Set_RallyAimingTime>
+  <RR_Set_RallyHours>战斗号召：持续时间</RR_Set_RallyHours>
+  <RR_Set_SlaveListeningFactor>奴隶的监听效率</RR_Set_SlaveListeningFactor>
+  <RR_Set_AutomatedListeningFactor>自动监听站：监听效率</RR_Set_AutomatedListeningFactor>
+  <RR_Set_HostileCommsChance>敌方通讯：发现袭击的几率</RR_Set_HostileCommsChance>
+  <RR_Set_RaidDelayHoursMin>敌方通讯：最短延迟</RR_Set_RaidDelayHoursMin>
+  <RR_Set_RaidDelayHoursMax>敌方通讯：最长延迟</RR_Set_RaidDelayHoursMax>
+  <RR_Set_IntercomSuccessChance>播音奏效的几率</RR_Set_IntercomSuccessChance>
+  <RR_Set_IntercomMaxLevel>最高等级</RR_Set_IntercomMaxLevel>
+  <RR_Set_IntercomHoursPerLevel>降低一级所需的时间</RR_Set_IntercomHoursPerLevel>
+  <RR_Set_IntercomWorkBelowLevel>殖民者在低于此等级时回来播音</RR_Set_IntercomWorkBelowLevel>
+  <RR_Set_IntercomRadius>范围（格）</RR_Set_IntercomRadius>
+  <RR_Set_MoodPerLevel>晨间节目：每级心情</RR_Set_MoodPerLevel>
+  <RR_Set_WorkSpeedPerLevel>激励演讲：每级工作速度</RR_Set_WorkSpeedPerLevel>
+  <RR_Set_MentalBreakPerLevel>舒缓之声：每级精神崩溃阈值</RR_Set_MentalBreakPerLevel>
+  <RR_Set_CertaintyPerDayPerLevel>每日布道：每级每日认可度</RR_Set_CertaintyPerDayPerLevel>
+  <RR_Set_CertaintyLossPerLevel>每日布道：每级减少的认可度损失</RR_Set_CertaintyLossPerLevel>
+  <RR_Set_SuppressionPerDayPerLevel>压制奴隶：每级每日压制</RR_Set_SuppressionPerDayPerLevel>
+  <RR_Set_SuppressSlavesMaxSuppression>压制奴隶：压制上限</RR_Set_SuppressSlavesMaxSuppression>
 
 </LanguageData>

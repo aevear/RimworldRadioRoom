@@ -22,7 +22,7 @@
   <ThingDef ParentName="RR_ListeningStation" MayRequire="Ludeon.RimWorld.Odyssey">
     <defName>RR_GravListeningStation</defName>
     <label>gravship listening station</label>
-    <description>A narrow receiver desk with a radar screen at either end. A colonist working here combs through the static for things worth knowing.\n\nChoose what to listen for: enemy chatter, distress calls, signals from ancient sites, rumors of all kinds or what other factions are up to nearby. Most finds are new quests. Enemy chatter gives an early warning of the next raid instead. A colonist who is quick at research gets there sooner.\n\nNeeds a working radio tower on the map. It doesn't have to be transmitting.\n\nCan only be built on gravship substructure.</description>
+    <description>A narrow receiver desk with a radar screen at either end. A colonist working here combs through the static for things worth knowing.\n\nChoose what to listen for: enemy chatter, distress calls, signals from ancient sites, rumors of all kinds or what other factions are up to nearby. Most finds are new quests. Enemy chatter gives early warning of raids instead. A colonist who is quick at research gets there sooner.\n\nNeeds a working radio tower on the map. It doesn't have to be transmitting.\n\nCan only be built on gravship substructure.</description>
     <graphicData>
       <texPath>Things/Building/RR_GravListeningStation/RR_GravListeningStation</texPath>
       <drawSize>(2,1)</drawSize>
@@ -35,7 +35,7 @@
   <ThingDef ParentName="RR_RadioStation" MayRequire="Ludeon.RimWorld.Odyssey">
     <defName>RR_GravRadioStation</defName>
     <label>gravship radio station</label>
-    <description>A slim live studio console, bolted to the deck so nobody slides away mid-sentence. A colonist working here talks to the rim until somebody answers.\n\nChoose what the broadcasts are for: raising goodwill, picking fights, asking for gifts, finding recruits or calling allies for help. Social skill gets results sooner and makes a better broadcast. Some broadcasts can be aimed at a faction of your choice.\n\nNeeds a working radio tower on the map, with transmitting switched on.\n\nCan only be built on gravship substructure.</description>
+    <description>A slim live studio console, bolted to the deck so nobody slides away mid-sentence. A colonist working here talks to the rim until somebody answers.\n\nChoose what the broadcasts are for: raising goodwill, taking calls with rumors, asking for gifts, finding recruits or calling allies for help. Social skill gets results sooner and makes a better broadcast. Some broadcasts can be aimed at a faction of your choice. Even when nobody is on the air, its receiver picks up a few more quests.\n\nNeeds a working radio tower on the map, with transmitting switched on.\n\nCan only be built on gravship substructure.</description>
     <graphicData>
       <texPath>Things/Building/RR_GravRadioStation/RR_GravRadioStation</texPath>
       <drawSize>(2,1)</drawSize>
@@ -48,7 +48,7 @@
   <ThingDef ParentName="RR_IntercomStation" MayRequire="Ludeon.RimWorld.Odyssey">
     <defName>RR_GravIntercomStation</defName>
     <label>gravship intercom station</label>
-    <description>A compact handset console with a loud little speaker. This is your captain speaking.\n\nChoose what the announcements are for: raising the mood, driving the work along, calming nerves or bringing people together, and with Ideology also strengthening faith or keeping slaves in line. Not every announcement works, but good Social skill helps. Effects build up with every success and fade within two days. While they are strong, colonists leave the microphone alone.\n\nEveryone within range can hear it, even through walls. Intercom speakers cover the rest of the colony.\n\nNeeds no radio tower.\n\nCan only be built on gravship substructure.</description>
+    <description>A compact handset console with a loud little speaker. This is your captain speaking.\n\nChoose what the announcements are for: raising the mood, driving the work along or calming nerves, and with Ideology also strengthening faith or keeping slaves in line. Not every announcement works, but good Social skill helps. Effects build up with every success and fade within two days. A new announcement takes the place of the last one. While they are strong, colonists leave the microphone alone.\n\nEveryone within range can hear it, even through walls. Intercom speakers cover the rest of the colony.\n\nNeeds no radio tower.\n\nCan only be built on gravship substructure.</description>
     <graphicData>
       <texPath>Things/Building/RR_GravIntercomStation/RR_GravIntercomStation</texPath>
       <drawSize>(2,1)</drawSize>

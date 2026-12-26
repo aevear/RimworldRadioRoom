@@ -59,6 +59,10 @@ def horn(k,x,y,t=1,col=CRM):
     """Horn loudspeaker. Its mouth faces the viewer."""
     x=max(x,21*t+6); y=max(y,46*t+6); k.shadow(x,y+3,20*t,8*t,.4); k.r(x-9*t,y-6*t,18*t,10*t,DARK,OUT,2.4,3); k.l([(x,y-5*t),(x,y-16*t)],STEEL,5*t)
     k.e(x,y-26*t,19*t,k.grad(y-45*t,y-7*t,sh(col,1.12),sh(col,.78)),OUT,3); k.e(x,y-26*t,13.5*t,sh(col,.55),OUT,1.6); k.e(x,y-26*t,8*t,sh(col,.32),None); k.e(x,y-26*t,4.5*t,LITE,OUT,1.8)
+def subcore(k,x,y,t=1,col=CY):
+    """A high subcore in its cradle: a glowing ball that does the listening."""
+    y=max(y,34*t+6); k.shadow(x,y+3,26*t,10*t,.4); k.r(x-21*t,y-9*t,42*t,18*t,DARK,OUT,2.6,5*t); k.glow(x,y-17*t,34*t,col,.55); k.e(x,y-17*t,16*t,k.grad(y-33*t,y-1*t,sh(col,1.25),sh(col,.55)),OUT,3)
+    k.e(x,y-17*t,9*t,None,sh(col,.45),2); k.e(x,y-17*t,4*t,(1,1,1),None); k.e(x-6*t,y-24*t,2.6*t,(1,1,1),None); [k.r(x+d*17*t-4*t,y-22*t,8*t,20*t,STEEL,OUT,2.2,3*t) for d in(-1,1)]
 # ---- parts for the back panel
 def grille(k,x,y,w,h,col=STEEL): k.r(x,y,w,h,sh(col,.45),OUT,2.4,4); [k.e(x+6+i*(w-12)/max(1,int(w/8)-1),y+6+j*(h-12)/max(1,int(h/8)-1),1.9,sh(col,1.3),None) for i in range(int(w/8)) for j in range(max(1,int(h/8)))]
 def radar(k,x,y,r,col=GRN):
@@ -106,7 +110,11 @@ grav_intercom_station=make(2,WHITE,
     lambda k,l,h:(grille(k,5,4,l*.44,h-8),k.screen(l*.5,3,l*.47,h-6,"wave")),
     [(.2,.42,66,42,handset(CY,STEEL)),(.82,.42,70,38,buttons((CY,WHITE,LITE),STEEL))],
     [(.6,.35,lambda k,x,y:goose(k,x,y,1,CY))],(CY,STEEL),sh(WHITE,.8))
-STATIONS={"RadioStation":radio_station,"ListeningStation":listening_station,"IntercomStation":intercom_station,"GravRadioStation":grav_radio_station,"GravListeningStation":grav_listening_station,"GravIntercomStation":grav_intercom_station}
+automated_post=make(2,INK,
+    lambda k,l,h:(receiver(CY)(k,l*.36,h),k.screen(l*.38,3,l*.36,h-6,"scope",CY),radar(k,l-28,h/2,h/2-3,CY)),
+    [(.2,.42,62,34,mixer((CY,LITE,STEEL),sh(DARK,.9))),(.8,.42,62,34,terminal(CY))],
+    [(.5,.3,lambda k,x,y:subcore(k,x,y,1.05))],hc=sh(STEEL,.8),hh=40)
+STATIONS={"RadioStation":radio_station,"ListeningStation":listening_station,"IntercomStation":intercom_station,"AutomatedListeningPost":automated_post,"GravRadioStation":grav_radio_station,"GravListeningStation":grav_listening_station,"GravIntercomStation":grav_intercom_station}
 # ---- the wall speaker, drawn where the game's wall lamp is on its canvas: the game moves it onto the wall
 def speaker(face,scale=1):
     k=K(128,128,scale)
@@ -139,14 +147,19 @@ def tower(n,scale=1,grav=False):
     for x,y,w,h in((126,112,20,136),(238,112,20,136),(140,98,104,20),(140,242,104,20)): k.r(x,y,w,h,CRM,OUT,3,4)
     k.box(142,126,100,112,14,DARK,5); beacon(k,192,176,19); return k
 # ---- icons for the stations' choices, on a 128 x 128 canvas
-BROADCASTS={"Goodwill":"49a35c","Animosity":"c23a36","Charity":"d9a53a","Recruitment":"4a7bc8","Distress":"d9702c"}
+BROADCASTS={"Goodwill":"49a35c","CallIn":"8b6aa8","Charity":"d9a53a","Recruitment":"4a7bc8","Distress":"d9702c"}
 TARGETS={"Chatter":"b5423c","Distress":"d9702c","Ancient":"2b97a3","Rumors":"d9a53a","Factions":"8b6aa8"}
-ANNOUNCEMENTS={"Mood":"d9a53a","Work":"4a7bc8","Calm":"2b97a3","Disputes":"49a35c","Ideology":"8b6aa8","Slaves":"8a5a44"}
+ANNOUNCEMENTS={"Mood":"d9a53a","Work":"4a7bc8","Calm":"2b97a3","Ideology":"8b6aa8","Slaves":"8a5a44"}
 PALE=rgb("f6f1e4")
 def poly(k,pts,f=PALE): k.c.new_path(); [k.c.line_to(*p) for p in pts]; k.c.close_path(); k.fs(f,OUT,3)
 def heart(k):
     c=k.c; c.new_path(); c.move_to(64,88); c.curve_to(34,68,40,44,53,44); c.curve_to(60,44,64,50,64,54); c.curve_to(64,50,68,44,75,44); c.curve_to(88,44,94,68,64,88); c.close_path(); k.fs(PALE,OUT,3)
-def bolt(k): poly(k,((70,36),(45,68),(60,68),(54,92),(83,57),(67,57)))
+def phone(k):
+    """The receiver of a telephone, off the hook."""
+    c=k.c; c.save(); c.translate(64,64); c.rotate(-.7)
+    for f,w in((OUT,17),(PALE,11)): c.new_path(); c.arc(0,17,27,math.pi*1.12,math.pi*1.88); c.set_source_rgb(*f); c.set_line_width(w); c.stroke()
+    for d in(-1,1): k.r(d*25-9,3,18,17,PALE,OUT,3,4); k.l([(d*25-5,15),(d*25+5,15)],RED,3,False)
+    c.restore()
 def gift(k): k.r(42,58,44,29,PALE,OUT,3,2); k.r(38,48,52,12,PALE,OUT,3,2); k.l([(64,50),(64,85)],RED,6,False); [k.e(64+d*8,42,7,None,OUT,8,5) or k.e(64+d*8,42,7,None,RED,4,5) for d in(-1,1)]
 def person(k):
     c=k.c; c.new_path(); c.arc(64,88,23,math.pi,0); c.close_path(); k.fs(PALE,OUT,3); k.e(64,51,12,PALE,OUT,3)
@@ -171,10 +184,6 @@ def pick(k):
 def moon(k):
     c=k.c; c.new_path(); c.arc(62,65,26,-.95,math.pi*1.25); c.curve_to(48,62,66,72,80,44); c.close_path()
     c.new_path(); c.arc(60,64,27,.1,math.pi*1.4); c.arc_negative(71,54,22,math.pi*1.22,.55); c.close_path(); k.fs(PALE,OUT,3); [k.l([(x,y),(x+s,y),(x,y+s),(x+s,y+s)],PALE,3) for x,y,s in((74,44,10),(88,58,7))]
-def hands(k):
-    for d in(-1,1):
-        c=k.c; c.new_path(); c.arc(64+d*17,86,14,math.pi,0); c.close_path(); k.fs(PALE,OUT,3); k.e(64+d*17,60,9,PALE,OUT,3)
-    c=k.c; c.new_path(); c.move_to(64,52); c.curve_to(50,43,54,33,59,34); c.curve_to(62,34,64,37,64,39); c.curve_to(64,37,66,34,69,34); c.curve_to(74,33,78,43,64,52); c.close_path(); k.fs(RED,OUT,2.6)
 def book(k):
     for d in(-1,1): poly(k,((64,50),(64+d*28,44),(64+d*28,78),(64,85))); [k.l([(64+d*7,58+i*8),(64+d*22,55+i*8)],sh(PALE,.6),2.6,False) for i in range(3)]
     k.l([(64,50),(64,85)],OUT,3,False)
@@ -188,7 +197,7 @@ def broadcast_icon(n,scale=1):
     for r in(47,58):
         for a in(0,math.pi):
             for f,w in((OUT,10),(sh(col,1.2),5)): k.c.new_path(); k.c.arc(64,64,r,a-.62,a+.62); k.c.set_source_rgb(*f); k.c.set_line_width(w); k.c.stroke()
-    k.e(64,64,40,k.grad(24,104,sh(col,1.12),sh(col,.85)),OUT,4); dict(Goodwill=heart,Animosity=bolt,Charity=gift,Recruitment=person,Distress=alarm)[n](k); return k
+    k.e(64,64,40,k.grad(24,104,sh(col,1.12),sh(col,.85)),OUT,4); dict(Goodwill=heart,CallIn=phone,Charity=gift,Recruitment=person,Distress=alarm)[n](k); return k
 def target_icon(n,scale=1):
     """Something picked up: a scope around it."""
     k=K(128,128,scale); col=rgb(TARGETS[n]); k.e(64,64,56,k.grad(8,120,sh(LITE,1.05),STEEL),OUT,4); k.e(64,64,46,k.grad(18,110,sh(col,.85),sh(col,.6)),OUT,3)
@@ -198,7 +207,7 @@ def intercom_icon(n,scale=1):
     """Something said out loud: a speech bubble around it."""
     k=K(128,128,scale); col=rgb(ANNOUNCEMENTS[n]); c=k.c
     for f,w in((OUT,8),(None,0)): c.new_path(); c.arc(64,60,51,math.pi*.80,math.pi*2.64); c.line_to(22,120); c.close_path(); f and (c.set_source_rgb(*f),c.set_line_width(w),c.stroke()) or k.fs(k.grad(8,116,sh(col,1.12),sh(col,.82)),None)
-    c.save(); c.translate(0,-4); dict(Mood=face,Work=pick,Calm=moon,Disputes=hands,Ideology=book,Slaves=chain)[n](k); c.restore(); return k
+    c.save(); c.translate(0,-4); dict(Mood=face,Work=pick,Calm=moon,Ideology=book,Slaves=chain)[n](k); c.restore(); return k
 if __name__=="__main__":
     def out(k,p): p=os.path.join(ROOT,"Textures",p+".png"); os.makedirs(os.path.dirname(p),exist_ok=True); k.save(p)
     for n,fn in STATIONS.items():

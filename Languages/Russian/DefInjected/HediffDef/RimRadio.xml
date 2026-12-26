@@ -4,16 +4,13 @@
   <RR_RaisedMood.label>утренний эфир</RR_RaisedMood.label>
   <RR_RaisedMood.description>Объявления по громкой связи поднимают настроение.</RR_RaisedMood.description>
 
-  <RR_SettledDisputes.label>приветы и поздравления</RR_SettledDisputes.label>
-  <RR_SettledDisputes.description>Приветы по громкой связи сближают людей.</RR_SettledDisputes.description>
-
-  <RR_WorkDrive.label>бодрая речь</RR_WorkDrive.label>
+  <RR_WorkDrive.label>мотивационная речь</RR_WorkDrive.label>
   <RR_WorkDrive.description>Объявления по громкой связи подгоняют работу.</RR_WorkDrive.description>
 
-  <RR_CalmVoices.label>тихий час</RR_CalmVoices.label>
+  <RR_CalmVoices.label>успокаивающие звуки</RR_CalmVoices.label>
   <RR_CalmVoices.description>Голос по громкой связи успокаивает нервы. Нервные срывы менее вероятны.</RR_CalmVoices.description>
 
-  <RR_SuppressedSlave.label>правила распорядка</RR_SuppressedSlave.label>
+  <RR_SuppressedSlave.label>подавление рабов</RR_SuppressedSlave.label>
   <RR_SuppressedSlave.description>Объявления по громкой связи постоянно напоминают, кто здесь главный. Это постоянно понемногу подавляет.</RR_SuppressedSlave.description>
 
   <RR_StrengthenedFaith.label>проповедь дня</RR_StrengthenedFaith.label>

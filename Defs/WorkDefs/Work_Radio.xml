@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 
-  <!-- All three come after Research (100), the last vanilla work type, so they are done when nothing else needs doing. -->
+  <!-- All three come after Research (100), the last vanilla work type, so they are done when nothing else needs doing. Slaves can only listen, see SlaveListeningFactor. -->
 
   <WorkTypeDef>
     <defName>RR_Broadcasting</defName>
@@ -10,6 +10,7 @@
     <gerundLabel>working the radio</gerundLabel>
     <description>Broadcast to other factions at a radio station.</description>
     <verb>Work the radio at</verb>
+    <disabledForSlaves>true</disabledForSlaves>
     <naturalPriority>30</naturalPriority>
     <relevantSkills>
       <li>Social</li>
@@ -44,6 +45,7 @@
     <gerundLabel>making announcements</gerundLabel>
     <description>Make announcements to the colony at an intercom station.</description>
     <verb>Make announcements at</verb>
+    <disabledForSlaves>true</disabledForSlaves>
     <naturalPriority>10</naturalPriority>
     <relevantSkills>
       <li>Social</li>

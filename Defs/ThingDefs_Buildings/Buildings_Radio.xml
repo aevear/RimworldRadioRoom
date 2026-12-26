@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 
-  <!-- Cost, work, construction skill, hit points, power and the time between finds are set in Source/RimRadio/RadioConstants.cs. -->
+  <!-- Cost, work, construction skill, hit points, power and the time between finds are set in Source/RimRadio/RadioConstants.cs and the mod settings. -->
 
   <ThingDef Name="RR_RadioTower" ParentName="BuildingBase">
     <defName>RR_RadioTower</defName>
@@ -117,7 +117,7 @@
   <ThingDef Name="RR_ListeningStation" ParentName="RR_StationBase">
     <defName>RR_ListeningStation</defName>
     <label>listening station</label>
-    <description>A pair of good headphones in front of a wall of receivers, with more dials than anybody can explain. A colonist working here combs through the static for things worth knowing.\n\nChoose what to listen for: enemy chatter, distress calls, signals from ancient sites, rumors of all kinds or what other factions are up to nearby. Most finds are new quests. Enemy chatter gives an early warning of the next raid instead. Finding something takes days of work, and a colonist who is quick at research gets there sooner.\n\nNeeds a working radio tower on the map. It doesn't have to be transmitting, because listening is silent.</description>
+    <description>A pair of good headphones in front of a wall of receivers, with more dials than anybody can explain. A colonist working here combs through the static for things worth knowing.\n\nChoose what to listen for: enemy chatter, distress calls, signals from ancient sites, rumors of all kinds or what other factions are up to nearby. Most finds are new quests. Enemy chatter gives early warning of raids instead. Finding something takes days of work, and a colonist who is quick at research gets there sooner.\n\nNeeds a working radio tower on the map. It doesn't have to be transmitting, because listening is silent.</description>
     <graphicData>
       <texPath>Things/Building/RR_ListeningStation/RR_ListeningStation</texPath>
     </graphicData>
@@ -137,7 +137,7 @@
   <ThingDef Name="RR_RadioStation" ParentName="RR_StationBase">
     <defName>RR_RadioStation</defName>
     <label>radio station</label>
-    <description>A proper news desk with a microphone, a map of the world and a clock for every place somebody might be listening. A colonist working here talks to the rim until somebody answers.\n\nChoose what the broadcasts are for: raising goodwill, picking fights, asking for gifts, finding recruits or calling allies for help. Finding an audience takes days of work. Social skill gets there sooner and makes a better broadcast, and a better broadcast does more and backfires less. Some broadcasts can be aimed at a faction of your choice.\n\nNeeds a working radio tower on the map, with transmitting switched on.</description>
+    <description>A proper news desk with a microphone, a map of the world and a clock for every place somebody might be listening. A colonist working here talks to the rim until somebody answers.\n\nChoose what the broadcasts are for: raising goodwill, taking calls with rumors, asking for gifts, finding recruits or calling allies for help. Finding an audience takes days of work. Social skill gets there sooner and makes a better broadcast, and a better broadcast does more and backfires less. Some broadcasts can be aimed at a faction of your choice. Even when nobody is on the air, its receiver picks up a few more quests.\n\nNeeds a working radio tower on the map, with transmitting switched on.</description>
     <graphicData>
       <texPath>Things/Building/RR_RadioStation/RR_RadioStation</texPath>
     </graphicData>
@@ -157,7 +157,7 @@
   <ThingDef Name="RR_IntercomStation" ParentName="RR_StationBase">
     <defName>RR_IntercomStation</defName>
     <label>intercom station</label>
-    <description>Two big horns and a microphone, for people who like to be heard. A colonist working here talks to everyone nearby at once, whether they asked for it or not.\n\nChoose what the announcements are for: raising the mood, driving the work along, calming nerves or bringing people together, and with Ideology also strengthening faith or keeping slaves in line. Not every announcement works, but good Social skill helps. Effects build up with every success and fade within two days. While they are strong, colonists leave the microphone alone.\n\nEveryone within range can hear it, even through walls. Intercom speakers cover the rest of the colony.\n\nNeeds no radio tower.</description>
+    <description>Two big horns and a microphone, for people who like to be heard. A colonist working here talks to everyone nearby at once, whether they asked for it or not.\n\nChoose what the announcements are for: raising the mood, driving the work along or calming nerves, and with Ideology also strengthening faith or keeping slaves in line. Not every announcement works, but good Social skill helps. Effects build up with every success and fade within two days. A new announcement takes the place of the last one. While they are strong, colonists leave the microphone alone.\n\nEveryone within range can hear it, even through walls. Intercom speakers cover the rest of the colony.\n\nNeeds no radio tower.</description>
     <graphicData>
       <texPath>Things/Building/RR_IntercomStation/RR_IntercomStation</texPath>
     </graphicData>

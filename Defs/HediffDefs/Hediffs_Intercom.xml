@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 
-  <!-- The intercom's buffs. Their duration, levels and effects are set in Source/RimRadio/RadioConstants.cs. The severity is the level. -->
+  <!-- The intercom's buffs. Their duration, levels and effects are set in Source/RimRadio/RadioConstants.cs and the mod settings. The severity is the level. Nobody has more than one of them. -->
 
   <HediffDef Name="RR_IntercomBuff" Abstract="True">
     <hediffClass>HediffWithComps</hediffClass>
@@ -16,7 +16,7 @@
     </comps>
   </HediffDef>
 
-  <!-- Hidden from the Health tab, because they show up as thoughts. -->
+  <!-- Hidden from the Health tab, because it shows up as a thought. -->
   <HediffDef ParentName="RR_IntercomBuff">
     <defName>RR_RaisedMood</defName>
     <label>morning show</label>
@@ -29,25 +29,14 @@
   </HediffDef>
 
   <HediffDef ParentName="RR_IntercomBuff">
-    <defName>RR_SettledDisputes</defName>
-    <label>shout-outs</label>
-    <description>The shout-outs on the intercom bring everyone closer together.</description>
-    <stages>
-      <li>
-        <becomeVisible>false</becomeVisible>
-      </li>
-    </stages>
-  </HediffDef>
-
-  <HediffDef ParentName="RR_IntercomBuff">
     <defName>RR_WorkDrive</defName>
-    <label>pep talk</label>
+    <label>motivational speech</label>
     <description>The announcements on the intercom drive the work along.</description>
   </HediffDef>
 
   <HediffDef ParentName="RR_IntercomBuff">
     <defName>RR_CalmVoices</defName>
-    <label>quiet hour</label>
+    <label>soothing sounds</label>
     <description>The voice on the intercom calms the nerves. Mental breaks are less likely.</description>
   </HediffDef>
 
@@ -59,11 +48,11 @@
 
   <HediffDef ParentName="RR_IntercomBuff">
     <defName>RR_SuppressedSlave</defName>
-    <label>house rules</label>
+    <label>suppress slaves</label>
     <description>The announcements on the intercom are a constant reminder of who is in charge. They suppress a little all the time.</description>
     <comps>
       <li>
-        <compClass>RimRadio.HediffComp_HouseRules</compClass>
+        <compClass>RimRadio.HediffComp_SuppressSlaves</compClass>
       </li>
     </comps>
   </HediffDef>

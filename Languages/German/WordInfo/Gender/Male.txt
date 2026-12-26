@@ -1,5 +1,6 @@
 funkturm
 gravschiff-funkturm
 horchposten
+horchautomat
 gravschiff-horchposten
 durchsagelautsprecher

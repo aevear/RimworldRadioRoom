@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <RR_AutomatedListeningPost.label>автоматический пост прослушивания</RR_AutomatedListeningPost.label>
+  <RR_AutomatedListeningPost.description>Продвинутое субъядро, подключённое прямо к приёмнику. Никогда не спит, никогда не жалуется и понимает часть того, что слышит.\n\nВыберите, что искать, так же как на станции прослушивания. Работает постоянно и ни в ком не нуждается, но справляется гораздо хуже поселенца.\n\nНужна работающая радиобашня на карте. Вести вещание ей не обязательно.</RR_AutomatedListeningPost.description>
+
+</LanguageData>

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Cost, work, construction skill, hit points and power are set in Source/RimRadio/RadioConstants.cs and the mod settings. -->
+
+  <ThingDef ParentName="BuildingBase" MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>RR_AutomatedListeningPost</defName>
+    <label>automated listening post</label>
+    <description>A high subcore wired straight into a receiver. It never sleeps and never complains, and it understands some of what it hears.\n\nChoose what to listen for, the same as at a listening station. It works all the time and needs nobody, but it is much worse at it than a colonist.\n\nNeeds a working radio tower on the map. It doesn't have to be transmitting.</description>
+    <graphicData>
+      <texPath>Things/Building/RR_AutomatedListeningPost/RR_AutomatedListeningPost</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(2,1)</drawSize>
+      <damageData>
+        <cornerTL>Damage/Corner</cornerTL>
+        <cornerTR>Damage/Corner</cornerTR>
+        <cornerBL>Damage/Corner</cornerBL>
+        <cornerBR>Damage/Corner</cornerBR>
+      </damageData>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <castEdgeShadows>true</castEdgeShadows>
+    <staticSunShadowHeight>0.35</staticSunShadowHeight>
+    <fillPercent>0.5</fillPercent>
+    <canOverlapZones>false</canOverlapZones>
+    <defaultPlacingRot>North</defaultPlacingRot>
+    <!-- It works every tick, like a colonist at a listening station would. -->
+    <tickerType>Normal</tickerType>
+    <statBases>
+      <Mass>30</Mass>
+      <Flammability>0.6</Flammability>
+    </statBases>
+    <size>(2,1)</size>
+    <building>
+      <destroySound>BuildingDestroyed_Metal_Big</destroySound>
+    </building>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+    <designationCategory>Misc</designationCategory>
+    <uiOrder>2106</uiOrder>
+    <constructEffect>ConstructMetal</constructEffect>
+    <researchPrerequisites>
+      <li>RR_BroadcastingBasics</li>
+    </researchPrerequisites>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <shortCircuitInRain>true</shortCircuitInRain>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="CompProperties_Scanner">
+        <compClass>RimRadio.CompAutomatedListeningPost</compClass>
+      </li>
+    </comps>
+  </ThingDef>
+
+</Defs>

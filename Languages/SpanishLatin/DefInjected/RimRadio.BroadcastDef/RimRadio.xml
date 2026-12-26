@@ -4,8 +4,8 @@
   <RR_Goodwill.label>Emisión de buena voluntad</RR_Goodwill.label>
   <RR_Goodwill.description>Elogia a una facción, la que elijas o quien esté escuchando. Mejora la buena voluntad.</RR_Goodwill.description>
 
-  <RR_Animosity.label>Emisión de animosidad</RR_Animosity.label>
-  <RR_Animosity.description>Insulta a una facción, la que elijas o quien esté escuchando. Empeora la buena voluntad y puede provocar un asalto.</RR_Animosity.description>
+  <RR_Animosity.label>Emisión con llamadas</RR_Animosity.label>
+  <RR_Animosity.description>Abre las líneas y pide rumores a los oyentes. Siempre hay alguien que sabe algo. Quien llama trae una misión nueva, de cualquier tipo.</RR_Animosity.description>
 
   <RR_Charity.label>Emisión benéfica</RR_Charity.label>
   <RR_Charity.description>Pide un regalo a las facciones amistosas: plata, componentes, medicina o comida.</RR_Charity.description>
@@ -14,6 +14,6 @@
   <RR_Recruitment.description>Invita a vagabundos, o a gente de la facción que elijas, a unirse a la colonia.</RR_Recruitment.description>
 
   <RR_Distress.label>Emisión de socorro</RR_Distress.label>
-  <RR_Distress.description>Pide ayuda durante un ataque. Mientras alguien esté llamando, es más probable que los aliados envíen combatientes gratis. Ayuda tener buena labia. Solo es posible si hay enemigos en el mapa. Los colonos que la oyen por los altavoces luchan un poco mejor.</RR_Distress.description>
+  <RR_Distress.description>Pide ayuda durante un ataque. Mientras alguien esté llamando, es más probable que los aliados envíen combatientes gratis. Solo es posible si hay enemigos en el mapa. Los colonos que la oyen por los altavoces luchan un poco mejor.</RR_Distress.description>
 
 </LanguageData>

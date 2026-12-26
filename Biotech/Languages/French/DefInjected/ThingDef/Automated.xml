@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <RR_AutomatedListeningPost.label>poste d'écoute automatisé</RR_AutomatedListeningPost.label>
+  <RR_AutomatedListeningPost.description>Un sous-noyau supérieur branché directement sur un récepteur. Il ne dort jamais, ne se plaint jamais et comprend une partie de ce qu'il entend.\n\nChoisissez ce qu'il faut écouter, comme à une station d'écoute. Il travaille en permanence et n'a besoin de personne, mais il est bien moins doué qu'un colon.\n\nNécessite une tour radio en fonctionnement sur la carte. Elle n'a pas besoin d'émettre.</RR_AutomatedListeningPost.description>
+
+</LanguageData>

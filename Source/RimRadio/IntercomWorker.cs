@@ -12,6 +12,9 @@ namespace RimRadio
     {
         public IntercomDef def;
 
+        /// <summary>Whether the option is in the menu at all.</summary>
+        public virtual bool Available => true;
+
         protected virtual string NoAudienceReason => "RR_NobodyInEarshot".Translate();
 
         /// <summary>Everyone on the map an announcement would do something for, whether or not they are near a speaker.</summary>
@@ -33,9 +36,12 @@ namespace RimRadio
         }
     }
 
-    /// <summary>House Rules: for slaves.</summary>
+    /// <summary>Suppress Slaves: for slaves. Greyed out while there are none on the map.</summary>
     public class IntercomWorker_SuppressSlaves : IntercomWorker
     {
+        // Slaves could also come from another mod.
+        public override bool Available => ModsConfig.IdeologyActive || Find.Maps.Any((Map m) => m.mapPawns.SlavesOfColonySpawned.Any());
+
         protected override string NoAudienceReason => "RR_NoSlaves".Translate();
 
         public override IEnumerable<Pawn> Audience(Map map)
@@ -52,6 +58,8 @@ namespace RimRadio
     /// <summary>Daily Sermon: for colonists who follow the colony's main ideoligion.</summary>
     public class IntercomWorker_StrengthenIdeology : IntercomWorker
     {
+        public override bool Available => RadioUtility.IdeologyMatters;
+
         protected override string NoAudienceReason => "RR_NoFollowers".Translate();
 
         public override IEnumerable<Pawn> Audience(Map map)
@@ -61,22 +69,8 @@ namespace RimRadio
         }
     }
 
-    /// <summary>Shout-Outs: colonists who have the buff think better of the other colonists.</summary>
-    public class ThoughtWorker_SettledDisputes : ThoughtWorker
-    {
-        protected override ThoughtState CurrentSocialStateInternal(Pawn p, Pawn otherPawn)
-        {
-            Hediff buff = p.health.hediffSet.GetFirstHediffOfDef(def.hediff);
-            if (buff == null || !otherPawn.IsFreeColonist || !RelationsUtility.PawnsKnowEachOther(p, otherPawn))
-            {
-                return false;
-            }
-            return ThoughtState.ActiveAtStage(buff.CurStageIndex);
-        }
-    }
-
-    /// <summary>House Rules: suppresses a slave a little all the time, however suppressed they already are.</summary>
-    public class HediffComp_HouseRules : HediffComp
+    /// <summary>Suppress Slaves: suppresses a slave a little all the time, however suppressed they already are.</summary>
+    public class HediffComp_SuppressSlaves : HediffComp
     {
         public override void CompPostTick(ref float severityAdjustment)
         {
@@ -86,7 +80,7 @@ namespace RimRadio
                 return;
             }
             float perDay = RadioConstants.SuppressionPerDayPerLevel * (parent.CurStageIndex + 1);
-            if (need.CurLevelPercentage >= RadioConstants.HouseRulesMaxSuppression)
+            if (need.CurLevelPercentage >= RadioConstants.SuppressSlavesMaxSuppression)
             {
                 perDay = Mathf.Min(perDay, Pawn.GetStatValue(StatDefOf.SlaveSuppressionFallRate));
             }

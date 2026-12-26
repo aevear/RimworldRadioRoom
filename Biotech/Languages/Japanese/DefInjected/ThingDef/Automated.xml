@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <RR_AutomatedListeningPost.label>自動傍受装置</RR_AutomatedListeningPost.label>
+  <RR_AutomatedListeningPost.description>精密サブコアを受信機に直結したもの. 眠ることも文句を言うこともなく, 聞いたことの一部を理解する.\n\n傍受席と同じように, 何を聞くかを選ぶ. 誰もいなくても常に動き続けるが, 入植者よりずっと下手だ.\n\nマップに稼働中の電波塔が必要. 送信中である必要はない.</RR_AutomatedListeningPost.description>
+
+</LanguageData>

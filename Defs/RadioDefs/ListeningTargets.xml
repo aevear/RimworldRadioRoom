@@ -1,26 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 
-  <!-- What a listening station can be set to. Each find is one random quest from the list that can happen at that moment, any quest the storyteller could offer (anyQuest), or a raid warning (warnsOfRaids). Other mods can add to these lists, or add targets of their own. -->
+  <!-- What a listening station can be set to. Each find is one random quest from the list that can happen at that moment, or any quest the storyteller could offer (anyQuest). With warnsOfRaids, it finds nothing, but raids are noticed early while someone listens. Other mods can add to these lists, or add targets of their own. -->
 
   <RimRadio.ListeningTargetDef>
     <defName>RR_EnemyChatter</defName>
-    <label>loose lips</label>
-    <description>Listen in on enemy channels. A find is kept by the radio tower until the next raid, which is then announced hours before it arrives. This never causes raids.</description>
+    <label>hostile comms</label>
+    <description>Listen in on enemy channels. While someone is listening, most raids are noticed early and arrive hours later, which leaves time to prepare. Raids by drop pod still come as a surprise. This never causes raids.</description>
     <iconPath>UI/Commands/RR_Listen_Chatter</iconPath>
     <warnsOfRaids>true</warnsOfRaids>
   </RimRadio.ListeningTargetDef>
 
   <RimRadio.ListeningTargetDef>
     <defName>RR_DistressCalls</defName>
-    <label>mayday</label>
-    <description>Listen for people in trouble: refugees, crashed transport pods and shuttles, and travellers looking for shelter. Every find is a new quest.</description>
+    <label>distress signals</label>
+    <description>Listen for people in trouble: refugees, crash survivors, travellers in need and factions asking for aid. Every find is a new quest.</description>
     <iconPath>UI/Commands/RR_Listen_Distress</iconPath>
     <quests>
       <li>OpportunitySite_DownedRefugee</li>
       <li>RefugeePodCrash</li>
+      <li>ThreatReward_Raid_Joiner</li>
       <li MayRequire="Ludeon.RimWorld.Royalty">ShuttleCrash_Rescue</li>
       <li MayRequire="Ludeon.RimWorld.Royalty">Hospitality_Refugee</li>
+      <li MayRequire="Ludeon.RimWorld.Royalty">PawnLend</li>
+      <li MayRequire="Ludeon.RimWorld.Ideology">Beggars</li>
       <li MayRequire="Ludeon.RimWorld.Anomaly">OpportunitySite_DistressCall</li>
     </quests>
   </RimRadio.ListeningTargetDef>
@@ -44,7 +47,7 @@
   <!-- The def name is from when it only found trade requests. Saves use it. -->
   <RimRadio.ListeningTargetDef>
     <defName>RR_TradeRequests</defName>
-    <label>rumor mill</label>
+    <label>weak signals</label>
     <description>Listen to everybody talk about everything. A find can be any kind of quest.</description>
     <iconPath>UI/Commands/RR_Listen_Rumors</iconPath>
     <anyQuest>true</anyQuest>
@@ -52,7 +55,7 @@
 
   <RimRadio.ListeningTargetDef>
     <defName>RR_FactionActivity</defName>
-    <label>party line</label>
+    <label>unencrypted chatter</label>
     <description>Listen in on other factions: bandit camps, work camps, stashes, prisoners and ambushes. Every find is a new quest.</description>
     <iconPath>UI/Commands/RR_Listen_Factions</iconPath>
     <quests>

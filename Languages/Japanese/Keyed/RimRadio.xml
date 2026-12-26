@@ -9,7 +9,10 @@
   <RR_NoRecruitsInSpace>軌道上まで歩いて来られる人はいない</RR_NoRecruitsInSpace>
   <RR_StationNoTower>マップに稼働中の電波塔がない</RR_StationNoTower>
   <RR_StationNotTransmitting>電波塔が送信していない</RR_StationNotTransmitting>
-  <RR_EnoughRaidWarnings>電波塔がすでに十分な襲撃警報を保持している</RR_EnoughRaidWarnings>
+  <RR_OneBroadcastAtATime>一度にできる放送は一つだけ</RR_OneBroadcastAtATime>
+  <RR_OneIntercomAtATime>一度に使える館内放送席は一つだけ</RR_OneIntercomAtATime>
+  <RR_AlreadyListenedFor>別の席がすでに傍受している</RR_AlreadyListenedFor>
+  <RR_NothingToListenFor>傍受する対象が選ばれていない</RR_NothingToListenFor>
   <RR_NobodyInEarshot>聞こえる入植者がいない</RR_NobodyInEarshot>
   <RR_NoSlaves>マップに奴隷がいない</RR_NoSlaves>
   <RR_NoFollowers>コロニーの思想を信じる入植者がマップにいない</RR_NoFollowers>
@@ -32,11 +35,14 @@
   <RR_CallingForHelp>救援を要請中. 同盟派閥が戦闘員を送る可能性: 通常の{0}</RR_CallingForHelp>
   <RR_CallingWithoutAlly>救援を要請中. 応えられる同盟派閥がない.</RR_CallingWithoutAlly>
   <RR_ChooseListeningTargetDesc>傍受席で何を探すかを選びます. 変更しても, これまでの進行度は残ります.</RR_ChooseListeningTargetDesc>
-  <RR_RaidWarningsReady>準備済みの襲撃警報: {0} / {1}</RR_RaidWarningsReady>
+  <RR_ListenForNothing>なし</RR_ListenForNothing>
+  <RR_WatchingForRaids>襲撃を警戒中. 事前に気づく可能性: {0}</RR_WatchingForRaids>
   <RR_ChooseIntercomDesc>館内放送を何に使うかを選びます. 変更しても, これまでの進行度は残ります.</RR_ChooseIntercomDesc>
   <RR_DiscoveredByListening>{WORKER_nameDef}は無線を傍受する中で情報を見つけ,</RR_DiscoveredByListening>
+  <RR_DiscoveredAutomatically>自動傍受装置は無線を調べる中で情報を見つけ,</RR_DiscoveredAutomatically>
+  <RR_DiscoveredByCaller>{0}に電話をかけてきた聞き手のおかげで,</RR_DiscoveredByCaller>
+  <RR_DiscoveredByStation>受信状態の良いラジオ放送席のおかげで,</RR_DiscoveredByStation>
   <RR_ListeningFoundNothing>{0}: 今回は雑音だけでした.</RR_ListeningFoundNothing>
-  <RR_RaidWarningStored>敵のチャンネルを見つけました. 次の襲撃が来る数時間前に, 電波塔が警告します.</RR_RaidWarningStored>
   <RR_IntercomIgnored>今回は誰もまともに聞いていませんでした.</RR_IntercomIgnored>
   <RR_IntercomStatus>{0}: 強さ {1} / {2}, 残り{3}</RR_IntercomStatus>
 
@@ -44,10 +50,6 @@
   <RR_NobodyAnswered>{0}: 応答はありませんでした.</RR_NobodyAnswered>
   <RR_LetterGoodwill>友好放送: {0}</RR_LetterGoodwill>
   <RR_LetterGoodwillText>{0}が, 自分たちを称賛する放送を聞きました (品質: {1}).\n\n友好値: {2}</RR_LetterGoodwillText>
-  <RR_LetterAnimosity>敵意放送: {0}</RR_LetterAnimosity>
-  <RR_LetterAnimosityText>{0}が, 自分たちを侮辱する放送を聞きました (品質: {1}).\n\n友好値: {2}</RR_LetterAnimosityText>
-  <RR_RaidProvoked>放送に怒った何者かが攻撃を計画しています. 数時間以内に襲撃があるでしょう.</RR_RaidProvoked>
-  <RR_MechsProvoked>信号はメカノイドの注意も引いてしまいました. 数時間以内に現れるでしょう.</RR_MechsProvoked>
   <RR_LetterCharity>贈り物: {0}</RR_LetterCharity>
   <RR_LetterCharityText>{0}が慈善放送を聞き (品質: {1}), ドロップポッドで贈り物を送ってくれました: {2}.</RR_LetterCharityText>
   <RR_ListenerArrived>{0}を聞いた人がコロニーにやって来ました.</RR_ListenerArrived>
@@ -58,8 +60,73 @@
   <!-- Backfires -->
   <RR_LetterBackfire>逆効果: {0}</RR_LetterBackfire>
   <RR_BackfireGoodwillText>{0}を称賛するはずの放送が, 嘲笑に聞こえてしまいました.\n\n友好値: {1}</RR_BackfireGoodwillText>
-  <RR_BackfireAnimosityText>{0}は, 侮辱が自分たちに向けられたものだと思いました.\n\n友好値: {1}</RR_BackfireAnimosityText>
   <RR_BackfireOffended>{0}は大失敗に終わり, {1}が気分を害しました.\n\n友好値: {2}</RR_BackfireOffended>
   <RR_BackfireNothing>{0}は大失敗に終わりました. 幸い, 重要な相手は誰も聞いていませんでした.</RR_BackfireNothing>
+
+  <!-- Mod settings -->
+  <RR_SettingsPage_Buildings>建物</RR_SettingsPage_Buildings>
+  <RR_SettingsPage_Stations>放送席と傍受席</RR_SettingsPage_Stations>
+  <RR_SettingsPage_Broadcasts>放送</RR_SettingsPage_Broadcasts>
+  <RR_SettingsPage_Listening>傍受</RR_SettingsPage_Listening>
+  <RR_SettingsPage_Intercom>館内放送</RR_SettingsPage_Intercom>
+  <RR_SettingsNeedRestart>このページの変更は, ゲームを再起動すると反映されます.</RR_SettingsNeedRestart>
+  <RR_SettingsApplyAtOnce>このページの変更は, このウィンドウを閉じると反映されます.</RR_SettingsApplyAtOnce>
+  <RR_SettingsReset>戻す</RR_SettingsReset>
+  <RR_SettingsResetAll>すべて戻す</RR_SettingsResetAll>
+  <RR_SettingsTip>{0}\n\n初期値: {1}\n範囲: {2} から {3}</RR_SettingsTip>
+  <RR_Set_Steel>スチール</RR_Set_Steel>
+  <RR_Set_Components>コンポーネント</RR_Set_Components>
+  <RR_Set_HighSubcores>精密サブコア</RR_Set_HighSubcores>
+  <RR_Set_WorkToBuild>建築の作業量</RR_Set_WorkToBuild>
+  <RR_Set_ConstructionSkill>必要な建築スキル</RR_Set_ConstructionSkill>
+  <RR_Set_HitPoints>耐久値</RR_Set_HitPoints>
+  <RR_Set_AverageHours>結果が出るまでの平均作業時間</RR_Set_AverageHours>
+  <RR_Set_GuaranteedHours>結果が出るまでの最長作業時間</RR_Set_GuaranteedHours>
+  <RR_Set_StationPowerInUse>放送席と傍受席: 使用中の電力</RR_Set_StationPowerInUse>
+  <RR_Set_StationPowerIdle>放送席と傍受席: 待機中の電力</RR_Set_StationPowerIdle>
+  <RR_Set_IntercomSpeakerPower>館内放送スピーカー: 電力</RR_Set_IntercomSpeakerPower>
+  <RR_Set_AutomatedListeningPostPower>自動傍受装置: 電力</RR_Set_AutomatedListeningPostPower>
+  <RR_Set_TowerPowerReceiving>電波塔: 受信中の電力</RR_Set_TowerPowerReceiving>
+  <RR_Set_TowerPowerTransmitting>電波塔: 送信中の電力</RR_Set_TowerPowerTransmitting>
+  <RR_Set_BroadcastingBasicsResearchCost>研究コスト: 放送の基礎</RR_Set_BroadcastingBasicsResearchCost>
+  <RR_Set_RadioCommunicationsResearchCost>研究コスト: 無線放送</RR_Set_RadioCommunicationsResearchCost>
+  <RR_Set_StationXpPerTick>作業1ティックごとの経験値</RR_Set_StationXpPerTick>
+  <RR_Set_ListenToRadioWeight>娯楽としてラジオを聞く頻度</RR_Set_ListenToRadioWeight>
+  <RR_Set_RadioStationQuestBonus>ラジオ放送席: 追加のクエストの確率</RR_Set_RadioStationQuestBonus>
+  <RR_Set_BackfireChance>放送が裏目に出る確率</RR_Set_BackfireChance>
+  <RR_Set_BackfireGoodwillLoss>放送が裏目に出たときに失う友好値</RR_Set_BackfireGoodwillLoss>
+  <RR_Set_Goodwill>友好放送: 得られる友好値</RR_Set_Goodwill>
+  <RR_Set_GoodwillBackfireFactor>友好放送: 裏目に出たときに失う割合</RR_Set_GoodwillBackfireFactor>
+  <RR_Set_CallInSecondQuestChance>視聴者電話放送: 二つ目のクエストの確率</RR_Set_CallInSecondQuestChance>
+  <RR_Set_CharityValueMin>慈善放送: 贈り物の最低価値</RR_Set_CharityValueMin>
+  <RR_Set_CharityValueMax>慈善放送: 贈り物の最高価値</RR_Set_CharityValueMax>
+  <RR_Set_CharitySilverWeight>慈善放送: シルバーの出やすさ</RR_Set_CharitySilverWeight>
+  <RR_Set_CharityComponentWeight>慈善放送: コンポーネントの出やすさ</RR_Set_CharityComponentWeight>
+  <RR_Set_CharityMedicineWeight>慈善放送: 薬の出やすさ</RR_Set_CharityMedicineWeight>
+  <RR_Set_CharityMealWeight>慈善放送: 食事の出やすさ</RR_Set_CharityMealWeight>
+  <RR_Set_RecruitmentIdeologyMatchChance>勧誘放送: コロニーのイデオロギーを持つ確率</RR_Set_RecruitmentIdeologyMatchChance>
+  <RR_Set_RecruitmentSkillOffset>勧誘放送: スキルレベルへの加算</RR_Set_RecruitmentSkillOffset>
+  <RR_Set_DistressHelpFactor>救難放送: 同盟派閥が助ける可能性</RR_Set_DistressHelpFactor>
+  <RR_Set_RallyShootingAccuracy>奮起の呼びかけ: 射撃精度</RR_Set_RallyShootingAccuracy>
+  <RR_Set_RallyMeleeHitChance>奮起の呼びかけ: 近接命中率</RR_Set_RallyMeleeHitChance>
+  <RR_Set_RallyAimingTime>奮起の呼びかけ: 短縮される照準時間</RR_Set_RallyAimingTime>
+  <RR_Set_RallyHours>奮起の呼びかけ: 持続時間</RR_Set_RallyHours>
+  <RR_Set_SlaveListeningFactor>奴隷の傍受の効率</RR_Set_SlaveListeningFactor>
+  <RR_Set_AutomatedListeningFactor>自動傍受装置: 傍受の効率</RR_Set_AutomatedListeningFactor>
+  <RR_Set_HostileCommsChance>敵の通信: 襲撃に気づく確率</RR_Set_HostileCommsChance>
+  <RR_Set_RaidDelayHoursMin>敵の通信: 最短の遅れ</RR_Set_RaidDelayHoursMin>
+  <RR_Set_RaidDelayHoursMax>敵の通信: 最長の遅れ</RR_Set_RaidDelayHoursMax>
+  <RR_Set_IntercomSuccessChance>放送が響く確率</RR_Set_IntercomSuccessChance>
+  <RR_Set_IntercomMaxLevel>最大レベル</RR_Set_IntercomMaxLevel>
+  <RR_Set_IntercomHoursPerLevel>レベルが下がるまでの時間</RR_Set_IntercomHoursPerLevel>
+  <RR_Set_IntercomWorkBelowLevel>入植者が戻ってくるレベル (未満)</RR_Set_IntercomWorkBelowLevel>
+  <RR_Set_IntercomRadius>届く範囲 (マス)</RR_Set_IntercomRadius>
+  <RR_Set_MoodPerLevel>朝の番組: レベルごとの心情</RR_Set_MoodPerLevel>
+  <RR_Set_WorkSpeedPerLevel>激励演説: レベルごとの作業速度</RR_Set_WorkSpeedPerLevel>
+  <RR_Set_MentalBreakPerLevel>癒やしの音: レベルごとの精神崩壊しきい値</RR_Set_MentalBreakPerLevel>
+  <RR_Set_CertaintyPerDayPerLevel>日々の説教: レベルごとの1日の信仰</RR_Set_CertaintyPerDayPerLevel>
+  <RR_Set_CertaintyLossPerLevel>日々の説教: レベルごとの信仰の減りにくさ</RR_Set_CertaintyLossPerLevel>
+  <RR_Set_SuppressionPerDayPerLevel>奴隷の抑圧: レベルごとの1日の抑圧</RR_Set_SuppressionPerDayPerLevel>
+  <RR_Set_SuppressSlavesMaxSuppression>奴隷の抑圧: 抑圧の上限</RR_Set_SuppressSlavesMaxSuppression>
 
 </LanguageData>

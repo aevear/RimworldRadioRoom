@@ -4,8 +4,8 @@
   <RR_Goodwill.label>Audycja życzliwości</RR_Goodwill.label>
   <RR_Goodwill.description>Chwali frakcję: wybraną albo tę, która akurat słucha. Zwiększa przychylność.</RR_Goodwill.description>
 
-  <RR_Animosity.label>Audycja wrogości</RR_Animosity.label>
-  <RR_Animosity.description>Obraża frakcję: wybraną albo tę, która akurat słucha. Zmniejsza przychylność i może sprowokować najazd.</RR_Animosity.description>
+  <RR_Animosity.label>Audycja z telefonami</RR_Animosity.label>
+  <RR_Animosity.description>Otwiera linie i pyta słuchaczy o plotki. Zawsze ktoś coś wie. Kto zadzwoni, przynosi nowe zadanie dowolnego rodzaju.</RR_Animosity.description>
 
   <RR_Charity.label>Audycja charytatywna</RR_Charity.label>
   <RR_Charity.description>Prosi przyjazne frakcje o podarunek: srebro, komponenty, lekarstwa lub jedzenie.</RR_Charity.description>
@@ -14,6 +14,6 @@
   <RR_Recruitment.description>Zaprasza do kolonii wędrowców albo ludzi z wybranej frakcji.</RR_Recruitment.description>
 
   <RR_Distress.label>Audycja alarmowa</RR_Distress.label>
-  <RR_Distress.description>Wzywa pomocy podczas ataku. Dopóki ktoś woła, sojusznicy chętniej przysyłają wojowników za darmo. Dobry mówca pomaga. Możliwe tylko wtedy, gdy na mapie są wrogowie. Koloniści, którzy słyszą to przez interkom, walczą trochę lepiej.</RR_Distress.description>
+  <RR_Distress.description>Wzywa pomocy podczas ataku. Dopóki ktoś woła, sojusznicy chętniej przysyłają wojowników za darmo. Możliwe tylko wtedy, gdy na mapie są wrogowie. Koloniści, którzy słyszą to przez interkom, walczą trochę lepiej.</RR_Distress.description>
 
 </LanguageData>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <RR_AutomatedListeningPost.label>Horchautomat</RR_AutomatedListeningPost.label>
+  <RR_AutomatedListeningPost.description>Ein Subkern der Oberstufe, direkt an einen Empfänger angeschlossen. Er schläft nie, beschwert sich nie und versteht einen Teil von dem, was er hört.\n\nWähle aus, wonach gehorcht wird, genau wie beim Horchposten. Er arbeitet ständig und braucht niemanden, ist darin aber viel schlechter als ein Kolonist.\n\nBenötigt einen funktionierenden Funkturm auf der Karte. Er muss nicht senden.</RR_AutomatedListeningPost.description>
+
+</LanguageData>

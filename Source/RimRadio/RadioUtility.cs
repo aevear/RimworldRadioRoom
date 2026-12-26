@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
 using RimWorld.Planet;
+using RimWorld.QuestGen;
 using UnityEngine;
 using Verse;
 
@@ -18,6 +19,9 @@ namespace RimRadio
 
         public static IEnumerable<ThingDef> ListeningStationDefs => new[] { RadioDefOf.RR_ListeningStation, RadioDefOf.RR_GravListeningStation }.Where(d => d != null);
 
+        /// <summary>Everything that listens, also without a colonist.</summary>
+        public static IEnumerable<ThingDef> ListeningPostDefs => ListeningStationDefs.Append(RadioDefOf.RR_AutomatedListeningPost).Where(d => d != null);
+
         public static IEnumerable<ThingDef> IntercomStationDefs => new[] { RadioDefOf.RR_IntercomStation, RadioDefOf.RR_GravIntercomStation }.Where(d => d != null);
 
         /// <summary>Everything the intercom can be heard from.</summary>
@@ -33,6 +37,17 @@ namespace RimRadio
         {
             // The game reuses one list for every call, so copy it.
             return defs.SelectMany(d => map.listerBuildings.AllBuildingsColonistOfDef(d).ToList());
+        }
+
+        public static IEnumerable<T> CompsOn<T>(Map map, IEnumerable<ThingDef> defs) where T : ThingComp
+        {
+            return ColonistBuildings(map, defs).Select(b => b.GetComp<T>()).Where(c => c != null);
+        }
+
+        /// <summary>Every station of one kind on the map.</summary>
+        public static IEnumerable<T> StationsOn<T>(Map map) where T : CompStation
+        {
+            return CompsOn<T>(map, RadioStationDefs.Concat(ListeningPostDefs).Concat(IntercomStationDefs));
         }
 
         /// <summary>The map's working radio tower. A gravship can land its own next to another, but only the first counts, and the base's comes first.</summary>
@@ -73,35 +88,32 @@ namespace RimRadio
             return faction.PlayerGoodwill - before;
         }
 
-        /// <summary>Queues a raid a few hours from now. A null faction lets the game pick one.</summary>
-        public static bool QueueRaid(Map map, Faction faction)
+        /// <summary>Any quest the storyteller could offer, picked the same way. Null if there is none.</summary>
+        public static Quest GiveRandomQuest(string discoveryMethod)
         {
-            if (!Find.Storyteller.difficulty.allowBigThreats)
+            // The game picks random quests for the whole world, not for a map.
+            float points = StorytellerUtility.DefaultThreatPointsNow(Find.World);
+            QuestScriptDef questDef = NaturalRandomQuestChooser.ChooseNaturalRandomQuest(points, Find.World);
+            if (questDef == null)
             {
-                return false;
+                return null;
             }
-            IncidentParms parms = StorytellerUtility.DefaultParmsNow(IncidentCategoryDefOf.ThreatBig, map);
-            float points = parms.points;
-            if (faction != null)
-            {
-                parms.points = Mathf.Max(points, faction.def.MinPointsToGeneratePawnGroup(PawnGroupKindDefOf.Combat));
-                // Most factions can't reach orbit. Desperate skips the storyteller's own limits, such as the first day mechanoids may raid.
-                if (InSpace(map) && !((IncidentWorker_RaidEnemy)IncidentDefOf.RaidEnemy.Worker).FactionCanBeGroupSource(faction, parms, desperate: true))
-                {
-                    faction = null;
-                    parms.points = points;
-                }
-            }
-            parms.faction = faction;
-            parms.forced = true;
-            int delay = Mathf.RoundToInt(Rand.Range(RadioConstants.RaidDelayHoursMin, RadioConstants.RaidDelayHoursMax) * GenDate.TicksPerHour);
-            return Find.Storyteller.incidentQueue.Add(IncidentDefOf.RaidEnemy, Find.TickManager.TicksGame + delay, parms, GenDate.TicksPerDay);
+            // Makes the storyteller less likely to pick the same one again soon.
+            Find.World.StoryState.RecordRandomQuestFired(questDef);
+            Slate slate = new Slate();
+            slate.Set("points", points);
+            return GiveQuest(questDef, slate, discoveryMethod);
         }
 
-        public static bool QueueMechRaid(Map map)
+        public static Quest GiveQuest(QuestScriptDef questDef, Slate slate, string discoveryMethod)
         {
-            Faction mechs = Faction.OfMechanoids;
-            return mechs != null && !mechs.deactivated && QueueRaid(map, mechs);
+            slate.Set("discoveryMethod", discoveryMethod);
+            Quest quest = QuestUtility.GenerateQuestAndMakeAvailable(questDef, slate);
+            if (!quest.hidden && questDef.sendAvailableLetter)
+            {
+                QuestUtility.SendLetterQuestAvailable(quest, discoveryMethod);
+            }
+            return quest;
         }
     }
 }

@@ -7,37 +7,37 @@ using Verse;
 namespace RimRadio
 {
     /// <summary>
-    /// How strong the announcements on a map are, and who has heard them. The stations keep the time each option has left, which is
-    /// also its level: every started IntercomHoursPerLevel is one. Whoever comes near a speaker gets the same time left, and keeps it.
+    /// How strong the announcement on a map is, and who has heard it. The station keeps the time it has left, which is
+    /// also its level: every started IntercomHoursPerLevel is one. Whoever comes near a speaker gets the same time left, and keeps it until they hear something else.
     /// </summary>
     public static class Intercom
     {
-        public const int TicksPerLevel = (int)(RadioConstants.IntercomHoursPerLevel * GenDate.TicksPerHour);
+        public static int TicksPerLevel => (int)(RadioConstants.IntercomHoursPerLevel * GenDate.TicksPerHour);
 
         public static int LevelFor(int ticksLeft)
         {
             return Mathf.Clamp(Mathf.CeilToInt(ticksLeft / (float)TicksPerLevel), 0, RadioConstants.IntercomMaxLevel);
         }
 
-        /// <summary>Until the option has worn off completely. Several stations don't add up, the strongest counts.</summary>
-        public static int TicksLeft(Map map, IntercomDef option)
+        /// <summary>
+        /// The one option on the air, or null. Only one is, except in old saves and after a gravship with its own intercom has landed.
+        /// Then it is the strongest.
+        /// </summary>
+        public static IntercomDef OnAir(Map map, out int ticksLeft)
         {
-            return CompsOn<CompIntercomStation>(map, RadioUtility.IntercomStationDefs).Select(s => s.TicksLeft(option)).DefaultIfEmpty(0).Max();
+            (IntercomDef option, int ticks) = RadioUtility.StationsOn<CompIntercomStation>(map).SelectMany(s => s.Announced()).OrderByDescending(a => a.ticksLeft).FirstOrDefault();
+            ticksLeft = ticks;
+            return option;
         }
 
         public static int Level(Map map, IntercomDef option)
         {
-            return LevelFor(TicksLeft(map, option));
+            return OnAir(map, out int ticksLeft) == option ? LevelFor(ticksLeft) : 0;
         }
 
         public static IEnumerable<CompIntercomSpeaker> SpeakersOn(Map map)
         {
-            return CompsOn<CompIntercomSpeaker>(map, RadioUtility.IntercomSpeakerDefs);
-        }
-
-        private static IEnumerable<T> CompsOn<T>(Map map, IEnumerable<ThingDef> defs) where T : ThingComp
-        {
-            return RadioUtility.ColonistBuildings(map, defs).Select(b => b.GetComp<T>()).Where(c => c != null);
+            return RadioUtility.CompsOn<CompIntercomSpeaker>(map, RadioUtility.IntercomSpeakerDefs);
         }
 
         public static bool CanHear(Pawn pawn)
@@ -45,8 +45,13 @@ namespace RimRadio
             return pawn.health.capacities.CapableOf(PawnCapacityDefOf.Hearing);
         }
 
+        /// <summary>Takes the place of any other buff from the intercom. The Rallying Call isn't one of them, because it comes from the radio station.</summary>
         public static void GiveBuff(Pawn pawn, IntercomDef option, int ticksLeft)
         {
+            foreach (Hediff other in pawn.health.hediffSet.hediffs.Where(h => h.def != option.buff && h.TryGetComp<HediffComp_IntercomBuff>() != null).ToList())
+            {
+                pawn.health.RemoveHediff(other);
+            }
             HediffComp_IntercomBuff heard = pawn.health.hediffSet.GetFirstHediffOfDef(option.buff)?.TryGetComp<HediffComp_IntercomBuff>();
             if (heard == null)
             {
@@ -66,7 +71,7 @@ namespace RimRadio
         }
     }
 
-    /// <summary>Passes the announcements and calls for help on to everyone within its radius, through walls. On the wall speaker and the stations themselves.</summary>
+    /// <summary>Passes the announcement and calls for help on to everyone within its radius, through walls. On the wall speaker and the stations themselves.</summary>
     public class CompIntercomSpeaker : ThingComp
     {
         private CompPowerTrader power;
@@ -94,13 +99,9 @@ namespace RimRadio
             {
                 return;
             }
-            foreach (IntercomDef option in DefDatabase<IntercomDef>.AllDefsListForReading)
+            IntercomDef option = Intercom.OnAir(parent.Map, out int ticksLeft);
+            if (option != null)
             {
-                int ticksLeft = option.Available ? Intercom.TicksLeft(parent.Map, option) : 0;
-                if (ticksLeft <= 0)
-                {
-                    continue;
-                }
                 foreach (Pawn pawn in option.Worker.Audience(parent.Map).Where(Reaches).ToList())
                 {
                     Intercom.GiveBuff(pawn, option, ticksLeft);
@@ -122,16 +123,8 @@ namespace RimRadio
             {
                 return null;
             }
-            List<string> lines = new List<string>();
-            foreach (IntercomDef option in DefDatabase<IntercomDef>.AllDefsListForReading)
-            {
-                int ticksLeft = Intercom.TicksLeft(parent.Map, option);
-                if (ticksLeft > 0)
-                {
-                    lines.Add("RR_IntercomStatus".Translate(option.LabelCap, Intercom.LevelFor(ticksLeft), RadioConstants.IntercomMaxLevel, ticksLeft.ToStringTicksToPeriod()));
-                }
-            }
-            return lines.Count == 0 ? null : lines.ToLineList();
+            IntercomDef option = Intercom.OnAir(parent.Map, out int ticksLeft);
+            return option == null ? null : "RR_IntercomStatus".Translate(option.LabelCap, Intercom.LevelFor(ticksLeft), RadioConstants.IntercomMaxLevel, ticksLeft.ToStringTicksToPeriod()).ToString();
         }
     }
 

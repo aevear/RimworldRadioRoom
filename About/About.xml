@@ -3,7 +3,7 @@
   <packageId>Aevear.RimRadio</packageId>
   <name>RimRadio</name>
   <author>Aevear</author>
-  <modVersion>0.7.0</modVersion>
+  <modVersion>0.8.0</modVersion>
   <supportedVersions>
     <li>1.7</li>
   </supportedVersions>
@@ -21,31 +21,35 @@
   <description>Build a radio tower, listen in on the rest of the rim, send out broadcasts of your own, and keep your colony going over the intercom.
 
 - Radio Tower: the listening and radio stations need it. Switch it to transmit to use the radio station.
-- Listening Station: a colonist with good Intellectual listens for quests, or hears of the next raid early.
-- Radio Station: a colonist with good Social sends the broadcast you choose.
+- Listening Station: a colonist with good Intellectual listens for quests, or for raids, which then arrive hours later. Slaves can do it too, but not as well.
+- Automated Listening Post (Biotech): a high subcore that listens all the time, slowly.
+- Radio Station: a colonist with good Social sends the broadcast you choose. Having one also brings a few more quests.
 - Intercom Station: a colonist with good Social talks to your own colony. Everyone near it can hear. Needs no tower.
 - Intercom Speaker: hangs on a wall and passes on what the intercom station announces.
 
+Only one radio station and one intercom station can be used at a time. Several listening stations can work at once, but each has to listen for something else.
+
 Broadcasts:
 - Goodwill Broadcast: improves relations with a faction of your choice.
-- Animosity Broadcast: insults a faction of your choice, and may provoke a raid.
+- Call-In Broadcast: asks listeners for rumors. Whoever calls in brings a new quest.
 - Charity Broadcast: asks factions that aren't hostile for a little silver, components, medicine or food.
 - Recruitment Broadcast: invites someone to join the colony, from a faction of your choice if you like.
-- Distress Broadcast: makes it much more likely that allies send help while enemies are attacking. Colonists who hear it over the intercom fight a little better.
+- Distress Broadcast: makes it more likely that allies send help while enemies are attacking. Colonists who hear it over the intercom fight a little better.
 
-Intercom:
+Intercom, one at a time:
 - Morning Show: better mood.
-- Pep Talk: faster work.
-- Quiet Hour: fewer mental breaks.
-- Shout-Outs: colonists like each other more.
+- Motivational Speech: faster work.
+- Soothing Sounds: fewer mental breaks.
 - Daily Sermon: a little more certainty every day. Needs Ideology.
-- House Rules: suppresses slaves a little all the time. Needs Ideology.
+- Suppress Slaves: suppresses slaves a little all the time. Needs slaves.
 
 The effects build up with every success, and fade within two days.
 
 The stations are the last work types in the Work tab, for when nothing else needs doing.
 
+Every cost, chance and effect can be changed under Options > Mod settings > RimRadio.
+
 Requires Harmony. No DLC required. With Odyssey, smaller versions of the tower and the stations can be built on gravships. Ancient sites need Odyssey or Ideology.
 
-This mod and its translations were made with some help from AI.</description>
+The art, bug fixes and translations were created by AI. The mod itself was mostly made by hand.</description>
 </ModMetaData>

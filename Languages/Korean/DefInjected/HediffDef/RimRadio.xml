@@ -4,16 +4,13 @@
   <RR_RaisedMood.label>아침 방송</RR_RaisedMood.label>
   <RR_RaisedMood.description>구내방송이 기분을 돋웁니다.</RR_RaisedMood.description>
 
-  <RR_SettledDisputes.label>사연과 축하</RR_SettledDisputes.label>
-  <RR_SettledDisputes.description>구내방송의 사연과 축하가 모두를 더 가깝게 합니다.</RR_SettledDisputes.description>
-
-  <RR_WorkDrive.label>격려 연설</RR_WorkDrive.label>
+  <RR_WorkDrive.label>동기 부여 연설</RR_WorkDrive.label>
   <RR_WorkDrive.description>구내방송이 일을 재촉합니다.</RR_WorkDrive.description>
 
-  <RR_CalmVoices.label>고요한 시간</RR_CalmVoices.label>
+  <RR_CalmVoices.label>편안한 소리</RR_CalmVoices.label>
   <RR_CalmVoices.description>구내방송의 목소리가 신경을 달래 줍니다. 정신이상을 겪을 가능성이 줄어듭니다.</RR_CalmVoices.description>
 
-  <RR_SuppressedSlave.label>생활 수칙</RR_SuppressedSlave.label>
+  <RR_SuppressedSlave.label>노예 제압</RR_SuppressedSlave.label>
   <RR_SuppressedSlave.description>구내방송이 누가 주인인지 끊임없이 일깨웁니다. 복종심을 꾸준히 조금씩 올립니다.</RR_SuppressedSlave.description>
 
   <RR_StrengthenedFaith.label>오늘의 설교</RR_StrengthenedFaith.label>

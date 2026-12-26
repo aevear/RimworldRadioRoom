@@ -23,9 +23,6 @@ namespace RimRadio
 
         private bool transmitting;
 
-        // Raids that will be announced early, thanks to a listening station.
-        private int raidWarnings;
-
         private List<RadioLogEntry> log = new List<RadioLogEntry>();
 
         private CompPowerTrader power;
@@ -50,7 +47,6 @@ namespace RimRadio
         public override void PostExposeData()
         {
             Scribe_Values.Look(ref transmitting, "transmitting", false);
-            Scribe_Values.Look(ref raidWarnings, "raidWarnings", 0);
             Scribe_Collections.Look(ref log, "log", LookMode.Deep);
             // Missing in saves from before the log was added.
             if (Scribe.mode == LoadSaveMode.PostLoadInit && log == null)
@@ -67,28 +63,6 @@ namespace RimRadio
         public override void CompTickRare()
         {
             UpdatePower();
-        }
-
-        public int RaidWarnings => raidWarnings;
-
-        public AcceptanceReport CanStoreRaidWarning => raidWarnings < RadioConstants.MaxRaidWarnings
-            ? AcceptanceReport.WasAccepted
-            : new AcceptanceReport("RR_EnoughRaidWarnings".Translate());
-
-        public void StoreRaidWarning()
-        {
-            raidWarnings = Mathf.Min(raidWarnings + 1, RadioConstants.MaxRaidWarnings);
-            Messages.Message("RR_RaidWarningStored".Translate(), parent, MessageTypeDefOf.PositiveEvent);
-        }
-
-        public bool TryUseRaidWarning()
-        {
-            if (raidWarnings == 0 || !Working)
-            {
-                return false;
-            }
-            raidWarnings--;
-            return true;
         }
 
         public void WarnOfRaid(Faction faction, int delayTicks)

@@ -15,6 +15,10 @@ namespace RimRadio
         public static ThingDef RR_IntercomStation;
         public static ThingDef RR_IntercomSpeaker;
 
+        // Both are null without Biotech.
+        [MayRequireBiotech] public static ThingDef RR_AutomatedListeningPost;
+        [MayRequireBiotech] public static ThingDef SubcoreHigh;
+
         // The gravship variants are null without Odyssey.
         [MayRequireOdyssey] public static ThingDef RR_GravRadioTower;
         [MayRequireOdyssey] public static ThingDef RR_GravRadioStation;
@@ -33,13 +37,11 @@ namespace RimRadio
         public static HediffDef RR_RaisedMood;
         public static HediffDef RR_WorkDrive;
         public static HediffDef RR_CalmVoices;
-        public static HediffDef RR_SettledDisputes;
         public static HediffDef RR_StrengthenedFaith;
         public static HediffDef RR_SuppressedSlave;
         // From the Distress Broadcast, over the intercom.
         public static HediffDef RR_RallyingCall;
         public static ThoughtDef RR_RaisedMoodThought;
-        public static ThoughtDef RR_SettledDisputesThought;
 
         public static QuestScriptDef RR_RadioRecruit;
         public static HistoryEventDef RR_RadioShow;
@@ -75,7 +77,7 @@ namespace RimRadio
         }
     }
 
-    /// <summary>What a listening station can listen for. A find is one of the quests that can happen at that moment, any random quest, or a raid warning.</summary>
+    /// <summary>What a listening station can listen for. A find is one of the quests that can happen at that moment, or any random quest. One target watches for raids instead, for as long as someone listens.</summary>
     public class ListeningTargetDef : RadioOptionDef
     {
         public List<QuestScriptDef> quests = new List<QuestScriptDef>();
@@ -83,7 +85,7 @@ namespace RimRadio
         // A find is any quest the storyteller could have offered, instead of one from the list.
         public bool anyQuest;
 
-        // A find warns of the next raid instead of giving a quest.
+        // Holds back raids for as long as someone listens, instead of finding quests (RaidWarning.cs).
         public bool warnsOfRaids;
 
         /// <summary>False if every quest belongs to a DLC that isn't active.</summary>
@@ -97,8 +99,6 @@ namespace RimRadio
 
         // The buff it gives.
         public HediffDef buff;
-
-        public bool needsIdeology;
 
         [Unsaved(false)]
         private IntercomWorker workerInt;
@@ -116,7 +116,7 @@ namespace RimRadio
             }
         }
 
-        public override bool Available => !needsIdeology || RadioUtility.IdeologyMatters;
+        public override bool Available => Worker.Available;
 
         public override IEnumerable<string> ConfigErrors()
         {

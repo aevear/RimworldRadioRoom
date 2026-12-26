@@ -4,16 +4,13 @@
   <RR_RaisedMood.label>programa da manhã</RR_RaisedMood.label>
   <RR_RaisedMood.description>Os anúncios do alto-falante melhoram o humor.</RR_RaisedMood.description>
 
-  <RR_SettledDisputes.label>recados e parabéns</RR_SettledDisputes.label>
-  <RR_SettledDisputes.description>Os recados do alto-falante aproximam todo mundo.</RR_SettledDisputes.description>
-
   <RR_WorkDrive.label>discurso motivacional</RR_WorkDrive.label>
   <RR_WorkDrive.description>Os anúncios do alto-falante incentivam o trabalho.</RR_WorkDrive.description>
 
-  <RR_CalmVoices.label>hora do silêncio</RR_CalmVoices.label>
+  <RR_CalmVoices.label>sons relaxantes</RR_CalmVoices.label>
   <RR_CalmVoices.description>A voz do alto-falante acalma os nervos. Colapsos mentais são menos prováveis.</RR_CalmVoices.description>
 
-  <RR_SuppressedSlave.label>regras da casa</RR_SuppressedSlave.label>
+  <RR_SuppressedSlave.label>suprimir escravos</RR_SuppressedSlave.label>
   <RR_SuppressedSlave.description>Os anúncios do alto-falante lembram o tempo todo quem manda. Suprimem um pouco o tempo todo.</RR_SuppressedSlave.description>
 
   <RR_StrengthenedFaith.label>sermão do dia</RR_StrengthenedFaith.label>

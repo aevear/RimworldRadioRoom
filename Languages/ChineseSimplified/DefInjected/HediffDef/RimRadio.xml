@@ -4,16 +4,13 @@
   <RR_RaisedMood.label>晨间节目</RR_RaisedMood.label>
   <RR_RaisedMood.description>内部广播让心情变好。</RR_RaisedMood.description>
 
-  <RR_SettledDisputes.label>点名表扬</RR_SettledDisputes.label>
-  <RR_SettledDisputes.description>内部广播里的点名表扬让大家更亲近。</RR_SettledDisputes.description>
-
-  <RR_WorkDrive.label>动员讲话</RR_WorkDrive.label>
+  <RR_WorkDrive.label>激励演讲</RR_WorkDrive.label>
   <RR_WorkDrive.description>内部广播推动着大家干活。</RR_WorkDrive.description>
 
-  <RR_CalmVoices.label>安静时光</RR_CalmVoices.label>
+  <RR_CalmVoices.label>舒缓之声</RR_CalmVoices.label>
   <RR_CalmVoices.description>内部广播里的声音安抚着神经。更不容易精神崩溃。</RR_CalmVoices.description>
 
-  <RR_SuppressedSlave.label>营地规矩</RR_SuppressedSlave.label>
+  <RR_SuppressedSlave.label>压制奴隶</RR_SuppressedSlave.label>
   <RR_SuppressedSlave.description>内部广播不断提醒着谁说了算。持续施加少量压制。</RR_SuppressedSlave.description>
 
   <RR_StrengthenedFaith.label>每日布道</RR_StrengthenedFaith.label>

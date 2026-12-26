@@ -9,7 +9,10 @@
   <RR_NoRecruitsInSpace>궤도까지 걸어올 수 있는 사람은 없음</RR_NoRecruitsInSpace>
   <RR_StationNoTower>지도에 작동 중인 라디오 송신탑이 없음</RR_StationNoTower>
   <RR_StationNotTransmitting>라디오 송신탑이 송신하고 있지 않음</RR_StationNotTransmitting>
-  <RR_EnoughRaidWarnings>라디오 송신탑이 이미 습격 경고를 충분히 보관하고 있음</RR_EnoughRaidWarnings>
+  <RR_OneBroadcastAtATime>한 번에 하나의 방송만 할 수 있음</RR_OneBroadcastAtATime>
+  <RR_OneIntercomAtATime>한 번에 하나의 구내방송석만 쓸 수 있음</RR_OneIntercomAtATime>
+  <RR_AlreadyListenedFor>다른 감청석이 이미 듣고 있음</RR_AlreadyListenedFor>
+  <RR_NothingToListenFor>들을 대상을 고르지 않음</RR_NothingToListenFor>
   <RR_NobodyInEarshot>들을 수 있는 정착민이 없음</RR_NobodyInEarshot>
   <RR_NoSlaves>지도에 노예가 없음</RR_NoSlaves>
   <RR_NoFollowers>지도에 정착지의 사상을 따르는 정착민이 없음</RR_NoFollowers>
@@ -32,11 +35,14 @@
   <RR_CallingForHelp>도움 요청 중. 동맹이 전투원을 보낼 확률: 평소의 {0}</RR_CallingForHelp>
   <RR_CallingWithoutAlly>도움 요청 중. 응답할 동맹 세력이 없습니다.</RR_CallingWithoutAlly>
   <RR_ChooseListeningTargetDesc>감청석에서 무엇을 찾을지 고릅니다. 바꿔도 지금까지의 진행도는 유지됩니다.</RR_ChooseListeningTargetDesc>
-  <RR_RaidWarningsReady>준비된 습격 경고: {0} / {1}</RR_RaidWarningsReady>
+  <RR_ListenForNothing>없음</RR_ListenForNothing>
+  <RR_WatchingForRaids>습격을 감시하는 중. 제때 알아챌 확률: {0}</RR_WatchingForRaids>
   <RR_ChooseIntercomDesc>구내방송을 무엇에 쓸지 고릅니다. 바꿔도 지금까지의 진행도는 유지됩니다.</RR_ChooseIntercomDesc>
   <RR_DiscoveredByListening>{WORKER_nameDef}(이)가 무선 교신을 감청하던 중에 뭔가 발견했습니다.</RR_DiscoveredByListening>
+  <RR_DiscoveredAutomatically>자동 감청기가 무선 교신을 뒤지던 중에 뭔가 발견했습니다.</RR_DiscoveredAutomatically>
+  <RR_DiscoveredByCaller>한 청취자가 {0}에 전화를 걸어 소식을 전했습니다.</RR_DiscoveredByCaller>
+  <RR_DiscoveredByStation>라디오 진행석의 수신 상태가 좋아 신호를 잡아냈습니다.</RR_DiscoveredByStation>
   <RR_ListeningFoundNothing>{0}: 이번에는 잡음뿐이었습니다.</RR_ListeningFoundNothing>
-  <RR_RaidWarningStored>적의 채널을 찾았습니다. 다음 습격이 도착하기 몇 시간 전에 라디오 송신탑이 경고합니다.</RR_RaidWarningStored>
   <RR_IntercomIgnored>이번에는 아무도 제대로 듣지 않았습니다.</RR_IntercomIgnored>
   <RR_IntercomStatus>{0}: 세기 {1} / {2}, {3} 남음</RR_IntercomStatus>
 
@@ -44,10 +50,6 @@
   <RR_NobodyAnswered>{0}: 아무도 응답하지 않았습니다.</RR_NobodyAnswered>
   <RR_LetterGoodwill>우호 방송: {0}</RR_LetterGoodwill>
   <RR_LetterGoodwillText>{0}(이)가 자신들을 칭찬하는 방송을 들었습니다 (품질: {1}).\n\n우호도: {2}</RR_LetterGoodwillText>
-  <RR_LetterAnimosity>적대 방송: {0}</RR_LetterAnimosity>
-  <RR_LetterAnimosityText>{0}(이)가 자신들을 모욕하는 방송을 들었습니다 (품질: {1}).\n\n우호도: {2}</RR_LetterAnimosityText>
-  <RR_RaidProvoked>방송에 화가 난 누군가가 공격을 계획하고 있습니다. 몇 시간 안에 습격이 있을 것입니다.</RR_RaidProvoked>
-  <RR_MechsProvoked>신호가 메카노이드의 주의도 끌었습니다. 몇 시간 안에 나타날 것입니다.</RR_MechsProvoked>
   <RR_LetterCharity>선물: {0}</RR_LetterCharity>
   <RR_LetterCharityText>{0}(이)가 자선 방송을 듣고 (품질: {1}) 수송 포드로 선물을 보냈습니다: {2}.</RR_LetterCharityText>
   <RR_ListenerArrived>누군가 {0}(을)를 듣고 정착지에 찾아왔습니다.</RR_ListenerArrived>
@@ -58,8 +60,73 @@
   <!-- Backfires -->
   <RR_LetterBackfire>역효과: {0}</RR_LetterBackfire>
   <RR_BackfireGoodwillText>{0}(을)를 칭찬하려던 방송이 조롱처럼 들렸습니다.\n\n우호도: {1}</RR_BackfireGoodwillText>
-  <RR_BackfireAnimosityText>{0}(은)는 그 모욕이 자신들을 향한 것이라고 생각했습니다.\n\n우호도: {1}</RR_BackfireAnimosityText>
   <RR_BackfireOffended>{0}(이)가 완전히 잘못되어 {1}(이)가 불쾌해했습니다.\n\n우호도: {2}</RR_BackfireOffended>
   <RR_BackfireNothing>{0}(이)가 완전히 잘못되었습니다. 다행히 중요한 사람은 아무도 듣지 않았습니다.</RR_BackfireNothing>
+
+  <!-- Mod settings -->
+  <RR_SettingsPage_Buildings>건물</RR_SettingsPage_Buildings>
+  <RR_SettingsPage_Stations>작업석</RR_SettingsPage_Stations>
+  <RR_SettingsPage_Broadcasts>방송</RR_SettingsPage_Broadcasts>
+  <RR_SettingsPage_Listening>감청</RR_SettingsPage_Listening>
+  <RR_SettingsPage_Intercom>구내방송</RR_SettingsPage_Intercom>
+  <RR_SettingsNeedRestart>이 페이지의 변경 사항은 게임을 다시 시작해야 적용됩니다.</RR_SettingsNeedRestart>
+  <RR_SettingsApplyAtOnce>이 페이지의 변경 사항은 이 창을 닫으면 적용됩니다.</RR_SettingsApplyAtOnce>
+  <RR_SettingsReset>초기화</RR_SettingsReset>
+  <RR_SettingsResetAll>모두 초기화</RR_SettingsResetAll>
+  <RR_SettingsTip>{0}\n\n기본값: {1}\n범위: {2} ~ {3}</RR_SettingsTip>
+  <RR_Set_Steel>강철</RR_Set_Steel>
+  <RR_Set_Components>부품</RR_Set_Components>
+  <RR_Set_HighSubcores>상급 서브코어</RR_Set_HighSubcores>
+  <RR_Set_WorkToBuild>건설 작업량</RR_Set_WorkToBuild>
+  <RR_Set_ConstructionSkill>필요한 건설 기술</RR_Set_ConstructionSkill>
+  <RR_Set_HitPoints>내구도</RR_Set_HitPoints>
+  <RR_Set_AverageHours>결과까지 평균 작업 시간</RR_Set_AverageHours>
+  <RR_Set_GuaranteedHours>결과까지 최대 작업 시간</RR_Set_GuaranteedHours>
+  <RR_Set_StationPowerInUse>작업석: 사용 중 전력</RR_Set_StationPowerInUse>
+  <RR_Set_StationPowerIdle>작업석: 대기 중 전력</RR_Set_StationPowerIdle>
+  <RR_Set_IntercomSpeakerPower>구내방송 스피커: 전력</RR_Set_IntercomSpeakerPower>
+  <RR_Set_AutomatedListeningPostPower>자동 감청기: 전력</RR_Set_AutomatedListeningPostPower>
+  <RR_Set_TowerPowerReceiving>라디오 송신탑: 수신 중 전력</RR_Set_TowerPowerReceiving>
+  <RR_Set_TowerPowerTransmitting>라디오 송신탑: 송신 중 전력</RR_Set_TowerPowerTransmitting>
+  <RR_Set_BroadcastingBasicsResearchCost>연구 비용: 방송 기초</RR_Set_BroadcastingBasicsResearchCost>
+  <RR_Set_RadioCommunicationsResearchCost>연구 비용: 무선 방송</RR_Set_RadioCommunicationsResearchCost>
+  <RR_Set_StationXpPerTick>작업 틱당 경험치</RR_Set_StationXpPerTick>
+  <RR_Set_ListenToRadioWeight>여가로 라디오를 듣는 빈도</RR_Set_ListenToRadioWeight>
+  <RR_Set_RadioStationQuestBonus>라디오 진행석: 추가 퀘스트 확률</RR_Set_RadioStationQuestBonus>
+  <RR_Set_BackfireChance>방송이 역효과를 낼 확률</RR_Set_BackfireChance>
+  <RR_Set_BackfireGoodwillLoss>방송이 역효과를 낼 때 잃는 우호도</RR_Set_BackfireGoodwillLoss>
+  <RR_Set_Goodwill>우호 방송: 얻는 우호도</RR_Set_Goodwill>
+  <RR_Set_GoodwillBackfireFactor>우호 방송: 역효과가 날 때 잃는 비율</RR_Set_GoodwillBackfireFactor>
+  <RR_Set_CallInSecondQuestChance>전화 참여 방송: 두 번째 퀘스트 확률</RR_Set_CallInSecondQuestChance>
+  <RR_Set_CharityValueMin>자선 방송: 선물의 최저 가치</RR_Set_CharityValueMin>
+  <RR_Set_CharityValueMax>자선 방송: 선물의 최고 가치</RR_Set_CharityValueMax>
+  <RR_Set_CharitySilverWeight>자선 방송: 은이 나올 비중</RR_Set_CharitySilverWeight>
+  <RR_Set_CharityComponentWeight>자선 방송: 부품이 나올 비중</RR_Set_CharityComponentWeight>
+  <RR_Set_CharityMedicineWeight>자선 방송: 약이 나올 비중</RR_Set_CharityMedicineWeight>
+  <RR_Set_CharityMealWeight>자선 방송: 식사가 나올 비중</RR_Set_CharityMealWeight>
+  <RR_Set_RecruitmentIdeologyMatchChance>모집 방송: 정착지의 사상을 따를 확률</RR_Set_RecruitmentIdeologyMatchChance>
+  <RR_Set_RecruitmentSkillOffset>모집 방송: 추가되는 기술 레벨</RR_Set_RecruitmentSkillOffset>
+  <RR_Set_DistressHelpFactor>조난 방송: 동맹이 도울 확률</RR_Set_DistressHelpFactor>
+  <RR_Set_RallyShootingAccuracy>전투 독려: 사격 정확도</RR_Set_RallyShootingAccuracy>
+  <RR_Set_RallyMeleeHitChance>전투 독려: 근접 명중률</RR_Set_RallyMeleeHitChance>
+  <RR_Set_RallyAimingTime>전투 독려: 줄어드는 조준 시간</RR_Set_RallyAimingTime>
+  <RR_Set_RallyHours>전투 독려: 지속 시간</RR_Set_RallyHours>
+  <RR_Set_SlaveListeningFactor>노예의 감청 효율</RR_Set_SlaveListeningFactor>
+  <RR_Set_AutomatedListeningFactor>자동 감청기: 감청 효율</RR_Set_AutomatedListeningFactor>
+  <RR_Set_HostileCommsChance>적 통신: 습격을 알아챌 확률</RR_Set_HostileCommsChance>
+  <RR_Set_RaidDelayHoursMin>적 통신: 최소 지연</RR_Set_RaidDelayHoursMin>
+  <RR_Set_RaidDelayHoursMax>적 통신: 최대 지연</RR_Set_RaidDelayHoursMax>
+  <RR_Set_IntercomSuccessChance>방송이 통할 확률</RR_Set_IntercomSuccessChance>
+  <RR_Set_IntercomMaxLevel>최고 단계</RR_Set_IntercomMaxLevel>
+  <RR_Set_IntercomHoursPerLevel>한 단계가 사라지기까지의 시간</RR_Set_IntercomHoursPerLevel>
+  <RR_Set_IntercomWorkBelowLevel>정착민이 돌아오는 단계 (미만)</RR_Set_IntercomWorkBelowLevel>
+  <RR_Set_IntercomRadius>범위 (칸)</RR_Set_IntercomRadius>
+  <RR_Set_MoodPerLevel>아침 방송: 단계당 기분</RR_Set_MoodPerLevel>
+  <RR_Set_WorkSpeedPerLevel>동기 부여 연설: 단계당 작업 속도</RR_Set_WorkSpeedPerLevel>
+  <RR_Set_MentalBreakPerLevel>편안한 소리: 단계당 정신 이상 한계점</RR_Set_MentalBreakPerLevel>
+  <RR_Set_CertaintyPerDayPerLevel>오늘의 설교: 단계당 하루 믿음</RR_Set_CertaintyPerDayPerLevel>
+  <RR_Set_CertaintyLossPerLevel>오늘의 설교: 단계당 믿음 손실 감소</RR_Set_CertaintyLossPerLevel>
+  <RR_Set_SuppressionPerDayPerLevel>노예 제압: 단계당 하루 복종심</RR_Set_SuppressionPerDayPerLevel>
+  <RR_Set_SuppressSlavesMaxSuppression>노예 제압: 복종심 상한</RR_Set_SuppressSlavesMaxSuppression>
 
 </LanguageData>
