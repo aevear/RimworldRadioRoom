@@ -1,42 +1,29 @@
-[img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/01_rimradio.gif[/img]
-
 [b]Give your colony a voice, and a good pair of ears.[/b] Build a radio tower, listen in on the rest of the rim, send out broadcasts of your own, and keep your people going over the intercom.
 
-[b]Requires[/b] [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077]Harmony[/url]. No DLC needed. Odyssey adds gravship versions, Biotech an automated listening post, Ideology a daily sermon, and most DLCs more to listen for.
+[b]Requires[/b] [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077]Harmony[/url]. No DLC required but there is additional content for some of the DLC's. 
+- [b]Ideology[/b] adds a way to increase the certainty of your colony AND a way to suppress slaves over the intercom
+- [b]Biotech[/b] adds an automated version of the listening post
+- [b]Odyssey[/b] adds gravship versions for the tower and three stations. 
 
 [b]Adding it to an existing save?[/b] That works. Turn on [b]Radio[/b], [b]Listen[/b] and [b]Intercom[/b] in the Work tab, because new work types start switched off.
 
 [b]Too strong? Too slow?[/b] Change it. Every cost, chance and effect has a slider under [b]Options > Mod settings > RimRadio[/b].
 
-[b]Updating from an older version?[/b] A lot has changed. Please read the FAQ first.
-
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/02_buildings.png[/img]
 
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/03_radio_tower.png[/img]
-The listening and radio stations don't work without it.
-
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/04_listening_station.png[/img]
-Put your best researcher behind the headphones.
-
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/04b_automated_listening_post.png[/img]
-Or let a high subcore do it, slowly.
-
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/05_radio_station.png[/img]
-Put your best talker behind the microphone. They keep at it until somebody answers.
-
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/06_intercom_station.png[/img]
-Or let them talk to your own people. Somebody has to say good morning.
-
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/06b_intercom_speaker.png[/img]
 Hang these up wherever the intercom station can't be heard.
 
-The listening and radio stations work like the ground-penetrating scanner: three or four days of work for a result, and never more than seven. The intercom takes about an hour. Skilled colonists are faster. All three come last in the Work tab, and use no power while nobody is there. Slaves can only listen.
+The listening and radio stations work [i]similar[/i] to the ground-penetrating scanner: three or four days of work for a result. The intercom works much faster and takes about an hour. Skilled colonists are faster at generating results. All three stations have jobs in the "work" tab that need to be assigned. The stations use no power while not in use. Slaves can only work the listening station and with the normal reduced effeciency.
 
-One radio station and one intercom station can be used at a time. Listening stations can all run at once, but no two can listen for the same thing.
+One radio station and one intercom station can be used at a time. Listening stations can operate up to the number of listening targets, one station for one target.
 
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/07_broadcasts.png[/img]
-
-Better Social skill makes better broadcasts. Those do more and backfire less. Goodwill and Recruitment can be aimed at a faction you choose.
 
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/08_goodwill.png[/img]
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/09_call_in.png[/img]
@@ -46,8 +33,6 @@ Better Social skill makes better broadcasts. Those do more and backfire less. Go
 
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/13_listening.png[/img]
 
-Hostile Comms works for as long as someone listens. Everything else brings a new quest.
-
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/14_listen_chatter.png[/img]
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/15_listen_distress.png[/img]
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/16_listen_ancient.png[/img]
@@ -56,8 +41,6 @@ Hostile Comms works for as long as someone listens. Everything else brings a new
 
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/19_intercom.png[/img]
 
-Every success makes the effect one step stronger, up to five. It loses a step every 8 hours. Colonists stop at the maximum, and come back when it has faded a bit. A new announcement replaces the old one.
-
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/20_intercom_mood.png[/img]
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/21_intercom_work.png[/img]
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/22_intercom_calm.png[/img]
@@ -65,18 +48,12 @@ Every success makes the effect one step stronger, up to five. It loses a step ev
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/25_intercom_slaves.png[/img]
 
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/26_gravships.png[/img]
-
-Smaller, with the same cost, power and effects. You'll find them in the Odyssey build menu. The speaker works on ships as it is.
-
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/27_gravship_tower.png[/img]
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/28_gravship_listening_station.png[/img]
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/29_gravship_radio_station.png[/img]
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/30_gravship_intercom_station.png[/img]
 
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/31_faq.png[/img]
-
-[b]What happens to my older save?[/b]
-Keep a backup. From 0.7: Animosity becomes Call-In, Shout-Outs are gone, and if two stations listen for the same thing, one is set to nothing. From 0.6 or older, stations also shrink where they stand, and work priorities can shift. Removed things cause some red errors on the first load only.
 
 [b]Can I remove it from a save?[/b]
 I haven't tested that, so I don't recommend it. 
@@ -100,7 +77,7 @@ Everything keeps working, except Recruitment, since nobody can walk up to your s
 English, Chinese (Simplified), French, German, Japanese, Korean, Polish, Portuguese (Brazil), Russian and Spanish. No native speaker has checked them yet, so please tell me if something reads oddly.
 
 [b]Was AI used?[/b]
-AI was used for part of this mod.
+AI was used for part of this mod, mostly the art since I really can't draw things. AI was also used to help fix and find bugs.
 
 [b]Is it compatible with other mods?[/b]
 Conflicts are unlikely. If you find one, please leave a comment with your log.

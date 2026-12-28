@@ -20,6 +20,7 @@
   </loadAfter>
   <description>Build a radio tower, listen in on the rest of the rim, send out broadcasts of your own, and keep your colony going over the intercom.
 
+Buildings:
 - Radio Tower: the listening and radio stations need it. Switch it to transmit to use the radio station.
 - Listening Station: a colonist with good Intellectual listens for quests, or for raids, which then arrive hours later. Slaves can do it too, but not as well.
 - Automated Listening Post (Biotech): a high subcore that listens all the time, slowly.
@@ -28,6 +29,13 @@
 - Intercom Speaker: hangs on a wall and passes on what the intercom station announces.
 
 Only one radio station and one intercom station can be used at a time. Several listening stations can work at once, but each has to listen for something else.
+
+Listening Stations:
+- Hostile Comms: Gives a warning for some raid types 6-12 hours before they arrive.
+- Distress Signals: Listens for additional quest from distressed individuals in the rim such as refugees, crash survivors, and travellers in need.
+- Ghost Signals: Old places worth exploring: armories, warehouses, refineries and launch sites with Odyssey, ancient complexes with Ideology.
+- Weak Signals: Adds any quest the storyteller could offer
+- Unencrypted Chatter: Bandit camps, item stashes and prisoners. With Ideology also work camps
 
 Broadcasts:
 - Goodwill Broadcast: improves relations with a faction of your choice.
