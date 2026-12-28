@@ -39,7 +39,7 @@
   <RR_IntercomProgress>구내방송 진행도</RR_IntercomProgress>
   <RR_ChooseBroadcastDesc>라디오 진행석에서 내보낼 방송을 고릅니다. 바꿔도 지금까지의 진행도는 유지됩니다.</RR_ChooseBroadcastDesc>
   <RR_ChooseTargetDesc>방송의 대상 세력을 고릅니다: {0}. 방송 종류마다 대상을 따로 기억합니다.</RR_ChooseTargetDesc>
-  <RR_AnyFaction>모든 세력</RR_AnyFaction>
+  <RR_AnyFaction>아무 세력</RR_AnyFaction>
   <RR_CallingForHelp>도움 요청 중. 동맹이 전투원을 보낼 확률: 평소의 {0}</RR_CallingForHelp>
   <RR_CallingWithoutAlly>도움 요청 중. 응답할 동맹 세력이 없습니다.</RR_CallingWithoutAlly>
   <RR_ChooseListeningTargetDesc>감청석에서 무엇을 찾을지 고릅니다. 바꿔도 지금까지의 진행도는 유지됩니다.</RR_ChooseListeningTargetDesc>

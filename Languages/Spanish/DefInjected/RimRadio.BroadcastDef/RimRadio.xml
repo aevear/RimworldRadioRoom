@@ -8,7 +8,7 @@
   <RR_Animosity.description>Abre las líneas y pide rumores a los oyentes. Siempre hay alguien que sabe algo. Quien llama trae una misión nueva, de cualquier tipo.</RR_Animosity.description>
 
   <RR_Charity.label>Emisión benéfica</RR_Charity.label>
-  <RR_Charity.description>Pide un regalo a las facciones amistosas: plata, componentes, medicina o comida.</RR_Charity.description>
+  <RR_Charity.description>Pide un pequeño regalo a cualquier facción que no sea hostil: plata, componentes, medicina o comida.</RR_Charity.description>
 
   <RR_Recruitment.label>Emisión de reclutamiento</RR_Recruitment.label>
   <RR_Recruitment.description>Invita a vagabundos, o a gente de la facción que elijas, a unirse a la colonia.</RR_Recruitment.description>

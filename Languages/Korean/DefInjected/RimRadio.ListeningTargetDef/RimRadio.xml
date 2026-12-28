@@ -8,7 +8,7 @@
   <RR_AncientSites.description>아직도 신호를 보내는 오래된 기계를 찾습니다: 무기고, 창고, 정제소, 발사장, 봉인된 시설. 발견할 때마다 새 퀘스트가 생깁니다.</RR_AncientSites.description>
 
   <RR_EnemyChatter.label>적 통신</RR_EnemyChatter.label>
-  <RR_EnemyChatter.description>적의 채널을 감청합니다. 누군가 듣고 있는 동안에는 대부분의 습격을 일찍 알아채고, 습격이 몇 시간 늦게 도착하므로 준비할 시간이 생깁니다. 강하 포드를 이용한 습격은 여전히 막을 수 없습니다. 이 때문에 습격이 생기는 일은 없습니다.</RR_EnemyChatter.description>
+  <RR_EnemyChatter.description>적의 채널을 감청합니다. 누군가 듣고 있는 동안에는 대부분의 습격을 일찍 알아채고, 습격이 몇 시간 늦게 도착하므로 준비할 시간이 생깁니다. 수송 포드를 이용한 습격은 여전히 불시에 찾아옵니다. 이 때문에 습격이 생기는 일은 없습니다.</RR_EnemyChatter.description>
 
   <RR_DistressCalls.label>조난 신호</RR_DistressCalls.label>
   <RR_DistressCalls.description>곤경에 빠진 사람들을 찾습니다: 난민, 추락 사고 생존자, 도움이 필요한 여행자, 지원을 요청하는 세력. 발견할 때마다 새 퀘스트가 생깁니다.</RR_DistressCalls.description>

@@ -83,7 +83,7 @@
   <RR_SettingsResetAll>Alles zurücksetzen</RR_SettingsResetAll>
   <RR_SettingsTip>{0}\n\nStandard: {1}\nVon {2} bis {3}</RR_SettingsTip>
   <RR_Set_Steel>Stahl</RR_Set_Steel>
-  <RR_Set_Components>Komponenten</RR_Set_Components>
+  <RR_Set_Components>Bauteile</RR_Set_Components>
   <RR_Set_AdvancedComponents>Hightech-Bauteile</RR_Set_AdvancedComponents>
   <RR_Set_HighSubcores>Subkerne (Oberstufe)</RR_Set_HighSubcores>
   <RR_Set_WorkToBuild>Bauaufwand</RR_Set_WorkToBuild>
@@ -109,10 +109,10 @@
   <RR_Set_CallInSecondQuestChance>Hörer-Sendung: Chance auf eine zweite Quest</RR_Set_CallInSecondQuestChance>
   <RR_Set_CharityValueMin>Spenden-Sendung: niedrigster Wert des Geschenks</RR_Set_CharityValueMin>
   <RR_Set_CharityValueMax>Spenden-Sendung: höchster Wert des Geschenks</RR_Set_CharityValueMax>
-  <RR_Set_CharitySilverWeight>Spenden-Sendung: Gewicht von Silber</RR_Set_CharitySilverWeight>
-  <RR_Set_CharityComponentWeight>Spenden-Sendung: Gewicht von Komponenten</RR_Set_CharityComponentWeight>
-  <RR_Set_CharityMedicineWeight>Spenden-Sendung: Gewicht von Medizin</RR_Set_CharityMedicineWeight>
-  <RR_Set_CharityMealWeight>Spenden-Sendung: Gewicht von Mahlzeiten</RR_Set_CharityMealWeight>
+  <RR_Set_CharitySilverWeight>Spenden-Sendung: Chance auf Silber</RR_Set_CharitySilverWeight>
+  <RR_Set_CharityComponentWeight>Spenden-Sendung: Chance auf Bauteile</RR_Set_CharityComponentWeight>
+  <RR_Set_CharityMedicineWeight>Spenden-Sendung: Chance auf Medizin</RR_Set_CharityMedicineWeight>
+  <RR_Set_CharityMealWeight>Spenden-Sendung: Chance auf Mahlzeiten</RR_Set_CharityMealWeight>
   <RR_Set_RecruitmentIdeologyMatchChance>Rekrutierungs-Sendung: Chance auf die Ideologie der Kolonie</RR_Set_RecruitmentIdeologyMatchChance>
   <RR_Set_RecruitmentSkillOffset>Rekrutierungs-Sendung: zusätzliche Fähigkeitsstufen</RR_Set_RecruitmentSkillOffset>
   <RR_Set_DistressHelpFactor>Notruf-Sendung: Chance, dass Verbündete helfen</RR_Set_DistressHelpFactor>

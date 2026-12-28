@@ -4,7 +4,7 @@ The detailed breakdown of the mod: design, exact numbers, code layout and the de
 
 **Balance values:** every number here is a default from [RadioConstants.cs](../Source/RimRadio/RadioConstants.cs). Players can change them in the game, see [settings.md](settings.md). If you change a default, update this file and that one. The reasons behind them are in [balance.md](balance.md).
 
-**Contents:** [Overview](#overview) · [Research](#research) · [Buildings](#buildings) · [Broadcasts](#broadcasts) · [Listening](#listening) · [Intercom](#intercom) · [Gravships](#gravship-variants-odyssey) · [Work types](#work-types) · [Power](#power-budget) · [Saves](#saves) · [Code](#code) · [Changing the mod](#changing-the-mod) · [Art](#art) · [Decisions](balance.md) · [Future ideas](#future-ideas)
+**Contents:** [Overview](#overview) · [Research](#research) · [Buildings](#buildings) · [Broadcasts](#broadcasts) · [Listening](#listening) · [Intercom](#intercom) · [Gravships](#gravship-variants-odyssey) · [Work types](#work-types) · [Power](#power-budget) · [Saves](#saves) · [Code](#code) · [Changing the mod](#changing-the-mod) · [Art](#art) · [Decisions](balance.md)
 
 ---
 
@@ -56,8 +56,9 @@ Both are Industrial. The gravship variants need the same research.
 | | Radio tower | Each of the three stations | Automated listening post | Intercom speaker |
 |---|---|---|---|---|
 | Size | 3×3 | 3×1 | 2×1 | On a wall |
-| Steel | 150 | 95 | 100 | 20 |
-| Components | 8 | 5 | 3 | 0 |
+| Steel | 150 | 95 | 200 | 20 |
+| Components | 8 | 5 | 1 | 0 |
+| Advanced components | 0 | 0 | 1 | 0 |
 | High subcores | 0 | 0 | 1 | 0 |
 | Work to build (ticks) | 6,000 | 4,000 | 5,000 | 400 |
 | Construction skill | 6 | 4 | 6 | 0 |
@@ -392,7 +393,6 @@ These are the last three columns of the Work tab, after *Research* (100). A colo
   - Different announcements that were active together stay until they wear off or a new one replaces them.
   - Slaves stop working at radio and intercom stations.
 - **From 0.6:** the stations were 3×2 and are now 3×1 (on gravships 3×1, now 2×1). Placed ones shrink where they stand, so the seat in front may need moving. Choices and progress stay. The *Radio* work type moved to the end and *Intercom* is new, which can shift work priorities, because the game saves them by position. A Distress Broadcast the tower was holding is lost, and its extra quests and mechanoid raids are gone.
-- **From test versions of 0.7:** the intercom starts over at level 0. Buffs of 15 days are cut to 8 hours per level when the save is loaded.
 - The names of the intercom and listening options changed, but not their def names: *Weak Signals* is still `RR_TradeRequests`, for example, and *Suppress Slaves* is `RR_SuppressSlaves`. The Call-In Broadcast is `RR_Animosity`.
 - **From 0.5 or older:** the recording booth, database and recordings no longer exist. The game reports errors for them on the first load and drops them. Towers and their logs stay, and radio stations start out set to Goodwill. The changes from 0.6 apply as well.
 - **Mod settings** are kept outside of saves, by the game, and only as differences from the defaults. The names of the fields in `RadioConstants.cs` are part of that file, so renaming one resets it for players.
@@ -450,7 +450,7 @@ Target: RimWorld 1.7, .NET 10. The namespace is `RimRadio`, the package ID is `A
 | `IncidentWorker_GiveQuest.TryExecuteWorker` | Better reception: sometimes adds a second quest to a random one from the storyteller |
 | `StorytellerComp_FactionInteraction.MakeIntervalIncidents` | Distress: while someone is calling, adds a second chance of a friendly raid, with all of the vanilla conditions |
 | `Pawn_IdeoTracker.CertaintyChangePerDay` | Daily Sermon: adds to the certainty gained each day |
-| `Workshop.SetWorkshopItemDataFrom` | Sends `Source/Workshop/steam_page.txt` as the description when this mod is uploaded. Does nothing for players or other mods |
+| `Workshop.SetWorkshopItemDataFrom` | Sends `Source/Workshop/steam_page.txt` as the description and `01_rimradio.gif` as the preview image when this mod is uploaded. Does nothing for players or other mods |
 
 Everything else uses the game's own extension points: comps, work givers, jobs and quests.
 
@@ -540,34 +540,13 @@ The mod is in English, Chinese (Simplified), French, German, Japanese, Korean, P
 python3 Source/Art/designs.py
 ```
 
-Two textures are plain images, not drawn by a script: the light's glow (`RR_TowerLightGlow.png`) and the *Transmit* icon (`RR_Transmit.png`). `ArtOptions` has the designs the stations were chosen from, and `options.py`, which draws them. Older designs are in the git history of that folder.
+Two textures are plain images, not drawn by a script: the light's glow (`RR_TowerLightGlow.png`) and the *Transmit* icon (`RR_Transmit.png`). Both scripts share the shapes and shading in `kit.py`.
 
-`Source/Art/workshop.py` draws the Steam Workshop graphics from the same art: the animated title, one page for the tower and each station, and `About/Preview.png`. It also needs Pillow and the Ubuntu font. The numbers and texts on the pages are typed into the script, so update them there when the balance changes.
+`Source/Art/workshop.py` draws the Steam Workshop graphics from the same art: the animated title (also the preview image on Steam), its still version `About/Preview.png`, and a card for every building, broadcast, listening target and announcement. It also needs Pillow and the Ubuntu font. The numbers and texts on the cards are typed into the script, so update them there when the balance changes.
 
 ```
 python3 Source/Art/workshop.py Source/Workshop
 ```
-
-The animation, `02_how_it_works.gif`, is filmed in the game itself. This takes about five minutes and opens no window, because the game renders in software. It has its own settings folder, so your saves and settings aren't touched:
-
-```
-Source/Art/capture/capture.sh /tmp/rimradio_film
-python3 Source/Art/workshop.py Source/Workshop /tmp/rimradio_film
-```
-
-| File in `Source/Art` | Contents |
-|---|---|
-| `workshop.py` | The title, the pages, and the captions of the animation |
-| `capture/Capture.cs` | A helper mod that builds the colony, moves and clicks the mouse, and saves a screenshot of every frame |
-| `capture/capture.sh` | Builds that mod, runs the game with it, and takes it out of the `Mods` folder again |
-| `kit.py` | Shapes, shading and gadgets shared by all drawings |
-| `base_game.py` | Gets the mouse pointer from the installed game, because screenshots don't have it |
-| `extract` | Decodes it, using the game's own library |
-
-- **What is staged:** work that takes days is done in seconds, and the results come when the scene needs them, by the mod's own code. Tooltips, alerts and the buttons every building has are hidden to keep a small picture readable.
-- **What it needs:** Linux with the lavapipe Vulkan driver, the .NET SDK, all five DLCs, and this folder in `RimWorld/Mods`. The first run of `workshop.py` with a film also needs `zstd`.
-
-The game's art belongs to Ludeon Studios and isn't covered by the mod's MIT licence. The animation is the only file here that has any of it.
 
 The page text is `Source/Workshop/steam_page.txt`, and `Source/Workshop/posting.md` explains how to publish it.
 
@@ -578,37 +557,3 @@ The page text is `Source/Workshop/steam_page.txt`, and `Source/Workshop/posting.
 These are in [balance.md](balance.md), together with the thinking behind the numbers.
 
 The repository is public under Aevear, because the Steam page loads its images from it, and the mod is licensed under MIT.
-
----
-
-## Future ideas
-
-For the radio station:
-
-- **Trade Broadcast:** a trade caravan or ship comes sooner, from a faction of your choice.
-- **Ceasefire Broadcast:** a hostile faction agrees not to raid for some days.
-- **Bluff Broadcast:** the colony sounds stronger than it is, and the next raid is smaller. If it backfires, it is bigger.
-- **Pilgrimage Broadcast** (Ideology): visitors of the colony's ideoligion drop by.
-
-For the listening station:
-
-- **Weather Report:** announces events such as solar flares, toxic fallout or cold snaps a day or two ahead.
-- **Market Watch:** finds trade requests and passing traders.
-- **Star Chatter** (Odyssey): finds asteroids and orbital sites.
-- **Machine Whispers** (Biotech): warns of mechanoid raids and mech clusters.
-
-For the intercom station:
-
-- **Bedtime Story:** colonists rest better.
-- **Study Hall:** colonists learn faster.
-- **Doctor's Orders:** patients heal faster and gain more immunity.
-- **Red Alert:** short and strong. Colonists move and aim faster for a few hours, and are tired afterwards. Only with hostiles on the map.
-
-In general:
-
-- **Alarm:** an intercom button that sends everyone to a safe area.
-- **Ideology roles:** a moral guide who is better at the Daily Sermon.
-- **Pawn fame:** skilled hosts earn a reputation.
-- **Advanced broadcasts:** propaganda aimed at specific pawns, technical broadcasts.
-- **Hospitality Broadcast:** more visitor groups through the Hospitality mod. On hold until that mod supports RimWorld 1.7.
-- **Station variants:** research and medical stations.

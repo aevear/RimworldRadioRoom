@@ -8,7 +8,7 @@
   <RR_Animosity.description>전화를 열어 두고 청취자에게 소문을 묻습니다. 누군가는 늘 무언가를 알고 있습니다. 전화를 건 사람은 어떤 종류든 새 퀘스트를 가져옵니다.</RR_Animosity.description>
 
   <RR_Charity.label>자선 방송</RR_Charity.label>
-  <RR_Charity.description>우호적인 세력에게 선물을 부탁합니다: 은, 부품, 의약품 또는 식량.</RR_Charity.description>
+  <RR_Charity.description>적대적이지 않은 아무 세력에게나 작은 선물을 부탁합니다: 은, 부품, 의약품 또는 식량.</RR_Charity.description>
 
   <RR_Recruitment.label>모집 방송</RR_Recruitment.label>
   <RR_Recruitment.description>방랑자나 선택한 세력의 사람을 정착지로 초대합니다.</RR_Recruitment.description>

@@ -146,4 +146,4 @@ AI was used for part of this mod.
 | [settings.md](docs/settings.md) | Every value in the mod settings |
 | [balance.md](docs/balance.md) | Why the numbers and rules are what they are |
 
-Licensed under [MIT](LICENSE), except for the base-game art in the animation `Source/Workshop/02_how_it_works.gif`, which belongs to Ludeon Studios.
+Licensed under [MIT](LICENSE).

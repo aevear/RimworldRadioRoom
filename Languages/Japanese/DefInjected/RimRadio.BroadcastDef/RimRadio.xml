@@ -8,7 +8,7 @@
   <RR_Animosity.description>回線を開いて, 聞き手からうわさを募ります. 誰かが必ず何かを知っています. 電話をかけてきた人は, 何らかの新しいクエストをもたらします.</RR_Animosity.description>
 
   <RR_Charity.label>慈善放送</RR_Charity.label>
-  <RR_Charity.description>友好的な派閥に贈り物を求めます: シルバー, コンポーネント, 薬, 食料のいずれか.</RR_Charity.description>
+  <RR_Charity.description>敵対していない派閥にささやかな贈り物を求めます: シルバー, コンポーネント, 薬, 食料のいずれか.</RR_Charity.description>
 
   <RR_Recruitment.label>勧誘放送</RR_Recruitment.label>
   <RR_Recruitment.description>放浪者, または選んだ派閥の人をコロニーに誘います.</RR_Recruitment.description>

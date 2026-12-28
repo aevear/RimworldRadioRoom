@@ -59,32 +59,13 @@ class K:
             for i in range(1,4): c.move_to(x+w*i/4,y);c.line_to(x+w*i/4,y+h)
             c.move_to(x,y+h/2);c.line_to(x+w,y+h/2);c.stroke()
             s.l([(x+i*w/24,y+h/2-math.sin(i*.75)*h*.32) for i in range(25)],sh(col,1.3),2.2,False)
-        elif kind=="text":
-            yy=y+4
-            while yy<y+h-2: s.l([(x+4,yy),(x+4+R.uniform(.35,.85)*(w-8),yy)],sh(col,1.15),1.8,False); yy+=5
         c.set_source_rgba(1,1,1,.13); c.move_to(x,y);c.line_to(x+w*.45,y);c.line_to(x+w*.2,y+h);c.line_to(x,y+h);c.fill(); c.restore()
-    def gauge(s,x,y,r=11,a=-.9): s.e(x,y,r,CRM,OUT,2.4); s.c.set_source_rgb(*RED); s.c.set_line_width(2.4); s.c.arc(x,y,r*.66,-.95,-.2); s.c.stroke(); s.l([(x,y+r*.35),(x+math.cos(a)*r*.75,y+r*.35+math.sin(a)*r*.95)],OUT,1.8,False)
     def faders(s,x,y,n,dx,h,cols=(LITE,RED,AMB),seed=2):
         R=random.Random(seed)
         for i in range(n): xx=x+i*dx; s.l([(xx,y),(xx,y+h)],sh(DARK,.6),2.6,False); yy=y+R.uniform(.12,.88)*h; s.r(xx-3.6,yy-2.8,7.2,5.6,cols[i%len(cols)],OUT,1.4,1.5)
     def vents(s,x,y,w,h,n,col=DARK):
         for i in range(n): yy=y+h*(i+.5)/n; s.l([(x,yy),(x+w,yy)],col,2.6,False)
-    def foam(s,x,y,w,h,col,step=16):
-        s.r(x,y,w,h,col,None,0,0); nx=max(1,round(w/step)); ny=max(1,round(h/step)); a,b=w/nx,h/ny; c=s.c
-        for i in range(nx):
-            for j in range(ny):
-                X,Y=x+i*a,y+j*b; m=(X+a/2,Y+b/2)
-                for p,q,f in(((X,Y),(X+a,Y),1.35),((X,Y),(X,Y+b),1.12),((X+a,Y),(X+a,Y+b),.8),((X,Y+b),(X+a,Y+b),.58)): c.move_to(*p);c.line_to(*q);c.line_to(*m);c.close_path();c.set_source_rgb(*sh(col,f));c.fill()
-        s.r(x,y,w,h,None,OUT,s.LW,3)
     # microphones: (x,y) is where the foot meets the desk
-    def mic_dyn(s,x,y,k=1,head=LITE,band=RED,flip=1):
-        """Round stage mic on a boom arm."""
-        x=max(x,24*k+4); y=max(y,67*k+6)
-        s.shadow(x,y+2,20*k,8*k,.4); s.e(x,y,12*k,DARK,OUT,2.4,7*k); e=(x+20*k*flip,y-42*k); s.l([(x,y-2),(x-8*k*flip,y-26*k),e],LITE,4*k); s.e(x-8*k*flip,y-26*k,4*k,STEEL,OUT,2)
-        c=s.c; c.save(); c.translate(*e); c.rotate(.55*flip); s.path(-7*k,-2*k,14*k,26*k,5*k); s.fs(DARK); s.r(-8.5*k,-3*k,17*k,6*k,band,OUT,2,2)
-        s.e(0,-12*k,12.5*k,s.grad(-24*k,0,sh(head,1.2),sh(head,.7)),OUT,3); c.arc(0,-12*k,11*k,0,7); c.clip(); c.set_source_rgba(*sh(DARK,.9),.75); c.set_line_width(1.5)
-        for i in range(-4,5): c.move_to(i*5*k-14*k,-26*k);c.line_to(i*5*k+14*k,2*k); c.move_to(i*5*k+14*k,-26*k);c.line_to(i*5*k-14*k,2*k)
-        c.stroke(); c.restore()
     def mic_cond(s,x,y,k=1,col=LITE,ring=CY,flip=1):
         """Studio condenser in a shock mount behind a pop filter."""
         x=max(x,24*k+4); y=max(y,62*k+6)

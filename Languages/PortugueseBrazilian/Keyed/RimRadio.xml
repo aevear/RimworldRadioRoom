@@ -109,11 +109,11 @@
   <RR_Set_CallInSecondQuestChance>Transmissão com Ouvintes: chance de uma segunda missão</RR_Set_CallInSecondQuestChance>
   <RR_Set_CharityValueMin>Transmissão de Caridade: valor mínimo do presente</RR_Set_CharityValueMin>
   <RR_Set_CharityValueMax>Transmissão de Caridade: valor máximo do presente</RR_Set_CharityValueMax>
-  <RR_Set_CharitySilverWeight>Transmissão de Caridade: peso da prata</RR_Set_CharitySilverWeight>
-  <RR_Set_CharityComponentWeight>Transmissão de Caridade: peso dos componentes</RR_Set_CharityComponentWeight>
-  <RR_Set_CharityMedicineWeight>Transmissão de Caridade: peso da medicina</RR_Set_CharityMedicineWeight>
-  <RR_Set_CharityMealWeight>Transmissão de Caridade: peso das refeições</RR_Set_CharityMealWeight>
-  <RR_Set_RecruitmentIdeologyMatchChance>Transmissão de Recrutamento: chance de ter a ideoligião da colônia</RR_Set_RecruitmentIdeologyMatchChance>
+  <RR_Set_CharitySilverWeight>Transmissão de Caridade: chance de prata</RR_Set_CharitySilverWeight>
+  <RR_Set_CharityComponentWeight>Transmissão de Caridade: chance de componentes</RR_Set_CharityComponentWeight>
+  <RR_Set_CharityMedicineWeight>Transmissão de Caridade: chance de medicina</RR_Set_CharityMedicineWeight>
+  <RR_Set_CharityMealWeight>Transmissão de Caridade: chance de refeições</RR_Set_CharityMealWeight>
+  <RR_Set_RecruitmentIdeologyMatchChance>Transmissão de Recrutamento: chance de ter a ideologia da colônia</RR_Set_RecruitmentIdeologyMatchChance>
   <RR_Set_RecruitmentSkillOffset>Transmissão de Recrutamento: níveis de habilidade adicionados</RR_Set_RecruitmentSkillOffset>
   <RR_Set_DistressHelpFactor>Transmissão de Socorro: chance de aliados ajudarem</RR_Set_DistressHelpFactor>
   <RR_Set_RallyShootingAccuracy>Chamado à luta: precisão de tiro</RR_Set_RallyShootingAccuracy>

@@ -59,7 +59,7 @@
   <RR_LetterGoodwill>Emisión de buena voluntad: {0}</RR_LetterGoodwill>
   <RR_LetterGoodwillText>{0} oyó una emisión llena de elogios hacia su facción (calidad: {1}).\n\nReputación: {2}</RR_LetterGoodwillText>
   <RR_LetterCharity>Regalo: {0}</RR_LetterCharity>
-  <RR_LetterCharityText>{0} oyó la emisión benéfica (calidad: {1}) y envió un regalo en cápsula de desembarco: {2}.</RR_LetterCharityText>
+  <RR_LetterCharityText>{0} oyó la emisión benéfica (calidad: {1}) y envió un regalo en cápsula de escape: {2}.</RR_LetterCharityText>
   <RR_ListenerArrived>Alguien oyó la emisión «{0}» y ha venido a la colonia.</RR_ListenerArrived>
   <RR_ListenerArrivedFrom>Alguien de {1} oyó la emisión «{0}» y ha venido a la colonia.</RR_ListenerArrivedFrom>
   <RR_LetterRaidWarning>Aviso de asalto: {0}</RR_LetterRaidWarning>
@@ -109,10 +109,10 @@
   <RR_Set_CallInSecondQuestChance>Emisión con llamadas: probabilidad de una segunda misión</RR_Set_CallInSecondQuestChance>
   <RR_Set_CharityValueMin>Emisión benéfica: valor mínimo del regalo</RR_Set_CharityValueMin>
   <RR_Set_CharityValueMax>Emisión benéfica: valor máximo del regalo</RR_Set_CharityValueMax>
-  <RR_Set_CharitySilverWeight>Emisión benéfica: peso de la plata</RR_Set_CharitySilverWeight>
-  <RR_Set_CharityComponentWeight>Emisión benéfica: peso de los componentes</RR_Set_CharityComponentWeight>
-  <RR_Set_CharityMedicineWeight>Emisión benéfica: peso de la medicina</RR_Set_CharityMedicineWeight>
-  <RR_Set_CharityMealWeight>Emisión benéfica: peso de las comidas</RR_Set_CharityMealWeight>
+  <RR_Set_CharitySilverWeight>Emisión benéfica: probabilidad de plata</RR_Set_CharitySilverWeight>
+  <RR_Set_CharityComponentWeight>Emisión benéfica: probabilidad de componentes</RR_Set_CharityComponentWeight>
+  <RR_Set_CharityMedicineWeight>Emisión benéfica: probabilidad de medicina</RR_Set_CharityMedicineWeight>
+  <RR_Set_CharityMealWeight>Emisión benéfica: probabilidad de comidas</RR_Set_CharityMealWeight>
   <RR_Set_RecruitmentIdeologyMatchChance>Emisión de reclutamiento: probabilidad de la ideoligión de la colonia</RR_Set_RecruitmentIdeologyMatchChance>
   <RR_Set_RecruitmentSkillOffset>Emisión de reclutamiento: niveles de habilidad añadidos</RR_Set_RecruitmentSkillOffset>
   <RR_Set_DistressHelpFactor>Emisión de socorro: probabilidad de que ayuden los aliados</RR_Set_DistressHelpFactor>

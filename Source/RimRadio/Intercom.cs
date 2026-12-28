@@ -147,15 +147,5 @@ namespace RimRadio
                 severityAdjustment += level - parent.Severity;
             }
         }
-
-        public override void CompExposeData()
-        {
-            base.CompExposeData();
-            // Test versions of 0.7 had buffs that stayed at one level for 15 days.
-            if (Scribe.mode == LoadSaveMode.PostLoadInit)
-            {
-                ticksToDisappear = Mathf.Min(ticksToDisappear, Mathf.CeilToInt(parent.Severity) * Intercom.TicksPerLevel);
-            }
-        }
     }
 }

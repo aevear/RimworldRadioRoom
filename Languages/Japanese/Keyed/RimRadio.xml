@@ -39,7 +39,7 @@
   <RR_IntercomProgress>館内放送の進行度</RR_IntercomProgress>
   <RR_ChooseBroadcastDesc>ラジオ放送席で流す放送を選びます. 変更しても, これまでの進行度は残ります.</RR_ChooseBroadcastDesc>
   <RR_ChooseTargetDesc>{0}の対象となる派閥を選びます. 対象は放送の種類ごとに記憶されます.</RR_ChooseTargetDesc>
-  <RR_AnyFaction>すべての派閥</RR_AnyFaction>
+  <RR_AnyFaction>いずれかの派閥</RR_AnyFaction>
   <RR_CallingForHelp>救援を要請中. 同盟派閥が戦闘員を送る可能性: 通常の{0}</RR_CallingForHelp>
   <RR_CallingWithoutAlly>救援を要請中. 応えられる同盟派閥がない.</RR_CallingWithoutAlly>
   <RR_ChooseListeningTargetDesc>傍受席で何を探すかを選びます. 変更しても, これまでの進行度は残ります.</RR_ChooseListeningTargetDesc>
@@ -113,7 +113,7 @@
   <RR_Set_CharityComponentWeight>慈善放送: コンポーネントの出やすさ</RR_Set_CharityComponentWeight>
   <RR_Set_CharityMedicineWeight>慈善放送: 薬の出やすさ</RR_Set_CharityMedicineWeight>
   <RR_Set_CharityMealWeight>慈善放送: 食事の出やすさ</RR_Set_CharityMealWeight>
-  <RR_Set_RecruitmentIdeologyMatchChance>勧誘放送: コロニーのイデオロギーを持つ確率</RR_Set_RecruitmentIdeologyMatchChance>
+  <RR_Set_RecruitmentIdeologyMatchChance>勧誘放送: コロニーの思想を持つ確率</RR_Set_RecruitmentIdeologyMatchChance>
   <RR_Set_RecruitmentSkillOffset>勧誘放送: スキルレベルへの加算</RR_Set_RecruitmentSkillOffset>
   <RR_Set_DistressHelpFactor>救難放送: 同盟派閥が助ける可能性</RR_Set_DistressHelpFactor>
   <RR_Set_RallyShootingAccuracy>奮起の呼びかけ: 射撃精度</RR_Set_RallyShootingAccuracy>

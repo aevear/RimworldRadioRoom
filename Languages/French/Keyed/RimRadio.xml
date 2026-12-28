@@ -109,10 +109,10 @@
   <RR_Set_CallInSecondQuestChance>Émission à lignes ouvertes : chances d'une deuxième quête</RR_Set_CallInSecondQuestChance>
   <RR_Set_CharityValueMin>Émission de charité : valeur minimale du cadeau</RR_Set_CharityValueMin>
   <RR_Set_CharityValueMax>Émission de charité : valeur maximale du cadeau</RR_Set_CharityValueMax>
-  <RR_Set_CharitySilverWeight>Émission de charité : poids de l'argent</RR_Set_CharitySilverWeight>
-  <RR_Set_CharityComponentWeight>Émission de charité : poids des composants</RR_Set_CharityComponentWeight>
-  <RR_Set_CharityMedicineWeight>Émission de charité : poids des médicaments</RR_Set_CharityMedicineWeight>
-  <RR_Set_CharityMealWeight>Émission de charité : poids des repas</RR_Set_CharityMealWeight>
+  <RR_Set_CharitySilverWeight>Émission de charité : chances d'obtenir de l'argent</RR_Set_CharitySilverWeight>
+  <RR_Set_CharityComponentWeight>Émission de charité : chances d'obtenir des composants</RR_Set_CharityComponentWeight>
+  <RR_Set_CharityMedicineWeight>Émission de charité : chances d'obtenir des médicaments</RR_Set_CharityMedicineWeight>
+  <RR_Set_CharityMealWeight>Émission de charité : chances d'obtenir des repas</RR_Set_CharityMealWeight>
   <RR_Set_RecruitmentIdeologyMatchChance>Émission de recrutement : chances d'avoir l'idéoligion de la colonie</RR_Set_RecruitmentIdeologyMatchChance>
   <RR_Set_RecruitmentSkillOffset>Émission de recrutement : niveaux de compétence ajoutés</RR_Set_RecruitmentSkillOffset>
   <RR_Set_DistressHelpFactor>Émission de détresse : chances que des alliés aident</RR_Set_DistressHelpFactor>

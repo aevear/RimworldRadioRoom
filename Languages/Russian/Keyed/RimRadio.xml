@@ -109,10 +109,10 @@
   <RR_Set_CallInSecondQuestChance>Передача со звонками: шанс второго задания</RR_Set_CallInSecondQuestChance>
   <RR_Set_CharityValueMin>Благотворительная передача: наименьшая ценность подарка</RR_Set_CharityValueMin>
   <RR_Set_CharityValueMax>Благотворительная передача: наибольшая ценность подарка</RR_Set_CharityValueMax>
-  <RR_Set_CharitySilverWeight>Благотворительная передача: вес серебра</RR_Set_CharitySilverWeight>
-  <RR_Set_CharityComponentWeight>Благотворительная передача: вес компонентов</RR_Set_CharityComponentWeight>
-  <RR_Set_CharityMedicineWeight>Благотворительная передача: вес медикаментов</RR_Set_CharityMedicineWeight>
-  <RR_Set_CharityMealWeight>Благотворительная передача: вес пайков</RR_Set_CharityMealWeight>
+  <RR_Set_CharitySilverWeight>Благотворительная передача: шанс получить серебро</RR_Set_CharitySilverWeight>
+  <RR_Set_CharityComponentWeight>Благотворительная передача: шанс получить компоненты</RR_Set_CharityComponentWeight>
+  <RR_Set_CharityMedicineWeight>Благотворительная передача: шанс получить медикаменты</RR_Set_CharityMedicineWeight>
+  <RR_Set_CharityMealWeight>Благотворительная передача: шанс получить пайки</RR_Set_CharityMealWeight>
   <RR_Set_RecruitmentIdeologyMatchChance>Передача о наборе: шанс идеолигии колонии</RR_Set_RecruitmentIdeologyMatchChance>
   <RR_Set_RecruitmentSkillOffset>Передача о наборе: добавленные уровни навыков</RR_Set_RecruitmentSkillOffset>
   <RR_Set_DistressHelpFactor>Передача бедствия: шанс помощи союзников</RR_Set_DistressHelpFactor>

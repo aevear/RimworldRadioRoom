@@ -109,11 +109,11 @@
   <RR_Set_CallInSecondQuestChance>Audycja z telefonami: szansa na drugie zadanie</RR_Set_CallInSecondQuestChance>
   <RR_Set_CharityValueMin>Audycja charytatywna: najniższa wartość podarunku</RR_Set_CharityValueMin>
   <RR_Set_CharityValueMax>Audycja charytatywna: najwyższa wartość podarunku</RR_Set_CharityValueMax>
-  <RR_Set_CharitySilverWeight>Audycja charytatywna: waga srebra</RR_Set_CharitySilverWeight>
-  <RR_Set_CharityComponentWeight>Audycja charytatywna: waga komponentów</RR_Set_CharityComponentWeight>
-  <RR_Set_CharityMedicineWeight>Audycja charytatywna: waga leków</RR_Set_CharityMedicineWeight>
-  <RR_Set_CharityMealWeight>Audycja charytatywna: waga posiłków</RR_Set_CharityMealWeight>
-  <RR_Set_RecruitmentIdeologyMatchChance>Audycja rekrutacyjna: szansa na ideoligię kolonii</RR_Set_RecruitmentIdeologyMatchChance>
+  <RR_Set_CharitySilverWeight>Audycja charytatywna: szansa na srebro</RR_Set_CharitySilverWeight>
+  <RR_Set_CharityComponentWeight>Audycja charytatywna: szansa na komponenty</RR_Set_CharityComponentWeight>
+  <RR_Set_CharityMedicineWeight>Audycja charytatywna: szansa na leki</RR_Set_CharityMedicineWeight>
+  <RR_Set_CharityMealWeight>Audycja charytatywna: szansa na posiłki</RR_Set_CharityMealWeight>
+  <RR_Set_RecruitmentIdeologyMatchChance>Audycja rekrutacyjna: szansa na ideologię kolonii</RR_Set_RecruitmentIdeologyMatchChance>
   <RR_Set_RecruitmentSkillOffset>Audycja rekrutacyjna: dodane poziomy umiejętności</RR_Set_RecruitmentSkillOffset>
   <RR_Set_DistressHelpFactor>Audycja alarmowa: szansa na pomoc sojuszników</RR_Set_DistressHelpFactor>
   <RR_Set_RallyShootingAccuracy>Wezwanie do walki: celność strzelania</RR_Set_RallyShootingAccuracy>

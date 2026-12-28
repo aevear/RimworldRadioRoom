@@ -8,7 +8,7 @@
   <RR_Animosity.description>Otwiera linie i pyta słuchaczy o plotki. Zawsze ktoś coś wie. Kto zadzwoni, przynosi nowe zadanie dowolnego rodzaju.</RR_Animosity.description>
 
   <RR_Charity.label>Audycja charytatywna</RR_Charity.label>
-  <RR_Charity.description>Prosi przyjazne frakcje o podarunek: srebro, komponenty, lekarstwa lub jedzenie.</RR_Charity.description>
+  <RR_Charity.description>Prosi dowolną frakcję, która nie jest wroga, o drobny podarunek: srebro, komponenty, lekarstwa lub jedzenie.</RR_Charity.description>
 
   <RR_Recruitment.label>Audycja rekrutacyjna</RR_Recruitment.label>
   <RR_Recruitment.description>Zaprasza do kolonii wędrowców albo ludzi z wybranej frakcji.</RR_Recruitment.description>
