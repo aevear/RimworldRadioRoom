@@ -28,14 +28,14 @@ Buildings:
 - Intercom Station: a colonist with good Social talks to your own colony. Everyone near it can hear. Needs no tower.
 - Intercom Speaker: hangs on a wall and passes on what the intercom station announces.
 
-Only one radio station and one intercom station can be used at a time. Several listening stations can work at once, but each has to listen for something else.
+Only one radio station and one intercom station can be used at a time. Several listening stations can work at once.
 
-Listening Stations:
-- Hostile Comms: Gives a warning for some raid types 6-12 hours before they arrive.
-- Distress Signals: Listens for additional quest from distressed individuals in the rim such as refugees, crash survivors, and travellers in need.
-- Ghost Signals: Old places worth exploring: armories, warehouses, refineries and launch sites with Odyssey, ancient complexes with Ideology.
-- Weak Signals: Adds any quest the storyteller could offer
-- Unencrypted Chatter: Bandit camps, item stashes and prisoners. With Ideology also work camps
+Listening, something different at each station:
+- Hostile Comms: most raids that come on foot are noticed, and arrive hours later.
+- Distress Signals: people in trouble, such as refugees, crash survivors and travellers in need.
+- Ghost Signals: old places worth exploring: armories, warehouses, refineries and launch sites with Odyssey, ancient complexes with Ideology.
+- Weak Signals: any quest the storyteller could offer.
+- Unencrypted Chatter: bandit camps, item stashes and prisoners. With Ideology also work camps, with Odyssey ancient mercenaries.
 
 Broadcasts:
 - Goodwill Broadcast: improves relations with a faction of your choice.
