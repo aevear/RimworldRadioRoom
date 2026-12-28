@@ -24,11 +24,19 @@
   <RR_TransmitDesc>Switch the radio tower's transmitter on or off.\n\nOff ({0}W): listening stations work.\n\nOn ({1}W): radio stations work, too.</RR_TransmitDesc>
   <RR_TowerNotPrimary>Inactive: another radio tower is already working on this map.</RR_TowerNotPrimary>
   <RR_TowerRoofed>Inactive: blocked by a roof.</RR_TowerRoofed>
+  <RR_TowerOff>Off: no power.</RR_TowerOff>
   <RR_TowerReceiving>Receiving</RR_TowerReceiving>
-  <RR_TowerTransmitting>Transmitting</RR_TowerTransmitting>
+  <RR_TowerTransmitting>Transmitting and receiving</RR_TowerTransmitting>
 
   <!-- Stations -->
   <RR_StationUnusable>Can't be used: {0}</RR_StationUnusable>
+  <RR_AverageInterval>Average time between results</RR_AverageInterval>
+  <RR_ListeningSpeed>Listening speed</RR_ListeningSpeed>
+  <RR_ListeningProgress>Listening progress</RR_ListeningProgress>
+  <RR_BroadcastSpeed>Broadcasting speed</RR_BroadcastSpeed>
+  <RR_BroadcastProgress>Broadcast progress</RR_BroadcastProgress>
+  <RR_IntercomSpeed>Announcing speed</RR_IntercomSpeed>
+  <RR_IntercomProgress>Announcement progress</RR_IntercomProgress>
   <RR_ChooseBroadcastDesc>Choose what the radio station broadcasts. Changing it keeps the progress made so far.</RR_ChooseBroadcastDesc>
   <RR_ChooseTargetDesc>Choose which faction the {0} is aimed at. Every kind of broadcast remembers its own.</RR_ChooseTargetDesc>
   <RR_AnyFaction>Any faction</RR_AnyFaction>
@@ -44,7 +52,7 @@
   <RR_DiscoveredByStation>Thanks to its better reception, the radio station picked up</RR_DiscoveredByStation>
   <RR_ListeningFoundNothing>{0}: nothing but static this time.</RR_ListeningFoundNothing>
   <RR_IntercomIgnored>Nobody was really listening this time.</RR_IntercomIgnored>
-  <RR_IntercomStatus>{0}: strength {1} of {2}, {3} left</RR_IntercomStatus>
+  <RR_IntercomStatus>On air: {0}</RR_IntercomStatus>
 
   <!-- Results -->
   <RR_NobodyAnswered>{0}: nobody answered.</RR_NobodyAnswered>
@@ -76,6 +84,7 @@
   <RR_SettingsTip>{0}\n\nDefault: {1}\nFrom {2} to {3}</RR_SettingsTip>
   <RR_Set_Steel>steel</RR_Set_Steel>
   <RR_Set_Components>components</RR_Set_Components>
+  <RR_Set_AdvancedComponents>advanced components</RR_Set_AdvancedComponents>
   <RR_Set_HighSubcores>high subcores</RR_Set_HighSubcores>
   <RR_Set_WorkToBuild>work to build</RR_Set_WorkToBuild>
   <RR_Set_ConstructionSkill>construction skill needed</RR_Set_ConstructionSkill>

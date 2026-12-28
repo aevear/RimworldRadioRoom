@@ -75,8 +75,9 @@ namespace RimRadio
         /// <summary>Biotech only. Its pace is the listening station's, times AutomatedListeningFactor.</summary>
         public static readonly AutomatedValues AutomatedListeningPost = new AutomatedValues
         {
-            Steel = 100,
-            Components = 3,
+            Steel = 200,
+            Components = 1,
+            AdvancedComponents = 1,
             HighSubcores = 1,
             WorkToBuild = 5000,
             ConstructionSkill = 6,
@@ -156,10 +157,10 @@ namespace RimRadio
         /// <summary>Market value of the gift, in silver.</summary>
         [Setting(SettingsPage.Broadcasts, 0, 5000, 5)]
         public static readonly QualityTable CharityValueMin = new QualityTable(
-            poor: 25f, normal: 75f, good: 100f, excellent: 125f, masterwork: 162.5f, legendary: 200f);
+            poor: 12.5f, normal: 37.5f, good: 50f, excellent: 62.5f, masterwork: 81.25f, legendary: 100f);
         [Setting(SettingsPage.Broadcasts, 0, 5000, 5)]
         public static readonly QualityTable CharityValueMax = new QualityTable(
-            poor: 75f, normal: 150f, good: 187.5f, excellent: 225f, masterwork: 300f, legendary: 375f);
+            poor: 37.5f, normal: 75f, good: 93.75f, excellent: 112.5f, masterwork: 150f, legendary: 187.5f);
 
         /// <summary>Relative odds of each kind of gift.</summary>
         [Setting(SettingsPage.Broadcasts, 0, 100, 1)] public static float CharitySilverWeight = 60f;

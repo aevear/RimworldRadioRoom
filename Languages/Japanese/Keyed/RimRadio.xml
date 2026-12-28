@@ -24,11 +24,19 @@
   <RR_TransmitDesc>電波塔の送信機を入れたり切ったりします.\n\nオフ ({0}W): 傍受席が使えます.\n\nオン ({1}W): ラジオ放送席も使えます.</RR_TransmitDesc>
   <RR_TowerNotPrimary>停止中: このマップでは別の電波塔がすでに稼働しています.</RR_TowerNotPrimary>
   <RR_TowerRoofed>停止中: 屋根にさえぎられています.</RR_TowerRoofed>
+  <RR_TowerOff>停止中: 電力がありません.</RR_TowerOff>
   <RR_TowerReceiving>受信中</RR_TowerReceiving>
-  <RR_TowerTransmitting>送信中</RR_TowerTransmitting>
+  <RR_TowerTransmitting>送受信中</RR_TowerTransmitting>
 
   <!-- Stations -->
   <RR_StationUnusable>使用不可: {0}</RR_StationUnusable>
+  <RR_AverageInterval>結果が出るまでの平均間隔</RR_AverageInterval>
+  <RR_ListeningSpeed>傍受速度</RR_ListeningSpeed>
+  <RR_ListeningProgress>傍受の進行度</RR_ListeningProgress>
+  <RR_BroadcastSpeed>放送速度</RR_BroadcastSpeed>
+  <RR_BroadcastProgress>放送の進行度</RR_BroadcastProgress>
+  <RR_IntercomSpeed>館内放送の速度</RR_IntercomSpeed>
+  <RR_IntercomProgress>館内放送の進行度</RR_IntercomProgress>
   <RR_ChooseBroadcastDesc>ラジオ放送席で流す放送を選びます. 変更しても, これまでの進行度は残ります.</RR_ChooseBroadcastDesc>
   <RR_ChooseTargetDesc>{0}の対象となる派閥を選びます. 対象は放送の種類ごとに記憶されます.</RR_ChooseTargetDesc>
   <RR_AnyFaction>すべての派閥</RR_AnyFaction>
@@ -44,7 +52,7 @@
   <RR_DiscoveredByStation>受信状態の良いラジオ放送席のおかげで,</RR_DiscoveredByStation>
   <RR_ListeningFoundNothing>{0}: 今回は雑音だけでした.</RR_ListeningFoundNothing>
   <RR_IntercomIgnored>今回は誰もまともに聞いていませんでした.</RR_IntercomIgnored>
-  <RR_IntercomStatus>{0}: 強さ {1} / {2}, 残り{3}</RR_IntercomStatus>
+  <RR_IntercomStatus>放送中: {0}</RR_IntercomStatus>
 
   <!-- Results -->
   <RR_NobodyAnswered>{0}: 応答はありませんでした.</RR_NobodyAnswered>
@@ -76,6 +84,7 @@
   <RR_SettingsTip>{0}\n\n初期値: {1}\n範囲: {2} から {3}</RR_SettingsTip>
   <RR_Set_Steel>スチール</RR_Set_Steel>
   <RR_Set_Components>コンポーネント</RR_Set_Components>
+  <RR_Set_AdvancedComponents>先進コンポーネント</RR_Set_AdvancedComponents>
   <RR_Set_HighSubcores>精密サブコア</RR_Set_HighSubcores>
   <RR_Set_WorkToBuild>建築の作業量</RR_Set_WorkToBuild>
   <RR_Set_ConstructionSkill>必要な建築スキル</RR_Set_ConstructionSkill>

@@ -24,11 +24,19 @@
   <RR_TransmitDesc>Activer ou couper l'émetteur de la tour radio.\n\nCoupé ({0}W) : les stations d'écoute fonctionnent.\n\nActivé ({1}W) : les stations de radio fonctionnent aussi.</RR_TransmitDesc>
   <RR_TowerNotPrimary>Inactive : une autre tour radio fonctionne déjà sur cette carte.</RR_TowerNotPrimary>
   <RR_TowerRoofed>Inactive : bloquée par un toit.</RR_TowerRoofed>
+  <RR_TowerOff>Éteinte : pas de courant.</RR_TowerOff>
   <RR_TowerReceiving>Réception</RR_TowerReceiving>
-  <RR_TowerTransmitting>Émission</RR_TowerTransmitting>
+  <RR_TowerTransmitting>Émission et réception</RR_TowerTransmitting>
 
   <!-- Stations -->
   <RR_StationUnusable>Inutilisable : {0}</RR_StationUnusable>
+  <RR_AverageInterval>Temps moyen entre deux résultats</RR_AverageInterval>
+  <RR_ListeningSpeed>Vitesse d'écoute</RR_ListeningSpeed>
+  <RR_ListeningProgress>Progression de l'écoute</RR_ListeningProgress>
+  <RR_BroadcastSpeed>Vitesse de diffusion</RR_BroadcastSpeed>
+  <RR_BroadcastProgress>Progression de la diffusion</RR_BroadcastProgress>
+  <RR_IntercomSpeed>Vitesse d'annonce</RR_IntercomSpeed>
+  <RR_IntercomProgress>Progression de l'annonce</RR_IntercomProgress>
   <RR_ChooseBroadcastDesc>Choisir ce que diffuse la station de radio. La progression est conservée en cas de changement.</RR_ChooseBroadcastDesc>
   <RR_ChooseTargetDesc>Choisir la faction visée ({0}). Chaque type d'émission garde sa propre cible.</RR_ChooseTargetDesc>
   <RR_AnyFaction>N'importe quelle faction</RR_AnyFaction>
@@ -44,7 +52,7 @@
   <RR_DiscoveredByStation>Grâce à sa meilleure réception, la station de radio a capté</RR_DiscoveredByStation>
   <RR_ListeningFoundNothing>{0} : rien que des parasites cette fois.</RR_ListeningFoundNothing>
   <RR_IntercomIgnored>Personne n'écoutait vraiment cette fois.</RR_IntercomIgnored>
-  <RR_IntercomStatus>{0} : force {1} sur {2}, encore {3}</RR_IntercomStatus>
+  <RR_IntercomStatus>À l'antenne : {0}</RR_IntercomStatus>
 
   <!-- Results -->
   <RR_NobodyAnswered>{0} : personne n'a répondu.</RR_NobodyAnswered>
@@ -76,6 +84,7 @@
   <RR_SettingsTip>{0}\n\nPar défaut : {1}\nDe {2} à {3}</RR_SettingsTip>
   <RR_Set_Steel>acier</RR_Set_Steel>
   <RR_Set_Components>composants</RR_Set_Components>
+  <RR_Set_AdvancedComponents>composants avancés</RR_Set_AdvancedComponents>
   <RR_Set_HighSubcores>sous-noyaux supérieurs</RR_Set_HighSubcores>
   <RR_Set_WorkToBuild>travail de construction</RR_Set_WorkToBuild>
   <RR_Set_ConstructionSkill>compétence de construction requise</RR_Set_ConstructionSkill>

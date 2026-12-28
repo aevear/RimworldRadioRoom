@@ -123,8 +123,8 @@ namespace RimRadio
             {
                 return null;
             }
-            IntercomDef option = Intercom.OnAir(parent.Map, out int ticksLeft);
-            return option == null ? null : "RR_IntercomStatus".Translate(option.LabelCap, Intercom.LevelFor(ticksLeft), RadioConstants.IntercomMaxLevel, ticksLeft.ToStringTicksToPeriod()).ToString();
+            IntercomDef option = Intercom.OnAir(parent.Map, out _);
+            return option == null ? null : "RR_IntercomStatus".Translate(option.LabelCap).ToString();
         }
     }
 

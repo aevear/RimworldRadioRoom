@@ -43,7 +43,7 @@ The stations work like the ground-penetrating scanner: someone works there, and 
 |---|---|---|
 | Radio tower | 150 steel, 8 components | 50W, or 200W while transmitting |
 | Listening station | 95 steel, 5 components | 75W in use, otherwise none |
-| Automated listening post (Biotech) | 100 steel, 3 components, 1 high subcore | 300W |
+| Automated listening post (Biotech) | 200 steel, 1 component, 1 advanced component, 1 high subcore | 300W |
 | Radio station | 95 steel, 5 components | 75W in use, otherwise none |
 | Intercom station | 95 steel, 5 components | 75W in use, otherwise none |
 | Intercom speaker | 20 steel | 10W |
@@ -136,7 +136,7 @@ The translations haven't been checked by native speakers yet, so corrections are
 
 ## AI disclosure
 
-The art, the bug fixes and the translations were created by AI. The mod itself was mostly made by hand.
+AI was used for part of this mod.
 
 ## More
 
@@ -146,4 +146,4 @@ The art, the bug fixes and the translations were created by AI. The mod itself w
 | [settings.md](docs/settings.md) | Every value in the mod settings |
 | [balance.md](docs/balance.md) | Why the numbers and rules are what they are |
 
-Licensed under [MIT](LICENSE), except for the base-game art in the animation `Source/Workshop/01_how_it_works.gif`, which belongs to Ludeon Studios.
+Licensed under [MIT](LICENSE), except for the base-game art in the animation `Source/Workshop/02_how_it_works.gif`, which belongs to Ludeon Studios.

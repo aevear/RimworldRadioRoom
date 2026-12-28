@@ -42,6 +42,7 @@ namespace RimRadio
             {
                 SetBuilding(post, RadioConstants.AutomatedListeningPost);
                 SetPower(post, RadioConstants.AutomatedListeningPostPower);
+                AddCost(post, ThingDefOf.ComponentSpacer, RadioConstants.AutomatedListeningPost.AdvancedComponents);
                 AddCost(post, RadioDefOf.SubcoreHigh, RadioConstants.AutomatedListeningPost.HighSubcores);
             }
 

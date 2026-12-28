@@ -24,11 +24,19 @@
   <RR_TransmitDesc>Den Sender des Funkturms ein- oder ausschalten.\n\nAus ({0}W): Horchposten funktionieren.\n\nEin ({1}W): Auch Radiostudios funktionieren.</RR_TransmitDesc>
   <RR_TowerNotPrimary>Inaktiv: Auf dieser Karte arbeitet bereits ein anderer Funkturm.</RR_TowerNotPrimary>
   <RR_TowerRoofed>Inaktiv: Von einem Dach blockiert.</RR_TowerRoofed>
+  <RR_TowerOff>Aus: kein Strom.</RR_TowerOff>
   <RR_TowerReceiving>Empfängt</RR_TowerReceiving>
-  <RR_TowerTransmitting>Sendet</RR_TowerTransmitting>
+  <RR_TowerTransmitting>Sendet und empfängt</RR_TowerTransmitting>
 
   <!-- Stations -->
   <RR_StationUnusable>Nicht benutzbar: {0}</RR_StationUnusable>
+  <RR_AverageInterval>Durchschnittliche Zeit zwischen Ergebnissen</RR_AverageInterval>
+  <RR_ListeningSpeed>Horchgeschwindigkeit</RR_ListeningSpeed>
+  <RR_ListeningProgress>Horchfortschritt</RR_ListeningProgress>
+  <RR_BroadcastSpeed>Sendegeschwindigkeit</RR_BroadcastSpeed>
+  <RR_BroadcastProgress>Sendefortschritt</RR_BroadcastProgress>
+  <RR_IntercomSpeed>Durchsagegeschwindigkeit</RR_IntercomSpeed>
+  <RR_IntercomProgress>Durchsagefortschritt</RR_IntercomProgress>
   <RR_ChooseBroadcastDesc>Auswählen, was das Radiostudio ausstrahlt. Bei einer Änderung bleibt der bisherige Fortschritt erhalten.</RR_ChooseBroadcastDesc>
   <RR_ChooseTargetDesc>Auswählen, an welche Fraktion sich die {0} richtet. Jede Art von Sendung merkt sich ihr eigenes Ziel.</RR_ChooseTargetDesc>
   <RR_AnyFaction>Beliebige Fraktion</RR_AnyFaction>
@@ -44,7 +52,7 @@
   <RR_DiscoveredByStation>Dank des besseren Empfangs erfuhr das Radiostudio von |thing_dat|</RR_DiscoveredByStation>
   <RR_ListeningFoundNothing>{0}: Diesmal war nur Rauschen zu hören.</RR_ListeningFoundNothing>
   <RR_IntercomIgnored>Diesmal hat niemand richtig zugehört.</RR_IntercomIgnored>
-  <RR_IntercomStatus>{0}: Stärke {1} von {2}, noch {3}</RR_IntercomStatus>
+  <RR_IntercomStatus>Auf Sendung: {0}</RR_IntercomStatus>
 
   <!-- Results -->
   <RR_NobodyAnswered>{0}: Niemand hat geantwortet.</RR_NobodyAnswered>
@@ -76,6 +84,7 @@
   <RR_SettingsTip>{0}\n\nStandard: {1}\nVon {2} bis {3}</RR_SettingsTip>
   <RR_Set_Steel>Stahl</RR_Set_Steel>
   <RR_Set_Components>Komponenten</RR_Set_Components>
+  <RR_Set_AdvancedComponents>Hightech-Bauteile</RR_Set_AdvancedComponents>
   <RR_Set_HighSubcores>Subkerne (Oberstufe)</RR_Set_HighSubcores>
   <RR_Set_WorkToBuild>Bauaufwand</RR_Set_WorkToBuild>
   <RR_Set_ConstructionSkill>nötige Baufähigkeit</RR_Set_ConstructionSkill>

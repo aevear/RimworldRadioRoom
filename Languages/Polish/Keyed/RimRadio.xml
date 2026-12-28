@@ -24,11 +24,19 @@
   <RR_TransmitDesc>Włącza lub wyłącza nadajnik wieży radiowej.\n\nWyłączone ({0}W): działają stacje nasłuchowe.\n\nWłączone ({1}W): działają także stacje radiowe.</RR_TransmitDesc>
   <RR_TowerNotPrimary>Nieaktywna: na tej mapie działa już inna wieża radiowa.</RR_TowerNotPrimary>
   <RR_TowerRoofed>Nieaktywna: zasłonięta dachem.</RR_TowerRoofed>
+  <RR_TowerOff>Wyłączona: brak prądu.</RR_TowerOff>
   <RR_TowerReceiving>Odbiór</RR_TowerReceiving>
-  <RR_TowerTransmitting>Nadaje</RR_TowerTransmitting>
+  <RR_TowerTransmitting>Nadaje i odbiera</RR_TowerTransmitting>
 
   <!-- Stations -->
   <RR_StationUnusable>Nie można używać: {0}</RR_StationUnusable>
+  <RR_AverageInterval>Średni czas między wynikami</RR_AverageInterval>
+  <RR_ListeningSpeed>Szybkość nasłuchu</RR_ListeningSpeed>
+  <RR_ListeningProgress>Postęp nasłuchu</RR_ListeningProgress>
+  <RR_BroadcastSpeed>Szybkość nadawania</RR_BroadcastSpeed>
+  <RR_BroadcastProgress>Postęp audycji</RR_BroadcastProgress>
+  <RR_IntercomSpeed>Szybkość ogłaszania</RR_IntercomSpeed>
+  <RR_IntercomProgress>Postęp ogłoszenia</RR_IntercomProgress>
   <RR_ChooseBroadcastDesc>Wybierz, co nadaje stacja radiowa. Zmiana nie kasuje dotychczasowego postępu.</RR_ChooseBroadcastDesc>
   <RR_ChooseTargetDesc>Wybierz frakcję, do której kierowana jest audycja: {0}. Każdy rodzaj audycji pamięta własny cel.</RR_ChooseTargetDesc>
   <RR_AnyFaction>Dowolna frakcja</RR_AnyFaction>
@@ -44,7 +52,7 @@
   <RR_DiscoveredByStation>Dzięki lepszemu odbiorowi stacja radiowa wychwytuje</RR_DiscoveredByStation>
   <RR_ListeningFoundNothing>{0}: tym razem same szumy.</RR_ListeningFoundNothing>
   <RR_IntercomIgnored>Tym razem nikt tak naprawdę nie słuchał.</RR_IntercomIgnored>
-  <RR_IntercomStatus>{0}: siła {1} z {2}, pozostało: {3}</RR_IntercomStatus>
+  <RR_IntercomStatus>Na antenie: {0}</RR_IntercomStatus>
 
   <!-- Results -->
   <RR_NobodyAnswered>{0}: nikt nie odpowiedział.</RR_NobodyAnswered>
@@ -76,6 +84,7 @@
   <RR_SettingsTip>{0}\n\nDomyślnie: {1}\nOd {2} do {3}</RR_SettingsTip>
   <RR_Set_Steel>stal</RR_Set_Steel>
   <RR_Set_Components>komponenty</RR_Set_Components>
+  <RR_Set_AdvancedComponents>zaawansowane komponenty</RR_Set_AdvancedComponents>
   <RR_Set_HighSubcores>zaawansowane podrdzenie</RR_Set_HighSubcores>
   <RR_Set_WorkToBuild>nakład pracy przy budowie</RR_Set_WorkToBuild>
   <RR_Set_ConstructionSkill>wymagana umiejętność budowania</RR_Set_ConstructionSkill>

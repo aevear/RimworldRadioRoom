@@ -85,10 +85,35 @@ namespace RimRadio
             return RadioUtility.StationsOn<T>(parent.Map).Any(s => s != this && s.InUse);
         }
 
-        /// <summary>How the work is going. The vanilla scanner's text, unless a station has its own.</summary>
+        /// <summary>The start of its RR_...Speed and RR_...Progress texts.</summary>
+        protected abstract string TextKey { get; }
+
+        /// <summary>The station's name on the debug button.</summary>
+        protected abstract string DevName { get; }
+
+        /// <summary>How the work is going. Like the vanilla scanner's text, in words that fit the station.</summary>
         protected virtual string ProgressText()
         {
-            return base.CompInspectStringExtra();
+            string text = ("RR_" + TextKey + "Progress").Translate() + ": " + (daysWorkingSinceLastFinding / Props.scanFindGuaranteedDays).ToStringPercent();
+            if (!InUse)
+            {
+                return text;
+            }
+            int interval = Mathf.RoundToInt(Props.scanFindMtbDays / lastUserSpeed * GenDate.TicksPerDay);
+            return ("RR_" + TextKey + "Speed").Translate() + ": " + lastUserSpeed.ToStringPercent() + "\n" + "RR_AverageInterval".Translate() + ": " + interval.ToStringTicksToPeriod() + "\n" + text;
+        }
+
+        public override IEnumerable<Gizmo> CompGetGizmosExtra()
+        {
+            // The vanilla scanner only has the debug button "DEV: Find now".
+            foreach (Gizmo gizmo in base.CompGetGizmosExtra())
+            {
+                if (gizmo is Command command)
+                {
+                    command.defaultLabel = "DEV: Trigger " + DevName;
+                }
+                yield return gizmo;
+            }
         }
 
         public override string CompInspectStringExtra()
@@ -206,6 +231,10 @@ namespace RimRadio
         public override SkillDef Skill => SkillDefOf.Social;
 
         public override JobDef Job => RadioDefOf.RR_HostRadioStation;
+
+        protected override string TextKey => "Broadcast";
+
+        protected override string DevName => "Radio";
 
         protected override string ChooseDesc => "RR_ChooseBroadcastDesc".Translate();
 
@@ -355,6 +384,10 @@ namespace RimRadio
 
         public override JobDef Job => RadioDefOf.RR_WorkListeningStation;
 
+        protected override string TextKey => "Listening";
+
+        protected override string DevName => "Station";
+
         protected override string ChooseDesc => "RR_ChooseListeningTargetDesc".Translate();
 
         public override AcceptanceReport CanUseNow
@@ -500,6 +533,10 @@ namespace RimRadio
 
         public override JobDef Job => RadioDefOf.RR_WorkIntercomStation;
 
+        protected override string TextKey => "Intercom";
+
+        protected override string DevName => "Intercom";
+
         protected override bool NeedsTower => false;
 
         protected override string ChooseDesc => "RR_ChooseIntercomDesc".Translate();
@@ -570,19 +607,7 @@ namespace RimRadio
                 speaker.Announce();
             }
             // A result comes every hour or two, too often for a message.
-            MoteMaker.ThrowText(parent.DrawPos, map, option.LabelCap + " " + level + "/" + RadioConstants.IntercomMaxLevel);
-        }
-
-        /// <summary>Like the vanilla text, but its interval is in days, which are far too long here.</summary>
-        protected override string ProgressText()
-        {
-            string text = "ScanningProgressToGuaranteedFind".Translate() + ": " + (daysWorkingSinceLastFinding / Props.scanFindGuaranteedDays).ToStringPercent();
-            if (!InUse)
-            {
-                return text;
-            }
-            int interval = Mathf.RoundToInt(Props.scanFindMtbDays / lastUserSpeed * GenDate.TicksPerDay);
-            return "UserScanAbility".Translate() + ": " + lastUserSpeed.ToStringPercent() + "\n" + "ScanAverageInterval".Translate() + ": " + interval.ToStringTicksToPeriod() + "\n" + text;
+            MoteMaker.ThrowText(parent.DrawPos, map, option.LabelCap);
         }
     }
 

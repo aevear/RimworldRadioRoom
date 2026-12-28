@@ -24,11 +24,19 @@
   <RR_TransmitDesc>라디오 송신탑의 송신기를 켜거나 끕니다.\n\n꺼짐 ({0}W): 감청석이 작동합니다.\n\n켜짐 ({1}W): 라디오 진행석도 작동합니다.</RR_TransmitDesc>
   <RR_TowerNotPrimary>비활성: 이 지도에서 다른 라디오 송신탑이 이미 작동하고 있습니다.</RR_TowerNotPrimary>
   <RR_TowerRoofed>비활성: 지붕에 막혀 있습니다.</RR_TowerRoofed>
+  <RR_TowerOff>꺼짐: 전력 없음.</RR_TowerOff>
   <RR_TowerReceiving>수신 중</RR_TowerReceiving>
-  <RR_TowerTransmitting>송신 중</RR_TowerTransmitting>
+  <RR_TowerTransmitting>송수신 중</RR_TowerTransmitting>
 
   <!-- Stations -->
   <RR_StationUnusable>사용할 수 없음: {0}</RR_StationUnusable>
+  <RR_AverageInterval>결과 사이의 평균 시간</RR_AverageInterval>
+  <RR_ListeningSpeed>감청 속도</RR_ListeningSpeed>
+  <RR_ListeningProgress>감청 진행도</RR_ListeningProgress>
+  <RR_BroadcastSpeed>방송 속도</RR_BroadcastSpeed>
+  <RR_BroadcastProgress>방송 진행도</RR_BroadcastProgress>
+  <RR_IntercomSpeed>구내방송 속도</RR_IntercomSpeed>
+  <RR_IntercomProgress>구내방송 진행도</RR_IntercomProgress>
   <RR_ChooseBroadcastDesc>라디오 진행석에서 내보낼 방송을 고릅니다. 바꿔도 지금까지의 진행도는 유지됩니다.</RR_ChooseBroadcastDesc>
   <RR_ChooseTargetDesc>방송의 대상 세력을 고릅니다: {0}. 방송 종류마다 대상을 따로 기억합니다.</RR_ChooseTargetDesc>
   <RR_AnyFaction>모든 세력</RR_AnyFaction>
@@ -44,7 +52,7 @@
   <RR_DiscoveredByStation>라디오 진행석의 수신 상태가 좋아 신호를 잡아냈습니다.</RR_DiscoveredByStation>
   <RR_ListeningFoundNothing>{0}: 이번에는 잡음뿐이었습니다.</RR_ListeningFoundNothing>
   <RR_IntercomIgnored>이번에는 아무도 제대로 듣지 않았습니다.</RR_IntercomIgnored>
-  <RR_IntercomStatus>{0}: 세기 {1} / {2}, {3} 남음</RR_IntercomStatus>
+  <RR_IntercomStatus>방송 중: {0}</RR_IntercomStatus>
 
   <!-- Results -->
   <RR_NobodyAnswered>{0}: 아무도 응답하지 않았습니다.</RR_NobodyAnswered>
@@ -76,6 +84,7 @@
   <RR_SettingsTip>{0}\n\n기본값: {1}\n범위: {2} ~ {3}</RR_SettingsTip>
   <RR_Set_Steel>강철</RR_Set_Steel>
   <RR_Set_Components>부품</RR_Set_Components>
+  <RR_Set_AdvancedComponents>고급 부품</RR_Set_AdvancedComponents>
   <RR_Set_HighSubcores>상급 서브코어</RR_Set_HighSubcores>
   <RR_Set_WorkToBuild>건설 작업량</RR_Set_WorkToBuild>
   <RR_Set_ConstructionSkill>필요한 건설 기술</RR_Set_ConstructionSkill>

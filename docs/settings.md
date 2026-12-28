@@ -24,19 +24,19 @@ These need a restart. The gravship variants use the same values.
 
 ### Cost and construction
 
-| | Steel | Components | High subcores | Work to build | Construction skill needed | Hit points |
-|---|---|---|---|---|---|---|
-| **Radio tower** | 150 | 8 | – | 6,000 | 6 | 400 |
-| **Listening station** | 95 | 5 | – | 4,000 | 4 | 200 |
-| **Automated listening post** | 100 | 3 | 1 | 5,000 | 6 | 200 |
-| **Radio station** | 95 | 5 | – | 4,000 | 4 | 200 |
-| **Intercom station** | 95 | 5 | – | 4,000 | 4 | 200 |
-| **Intercom speaker** | 20 | 0 | – | 400 | 0 | 50 |
-| *Range* | 0 to 1,000 | 0 to 50 | 0 to 5 | 100 to 30,000 | 0 to 20 | 10 to 2,000 |
+| | Steel | Components | Advanced components | High subcores | Work to build | Construction skill needed | Hit points |
+|---|---|---|---|---|---|---|---|
+| **Radio tower** | 150 | 8 | – | – | 6,000 | 6 | 400 |
+| **Listening station** | 95 | 5 | – | – | 4,000 | 4 | 200 |
+| **Automated listening post** | 200 | 1 | 1 | 1 | 5,000 | 6 | 200 |
+| **Radio station** | 95 | 5 | – | – | 4,000 | 4 | 200 |
+| **Intercom station** | 95 | 5 | – | – | 4,000 | 4 | 200 |
+| **Intercom speaker** | 20 | 0 | – | – | 400 | 0 | 50 |
+| *Range* | 0 to 1,000 | 0 to 50 | 0 to 20 | 0 to 5 | 100 to 30,000 | 0 to 20 | 10 to 2,000 |
 
 - **Work to build** is in ticks at 100% construction speed. 60 are a second at normal game speed.
 - A cost of 0 leaves the material out.
-- The names in the file are the building and the value, such as `RadioTower_Steel`, `ListeningStation_WorkToBuild` or `AutomatedListeningPost_HighSubcores`. The buildings are `RadioTower`, `ListeningStation`, `AutomatedListeningPost`, `RadioStation`, `IntercomStation`, `IntercomSpeaker`, and the values `Steel`, `Components`, `HighSubcores`, `WorkToBuild`, `ConstructionSkill`, `HitPoints`.
+- The names in the file are the building and the value, such as `RadioTower_Steel`, `ListeningStation_WorkToBuild` or `AutomatedListeningPost_HighSubcores`. The buildings are `RadioTower`, `ListeningStation`, `AutomatedListeningPost`, `RadioStation`, `IntercomStation`, `IntercomSpeaker`, and the values `Steel`, `Components`, `AdvancedComponents`, `HighSubcores`, `WorkToBuild`, `ConstructionSkill`, `HitPoints`.
 - The automated listening post is only shown with Biotech.
 
 ### Power
@@ -124,8 +124,8 @@ The first quest is certain, unless the broadcast backfires.
 
 | By quality | Poor | Normal | Good | Excellent | Masterwork | Legendary | Range | Name in the file |
 |---|---|---|---|---|---|---|---|---|
-| Lowest value of the gift | 25 | 75 | 100 | 125 | 162.5 | 200 | 0 to 5,000 | `CharityValueMin_Poor` to `CharityValueMin_Legendary` |
-| Highest value of the gift | 75 | 150 | 187.5 | 225 | 300 | 375 | 0 to 5,000 | `CharityValueMax_Poor` to `CharityValueMax_Legendary` |
+| Lowest value of the gift | 12.5 | 37.5 | 50 | 62.5 | 81.25 | 100 | 0 to 5,000 | `CharityValueMin_Poor` to `CharityValueMin_Legendary` |
+| Highest value of the gift | 37.5 | 75 | 93.75 | 112.5 | 150 | 187.5 | 0 to 5,000 | `CharityValueMax_Poor` to `CharityValueMax_Legendary` |
 
 The value is in silver. If the lowest is above the highest, the lowest counts.
 

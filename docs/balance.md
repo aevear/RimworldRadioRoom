@@ -104,7 +104,7 @@ A gift of silver by drop pod is faster and stronger. This one is for colonies th
 - A skilled talker gets about 1.3 quests for the work a listener does for one.
 - **Against it:** any quest of any kind for every success makes it a direct rival of the listening station. If nobody listens any more, lower the chance of a second quest first.
 
-### Charity: 25 to 375 silver
+### Charity: 13 to 188 silver
 
 A little help, not an income. Silver is the most likely gift, and components the most welcome one early on. A colony that needs help most often has nobody who can talk well, so the poor results are still worth having.
 
@@ -160,10 +160,10 @@ All targets take the same time, so the choice is about what a colony wants, not 
 
 ## Automated listening post
 
-**Decision:** 100 steel, 3 components and a high subcore, 300W, and a third of a colonist's performance, all day.
+**Decision:** 200 steel, a component, an advanced component and a high subcore, 300W, and a third of a colonist's performance, all day.
 
 - **A third all day is about one colonist for a third of the day.** So a post replaces roughly one listener with an ordinary schedule, without beating someone who really works at it. That holds for quests, one every nine days or so, and for raids, about 30%.
-- **The high subcore is the price.** Making one takes a person in the ripscanner, who doesn't survive it, and it could have been a powerful mechanoid. Steel and components are cheap in comparison.
+- **The high subcore is the price.** Making one takes a person in the ripscanner, who doesn't survive it, and it could have been a powerful mechanoid. The rest is cheap in comparison.
 - **300W** is four times a station in use, and never stops. Two or three posts are a power budget of their own.
 - It takes up a target, so posts and people compete for the same 4 or 5.
 - With posts for everything, a rich colony gets about four quests every nine days without any work. That takes four high subcores and 1,200W.

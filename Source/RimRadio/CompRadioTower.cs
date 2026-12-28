@@ -145,6 +145,10 @@ namespace RimRadio
             {
                 return "RR_TowerRoofed".Translate();
             }
+            if (!power.PowerOn)
+            {
+                return "RR_TowerOff".Translate();
+            }
             return (transmitting ? "RR_TowerTransmitting" : "RR_TowerReceiving").Translate();
         }
     }

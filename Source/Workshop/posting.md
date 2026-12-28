@@ -4,7 +4,7 @@ The mod posts its own page. When it is uploaded from the game, `Source/RimRadio/
 
 ## Every upload
 
-1. If any images changed, push them to `main` first. Steam loads them from this public repository, through the links in `steam_page.txt`. Keep their names, or update the links.
+1. If any images changed, push them to `main` first. Steam loads them from this public repository, through the links in `steam_page.txt`. Keep their names, or update the links. After a push that renames or removes images, upload soon, because the old page on Steam still links to the old names.
 2. Start RimWorld through Steam with developer mode on, and with Harmony and RimRadio **enabled**. If the mod isn't running, it can't post the page.
 3. Open *Mods*, select RimRadio and upload it. The game sets the title, version tag and `About/Preview.png`.
 4. Check the page. If the description didn't change, look for `[RimRadio]` in the log.

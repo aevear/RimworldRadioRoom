@@ -32,7 +32,8 @@ namespace RimRadio
 
         private void UpdatePower()
         {
-            power.PowerOutput = 0f - (InUse ? power.Props.PowerConsumption : power.Props.idlePowerDraw);
+            // Negated, not 0f - x: the game would show "-0 W" for an idle station.
+            power.PowerOutput = -(InUse ? power.Props.PowerConsumption : power.Props.idlePowerDraw);
         }
     }
 }

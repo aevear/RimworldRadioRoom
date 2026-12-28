@@ -24,11 +24,19 @@
   <RR_TransmitDesc>Включить или выключить передатчик радиобашни.\n\nВыключено ({0} Вт): работают станции прослушивания.\n\nВключено ({1} Вт): работают и радиостанции.</RR_TransmitDesc>
   <RR_TowerNotPrimary>Не работает: на этой карте уже действует другая радиобашня.</RR_TowerNotPrimary>
   <RR_TowerRoofed>Не работает: мешает крыша.</RR_TowerRoofed>
+  <RR_TowerOff>Выключена: нет энергии.</RR_TowerOff>
   <RR_TowerReceiving>Приём</RR_TowerReceiving>
-  <RR_TowerTransmitting>Вещание</RR_TowerTransmitting>
+  <RR_TowerTransmitting>Вещание и приём</RR_TowerTransmitting>
 
   <!-- Stations -->
   <RR_StationUnusable>Нельзя использовать: {0}</RR_StationUnusable>
+  <RR_AverageInterval>Среднее время между результатами</RR_AverageInterval>
+  <RR_ListeningSpeed>Скорость прослушивания</RR_ListeningSpeed>
+  <RR_ListeningProgress>Прогресс прослушивания</RR_ListeningProgress>
+  <RR_BroadcastSpeed>Скорость вещания</RR_BroadcastSpeed>
+  <RR_BroadcastProgress>Прогресс передачи</RR_BroadcastProgress>
+  <RR_IntercomSpeed>Скорость объявления</RR_IntercomSpeed>
+  <RR_IntercomProgress>Прогресс объявления</RR_IntercomProgress>
   <RR_ChooseBroadcastDesc>Выбрать, что передаёт радиостанция. При смене накопленный прогресс сохраняется.</RR_ChooseBroadcastDesc>
   <RR_ChooseTargetDesc>Выбрать, какой фракции адресована передача: {0}. Каждый вид передач помнит свою цель.</RR_ChooseTargetDesc>
   <RR_AnyFaction>Любая фракция</RR_AnyFaction>
@@ -44,7 +52,7 @@
   <RR_DiscoveredByStation>Благодаря лучшему приёму радиостанция ловит сигнал про</RR_DiscoveredByStation>
   <RR_ListeningFoundNothing>{0}: на этот раз только помехи.</RR_ListeningFoundNothing>
   <RR_IntercomIgnored>На этот раз никто толком не слушал.</RR_IntercomIgnored>
-  <RR_IntercomStatus>{0}: сила {1} из {2}, осталось {3}</RR_IntercomStatus>
+  <RR_IntercomStatus>В эфире: {0}</RR_IntercomStatus>
 
   <!-- Results -->
   <RR_NobodyAnswered>{0}: никто не ответил.</RR_NobodyAnswered>
@@ -76,6 +84,7 @@
   <RR_SettingsTip>{0}\n\nПо умолчанию: {1}\nОт {2} до {3}</RR_SettingsTip>
   <RR_Set_Steel>сталь</RR_Set_Steel>
   <RR_Set_Components>компоненты</RR_Set_Components>
+  <RR_Set_AdvancedComponents>продвинутые компоненты</RR_Set_AdvancedComponents>
   <RR_Set_HighSubcores>продвинутые субъядра</RR_Set_HighSubcores>
   <RR_Set_WorkToBuild>объём строительных работ</RR_Set_WorkToBuild>
   <RR_Set_ConstructionSkill>нужный навык строительства</RR_Set_ConstructionSkill>

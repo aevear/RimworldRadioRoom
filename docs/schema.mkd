@@ -82,7 +82,7 @@ The tower gives nothing by itself. The listening and radio stations need it. *Tr
 
 ### All stations
 
-They are worked like the vanilla ground-penetrating scanner, and show the same information when selected.
+They are worked like the vanilla ground-penetrating scanner, and show the same kind of information when selected: speed, average time between results, and progress, each worded for the station.
 
 | Work for a result, at 100% speed | Listening and radio | Intercom | Vanilla scanner |
 |---|---|---|---|
@@ -163,7 +163,7 @@ Distress works [differently](#distress-broadcast). For the others: when a radio 
 | **Backfire chance** | 15% | 13% | 11% | 9% | 7% | 5% |
 | **Goodwill** | +2 | +4 | +5 | +7 | +8 | +10 |
 | **Call-In**, chance of a second quest | 0% | 10% | 20% | 30% | 40% | 50% |
-| **Charity**, gift value in silver | 25-75 | 75-150 | 100-188 | 125-225 | 163-300 | 200-375 |
+| **Charity**, gift value in silver | 13-38 | 38-75 | 50-94 | 63-113 | 81-150 | 100-188 |
 | **Recruitment**, change to each skill | -3 | 0 | +1 | +2 | +4 | +5 |
 
 A radio station can't be used for a broadcast that couldn't do anything, such as Charity without a friendly faction.
@@ -301,7 +301,7 @@ What is on the air has a level from 0 to 5, for the whole map. Every success add
 - **One at a time:** a success with a different option takes the old one off the air, on the whole map, and starts at level 1. Pawns lose the old buff when they hear the new one. A cycle that fails leaves the old one alone.
 - The [rallying call](#distress-broadcast) isn't an announcement. It neither replaces one nor is replaced.
 - The mental break threshold is the mood below which breaks can happen. For comparison, the Steadfast trait takes 9 points off it.
-- The mood buff shows as a thought, the others in the Health tab. Stations and speakers show the level and time left of what is on the air.
+- The mood buff shows as a thought, the others in the Health tab. Stations and speakers only show which option is on the air. The Health tab has the level.
 
 **How long it takes:** a level needs about 52 minutes of work divided by the chance of success, so about 1.2 hours at normal quality and 100% speed. Reaching level 5 takes about 6 hours. After that, about 2.5 hours of work every 16 hours or so keep one option between 3 and 5.
 
@@ -474,7 +474,7 @@ Everything else uses the game's own extension points: comps, work givers, jobs a
 - `OffsetCertainty` shows a text over the pawn every time, which is why the Daily Sermon changes the daily gain instead.
 - `BroadcastWorker.Succeed` and `Backfire` return the entry for the tower's log, or null if nothing came of it.
 - The tower's light is a glow drawn over the lamp in the texture. If the lamp moves in the art, change `LightOffset` in `CompRadioTower.cs`.
-- Dev mode adds the vanilla scanner's *Find now* button to the stations.
+- Dev mode adds the vanilla scanner's button to the stations, renamed: *DEV: Trigger Station* for listening stations and posts, *DEV: Trigger Radio* and *DEV: Trigger Intercom*.
 
 ---
 
@@ -542,23 +542,30 @@ python3 Source/Art/designs.py
 
 Two textures are plain images, not drawn by a script: the light's glow (`RR_TowerLightGlow.png`) and the *Transmit* icon (`RR_Transmit.png`). `ArtOptions` has the designs the stations were chosen from, and `options.py`, which draws them. Older designs are in the git history of that folder.
 
-`Source/Art/workshop.py` draws the Steam Workshop graphics from the same art, and `About/Preview.png`. It also needs Pillow and the Ubuntu font. The numbers on the cards are typed into the script, so update them there when the balance changes.
+`Source/Art/workshop.py` draws the Steam Workshop graphics from the same art: the animated title, one page for the tower and each station, and `About/Preview.png`. It also needs Pillow and the Ubuntu font. The numbers and texts on the pages are typed into the script, so update them there when the balance changes.
 
 ```
 python3 Source/Art/workshop.py Source/Workshop
 ```
 
-The animation, `01_how_it_works.gif`, is put together from the game's own textures and drawing rules, not recorded in the game:
+The animation, `02_how_it_works.gif`, is filmed in the game itself. This takes about five minutes and opens no window, because the game renders in software. It has its own settings folder, so your saves and settings aren't touched:
+
+```
+Source/Art/capture/capture.sh /tmp/rimradio_film
+python3 Source/Art/workshop.py Source/Workshop /tmp/rimradio_film
+```
 
 | File in `Source/Art` | Contents |
 |---|---|
-| `workshop.py` | The steps, their captions and who walks where |
-| `ingame.py` | Draws the colony: pawns, doors, selection, buttons, menus, letters and drop pods |
+| `workshop.py` | The title, the pages, and the captions of the animation |
+| `capture/Capture.cs` | A helper mod that builds the colony, moves and clicks the mouse, and saves a screenshot of every frame |
+| `capture/capture.sh` | Builds that mod, runs the game with it, and takes it out of the `Mods` folder again |
 | `kit.py` | Shapes, shading and gadgets shared by all drawings |
-| `base_game.py` | Gets the game's textures and fonts from the installed game |
-| `extract` | Decodes those textures, using the game's own library |
+| `base_game.py` | Gets the mouse pointer from the installed game, because screenshots don't have it |
+| `extract` | Decodes it, using the game's own library |
 
-The first run fills `~/.cache/rimradio_art`. That needs `zstd`, the .NET SDK and this folder in `RimWorld/Mods`. Delete the cache after a game update to get the new art.
+- **What is staged:** work that takes days is done in seconds, and the results come when the scene needs them, by the mod's own code. Tooltips, alerts and the buttons every building has are hidden to keep a small picture readable.
+- **What it needs:** Linux with the lavapipe Vulkan driver, the .NET SDK, all five DLCs, and this folder in `RimWorld/Mods`. The first run of `workshop.py` with a film also needs `zstd`.
 
 The game's art belongs to Ludeon Studios and isn't covered by the mod's MIT licence. The animation is the only file here that has any of it.
 

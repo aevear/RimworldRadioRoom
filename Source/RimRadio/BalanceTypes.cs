@@ -34,6 +34,7 @@ namespace RimRadio
 
     public class AutomatedValues : BuildingValues
     {
+        [Setting(SettingsPage.Buildings, 0, 20, 1)] public int AdvancedComponents;
         [Setting(SettingsPage.Buildings, 0, 5, 1)] public int HighSubcores;
     }
 }
