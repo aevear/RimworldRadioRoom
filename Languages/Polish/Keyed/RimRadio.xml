@@ -91,7 +91,7 @@
   <RR_Set_HitPoints>wytrzymałość</RR_Set_HitPoints>
   <RR_Set_AverageHours>średni czas pracy na wynik</RR_Set_AverageHours>
   <RR_Set_GuaranteedHours>najdłuższy czas pracy na wynik</RR_Set_GuaranteedHours>
-  <RR_Set_StationPowerInUse>Stacje: pobór mocy podczas pracy</RR_Set_StationPowerInUse>
+  <RR_Set_PowerInUse>pobór mocy podczas pracy</RR_Set_PowerInUse>
   <RR_Set_StationPowerIdle>Stacje: pobór mocy w spoczynku</RR_Set_StationPowerIdle>
   <RR_Set_IntercomSpeakerPower>Głośnik interkomu: pobór mocy</RR_Set_IntercomSpeakerPower>
   <RR_Set_AutomatedListeningPostPower>Automat nasłuchowy: pobór mocy</RR_Set_AutomatedListeningPostPower>

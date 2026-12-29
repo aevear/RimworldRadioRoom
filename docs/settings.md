@@ -20,32 +20,37 @@ Open *Options > Mod settings > RimRadio*. This is the game's own settings window
 
 ## Buildings
 
-These need a restart. The gravship variants use the same values.
+These need a restart. The gravship tower uses the values of the normal one. The gravship stations have their own cost and construction, and share the rest.
 
 ### Cost and construction
 
 | | Steel | Components | Advanced components | High subcores | Work to build | Construction skill needed | Hit points |
 |---|---|---|---|---|---|---|---|
 | **Radio tower** | 150 | 8 | – | – | 6,000 | 6 | 400 |
-| **Listening station** | 95 | 5 | – | – | 4,000 | 4 | 200 |
+| **Listening station** | 75 | 3 | – | – | 4,000 | 4 | 200 |
 | **Automated listening post** | 200 | 1 | 1 | 1 | 5,000 | 6 | 200 |
-| **Radio station** | 95 | 5 | – | – | 4,000 | 4 | 200 |
-| **Intercom station** | 95 | 5 | – | – | 4,000 | 4 | 200 |
+| **Radio station** | 100 | 3 | – | – | 4,000 | 4 | 200 |
+| **Intercom station** | 75 | 1 | – | – | 4,000 | 4 | 200 |
+| **Gravship listening station** | 150 | 3 | 1 | – | 4,000 | 4 | 200 |
+| **Gravship radio station** | 150 | 3 | 1 | – | 4,000 | 4 | 200 |
+| **Gravship intercom station** | 100 | 3 | 0 | – | 4,000 | 4 | 200 |
 | **Intercom speaker** | 20 | 0 | – | – | 400 | 0 | 50 |
 | *Range* | 0 to 1,000 | 0 to 50 | 0 to 20 | 0 to 5 | 100 to 30,000 | 0 to 20 | 10 to 2,000 |
 
 - **Work to build** is in ticks at 100% construction speed. 60 are a second at normal game speed.
 - A cost of 0 leaves the material out.
-- The names in the file are the building and the value, such as `RadioTower_Steel`, `ListeningStation_WorkToBuild` or `AutomatedListeningPost_HighSubcores`. The buildings are `RadioTower`, `ListeningStation`, `AutomatedListeningPost`, `RadioStation`, `IntercomStation`, `IntercomSpeaker`, and the values `Steel`, `Components`, `AdvancedComponents`, `HighSubcores`, `WorkToBuild`, `ConstructionSkill`, `HitPoints`.
-- The automated listening post is only shown with Biotech.
+- The names in the file are the building and the value, such as `RadioTower_Steel`, `ListeningStation_WorkToBuild` or `AutomatedListeningPost_HighSubcores`. The buildings are `RadioTower`, `ListeningStation`, `AutomatedListeningPost`, `RadioStation`, `IntercomStation`, `GravListeningStation`, `GravRadioStation`, `GravIntercomStation`, `IntercomSpeaker`, and the values `Steel`, `Components`, `AdvancedComponents`, `HighSubcores`, `WorkToBuild`, `ConstructionSkill`, `HitPoints`.
+- The automated listening post is only shown with Biotech, the gravship stations only with Odyssey.
 
 ### Power
 
 | Setting | Default | Range | What it does | Name in the file |
 |---|---|---|---|---|
-| Stations: power in use | 75W | 0W to 1,000W | What a listening, radio or intercom station draws while someone works there. | `StationPowerInUse` |
+| Listening station: power in use | 50W | 0W to 1,000W | What it draws while someone works there. Also for the gravship variant. | `ListeningStation_PowerInUse` |
+| Radio station: power in use | 100W | 0W to 1,000W | What it draws while someone works there. Also for the gravship variant. | `RadioStation_PowerInUse` |
+| Intercom station: power in use | 50W | 0W to 1,000W | What it draws while someone works there. Also for the gravship variant. | `IntercomStation_PowerInUse` |
 | Stations: power while idle | 0W | 0W to 1,000W | What each of them draws while nobody is there. Above 0, they switch off when the net runs dry, like most buildings. | `StationPowerIdle` |
-| Intercom speaker: power | 10W | 0W to 1,000W | What each speaker draws. | `IntercomSpeakerPower` |
+| Intercom speaker: power | 10W | 0W to 1,000W | What each speaker draws while someone uses an intercom station on the map. Otherwise it draws nothing. | `IntercomSpeakerPower` |
 | Automated listening post: power | 300W | 0W to 1,000W | It draws this all the time. | `AutomatedListeningPostPower` |
 | Radio tower: power while receiving | 50W | 0W to 1,000W | What the tower draws with *Transmit* switched off. | `TowerPowerReceiving` |
 | Radio tower: power while transmitting | 200W | 0W to 1,000W | What it draws with *Transmit* switched on. The radio station needs that. | `TowerPowerTransmitting` |
@@ -165,7 +170,7 @@ Added to every skill of the recruit. Negative values make them worse.
 | Setting | Default | Range | What it does | Name in the file |
 |---|---|---|---|---|
 | How well slaves listen | 70% | 5% to 100% | Compared to a colonist with the same skill, both in speed and in the chance to notice a raid. The game slows down the work of slaves to 85% on top of this. 100% leaves only that. Only shown with Ideology. | `SlaveListeningFactor` |
-| Automated listening post: how well it listens | 33% | 1% to 200% | Compared to a colonist who works at 100% speed, both in speed and in the chance to notice a raid. Only shown with Biotech. | `AutomatedListeningFactor` |
+| Automated listening post: how well it listens | 50% | 1% to 200% | Compared to a colonist who works at 100% speed, both in speed and in the chance to notice a raid. Only shown with Biotech. | `AutomatedListeningFactor` |
 | Hostile Comms: chance to notice a raid | 90% | 0% to 100% | For a colonist who is listening when the raid is sent. Slaves and the automated listening post have this times their setting above. With 100%, a colonist never misses one. | `HostileCommsChance` |
 | Hostile Comms: shortest delay | 6 h | 0.5 h to 72 h | How long a noticed raid is held back, at least. | `RaidDelayHoursMin` |
 | Hostile Comms: longest delay | 12 h | 0.5 h to 72 h | And at most. If it is below the shortest, the shortest counts. | `RaidDelayHoursMax` |

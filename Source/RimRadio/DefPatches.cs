@@ -34,15 +34,17 @@ namespace RimRadio
             SetStations(RadioUtility.RadioStationDefs, RadioConstants.RadioStation);
             SetStations(RadioUtility.ListeningStationDefs, RadioConstants.ListeningStation);
             SetStations(RadioUtility.IntercomStationDefs, RadioConstants.IntercomStation);
+            SetAdvanced(RadioDefOf.RR_GravRadioStation, RadioConstants.GravRadioStation);
+            SetAdvanced(RadioDefOf.RR_GravListeningStation, RadioConstants.GravListeningStation);
+            SetAdvanced(RadioDefOf.RR_GravIntercomStation, RadioConstants.GravIntercomStation);
             SetBuilding(RadioDefOf.RR_IntercomSpeaker, RadioConstants.IntercomSpeaker);
-            SetPower(RadioDefOf.RR_IntercomSpeaker, RadioConstants.IntercomSpeakerPower);
+            SetPower(RadioDefOf.RR_IntercomSpeaker, RadioConstants.IntercomSpeakerPower, 0f);
 
             ThingDef post = RadioDefOf.RR_AutomatedListeningPost;
             if (post != null)
             {
-                SetBuilding(post, RadioConstants.AutomatedListeningPost);
+                SetAdvanced(post, RadioConstants.AutomatedListeningPost);
                 SetPower(post, RadioConstants.AutomatedListeningPostPower);
-                AddCost(post, ThingDefOf.ComponentSpacer, RadioConstants.AutomatedListeningPost.AdvancedComponents);
                 AddCost(post, RadioDefOf.SubcoreHigh, RadioConstants.AutomatedListeningPost.HighSubcores);
             }
 
@@ -77,7 +79,7 @@ namespace RimRadio
             foreach (ThingDef def in defs)
             {
                 SetBuilding(def, values);
-                SetPower(def, RadioConstants.StationPowerInUse, RadioConstants.StationPowerIdle);
+                SetPower(def, values.PowerInUse, RadioConstants.StationPowerIdle);
             }
         }
 
@@ -146,6 +148,16 @@ namespace RimRadio
             def.constructionSkillPrerequisite = values.ConstructionSkill;
             def.SetStatBaseValue(StatDefOf.WorkToBuild, values.WorkToBuild);
             def.SetStatBaseValue(StatDefOf.MaxHitPoints, values.HitPoints);
+        }
+
+        /// <summary>The def is null without its DLC.</summary>
+        private static void SetAdvanced(ThingDef def, AdvancedValues values)
+        {
+            if (def != null)
+            {
+                SetBuilding(def, values);
+                AddCost(def, ThingDefOf.ComponentSpacer, values.AdvancedComponents);
+            }
         }
 
         private static void AddCost(ThingDef def, ThingDef material, int count)

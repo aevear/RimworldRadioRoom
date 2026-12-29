@@ -31,13 +31,13 @@ The places where the balance is most likely to be off:
 | Decision | Why | What speaks against it |
 |---|---|---|
 | The tower costs 150 steel and 8 components | Twice the components of a comms console (120 steel, 4 components), because three buildings depend on it | It gives nothing by itself, so the first result is expensive: tower, station and research |
-| Every station costs 95 steel and 5 components | A little less than the console. The colonist's time is meant to be the real cost | All three cost the same, although they aren't worth the same |
+| Stations cost 75 to 100 steel and 1 to 3 components | Less than the console. The colonist's time is meant to be the real cost. The intercom is the cheapest, the radio station needs the most steel and power | None so far |
 | The tower draws 200W while transmitting, 50W otherwise | A reason for the switch to exist | With power to spare, nobody ever switches it off |
 | Idle stations draw nothing | Most of the time nobody is there | None so far |
 | One tower per map, in the open | A landmark, and something raiders can hit | It can be walled in, which makes it fairly safe |
 | Two research projects, 1,000 and 2,000 | Listening and the intercom come first, talking to others later | A rich start can do both in a few days |
-| The speaker costs only steel and 10W | Speakers should go everywhere. The announcer's time is the cost | Covering the whole base is cheap |
-| Gravship versions are smaller, for the same price | Room is scarce on a ship. Everything else should be equal | They are strictly better there, but can't be built anywhere else |
+| The speaker costs only steel, and 10W while the intercom is in use | Speakers should go everywhere. The announcer's time is the cost | Covering the whole base is cheap |
+| Gravship stations are smaller and cost more. Listening and radio also take an advanced component | Room is scarce on a ship, so saving it has a price | The gravship tower still costs the same as the normal one |
 
 ## Pace
 
@@ -160,13 +160,13 @@ All targets take the same time, so the choice is about what a colony wants, not 
 
 ## Automated listening post
 
-**Decision:** 200 steel, a component, an advanced component and a high subcore, 300W, and a third of a colonist's performance, all day.
+**Decision:** 200 steel, a component, an advanced component and a high subcore, 300W, and half of a colonist's performance, all day.
 
-- **A third all day is about one colonist for a third of the day.** So a post replaces roughly one listener with an ordinary schedule, without beating someone who really works at it. That holds for quests, one every nine days or so, and for raids, about 30%.
+- **Half all day is about one colonist for half of the day.** So a post beats a listener of average speed with an ordinary schedule, who spends about a third of the day there. It finds a quest every six days or so, and notices about 45% of raids.
 - **The high subcore is the price.** Making one takes a person in the ripscanner, who doesn't survive it, and it could have been a powerful mechanoid. The rest is cheap in comparison.
-- **300W** is four times a station in use, and never stops. Two or three posts are a power budget of their own.
+- **300W** is six times a listening station in use, and never stops. Two or three posts are a power budget of their own.
 - It takes up a target, so posts and people compete for the same 4 or 5.
-- With posts for everything, a rich colony gets about four quests every nine days without any work. That takes four high subcores and 1,200W.
+- With posts for everything, a rich colony gets about four quests every six days without any work. That takes four high subcores and 1,200W.
 - It gives no experience, because nobody is there to learn.
 - **Against it:** a skilled listener is worth much more, so the post may look weak at first sight. Its strength is that it never sleeps.
 

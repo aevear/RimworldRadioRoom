@@ -91,7 +91,7 @@
   <RR_Set_HitPoints>прочность</RR_Set_HitPoints>
   <RR_Set_AverageHours>работа до результата, в среднем</RR_Set_AverageHours>
   <RR_Set_GuaranteedHours>работа до результата, не более</RR_Set_GuaranteedHours>
-  <RR_Set_StationPowerInUse>Станции: мощность в работе</RR_Set_StationPowerInUse>
+  <RR_Set_PowerInUse>мощность в работе</RR_Set_PowerInUse>
   <RR_Set_StationPowerIdle>Станции: мощность в простое</RR_Set_StationPowerIdle>
   <RR_Set_IntercomSpeakerPower>Настенный громкоговоритель: мощность</RR_Set_IntercomSpeakerPower>
   <RR_Set_AutomatedListeningPostPower>Автоматический пост прослушивания: мощность</RR_Set_AutomatedListeningPostPower>

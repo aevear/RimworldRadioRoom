@@ -28,13 +28,18 @@ namespace RimRadio
 
     public class StationValues : BuildingValues
     {
+        [Setting(SettingsPage.Buildings, 0, 1000, 5, Unit.Watts)] public float PowerInUse;
         [Setting(SettingsPage.Stations, 0.25f, 480, 0.25f, Unit.Hours)] public float AverageHours;
         [Setting(SettingsPage.Stations, 0.25f, 960, 0.25f, Unit.Hours)] public float GuaranteedHours;
     }
 
-    public class AutomatedValues : BuildingValues
+    public class AdvancedValues : BuildingValues
     {
         [Setting(SettingsPage.Buildings, 0, 20, 1)] public int AdvancedComponents;
+    }
+
+    public class AutomatedValues : AdvancedValues
+    {
         [Setting(SettingsPage.Buildings, 0, 5, 1)] public int HighSubcores;
     }
 }

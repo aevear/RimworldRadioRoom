@@ -91,7 +91,7 @@
   <RR_Set_HitPoints>points de structure</RR_Set_HitPoints>
   <RR_Set_AverageHours>travail moyen pour un résultat</RR_Set_AverageHours>
   <RR_Set_GuaranteedHours>travail maximal pour un résultat</RR_Set_GuaranteedHours>
-  <RR_Set_StationPowerInUse>Stations : consommation en service</RR_Set_StationPowerInUse>
+  <RR_Set_PowerInUse>consommation en service</RR_Set_PowerInUse>
   <RR_Set_StationPowerIdle>Stations : consommation au repos</RR_Set_StationPowerIdle>
   <RR_Set_IntercomSpeakerPower>Haut-parleur d'interphone : consommation</RR_Set_IntercomSpeakerPower>
   <RR_Set_AutomatedListeningPostPower>Poste d'écoute automatisé : consommation</RR_Set_AutomatedListeningPostPower>

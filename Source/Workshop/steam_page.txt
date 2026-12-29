@@ -54,6 +54,9 @@ Required by the [i]Listening Station[/i] and [i]Radio Station[/i] the [i]Radio T
 
 
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/26_gravships.png[/img]
+
+Many other mods have "Gravship" specific buildings that are more dense since space is such a premium on a gravship. I didn't want this mod to force anyone to use these large tables so [i]Gravship[/i] equivalents are made available to those with the DLC. Unlocked at the same time as the non-gravship buildings and only placeable on the Gravship itself.
+
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/27_gravship_tower.png[/img]
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/28_gravship_listening_station.png[/img]
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/29_gravship_radio_station.png[/img]

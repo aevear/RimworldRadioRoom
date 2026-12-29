@@ -76,7 +76,9 @@ namespace RimRadio
     {
         private CompPowerTrader power;
 
-        private bool Active => parent.Spawned && power.PowerOn;
+        /// <summary>The game keeps whatever draws nothing switched on, even on a dead net or in a solar flare, so check for those too.</summary>
+        private bool Active => parent.Spawned && power.PowerOn && (power.PowerNet?.HasActivePowerSource ?? false)
+            && !parent.Map.gameConditionManager.ElectricityDisabled(parent.Map);
 
         public override void PostSpawnSetup(bool respawningAfterLoad)
         {

@@ -53,20 +53,21 @@ Both are Industrial. The gravship variants need the same research.
 
 ## Buildings
 
-| | Radio tower | Each of the three stations | Automated listening post | Intercom speaker |
-|---|---|---|---|---|
-| Size | 3×3 | 3×1 | 2×1 | On a wall |
-| Steel | 150 | 95 | 200 | 20 |
-| Components | 8 | 5 | 1 | 0 |
-| Advanced components | 0 | 0 | 1 | 0 |
-| High subcores | 0 | 0 | 1 | 0 |
-| Work to build (ticks) | 6,000 | 4,000 | 5,000 | 400 |
-| Construction skill | 6 | 4 | 6 | 0 |
-| Hit points | 400 | 200 | 200 | 50 |
-| Power | 50W receiving, 200W transmitting | 75W in use, 0W otherwise | 300W, all the time | 10W, 0W switched off |
-| Placement | Open sky, one per map | Anywhere | Anywhere, Biotech only | Any wall |
+| | Radio tower | Listening station | Radio station | Intercom station | Automated listening post | Intercom speaker |
+|---|---|---|---|---|---|---|
+| Size | 3×3 | 3×1 | 3×1 | 3×1 | 2×1 | On a wall |
+| Steel | 150 | 75 | 100 | 75 | 200 | 20 |
+| Components | 8 | 3 | 3 | 1 | 1 | 0 |
+| Advanced components | 0 | 0 | 0 | 0 | 1 | 0 |
+| High subcores | 0 | 0 | 0 | 0 | 1 | 0 |
+| Work to build (ticks) | 6,000 | 4,000 | 4,000 | 4,000 | 5,000 | 400 |
+| Construction skill | 6 | 4 | 4 | 4 | 6 | 0 |
+| Hit points | 400 | 200 | 200 | 200 | 200 | 50 |
+| Power | 50W receiving, 200W transmitting | 50W in use, 0W otherwise | 100W in use, 0W otherwise | 50W in use, 0W otherwise | 300W, all the time | 10W while an intercom station is in use, 0W otherwise |
+| Breaks down | Yes | Yes | Yes | Yes | Yes | No |
+| Placement | Open sky, one per map | Anywhere | Anywhere | Anywhere | Anywhere, Biotech only | Any wall |
 
-All of them are in the Misc build menu. The stations have the same building values, but each has its own set in `RadioConstants.cs`.
+All of them are in the Misc build menu. Each has its own set of values in `RadioConstants.cs`. What breaks down does so like the game's own production buildings, and takes a component to repair. The gravship stations [cost more](#gravship-variants-odyssey).
 
 ### Radio tower
 
@@ -140,8 +141,8 @@ While the colony has a radio station with power and a working tower on any map, 
 
 A [listening station](#listening) without a chair. It takes the same targets, under the same rule that no two are the same.
 
-- It listens all the time, at 33% of the speed of a colonist who works at 100%. That is a find about every 9 days, and 21 at the most.
-- With [Hostile Comms](#hostile-comms), it notices about 30% of raids.
+- It listens all the time, at 50% of the speed of a colonist who works at 100%. That is a find about every 6 days, and 14 at the most.
+- With [Hostile Comms](#hostile-comms), it notices about 45% of raids.
 - It needs a working tower, and draws its 300W whatever it is doing. It can be switched off.
 - It gives nobody any experience.
 
@@ -309,7 +310,7 @@ What is on the air has a level from 0 to 5, for the whole map. Every success add
 ### Range and speakers
 
 - An intercom station and each intercom speaker can be heard within 8.9 cells, through walls. The range is shown when one is selected or placed.
-- The speaker repeats what is on the air on its map, and a [Distress Broadcast](#distress-broadcast). It needs power, but no connection to the station.
+- The speaker repeats what is on the air on its map, and a [Distress Broadcast](#distress-broadcast). It needs a net with power, but no connection to the station. It draws its 10W only while someone uses an intercom station on the map, and follows within 250 ticks. It draws nothing for a Distress Broadcast.
 - Whoever is in range when a success comes in, or passes by later, gets the buff at the current level. Checks run about every 4 seconds.
 - They keep it when they leave, even off the map. It loses a level at the same moments as the station.
 - A station that loses power only stops new announcements. What has been announced goes on until it wears off.
@@ -347,7 +348,8 @@ Only pawns who can hear. Colonists also need a mood. If an option would do nothi
 | Radio tower | 3×3 | 2×2 |
 | Each station | 3×1 | 2×1 |
 
-- They share cost, research, power, work and effects with the originals, and are in the Odyssey build menu.
+- They share research, power, work and effects with the originals, and are in the Odyssey build menu.
+- The tower costs the same. The listening and radio stations cost 150 steel, 3 components and an advanced component, the intercom station 100 steel and 3 components.
 - They must be built on gravship substructure.
 - The intercom speaker has no variant. It hangs on any wall, a ship's too.
 - State survives launch and landing: the tower's switch and log, and each station's choice, targets, progress and intercom level.
@@ -372,13 +374,13 @@ These are the last three columns of the Work tab, after *Research* (100). A colo
 
 | Setup | Power |
 |---|---|
-| Intercom station in use, no tower | 75W |
+| Intercom station in use, no tower | 50W |
 | Tower receiving, all stations idle | 50W |
-| Tower receiving, listening station in use | 125W |
+| Tower receiving, listening station in use | 100W |
 | Tower transmitting, all three stations idle | 200W |
-| Tower transmitting, all three stations in use | 425W |
+| Tower transmitting, all three stations in use | 400W |
 | Each automated listening post | 300W more |
-| Each intercom speaker | 10W more |
+| Each intercom speaker, while an intercom station is in use | 10W more |
 
 ---
 

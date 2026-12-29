@@ -14,7 +14,7 @@ namespace RimRadio
     public static class RadioConstants
     {
         // =====================================================================
-        //  BUILDINGS: cost and construction. The gravship variants use the same values.
+        //  BUILDINGS: cost and construction. The gravship tower uses the same values as the normal one.
         //
         //  Stations: AverageHours and GuaranteedHours are the hours of work a cycle takes, on average and at
         //  most, at 100% speed. The vanilla ground-penetrating scanner has 72 and 144. Lower is faster.
@@ -32,8 +32,9 @@ namespace RimRadio
 
         public static readonly StationValues RadioStation = new StationValues
         {
-            Steel = 95,
-            Components = 5,
+            Steel = 100,
+            Components = 3,
+            PowerInUse = 100f,
             WorkToBuild = 4000,
             ConstructionSkill = 4,
             HitPoints = 200,
@@ -43,8 +44,9 @@ namespace RimRadio
 
         public static readonly StationValues ListeningStation = new StationValues
         {
-            Steel = 95,
-            Components = 5,
+            Steel = 75,
+            Components = 3,
+            PowerInUse = 50f,
             WorkToBuild = 4000,
             ConstructionSkill = 4,
             HitPoints = 200,
@@ -54,13 +56,46 @@ namespace RimRadio
 
         public static readonly StationValues IntercomStation = new StationValues
         {
-            Steel = 95,
-            Components = 5,
+            Steel = 75,
+            Components = 1,
+            PowerInUse = 50f,
             WorkToBuild = 4000,
             ConstructionSkill = 4,
             HitPoints = 200,
             AverageHours = 1f,
             GuaranteedHours = 2f
+        };
+
+        // Odyssey only. Pace and power are those of the normal stations.
+
+        public static readonly AdvancedValues GravRadioStation = new AdvancedValues
+        {
+            Steel = 150,
+            Components = 3,
+            AdvancedComponents = 1,
+            WorkToBuild = 4000,
+            ConstructionSkill = 4,
+            HitPoints = 200
+        };
+
+        public static readonly AdvancedValues GravListeningStation = new AdvancedValues
+        {
+            Steel = 150,
+            Components = 3,
+            AdvancedComponents = 1,
+            WorkToBuild = 4000,
+            ConstructionSkill = 4,
+            HitPoints = 200
+        };
+
+        public static readonly AdvancedValues GravIntercomStation = new AdvancedValues
+        {
+            Steel = 100,
+            Components = 3,
+            AdvancedComponents = 0,
+            WorkToBuild = 4000,
+            ConstructionSkill = 4,
+            HitPoints = 200
         };
 
         public static readonly BuildingValues IntercomSpeaker = new BuildingValues
@@ -85,11 +120,11 @@ namespace RimRadio
         };
 
         // =====================================================================
-        //  BUILDINGS: power, in watts
+        //  BUILDINGS: power, in watts. What a station draws in use is above.
         // =====================================================================
 
-        [Setting(SettingsPage.Buildings, 0, 1000, 5, Unit.Watts)] public static float StationPowerInUse = 75f;
         [Setting(SettingsPage.Buildings, 0, 1000, 5, Unit.Watts)] public static float StationPowerIdle = 0f;
+        /// <summary>Only while someone uses an intercom station on the map. Otherwise nothing.</summary>
         [Setting(SettingsPage.Buildings, 0, 1000, 5, Unit.Watts)] public static float IntercomSpeakerPower = 10f;
         [Setting(SettingsPage.Buildings, 0, 1000, 5, Unit.Watts)] public static float AutomatedListeningPostPower = 300f;
         [Setting(SettingsPage.Buildings, 0, 1000, 5, Unit.Watts)] public static float TowerPowerReceiving = 50f;
@@ -207,7 +242,7 @@ namespace RimRadio
         [Setting(SettingsPage.Listening, 0.05f, 1, 0.05f, Unit.Percent, NeedsIdeology = true)] public static float SlaveListeningFactor = 0.7f;
 
         /// <summary>How well the automated listening post does, compared to a colonist who works at 100% speed.</summary>
-        [Setting(SettingsPage.Listening, 0.01f, 2, 0.01f, Unit.Percent)] public static float AutomatedListeningFactor = 0.33f;
+        [Setting(SettingsPage.Listening, 0.01f, 2, 0.01f, Unit.Percent)] public static float AutomatedListeningFactor = 0.5f;
 
         /// <summary>Hostile Comms: chance that a raid is noticed while a colonist is listening. The two factors above lower it.</summary>
         [Setting(SettingsPage.Listening, 0, 1, 0.01f, Unit.Percent)] public static float HostileCommsChance = 0.9f;

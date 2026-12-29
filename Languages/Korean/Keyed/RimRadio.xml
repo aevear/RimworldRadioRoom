@@ -91,7 +91,7 @@
   <RR_Set_HitPoints>내구도</RR_Set_HitPoints>
   <RR_Set_AverageHours>결과까지 평균 작업 시간</RR_Set_AverageHours>
   <RR_Set_GuaranteedHours>결과까지 최대 작업 시간</RR_Set_GuaranteedHours>
-  <RR_Set_StationPowerInUse>작업석: 사용 중 전력</RR_Set_StationPowerInUse>
+  <RR_Set_PowerInUse>사용 중 전력</RR_Set_PowerInUse>
   <RR_Set_StationPowerIdle>작업석: 대기 중 전력</RR_Set_StationPowerIdle>
   <RR_Set_IntercomSpeakerPower>구내방송 스피커: 전력</RR_Set_IntercomSpeakerPower>
   <RR_Set_AutomatedListeningPostPower>자동 감청기: 전력</RR_Set_AutomatedListeningPostPower>

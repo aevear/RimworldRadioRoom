@@ -206,9 +206,10 @@ namespace RimRadio
 
         private static bool IsOnPage(Setting setting)
         {
-            // The post doesn't exist without Biotech, so it has no name either.
+            // Buildings from a DLC that isn't active don't exist, so they have no name either.
             return setting.info.page == page
                 && (ModsConfig.BiotechActive || !setting.key.StartsWith("AutomatedListening"))
+                && (ModsConfig.OdysseyActive || !setting.key.StartsWith("Grav"))
                 && (ModsConfig.IdeologyActive || !setting.info.NeedsIdeology);
         }
 

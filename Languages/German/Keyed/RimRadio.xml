@@ -91,7 +91,7 @@
   <RR_Set_HitPoints>Trefferpunkte</RR_Set_HitPoints>
   <RR_Set_AverageHours>durchschnittliche Arbeit für ein Ergebnis</RR_Set_AverageHours>
   <RR_Set_GuaranteedHours>höchste Arbeit für ein Ergebnis</RR_Set_GuaranteedHours>
-  <RR_Set_StationPowerInUse>Stationen: Strom bei Benutzung</RR_Set_StationPowerInUse>
+  <RR_Set_PowerInUse>Strom bei Benutzung</RR_Set_PowerInUse>
   <RR_Set_StationPowerIdle>Stationen: Strom im Leerlauf</RR_Set_StationPowerIdle>
   <RR_Set_IntercomSpeakerPower>Durchsagelautsprecher: Strom</RR_Set_IntercomSpeakerPower>
   <RR_Set_AutomatedListeningPostPower>Horchautomat: Strom</RR_Set_AutomatedListeningPostPower>

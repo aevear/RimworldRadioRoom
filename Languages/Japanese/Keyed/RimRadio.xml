@@ -91,7 +91,7 @@
   <RR_Set_HitPoints>耐久値</RR_Set_HitPoints>
   <RR_Set_AverageHours>結果が出るまでの平均作業時間</RR_Set_AverageHours>
   <RR_Set_GuaranteedHours>結果が出るまでの最長作業時間</RR_Set_GuaranteedHours>
-  <RR_Set_StationPowerInUse>放送席と傍受席: 使用中の電力</RR_Set_StationPowerInUse>
+  <RR_Set_PowerInUse>使用中の電力</RR_Set_PowerInUse>
   <RR_Set_StationPowerIdle>放送席と傍受席: 待機中の電力</RR_Set_StationPowerIdle>
   <RR_Set_IntercomSpeakerPower>館内放送スピーカー: 電力</RR_Set_IntercomSpeakerPower>
   <RR_Set_AutomatedListeningPostPower>自動傍受装置: 電力</RR_Set_AutomatedListeningPostPower>

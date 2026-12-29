@@ -91,7 +91,7 @@
   <RR_Set_HitPoints>puntos de resistencia</RR_Set_HitPoints>
   <RR_Set_AverageHours>trabajo medio para un resultado</RR_Set_AverageHours>
   <RR_Set_GuaranteedHours>trabajo máximo para un resultado</RR_Set_GuaranteedHours>
-  <RR_Set_StationPowerInUse>Estaciones: consumo en uso</RR_Set_StationPowerInUse>
+  <RR_Set_PowerInUse>consumo en uso</RR_Set_PowerInUse>
   <RR_Set_StationPowerIdle>Estaciones: consumo en reposo</RR_Set_StationPowerIdle>
   <RR_Set_IntercomSpeakerPower>Altavoz de pared: consumo</RR_Set_IntercomSpeakerPower>
   <RR_Set_AutomatedListeningPostPower>Puesto de escucha automático: consumo</RR_Set_AutomatedListeningPostPower>

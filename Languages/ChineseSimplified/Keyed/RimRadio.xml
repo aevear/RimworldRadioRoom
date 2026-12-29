@@ -91,7 +91,7 @@
   <RR_Set_HitPoints>耐久度</RR_Set_HitPoints>
   <RR_Set_AverageHours>获得结果的平均工作时间</RR_Set_AverageHours>
   <RR_Set_GuaranteedHours>获得结果的最长工作时间</RR_Set_GuaranteedHours>
-  <RR_Set_StationPowerInUse>工作台：使用时耗电</RR_Set_StationPowerInUse>
+  <RR_Set_PowerInUse>使用时耗电</RR_Set_PowerInUse>
   <RR_Set_StationPowerIdle>工作台：闲置时耗电</RR_Set_StationPowerIdle>
   <RR_Set_IntercomSpeakerPower>内部广播喇叭：耗电</RR_Set_IntercomSpeakerPower>
   <RR_Set_AutomatedListeningPostPower>自动监听站：耗电</RR_Set_AutomatedListeningPostPower>

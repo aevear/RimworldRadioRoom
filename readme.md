@@ -42,11 +42,16 @@ The stations work like the ground-penetrating scanner: someone works there, and 
 | Building | Cost | Power |
 |---|---|---|
 | Radio tower | 150 steel, 8 components | 50W, or 200W while transmitting |
-| Listening station | 95 steel, 5 components | 75W in use, otherwise none |
+| Listening station | 75 steel, 3 components | 50W in use, otherwise none |
 | Automated listening post (Biotech) | 200 steel, 1 component, 1 advanced component, 1 high subcore | 300W |
-| Radio station | 95 steel, 5 components | 75W in use, otherwise none |
-| Intercom station | 95 steel, 5 components | 75W in use, otherwise none |
-| Intercom speaker | 20 steel | 10W |
+| Radio station | 100 steel, 3 components | 100W in use, otherwise none |
+| Intercom station | 75 steel, 1 component | 50W in use, otherwise none |
+| Intercom speaker | 20 steel | 10W while someone uses an intercom station, otherwise none |
+| Gravship listening station (Odyssey) | 150 steel, 3 components, 1 advanced component | 50W in use, otherwise none |
+| Gravship radio station (Odyssey) | 150 steel, 3 components, 1 advanced component | 100W in use, otherwise none |
+| Gravship intercom station (Odyssey) | 100 steel, 3 components | 50W in use, otherwise none |
+
+The towers, the stations and the automated listening post break down now and then, like other production buildings, and take a component to repair.
 
 ### Radio tower
 
@@ -72,7 +77,7 @@ Apart from Hostile Comms, every find is a normal quest with the game's usual rul
 
 ### Automated listening post (Biotech)
 
-A high subcore that does the work of a listening station all the time, without anybody. It is about a third as good as a colonist, both at finding quests and at noticing raids, and it needs power around the clock. It also has to listen for something no other station is listening for.
+A high subcore that does the work of a listening station all the time, without anybody. It is half as good as a colonist, both at finding quests and at noticing raids, and it needs power around the clock. It also has to listen for something no other station is listening for.
 
 ### Radio station
 
@@ -124,7 +129,7 @@ Every cost, chance and effect can be changed in the game, under *Options > Mod s
 
 ## Gravships (Odyssey)
 
-The tower and all three stations have smaller gravship versions in the Odyssey build menu. They cost the same and work the same, but can only be built on gravship substructure. The intercom speaker works on ships as it is.
+The tower and all three stations have smaller gravship versions in the Odyssey build menu. They work the same, but the stations [cost more](#buildings), and all of them can only be built on gravship substructure. The intercom speaker works on ships as it is.
 
 A ship's tower goes silent while it is parked beside a base that has a working one.
 

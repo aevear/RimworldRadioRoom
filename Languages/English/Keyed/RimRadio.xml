@@ -91,7 +91,7 @@
   <RR_Set_HitPoints>hit points</RR_Set_HitPoints>
   <RR_Set_AverageHours>average work for a result</RR_Set_AverageHours>
   <RR_Set_GuaranteedHours>most work for a result</RR_Set_GuaranteedHours>
-  <RR_Set_StationPowerInUse>Stations: power in use</RR_Set_StationPowerInUse>
+  <RR_Set_PowerInUse>power in use</RR_Set_PowerInUse>
   <RR_Set_StationPowerIdle>Stations: power while idle</RR_Set_StationPowerIdle>
   <RR_Set_IntercomSpeakerPower>Intercom speaker: power</RR_Set_IntercomSpeakerPower>
   <RR_Set_AutomatedListeningPostPower>Automated listening post: power</RR_Set_AutomatedListeningPostPower>

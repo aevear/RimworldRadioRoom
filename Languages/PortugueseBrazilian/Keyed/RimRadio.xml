@@ -91,7 +91,7 @@
   <RR_Set_HitPoints>pontos de vida</RR_Set_HitPoints>
   <RR_Set_AverageHours>trabalho médio para um resultado</RR_Set_AverageHours>
   <RR_Set_GuaranteedHours>trabalho máximo para um resultado</RR_Set_GuaranteedHours>
-  <RR_Set_StationPowerInUse>Estações: energia em uso</RR_Set_StationPowerInUse>
+  <RR_Set_PowerInUse>energia em uso</RR_Set_PowerInUse>
   <RR_Set_StationPowerIdle>Estações: energia em repouso</RR_Set_StationPowerIdle>
   <RR_Set_IntercomSpeakerPower>Alto-falante de parede: energia</RR_Set_IntercomSpeakerPower>
   <RR_Set_AutomatedListeningPostPower>Posto de escuta automático: energia</RR_Set_AutomatedListeningPostPower>

@@ -225,6 +225,9 @@
       <li Class="CompProperties_Power">
         <compClass>CompPowerTrader</compClass>
       </li>
+      <li>
+        <compClass>RimRadio.CompSpeakerPower</compClass>
+      </li>
       <li Class="CompProperties_Flickable" />
       <li>
         <compClass>RimRadio.CompIntercomSpeaker</compClass>
