@@ -56,7 +56,7 @@
   <RimRadio.ListeningTargetDef>
     <defName>RR_FactionActivity</defName>
     <label>unencrypted chatter</label>
-    <description>Listen in on other factions: bandit camps, work camps, stashes, prisoners and ambushes. Every find is a new quest.</description>
+    <description>Listen in on other factions: bandit camps, stashes and prisoners. Every find is a new quest.</description>
     <iconPath>UI/Commands/RR_Listen_Factions</iconPath>
     <quests>
       <li>OpportunitySite_BanditCamp</li>

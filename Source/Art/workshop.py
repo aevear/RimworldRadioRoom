@@ -70,7 +70,7 @@ def save(k,name): k.save(os.path.join(OUTD,name)); Image.open(os.path.join(OUTD,
 
 # ---- art ---------------------------------------------------------------------------------------------------------------
 def art():
-    return dict(speaker=speaker_menu(3).sf,tower=tower(3,3).sf,gtower=tower(2,4,True).sf,**{n:f("north",3).sf for n,f in STATIONS.items()},
+    return dict(speaker=speaker_menu(3).sf,tower=tower(3,3).sf,gtower=grav_tower(4).sf,**{n:f("north",3).sf for n,f in STATIONS.items()},
         **{"B_"+n:broadcast_icon(n,2).sf for n in BROADCASTS},**{"L_"+n:target_icon(n,2).sf for n in TARGETS},**{"I_"+n:intercom_icon(n,2).sf for n in ANNOUNCEMENTS})
 
 # ---- the title: a mast at night, with a slow pulse ---------------------------------------------------------------------
@@ -137,10 +137,11 @@ if __name__=="__main__":
     OUTD=sys.argv[1]; os.makedirs(OUTD,exist_ok=True); A=art()
     header(os.path.join(OUTD,"01_rimradio.gif")); title().save(os.path.join(ROOT,"About","Preview.png"),optimize=True)
     number=iter(range(2,99)); name=lambda n:"%02d_%s.png"%(next(number),n)
-    banner(name("buildings"),"Buildings","a tower, three stations, a speaker, and a machine that listens",GOLDEN)
+    banner(name("buildings"),"General Buildings","one tower, to hear the rim and be heard",GOLDEN)
     card(name("radio_tower"),"Radio Tower","Misc · Broadcasting basics",A["tower"],(3,3),"50W / 200W",["The listening and radio stations need it, *anywhere on the map*.","Switch it to *transmit* to use the radio station.","Needs open sky. One per map. Its *Log* lists what came of it all."],GOLDEN,cost=(150,8))
     card(name("listening_station"),"Listening Station","Misc · Broadcasting basics",A["ListeningStation"],(3,1),"75W in use",["Finds *quests*, or *notices raids* hours early.","Uses *Intellectual*. Slaves can do it too, but not as well.","Several can run at once, each listening for *something else*."],GOLDEN,cell=72,cost=(95,5))
     card("04b_automated_listening_post.png","Automated Listening Post","Biotech only · Misc · Broadcasting basics",A["AutomatedListeningPost"],(2,1),"300W",["A listening station that *needs nobody* and never stops.","About *a third* as good as a colonist.","Also has to listen for something nobody else does."],GOLDEN,cell=90,cost=(200,1,1,1))
+    banner("06c_additional_buildings.png","Additional Buildings","a speaker, and a machine that listens",GOLDEN)
     card(name("radio_station"),"Radio Station","Misc · Radio communications",A["RadioStation"],(3,1),"75W in use",["Sends one of *five broadcasts*, one station at a time.","Uses *Social*, for speed and quality. The tower has to *transmit*.","Just having one brings *10% more* random quests."],GOLDEN,cell=72,cost=(95,5))
     card(name("intercom_station"),"Intercom Station","Misc · Broadcasting basics",A["IntercomStation"],(3,1),"75W in use",["Speaks to *your own colony*, in one of five ways.","Uses *Social*, for speed and for the chance that it works.","Heard *9 cells* around, through walls. Needs no tower."],GOLDEN,cell=72,cost=(95,5))
     card("06b_intercom_speaker.png","Intercom Speaker","Misc · Broadcasting basics",A["speaker"],(1,1),"10W",["Passes on what the *intercom station* announces, and calls for help.","Heard *9 cells* around, through walls.","Hangs on a wall. Can be switched on and off."],GOLDEN,cell=120,cost=(20,))
@@ -165,7 +166,7 @@ if __name__=="__main__":
         ("Work","Motivational Speech","Goals, praise and a little friendly competition.","+2% work speed for everyone, up to +10%.",grows),
         ("Calm","Soothing Sounds","A soft voice and a few deep breaths.","Mental breaks start 2 points of mood later, up to 10.",grows),
         ("Ideology","Daily Sermon","Sermons and readings, in every room at once.","A little certainty every day, and harder to convert.","Needs the Ideology DLC."),
-        ("Slaves","Suppress Slaves","A reminder of who is in charge.","Suppresses a little all the time, never completely.","Needs slaves on the map."))):
+        ("Slaves","Suppress Slaves","A reminder of who is in charge.","Suppresses a little all the time, never completely.","Needs the Ideology DLC, and slaves on the map."))):
         if i==3: next(number) # 23 was an option that is gone. The live Steam page links to the other numbers.
         option(name("intercom_"+n.lower()),t,A["I_"+n],rgb(ANNOUNCEMENTS[n]),l,("Effect",a,GOLDEN),("Note",b,SKY))
     banner(name("gravships"),"Gravships","needs the Odyssey DLC",SKY)

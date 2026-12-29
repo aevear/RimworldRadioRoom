@@ -39,8 +39,7 @@ namespace RimRadio
     /// <summary>Suppress Slaves: for slaves. Greyed out while there are none on the map.</summary>
     public class IntercomWorker_SuppressSlaves : IntercomWorker
     {
-        // Slaves could also come from another mod.
-        public override bool Available => ModsConfig.IdeologyActive || Find.Maps.Any((Map m) => m.mapPawns.SlavesOfColonySpawned.Any());
+        public override bool Available => ModsConfig.IdeologyActive;
 
         protected override string NoAudienceReason => "RR_NoSlaves".Translate();
 

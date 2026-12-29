@@ -157,7 +157,7 @@
   <ThingDef Name="RR_IntercomStation" ParentName="RR_StationBase">
     <defName>RR_IntercomStation</defName>
     <label>intercom station</label>
-    <description>Two big horns and a microphone, for people who like to be heard. A colonist working here talks to everyone nearby at once, whether they asked for it or not.\n\nChoose what the announcements are for: raising the mood, driving the work along or calming nerves, and with Ideology also strengthening faith or keeping slaves in line. Not every announcement works, but good Social skill helps. Effects build up with every success and fade within two days. A new announcement takes the place of the last one. While they are strong, colonists leave the microphone alone.\n\nEveryone within range can hear it, even through walls. Intercom speakers cover the rest of the colony.\n\nNeeds no radio tower.</description>
+    <description>Two big horns and a microphone, for people who like to be heard. A colonist working here talks to everyone nearby at once, whether they asked for it or not.\n\nChoose what the announcements are for: raising the mood, driving the work along or calming nerves. Not every announcement works, but good Social skill helps. Effects build up with every success and fade within two days. A new announcement takes the place of the last one. While they are strong, colonists leave the microphone alone.\n\nEveryone within range can hear it, even through walls. Intercom speakers cover the rest of the colony.\n\nNeeds no radio tower.</description>
     <graphicData>
       <texPath>Things/Building/RR_IntercomStation/RR_IntercomStation</texPath>
     </graphicData>

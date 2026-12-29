@@ -173,7 +173,7 @@ namespace RimRadio
         // =====================================================================
 
         /// <summary>With Ideology: chance that the recruit shares the colony's ideoligion.</summary>
-        [Setting(SettingsPage.Broadcasts, 0, 1, 0.05f, Unit.Percent)] public static float RecruitmentIdeologyMatchChance = 0.5f;
+        [Setting(SettingsPage.Broadcasts, 0, 1, 0.05f, Unit.Percent, NeedsIdeology = true)] public static float RecruitmentIdeologyMatchChance = 0.5f;
 
         /// <summary>Levels added to each of the recruit's skills.</summary>
         [Setting(SettingsPage.Broadcasts, -20, 20, 1)]
@@ -204,7 +204,7 @@ namespace RimRadio
         // =====================================================================
 
         /// <summary>How well a slave listens, compared to a colonist. On top of the game's own slave penalty on work speed.</summary>
-        [Setting(SettingsPage.Listening, 0.05f, 1, 0.05f, Unit.Percent)] public static float SlaveListeningFactor = 0.7f;
+        [Setting(SettingsPage.Listening, 0.05f, 1, 0.05f, Unit.Percent, NeedsIdeology = true)] public static float SlaveListeningFactor = 0.7f;
 
         /// <summary>How well the automated listening post does, compared to a colonist who works at 100% speed.</summary>
         [Setting(SettingsPage.Listening, 0.01f, 2, 0.01f, Unit.Percent)] public static float AutomatedListeningFactor = 0.33f;
@@ -254,18 +254,18 @@ namespace RimRadio
         [Setting(SettingsPage.Intercom, 0, 0.1f, 0.005f, Unit.Percent)] public static float MentalBreakPerLevel = 0.02f;
 
         /// <summary>Daily Sermon: certainty gained per day, before the pawn's own factor. A content colonist gains 0.02 by themselves.</summary>
-        [Setting(SettingsPage.Intercom, 0, 0.2f, 0.005f, Unit.Percent)] public static float CertaintyPerDayPerLevel = 0.01f;
+        [Setting(SettingsPage.Intercom, 0, 0.2f, 0.005f, Unit.Percent, NeedsIdeology = true)] public static float CertaintyPerDayPerLevel = 0.01f;
 
         /// <summary>Daily Sermon: how much less certainty is lost when someone else tries to convert them.</summary>
-        [Setting(SettingsPage.Intercom, 0, 0.2f, 0.01f, Unit.Percent)] public static float CertaintyLossPerLevel = 0.08f;
+        [Setting(SettingsPage.Intercom, 0, 0.2f, 0.01f, Unit.Percent, NeedsIdeology = true)] public static float CertaintyLossPerLevel = 0.08f;
 
         /// <summary>
         /// Suppress Slaves: suppression gained per day. By itself, it falls by 0.20 a day. A skullspike in view takes 0.15 off that,
         /// a legendary terror sculpture 0.24.
         /// </summary>
-        [Setting(SettingsPage.Intercom, 0, 0.5f, 0.01f, Unit.Percent)] public static float SuppressionPerDayPerLevel = 0.05f;
+        [Setting(SettingsPage.Intercom, 0, 0.5f, 0.01f, Unit.Percent, NeedsIdeology = true)] public static float SuppressionPerDayPerLevel = 0.05f;
 
         /// <summary>Suppress Slaves: suppression isn't raised beyond this. Above it, the gain only makes up for what is lost.</summary>
-        [Setting(SettingsPage.Intercom, 0, 1, 0.05f, Unit.Percent)] public static float SuppressSlavesMaxSuppression = 0.70f;
+        [Setting(SettingsPage.Intercom, 0, 1, 0.05f, Unit.Percent, NeedsIdeology = true)] public static float SuppressSlavesMaxSuppression = 0.70f;
     }
 }

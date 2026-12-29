@@ -2,7 +2,7 @@
 <LanguageData>
 
   <RR_FactionActivity.label>conversaciones sin cifrar</RR_FactionActivity.label>
-  <RR_FactionActivity.description>Escucha a otras facciones: campamentos de bandidos, campamentos de trabajo, alijos, prisioneros y emboscadas. Cada hallazgo es una misión nueva.</RR_FactionActivity.description>
+  <RR_FactionActivity.description>Escucha a otras facciones: campamentos de bandidos, alijos y prisioneros. Cada hallazgo es una misión nueva.</RR_FactionActivity.description>
 
   <RR_AncientSites.label>señales fantasma</RR_AncientSites.label>
   <RR_AncientSites.description>Busca máquinas viejas que siguen emitiendo: armerías, almacenes, refinerías, zonas de lanzamiento y complejos sellados. Cada hallazgo es una misión nueva.</RR_AncientSites.description>

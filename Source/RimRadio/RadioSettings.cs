@@ -37,6 +37,9 @@ namespace RimRadio
         public readonly float step;
         public readonly Unit unit;
 
+        /// <summary>Only does something with Ideology, so it is hidden without it.</summary>
+        public bool NeedsIdeology { get; set; }
+
         public SettingAttribute(SettingsPage page, float min, float max, float step, Unit unit = Unit.None)
         {
             this.page = page;
@@ -204,7 +207,9 @@ namespace RimRadio
         private static bool IsOnPage(Setting setting)
         {
             // The post doesn't exist without Biotech, so it has no name either.
-            return setting.info.page == page && (ModsConfig.BiotechActive || !setting.key.StartsWith("AutomatedListening"));
+            return setting.info.page == page
+                && (ModsConfig.BiotechActive || !setting.key.StartsWith("AutomatedListening"))
+                && (ModsConfig.IdeologyActive || !setting.info.NeedsIdeology);
         }
 
         private static void DrawRow(Rect row, Setting setting, int index)

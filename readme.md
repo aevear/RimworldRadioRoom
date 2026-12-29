@@ -104,7 +104,7 @@ A colonist with good **Social** talks to your own colony. It only needs power, n
 | Motivational Speech | Colonists work faster |
 | Soothing Sounds | Colonists are less likely to have a mental break |
 | Daily Sermon (Ideology) | Followers of your ideoligion become a little more certain of it every day, and are harder to convert |
-| Suppress Slaves (Ideology, or once you have slaves) | Slaves are suppressed a little all the time, more than a skullspike or terror sculpture would, but never completely. Needs slaves on the map |
+| Suppress Slaves (Ideology) | Slaves are suppressed a little all the time, more than a skullspike or terror sculpture would, but never completely. Needs slaves on the map |
 
 It doesn't work every time, but better Social skill helps. Every success makes the effect one step stronger, up to five. It loses a step every 8 hours, so it is gone within two days.
 

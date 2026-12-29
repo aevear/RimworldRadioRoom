@@ -37,7 +37,7 @@
     <buff>RR_StrengthenedFaith</buff>
   </RimRadio.IntercomDef>
 
-  <!-- Hidden without Ideology, unless the colony has slaves anyway. Greyed out without slaves on the map. -->
+  <!-- Hidden without Ideology, which its worker decides. Greyed out without slaves on the map. -->
   <RimRadio.IntercomDef>
     <defName>RR_SuppressSlaves</defName>
     <label>suppress slaves</label>

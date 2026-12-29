@@ -148,7 +148,7 @@ Added to every skill of the recruit. Negative values make them worse.
 
 | Setting | Default | Range | What it does | Name in the file |
 |---|---|---|---|---|
-| Chance of the colony's ideoligion | 50% | 0% to 100% | Chance that the recruit already shares it. Only matters with Ideology. | `RecruitmentIdeologyMatchChance` |
+| Chance of the colony's ideoligion | 50% | 0% to 100% | Chance that the recruit already shares it. Only shown with Ideology. | `RecruitmentIdeologyMatchChance` |
 
 ### Distress Broadcast
 
@@ -164,7 +164,7 @@ Added to every skill of the recruit. Negative values make them worse.
 
 | Setting | Default | Range | What it does | Name in the file |
 |---|---|---|---|---|
-| How well slaves listen | 70% | 5% to 100% | Compared to a colonist with the same skill, both in speed and in the chance to notice a raid. The game slows down the work of slaves to 85% on top of this. 100% leaves only that. | `SlaveListeningFactor` |
+| How well slaves listen | 70% | 5% to 100% | Compared to a colonist with the same skill, both in speed and in the chance to notice a raid. The game slows down the work of slaves to 85% on top of this. 100% leaves only that. Only shown with Ideology. | `SlaveListeningFactor` |
 | Automated listening post: how well it listens | 33% | 1% to 200% | Compared to a colonist who works at 100% speed, both in speed and in the chance to notice a raid. Only shown with Biotech. | `AutomatedListeningFactor` |
 | Hostile Comms: chance to notice a raid | 90% | 0% to 100% | For a colonist who is listening when the raid is sent. Slaves and the automated listening post have this times their setting above. With 100%, a colonist never misses one. | `HostileCommsChance` |
 | Hostile Comms: shortest delay | 6 h | 0.5 h to 72 h | How long a noticed raid is held back, at least. | `RaidDelayHoursMin` |
@@ -194,10 +194,10 @@ All of these are for each level. Multiply by 5 for the strongest effect with the
 | Morning Show: mood | 1 | 0 to 10 | Points of mood for colonists. | `MoodPerLevel` |
 | Motivational Speech: work speed | 2% | 0% to 50% | Global work speed of colonists. | `WorkSpeedPerLevel` |
 | Soothing Sounds: mental break threshold | 2% | 0% to 10% | Taken off the mood below which a colonist can have a mental break. The Steadfast trait takes off 9%. | `MentalBreakPerLevel` |
-| Daily Sermon: certainty per day | 1% | 0% to 20% | Added to what followers gain each day. A content colonist gains 2% by themselves. Ideology only. | `CertaintyPerDayPerLevel` |
-| Daily Sermon: less certainty lost | 8% | 0% to 20% | How much less certainty they lose when someone tries to convert them. If the levels add up to 100%, they can't be converted that way. Ideology only. | `CertaintyLossPerLevel` |
-| Suppress Slaves: suppression per day | 5% | 0% to 50% | Added to the suppression of slaves each day. It falls by 20% a day by itself. | `SuppressionPerDayPerLevel` |
-| Suppress Slaves: highest suppression | 70% | 0% to 100% | The announcements don't raise it beyond this. Above it, they only slow or stop the fall. Wardens step in below 70%. | `SuppressSlavesMaxSuppression` |
+| Daily Sermon: certainty per day | 1% | 0% to 20% | Added to what followers gain each day. A content colonist gains 2% by themselves. Only shown with Ideology. | `CertaintyPerDayPerLevel` |
+| Daily Sermon: less certainty lost | 8% | 0% to 20% | How much less certainty they lose when someone tries to convert them. If the levels add up to 100%, they can't be converted that way. Only shown with Ideology. | `CertaintyLossPerLevel` |
+| Suppress Slaves: suppression per day | 5% | 0% to 50% | Added to the suppression of slaves each day. It falls by 20% a day by itself. Only shown with Ideology. | `SuppressionPerDayPerLevel` |
+| Suppress Slaves: highest suppression | 70% | 0% to 100% | The announcements don't raise it beyond this. Above it, they only slow or stop the fall. Wardens step in below 70%. Only shown with Ideology. | `SuppressSlavesMaxSuppression` |
 
 ## What can't be changed
 

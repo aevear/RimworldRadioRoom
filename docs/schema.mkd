@@ -332,7 +332,7 @@ Both work a little all the time, for as long as the pawn has the buff. They can 
 
 - Suppress Slaves never lifts suppression above 70%, the level below which wardens suppress slaves. Above that, it only makes up for what is lost. So it can't suppress a slave completely by itself, but it slows or stops the fall of one who is.
 - It can't be picked without slaves on the map.
-- The Daily Sermon is hidden without Ideology and in classic mode. Suppress Slaves is there with Ideology, and without it as soon as the colony has a slave.
+- The Daily Sermon is hidden without Ideology and in classic mode. Suppress Slaves is hidden without Ideology.
 
 ### Who can listen
 

@@ -205,7 +205,7 @@ Keeping one effect between levels 3 and 5 takes about 2.5 hours of work every 16
 | Suppress Slaves | +25% suppression a day, up to 70% | The fall is 20% a day. A legendary terror sculpture makes up for 24% |
 
 - **Shout-Outs are gone.** Opinions of each other changed too little that a player would notice, and nobody would have picked them over mood now that only one effect is possible.
-- **Suppress Slaves stops at 70%**, where wardens usually step in. Without that, one colonist at the microphone would make them unnecessary. It is there without Ideology too, as soon as the colony has a slave.
+- **Suppress Slaves stops at 70%**, where wardens usually step in. Without that, one colonist at the microphone would make them unnecessary.
 
 ## Settings
 

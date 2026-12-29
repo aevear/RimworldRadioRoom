@@ -48,7 +48,7 @@
   <ThingDef ParentName="RR_IntercomStation" MayRequire="Ludeon.RimWorld.Odyssey">
     <defName>RR_GravIntercomStation</defName>
     <label>gravship intercom station</label>
-    <description>A compact handset console with a loud little speaker. This is your captain speaking.\n\nChoose what the announcements are for: raising the mood, driving the work along or calming nerves, and with Ideology also strengthening faith or keeping slaves in line. Not every announcement works, but good Social skill helps. Effects build up with every success and fade within two days. A new announcement takes the place of the last one. While they are strong, colonists leave the microphone alone.\n\nEveryone within range can hear it, even through walls. Intercom speakers cover the rest of the colony.\n\nNeeds no radio tower.\n\nCan only be built on gravship substructure.</description>
+    <description>A compact handset console with a loud little speaker. This is your captain speaking.\n\nChoose what the announcements are for: raising the mood, driving the work along or calming nerves. Not every announcement works, but good Social skill helps. Effects build up with every success and fade within two days. A new announcement takes the place of the last one. While they are strong, colonists leave the microphone alone.\n\nEveryone within range can hear it, even through walls. Intercom speakers cover the rest of the colony.\n\nNeeds no radio tower.\n\nCan only be built on gravship substructure.</description>
     <graphicData>
       <texPath>Things/Building/RR_GravIntercomStation/RR_GravIntercomStation</texPath>
       <drawSize>(2,1)</drawSize>

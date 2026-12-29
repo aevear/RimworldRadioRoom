@@ -2,7 +2,7 @@
 <LanguageData>
 
   <RR_FactionActivity.label>незашифрованные переговоры</RR_FactionActivity.label>
-  <RR_FactionActivity.description>Подслушивать другие фракции: лагеря бандитов, рабочие лагеря, тайники, пленники и засады. Каждая находка — новое задание.</RR_FactionActivity.description>
+  <RR_FactionActivity.description>Подслушивать другие фракции: лагеря бандитов, тайники и пленники. Каждая находка — новое задание.</RR_FactionActivity.description>
 
   <RR_AncientSites.label>призрачные сигналы</RR_AncientSites.label>
   <RR_AncientSites.description>Искать старые машины, которые всё ещё подают сигнал: арсеналы, склады, перегонные заводы, стартовые площадки и запечатанные комплексы. Каждая находка — новое задание.</RR_AncientSites.description>

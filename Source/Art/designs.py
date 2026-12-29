@@ -131,12 +131,12 @@ def speaker_menu(scale=1):
 # ---- towers
 def lerp(a,b,t): return (a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t)
 def beacon(k,x,y,r=13): k.glow(x,y,r*3.2,RED,.6); k.e(x,y,r,k.grad(y-r,y+r,sh(RED,1.35),sh(RED,.8))); k.e(x-r*.3,y-r*.35,r*.25,(1,.85,.8),None)
-def tower(n,scale=1,grav=False):
+def tower(n,scale=1):
     """Square lattice mast, seen from above."""
-    k=K(128*n,128*n,scale); q=n/3; k.c.scale(q,q); k.LW=3/q**.7; base=HULL if grav else rgb("8b8a84")
+    k=K(128*n,128*n,scale); q=n/3; k.c.scale(q,q); k.LW=3/q**.7; base=rgb("8b8a84")
     k.box(8,8,368,368,20,base,8); k.r(38,34,308,302,sh(base,.72),OUT,3,4); m=(192,180)
     k.bolts(8,8,368,348,15,6,LITE)
-    c0=[(44,40),(340,40),(340,330),(44,330)]; t4=[(m[0]+a*50,m[1]+b*50) for a,b in((-1,-1),(1,-1),(1,1),(-1,1))]; lv=(0,.42,.76,1) if not grav else (0,.52,1); W=9 if not grav else 11
+    c0=[(44,40),(340,40),(340,330),(44,330)]; t4=[(m[0]+a*50,m[1]+b*50) for a,b in((-1,-1),(1,-1),(1,1),(-1,1))]; lv=(0,.42,.76,1); W=9
     k.shadow(200,200,150,140,.35)
     for i in range(len(lv)-1):
         a=[lerp(p,q_,lv[i]) for p,q_ in zip(c0,t4)]; b=[lerp(p,q_,lv[i+1]) for p,q_ in zip(c0,t4)]
@@ -146,6 +146,22 @@ def tower(n,scale=1,grav=False):
     for p in c0: k.r(p[0]-14,p[1]-14,28,28,STEEL,OUT,3,3); k.e(*p,5,DARK,OUT,1.5)
     for x,y,w,h in((126,112,20,136),(238,112,20,136),(140,98,104,20),(140,242,104,20)): k.r(x,y,w,h,CRM,OUT,3,4)
     k.box(142,126,100,112,14,DARK,5); beacon(k,192,176,19); return k
+def grav_tower(scale=1):
+    """The same mast under armour plates, with a light strip on each. The game's glow expects the lamp at (192,168)."""
+    k=K(256,256,scale); k.c.scale(2/3,2/3); k.LW=4; m=(192,170)
+    k.box(8,8,368,368,20,HULL,14); k.r(34,30,316,310,sh(HULL,.6),OUT,3.5,8); k.bolts(8,8,368,348,14,6,LITE)
+    for x in(96,240): k.r(x,361,48,9,AMB,OUT,2.4,2)
+    k.r(160,362,64,7,CY,OUT,2,2)
+    c0=[(46,42),(338,42),(338,328),(46,328)]; t4=[(m[0]+a*44,m[1]+b*44) for a,b in((-1,-1),(1,-1),(1,1),(-1,1))]; lv=[[lerp(p,q,v) for p,q in zip(c0,t4)] for v in(0,.36,.7,1)]
+    for i,(a,b) in enumerate(zip(lv,lv[1:])):
+        for j,light in enumerate((1.12,.92,.74,.92)):
+            h=(j+1)%4; at=lambda u,v:lerp(lerp(a[j],a[h],u),lerp(b[j],b[h],u),v)
+            poly(k,(a[j],a[h],b[h],b[j]),sh(DARK,.8)); [k.l([at(u,.1),at(v,.9)],LITE,4) for u,v in((.04,.3),(.96,.7))]
+            poly(k,(at(.2,.1),at(.8,.1),at(.74,.9),at(.26,.9)),sh(STEEL if i%2 else HULL,light)); k.l([at(.36,.5),at(.64,.5)],CY,5,True,1.8)
+        for j in range(4): k.l([a[j],a[(j+1)%4]],STEEL,7)
+        for j in range(4): k.l([a[j],b[j]],CRM if i%2 else RED,15)
+    for p in c0: k.r(p[0]-17,p[1]-17,34,34,STEEL,OUT,3.5,5); k.e(*p,8,CY,OUT,2.4)
+    k.glow(*m,101,CY,.6); k.box(148,124,88,98,12,HULL,10); k.r(159,134,66,64,DARK,OUT,3,7); k.r(165,140,54,52,None,CY,3,5); beacon(k,192,168,16); return k
 # ---- icons for the stations' choices, on a 128 x 128 canvas
 BROADCASTS={"Goodwill":"49a35c","CallIn":"8b6aa8","Charity":"d9a53a","Recruitment":"4a7bc8","Distress":"d9702c"}
 TARGETS={"Chatter":"b5423c","Distress":"d9702c","Ancient":"2b97a3","Rumors":"d9a53a","Factions":"8b6aa8"}
@@ -214,7 +230,7 @@ if __name__=="__main__":
         for f in("north","south","east"): out(fn(f),"Things/Building/RR_%s/RR_%s_%s"%(n,n,f))
     for f in("north","south","east"): out(speaker(f),"Things/Building/RR_IntercomSpeaker/RR_IntercomSpeaker_"+f)
     out(speaker_menu(),"Things/Building/RR_IntercomSpeaker/RR_IntercomSpeaker_MenuIcon")
-    out(tower(3),"Things/Building/RR_RadioTower"); out(tower(2,1,True),"Things/Building/RR_GravRadioTower")
+    out(tower(3),"Things/Building/RR_RadioTower"); out(grav_tower(),"Things/Building/RR_GravRadioTower")
     for n in BROADCASTS: out(broadcast_icon(n),"UI/Commands/RR_Broadcast_"+n)
     for n in TARGETS: out(target_icon(n),"UI/Commands/RR_Listen_"+n)
     for n in ANNOUNCEMENTS: out(intercom_icon(n),"UI/Commands/RR_Intercom_"+n)
