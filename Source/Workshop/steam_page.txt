@@ -18,39 +18,47 @@ The listening and radio stations work like the ground-penetrating scanner: about
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/02_buildings.png[/img]
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/03_radio_tower.png[/img]
 
-[img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/04_listening_station.png[/img]
+Required by the [i]Listening Station[/i] and [i]Radio Station[/i] the [i]Radio Tower[/i] allows the colony to interact more directly with the outside world. Having the radio tower powered also increases the rate of quest gained by a small amount.
+
+
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/13_listening.png[/img]
+[img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/04_listening_station.png[/img]
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/14_listen_chatter.png[/img]
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/15_listen_distress.png[/img]
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/16_listen_ancient.png[/img]
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/17_listen_rumors.png[/img]
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/18_listen_factions.png[/img]
 
-[img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/05_radio_station.png[/img]
+
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/07_broadcasts.png[/img]
+[img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/05_radio_station.png[/img]
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/08_goodwill.png[/img]
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/09_call_in.png[/img]
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/10_charity.png[/img]
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/11_recruitment.png[/img]
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/12_distress.png[/img]
 
-[img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/06_intercom_station.png[/img]
+
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/19_intercom.png[/img]
+[img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/06_intercom_station.png[/img]
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/20_intercom_mood.png[/img]
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/21_intercom_work.png[/img]
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/22_intercom_calm.png[/img]
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/24_intercom_ideology.png[/img]
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/25_intercom_slaves.png[/img]
 
+
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/06c_additional_buildings.png[/img]
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/06b_intercom_speaker.png[/img]
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/04b_automated_listening_post.png[/img]
+
 
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/26_gravships.png[/img]
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/27_gravship_tower.png[/img]
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/28_gravship_listening_station.png[/img]
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/29_gravship_radio_station.png[/img]
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/30_gravship_intercom_station.png[/img]
+
 
 [img]https://raw.githubusercontent.com/aevear/RimworldRadioRoom/main/Source/Workshop/31_faq.png[/img]
 
@@ -85,7 +93,7 @@ Conflicts are unlikely. If you find one, please leave a comment with your log.
 English, Chinese (Simplified), French, German, Japanese, Korean, Polish, Portuguese (Brazil), Russian and Spanish. No native speaker has checked the translations yet, so please tell me if something reads oddly.
 
 [b]Was AI used?[/b]
-AI was used for part of this mod, mostly the art since I really can't draw things. AI was also used to help find and fix bugs.
+AI was used for part of this mod, mostly the art since I really can't draw things. AI was also used to help find and fix bugs. If you are an artist and are interested in replacing the art with something hand drawn please let me know as I am interested in replacing all of the images with hand-drawn equivalents.
 
 [b]Where are all the numbers?[/b]
 In the [url=https://github.com/aevear/RimworldRadioRoom/tree/main/docs]documents on GitHub[/url]: every setting explained, and the thinking behind the balance.
